@@ -1,0 +1,46 @@
+---
+// Google Analytics 4 + Microsoft Clarity, wired to ANALYTICS in consts.ts. Both IDs are EMPTY by default:
+// then nothing is rendered at all (no script, no cookie notice). When an ID is set, a small cookie notice
+// appears and the trackers load only after the visitor clicks "Accept" (choice kept in localStorage
+// under pk_consent). "Decline" loads nothing.
+import { ANALYTICS, ANALYTICS_ON } from '../consts';
+const { ga4, clarity } = ANALYTICS;
+---
+{ANALYTICS_ON && (
+  <Fragment>
+    <div id="cookie-notice" class="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl rounded-xl border border-line bg-white p-4 shadow-lg sm:inset-x-auto sm:right-4" role="region" aria-label="Cookie notice" hidden>
+      <p class="text-sm text-body">We would like to use analytics cookies to learn which pages help people. Nothing loads unless you accept. <a href="/cookies" class="link">Cookie policy</a></p>
+      <div class="mt-3 flex gap-2">
+        <button type="button" class="btn btn-primary btn-sm" data-consent="yes">Accept</button>
+        <button type="button" class="btn btn-outline btn-sm" data-consent="no">Decline</button>
+      </div>
+    </div>
+    <script is:inline define:vars={{ GA4: ga4, CLARITY: clarity }}>
+      (function () {
+        function load() {
+          if (GA4) {
+            var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4; document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+            window.gtag('js', new Date()); window.gtag('config', GA4);
+          }
+          if (CLARITY) {
+            (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', CLARITY);
+          }
+        }
+        var choice = ''; try { choice = localStorage.getItem('pk_consent') || ''; } catch (_e) {}
+        if (choice === 'yes') { load(); return; }
+        if (choice === 'no') return;
+        function init() {
+          var box = document.getElementById('cookie-notice'); if (!box) return;
+          box.hidden = false;
+          box.addEventListener('click', function (e) {
+            var v = e.target && e.target.getAttribute && e.target.getAttribute('data-consent'); if (!v) return;
+            try { localStorage.setItem('pk_consent', v); } catch (_e) {}
+            box.hidden = true; if (v === 'yes') load();
+          });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+      })();
+    </script>
+  </Fragment>
+)}

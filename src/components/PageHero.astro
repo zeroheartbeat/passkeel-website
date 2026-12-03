@@ -1,0 +1,21 @@
+---
+// Inner-page hero: eyebrow, title, lead, optional actions (slot), on a light band with breadcrumbs.
+interface Props { eyebrow?: string; title: string; lead?: string; crumbs?: { label: string; href: string }[]; dark?: boolean }
+const { eyebrow, title, lead, crumbs = [], dark = false } = Astro.props;
+---
+<section class:list={['border-b', dark ? 'border-white/10 bg-navy text-nav-text' : 'border-line bg-surface-2']}>
+  <div class="container-x py-12 sm:py-16">
+    {crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="mb-4 text-sm">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/" class:list={['no-underline hover:underline', dark ? 'text-nav-text' : 'text-muted']}>Home</a></li>
+          {crumbs.map((c) => (<li class="flex items-center gap-1.5"><span aria-hidden="true" class="text-muted">/</span><a href={c.href} class:list={['no-underline hover:underline', dark ? 'text-nav-text' : 'text-muted']}>{c.label}</a></li>))}
+        </ol>
+      </nav>
+    )}
+    {eyebrow && <p class:list={['eyebrow', dark && '!text-coral']}>{eyebrow}</p>}
+    <h1 class:list={['mt-2 max-w-4xl text-3xl sm:text-5xl', dark && '!text-white']}>{title}</h1>
+    {lead && <p class:list={['mt-4 max-w-3xl text-lg', dark ? 'text-nav-text' : 'text-body']}>{lead}</p>}
+    {Astro.slots.has('default') && <div class="mt-7 flex flex-wrap gap-3"><slot /></div>}
+  </div>
+</section>

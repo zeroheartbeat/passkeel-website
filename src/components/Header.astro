@@ -1,0 +1,209 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import DownloadButton from './DownloadButton.astro';
+import { PRODUCTS_MENU, ENGINE_BLOCK, DOCS_MENU, LEARN_MENU } from '../nav';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const active = (prefixes: string[]) => prefixes.some((p) => path === p || path.startsWith(p + '/'));
+---
+<header id="site-header" class="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[60] focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Skip to content</a>
+  <div class="container-x flex h-16 items-center gap-4">
+    <a href="/" class="shrink-0 no-underline" aria-label="PassKeel home"><Logo /></a>
+
+    <nav aria-label="Main" class="ml-4 hidden lg:block">
+      <ul class="flex items-center gap-1">
+        <li>
+          <button type="button" class:list={['mm-trigger', active(['/products']) && 'is-current']} aria-expanded="false" aria-controls="mm-products" data-mm="mm-products">Products <Icon name="chevron" class="h-4 w-4 mm-chev" /></button>
+        </li>
+        <li>
+          <button type="button" class:list={['mm-trigger', active(['/docs']) && 'is-current']} aria-expanded="false" aria-controls="mm-docs" data-mm="mm-docs">Docs <Icon name="chevron" class="h-4 w-4 mm-chev" /></button>
+        </li>
+        <li>
+          <button type="button" class:list={['mm-trigger', active(['/blog', '/release-notes', '/support', '/security', '/account']) && 'is-current']} aria-expanded="false" aria-controls="mm-learn" data-mm="mm-learn">Learn &amp; Support <Icon name="chevron" class="h-4 w-4 mm-chev" /></button>
+        </li>
+        <li><a href="/pricing" class:list={['mm-trigger', active(['/pricing']) && 'is-current']} aria-current={active(['/pricing']) ? 'page' : undefined}>Pricing</a></li>
+      </ul>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-1 sm:gap-2">
+      <button type="button" class="icon-btn" data-search-open aria-label="Search the site" aria-haspopup="dialog"><Icon name="search" class="h-5 w-5" /></button>
+      <a href="/account" class="hidden px-2 text-sm font-semibold text-ink no-underline hover:text-primary sm:inline">Account</a>
+      <span class="hidden sm:inline-flex"><DownloadButton source="header" size="sm" /></span>
+      <button type="button" class="icon-btn lg:hidden" id="mobile-open" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><Icon name="menu" class="h-6 w-6" /></button>
+    </div>
+  </div>
+
+  <!-- Mega menus (desktop) -->
+  <div id="mm-products" class="mm-panel" hidden>
+    <div class="container-x py-8">
+      <div class="grid grid-cols-12 gap-8">
+        <div class="col-span-9 grid grid-cols-4 gap-6">
+          {PRODUCTS_MENU.map((col) => (
+            <div>
+              <a href={col.href} class="mm-heading">{col.heading}</a>
+              <ul class="mt-3 space-y-3">
+                {col.items.map((it) => (
+                  <li><a href={it.href} class="mm-link"><span class="mm-label">{it.label}</span><span class="mm-desc">{it.desc}</span></a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <a href={ENGINE_BLOCK.href} class="col-span-3 block rounded-xl bg-navy p-5 text-white no-underline hover:bg-navy-1">
+          <span class="eyebrow !text-coral">Inside PassKeel</span>
+          <span class="mt-2 block text-lg font-bold">{ENGINE_BLOCK.label}</span>
+          <span class="mt-2 block text-sm text-nav-text">{ENGINE_BLOCK.desc}</span>
+          <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-coral">How it works <Icon name="arrow" class="h-4 w-4" /></span>
+        </a>
+      </div>
+    </div>
+    <div class="border-t border-line bg-surface-2">
+      <div class="container-x flex flex-wrap items-center gap-x-6 gap-y-2 py-3 text-sm">
+        <a href="/products" class="link">All features</a>
+        <a href="/contact" class="link">Contact us</a>
+        <a href="/download" class="link">Download free for Windows</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="mm-docs" class="mm-panel" hidden>
+    <div class="container-x grid grid-cols-12 gap-8 py-8">
+      <ul class="col-span-8 grid grid-cols-2 gap-x-8 gap-y-4">
+        {DOCS_MENU.map((it) => (
+          <li><a href={it.href} class="mm-link"><span class="mm-label">{it.label}</span><span class="mm-desc">{it.desc}</span></a></li>
+        ))}
+      </ul>
+      <a href="/docs/getting-started" class="col-span-4 block rounded-xl border border-line bg-surface-2 p-5 no-underline hover:border-primary">
+        <Icon name="book" class="h-6 w-6 text-primary" />
+        <span class="mt-3 block font-bold text-ink">New to PassKeel?</span>
+        <span class="mt-1 block text-sm text-body">Install, sign up and open your first profile with a proxy in a few minutes.</span>
+      </a>
+    </div>
+    <div class="border-t border-line bg-surface-2"><div class="container-x flex flex-wrap gap-6 py-3 text-sm"><a href="/docs" class="link">All docs</a><a href="/support" class="link">Contact support</a></div></div>
+  </div>
+
+  <div id="mm-learn" class="mm-panel" hidden>
+    <div class="container-x grid grid-cols-12 gap-8 py-8">
+      {LEARN_MENU.map((col) => (
+        <div class="col-span-4">
+          <p class="mm-heading">{col.heading}</p>
+          <ul class="mt-3 space-y-3">
+            {col.items.map((it) => (
+              <li><a href={it.href} class="mm-link"><span class="mm-label">{it.label}</span><span class="mm-desc">{it.desc}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <a href="/release-notes" class="col-span-4 block rounded-xl bg-navy p-5 text-white no-underline hover:bg-navy-1">
+        <span class="eyebrow !text-coral">Latest build</span>
+        <span class="mt-2 block text-lg font-bold">What changed recently</span>
+        <span class="mt-2 block text-sm text-nav-text">Named, editable proxies; a location database that downloads itself; instant hand-over between your own computers.</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div id="mobile-nav" class="border-t border-line bg-white lg:hidden" hidden>
+    <nav aria-label="Mobile" class="container-x max-h-[calc(100vh-4rem)] overflow-y-auto py-3">
+      <details class="mob-group"><summary>Products <Icon name="chevron" class="h-4 w-4" /></summary>
+        <ul>
+          <li><a href="/products">All features</a></li>
+          {PRODUCTS_MENU.map((c) => <li><a href={c.href}>{c.heading}</a></li>)}
+          <li><a href={ENGINE_BLOCK.href}>{ENGINE_BLOCK.label}</a></li>
+        </ul>
+      </details>
+      <details class="mob-group"><summary>Docs <Icon name="chevron" class="h-4 w-4" /></summary>
+        <ul><li><a href="/docs">All docs</a></li>{DOCS_MENU.map((it) => <li><a href={it.href}>{it.label}</a></li>)}</ul>
+      </details>
+      <details class="mob-group"><summary>Learn &amp; Support <Icon name="chevron" class="h-4 w-4" /></summary>
+        <ul>{LEARN_MENU.flatMap((c) => c.items).map((it) => <li><a href={it.href}>{it.label}</a></li>)}</ul>
+      </details>
+      <a href="/pricing" class="mob-link">Pricing</a>
+      <a href="/account" class="mob-link">Account</a>
+      <div class="py-3"><DownloadButton source="mobile-menu" block /></div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .mm-trigger { display:inline-flex; align-items:center; gap:.25rem; padding:.5rem .75rem; border-radius:8px; font-weight:600; font-size:.95rem; color:var(--color-ink); text-decoration:none; background:none; border:0; cursor:pointer; }
+  .mm-trigger:hover, .mm-trigger[aria-expanded="true"] { background: var(--color-surface-3); }
+  .mm-trigger.is-current { color: var(--color-primary); }
+  .mm-trigger[aria-expanded="true"] :global(.mm-chev) { transform: rotate(180deg); }
+  :global(.mm-chev) { transition: transform .15s; }
+  .icon-btn { display:inline-flex; align-items:center; justify-content:center; width:2.5rem; height:2.5rem; border-radius:8px; color:var(--color-ink); background:none; border:0; cursor:pointer; }
+  .icon-btn:hover { background: var(--color-surface-3); }
+  @media (min-width: 1024px) { #mobile-open { display: none; } }
+  .mm-panel { position:absolute; left:0; right:0; top:100%; background:#fff; border-bottom:1px solid var(--color-line); box-shadow: var(--shadow-lift); }
+  .mm-heading { font-size:.78rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--color-muted); text-decoration:none; }
+  a.mm-heading:hover { color: var(--color-primary); }
+  .mm-link { display:block; text-decoration:none; border-radius:8px; padding:.15rem 0; }
+  .mm-label { display:block; font-weight:600; color:var(--color-ink); font-size:.95rem; }
+  .mm-desc { display:block; font-size:.83rem; color:var(--color-muted); line-height:1.4; }
+  .mm-link:hover .mm-label { color: var(--color-primary); }
+  .mob-group summary { display:flex; justify-content:space-between; align-items:center; padding:.8rem 0; font-weight:600; color:var(--color-ink); cursor:pointer; list-style:none; border-bottom:1px solid var(--color-line); }
+  .mob-group summary::-webkit-details-marker { display:none; }
+  .mob-group[open] summary :global(svg) { transform: rotate(180deg); }
+  .mob-group ul { padding:.4rem 0 .6rem .75rem; }
+  .mob-group li a { display:block; padding:.45rem 0; color:var(--color-body); text-decoration:none; }
+  .mob-link { display:block; padding:.8rem 0; font-weight:600; color:var(--color-ink); text-decoration:none; border-bottom:1px solid var(--color-line); }
+</style>
+
+<script>
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-mm]'));
+  let closeTimer: number | undefined;
+  let hoverOpenedAt = 0;
+  function closeAll(except?: string) {
+    triggers.forEach((t) => {
+      const id = t.dataset.mm!;
+      if (id === except) return;
+      t.setAttribute('aria-expanded', 'false');
+      document.getElementById(id)!.hidden = true;
+    });
+  }
+  function open(t: HTMLButtonElement) {
+    closeAll(t.dataset.mm);
+    t.setAttribute('aria-expanded', 'true');
+    document.getElementById(t.dataset.mm!)!.hidden = false;
+  }
+  const hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
+  triggers.forEach((t) => {
+    const panel = document.getElementById(t.dataset.mm!)!;
+    t.addEventListener('click', () => {
+      const isOpen = t.getAttribute('aria-expanded') === 'true';
+      // A mouse reaching the button opens it on hover; the click that follows must not close it again.
+      if (isOpen && Date.now() - hoverOpenedAt > 500) closeAll(); else open(t);
+    });
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); open(t); panel.querySelector<HTMLElement>('a')?.focus(); }
+    });
+    const enter = () => { if (!hoverable.matches) return; clearTimeout(closeTimer); if (t.getAttribute('aria-expanded') !== 'true') { hoverOpenedAt = Date.now(); open(t); } };
+    const leave = () => { if (!hoverable.matches) return; clearTimeout(closeTimer); closeTimer = window.setTimeout(() => closeAll(), 180); };
+    t.addEventListener('mouseenter', enter); t.addEventListener('mouseleave', leave);
+    panel.addEventListener('mouseenter', () => clearTimeout(closeTimer)); panel.addEventListener('mouseleave', leave);
+    panel.addEventListener('focusout', (e) => {
+      const to = e.relatedTarget as Node | null;
+      if (to && !panel.contains(to) && to !== t) closeAll();
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openT = triggers.find((t) => t.getAttribute('aria-expanded') === 'true');
+    if (openT) { closeAll(); openT.focus(); }
+  });
+  document.addEventListener('click', (e) => {
+    const h = document.getElementById('site-header')!;
+    if (!h.contains(e.target as Node)) closeAll();
+  });
+  // Mobile drawer
+  const mBtn = document.getElementById('mobile-open') as HTMLButtonElement | null;
+  const mNav = document.getElementById('mobile-nav');
+  mBtn?.addEventListener('click', () => {
+    const isOpen = mBtn.getAttribute('aria-expanded') === 'true';
+    mBtn.setAttribute('aria-expanded', String(!isOpen));
+    mBtn.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+    if (mNav) mNav.hidden = isOpen;
+  });
+</script>

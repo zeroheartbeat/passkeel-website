@@ -1,0 +1,19 @@
+---
+// Legal and policy pages (Markdown via `layout:`). Shows a subtle "draft pending legal review" note.
+import BaseLayout from './BaseLayout.astro';
+const { frontmatter = {} } = Astro.props as { frontmatter?: { title?: string; description?: string; updated?: string; draft?: boolean } };
+const { title = 'Legal', description, updated, draft = true } = frontmatter;
+---
+<BaseLayout title={title} description={description}>
+  <div class="border-b border-line bg-surface-2">
+    <div class="container-x py-10">
+      <nav aria-label="Breadcrumb" class="text-sm text-muted"><a href="/" class="hover:underline">Home</a> / Legal</nav>
+      <h1 class="mt-2 text-3xl sm:text-4xl">{title}</h1>
+      {updated && <p class="mt-2 text-sm text-muted">Last updated {updated}</p>}
+    </div>
+  </div>
+  <div class="container-x py-10">
+    {draft && <p class="draft-note mb-8 max-w-[72ch]">Draft pending legal review. This text describes how PassKeel works today; the final version may change wording, and we will announce material changes.</p>}
+    <article class="prose-pk"><slot /></article>
+  </div>
+</BaseLayout>

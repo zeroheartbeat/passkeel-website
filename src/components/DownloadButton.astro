@@ -1,0 +1,17 @@
+---
+// One-click installer link. href is the direct file (INSTALLER.url); the click is logged by the beacon in
+// DownloadScript.astro (data-dl-source names where on the site the click came from).
+import { INSTALLER } from '../consts';
+import Icon from './Icon.astro';
+interface Props { source: string; size?: 'sm' | 'md' | 'lg'; label?: string; block?: boolean; variant?: 'primary' | 'outline' | 'ghost-dark' }
+const { source, size = 'md', label = 'Download free', block = false, variant = 'primary' } = Astro.props;
+---
+<a
+  href={INSTALLER.url}
+  data-dl-source={source}
+  class:list={['btn', `btn-${variant}`, size === 'sm' && 'btn-sm', size === 'lg' && '!px-6 !py-3.5 !text-base', block && 'w-full']}
+  rel="nofollow"
+  aria-label={`${label}: PassKeel ${INSTALLER.version} for Windows`}
+>
+  <Icon name="download" class={size === 'sm' ? 'h-4 w-4' : 'h-5 w-5'} />{label}
+</a>

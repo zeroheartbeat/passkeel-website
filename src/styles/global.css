@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/* PassKeel site tokens. Colours come from the app (passkeel-dev app/ui/src/theme.css):
+   navy + coral brand; actions use the darker coral (#d23a26) so white text passes WCAG AA. */
+@theme {
+  --font-sans: 'Inter Variable', 'Segoe UI Variable Text', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', ui-monospace, Consolas, monospace;
+
+  --color-ink: #111827; /* app --text */
+  --color-body: #4b5563; /* app --text-2 */
+  --color-muted: #5b6474; /* app --text-3 */
+
+  --color-coral: #ff6b57; /* app --brand */
+  --color-primary: #d23a26; /* app --primary */
+  --color-primary-hover: #b8301e;
+  --color-primary-soft: #fdecea;
+  --color-coral-light: #ff8f7e;
+
+  --color-navy: #111827; /* app --nav-bg */
+  --color-navy-1: #1e293b;
+  --color-navy-2: #0b1120;
+  --color-nav-text: #c9d1dc;
+
+  --color-surface: #ffffff;
+  --color-surface-2: #f5f6f8; /* app --bg */
+  --color-surface-3: #f0f2f5;
+  --color-line: #dde1e7; /* app --border */
+
+  --color-ok: #147a3a;
+  --color-ok-soft: #e3f6ea;
+  --color-link: #1d4ed8;
+
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px -12px rgba(16, 24, 40, 0.16);
+  --shadow-lift: 0 16px 40px rgba(16, 24, 40, 0.18);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-surface);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    color: var(--color-ink);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  a { color: inherit; }
+  :focus-visible {
+    outline: 3px solid var(--color-coral);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  code, pre, kbd { font-family: var(--font-mono); }
+  img { max-width: 100%; height: auto; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .container-x { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 16px; }
+  @media (min-width: 640px) { .container-x { padding-inline: 24px; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    border-radius: 8px; padding: .7rem 1.25rem; font-weight: 600; font-size: .95rem; line-height: 1.2;
+    text-decoration: none; transition: background-color .15s, border-color .15s, color .15s; white-space: nowrap;
+  }
+  .btn-primary { background: var(--color-primary); color: #fff; border: 1.5px solid var(--color-primary); }
+  .btn-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+  .btn-outline { background: transparent; color: var(--color-ink); border: 1.5px solid var(--color-line); }
+  .btn-outline:hover { border-color: var(--color-ink); }
+  .btn-ghost-dark { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.35); }
+  .btn-ghost-dark:hover { border-color: #fff; }
+  .btn-sm { padding: .5rem .9rem; font-size: .875rem; }
+
+  .eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-primary); }
+  .card { background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+  .link { color: var(--color-primary); font-weight: 600; text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+
+  /* Long-form text (docs, legal, blog). */
+  .prose-pk { color: var(--color-body); max-width: 72ch; }
+  .prose-pk > * + * { margin-top: 1rem; }
+  .prose-pk h2 { font-size: 1.5rem; margin-top: 2.5rem; }
+  .prose-pk h3 { font-size: 1.15rem; margin-top: 1.75rem; }
+  .prose-pk a { color: var(--color-link); text-decoration: underline; text-underline-offset: 2px; }
+  .prose-pk ul { list-style: disc; padding-left: 1.4rem; }
+  .prose-pk ol { list-style: decimal; padding-left: 1.4rem; }
+  .prose-pk li + li { margin-top: .35rem; }
+  .prose-pk code { background: var(--color-surface-3); border-radius: 4px; padding: .1rem .35rem; font-size: .88em; color: var(--color-ink); overflow-wrap: anywhere; }
+  .prose-pk pre { background: var(--color-navy-2); color: #e6e9ef; border-radius: 10px; padding: 1rem 1.1rem; overflow-x: auto; font-size: .85rem; line-height: 1.55; }
+  .prose-pk pre code { background: none; padding: 0; color: inherit; overflow-wrap: normal; }
+  .prose-pk table { width: 100%; border-collapse: collapse; font-size: .92rem; display: block; overflow-x: auto; }
+  .prose-pk th, .prose-pk td { border: 1px solid var(--color-line); padding: .5rem .7rem; text-align: left; vertical-align: top; }
+  .prose-pk th { background: var(--color-surface-2); color: var(--color-ink); }
+  .prose-pk strong { color: var(--color-ink); }
+  .prose-pk blockquote { border-left: 3px solid var(--color-coral); padding-left: 1rem; color: var(--color-muted); }
+
+  .draft-note { font-size: .85rem; color: var(--color-muted); background: var(--color-surface-2); border: 1px solid var(--color-line); border-radius: 8px; padding: .6rem .9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,82 @@
+---
+// Full-screen site search. The index is /search-index.json (built from SEARCH in nav.ts), fetched on first open.
+import Icon from './Icon.astro';
+---
+<dialog id="search-dialog" class="search-dialog" aria-label="Search the site">
+  <div class="container-x max-w-3xl pt-[12vh]">
+    <form method="dialog" class="flex items-center gap-3 rounded-xl border border-line bg-white px-4 shadow-lg" role="search" onsubmit="return false">
+      <Icon name="search" class="h-5 w-5 text-muted" />
+      <label for="search-input" class="sr-only">Search PassKeel</label>
+      <input id="search-input" type="search" autocomplete="off" placeholder="Search features, docs, pricing…" class="h-14 w-full bg-transparent text-lg text-ink outline-none" aria-controls="search-results" />
+      <button type="button" class="rounded-md px-2 py-1 text-sm font-semibold text-muted hover:bg-surface-3" data-search-close aria-label="Close search">Esc</button>
+    </form>
+    <ul id="search-results" class="mt-3 max-h-[60vh] overflow-y-auto rounded-xl bg-white shadow-lg empty:hidden" aria-live="polite"></ul>
+    <p id="search-hint" class="mt-4 text-center text-sm text-white/80">Try “proxy”, “Playwright”, “sync”, “pricing” or “telemetry”.</p>
+  </div>
+</dialog>
+
+<style>
+  .search-dialog { width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background: rgba(11,17,32,.78); backdrop-filter: blur(4px); }
+  .search-dialog::backdrop { background: transparent; }
+  .search-dialog[open] { display:block; }
+  #search-input::-webkit-search-cancel-button { display:none; }
+</style>
+
+<script>
+  type Entry = { title: string; href: string; desc: string; section: string; keywords?: string };
+  const dlg = document.getElementById('search-dialog') as HTMLDialogElement;
+  const input = document.getElementById('search-input') as HTMLInputElement;
+  const list = document.getElementById('search-results') as HTMLUListElement;
+  let index: Entry[] | null = null;
+
+  async function ensureIndex() {
+    if (index) return index;
+    try { index = await (await fetch('/search-index.json')).json(); } catch { index = []; }
+    return index!;
+  }
+  function esc(s: string) { return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!); }
+  function score(e: Entry, terms: string[]) {
+    let s = 0;
+    const t = e.title.toLowerCase(), d = e.desc.toLowerCase(), k = (e.keywords || '').toLowerCase();
+    for (const w of terms) {
+      if (t.includes(w)) s += t.startsWith(w) ? 6 : 4; else if (k.includes(w)) s += 3; else if (d.includes(w)) s += 2; else return 0;
+    }
+    return s;
+  }
+  async function run() {
+    const q = input.value.trim().toLowerCase();
+    const idx = await ensureIndex();
+    if (!q) { list.innerHTML = ''; return; }
+    const terms = q.split(/\s+/).filter(Boolean);
+    const hits = idx.map((e) => ({ e, s: score(e, terms) })).filter((h) => h.s > 0).sort((a, b) => b.s - a.s).slice(0, 10);
+    list.innerHTML = hits.length
+      ? hits.map(({ e }) => `<li><a href="${e.href}" class="block border-b border-line px-5 py-3 no-underline hover:bg-surface-2 focus:bg-surface-2"><span class="text-xs font-semibold uppercase tracking-wide text-primary">${esc(e.section)}</span><span class="block font-semibold text-ink">${esc(e.title)}</span><span class="block text-sm text-muted">${esc(e.desc)}</span></a></li>`).join('')
+      : `<li class="px-5 py-4 text-sm text-muted">No pages match “${esc(q)}”. Try fewer words, or <a class="link" href="/support">ask support</a>.</li>`;
+  }
+  function openSearch() { dlg.showModal(); input.focus(); ensureIndex(); }
+  document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', openSearch));
+  document.querySelectorAll('[data-search-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  input.addEventListener('input', run);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); list.querySelector<HTMLElement>('a')?.focus(); }
+  });
+  list.addEventListener('keydown', (e) => {
+    const links = Array.from(list.querySelectorAll<HTMLElement>('a'));
+    const i = links.indexOf(document.activeElement as HTMLElement);
+    if (e.key === 'ArrowDown' && i < links.length - 1) { e.preventDefault(); links[i + 1].focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? links[i - 1] : input).focus(); }
+  });
+  document.addEventListener('keydown', (e) => {
+    const tag = (document.activeElement?.tagName || '').toLowerCase();
+    if ((e.key === '/' && tag !== 'input' && tag !== 'textarea') || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      if (!dlg.open) { e.preventDefault(); openSearch(); }
+    }
+  });
+  // Support page has an inline search box that opens this overlay with its text.
+  document.querySelectorAll<HTMLFormElement>('[data-search-form]').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (f.querySelector('input') as HTMLInputElement).value;
+    openSearch(); input.value = v; run();
+  }));
+</script>
