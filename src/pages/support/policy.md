@@ -9,7 +9,7 @@ PassKeel is in a public preview. This policy describes the support we give durin
 
 ## How to reach us
 
-- **E-mail:** [support@delta1labs.com](mailto:support@delta1labs.com). Include what you did, what you expected, what happened, and a support bundle (Logs page > **Create a support bundle**).
+- **E-mail:** [support@delta1labs.com](mailto:support@delta1labs.com). Include what you did, what you expected, what happened, and a support bundle (Settings > **Support**; see [Support bundle](/docs/troubleshooting/support-bundle/)).
 - **Abuse reports:** [abuse@passkeel.com](mailto:abuse@passkeel.com).
 - **Security vulnerabilities:** see [Security](/security#report).
 
