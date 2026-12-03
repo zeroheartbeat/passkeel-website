@@ -1,7 +1,8 @@
 ---
 title: 'Introducing PassKeel: many browser profiles, each its own device'
 description: 'PassKeel is a Windows app for running many isolated browser profiles, powered by Keel, our own Chromium-based engine. Here is what it does today and what it does not promise.'
-date: 2026-12-03
+date: 2026-11-05
+tags: ['announcements', 'product']
 ---
 
 Today we are opening up PassKeel, a Windows app for running many browser profiles side by side. If you manage several online stores, client social accounts, ad checks in different regions or test matrices, you know the problem: logins and cookies leak between accounts, and switching browsers, containers and proxies by hand is slow and error-prone.
