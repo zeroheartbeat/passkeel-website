@@ -2,10 +2,51 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-// Custom domain (public/CNAME = passkeel.com), so the base stays '/'.
+// Production is the custom domain (passkeel.com), served from '/'. Until DNS points at GitHub Pages, the
+// preview lives at https://zeroheartbeat.github.io/passkeel-website/: the deploy workflow then gets SITE_BASE
+// (repo variable) = '/passkeel-website'. Astro prefixes its own assets via `base`, and the hook below prefixes
+// the site's hand-written root-relative links after the build. Delete the SITE_BASE variable once passkeel.com
+// is live (see README).
+const BASE = (process.env.SITE_BASE || '').replace(/\/$/, '');
+const SEG = BASE.replace(/^\//, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** @returns {import('astro').AstroIntegration} */
+const previewBase = () => ({
+  name: 'preview-base',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      if (!BASE) return;
+      const notYet = `(?!\\/|${SEG}\\/)`; // a root-relative path not already under BASE
+      const attr = new RegExp(`(\\s(?:href|src|action|content)=")\\/${notYet}`, 'g');
+      const srcsetItem = new RegExp(`(^|,\\s*)\\/${notYet}`, 'g');
+      const refresh = new RegExp(`(content="\\d+;\\s*url=)\\/${notYet}`, 'g');
+      const walk = (/** @type {string} */ d) => readdirSync(d).forEach((f) => {
+        const p = join(d, f);
+        if (statSync(p).isDirectory()) return walk(p);
+        if (p.endsWith('.html')) {
+          const s = readFileSync(p, 'utf8')
+            .replace(attr, `$1${BASE}/`)
+            .replace(/(\ssrcset=")([^"]*)"/g, (_m, a, v) => `${a}${v.replace(srcsetItem, `$1${BASE}/`)}"`)
+            .replace(/fetch\((['"])\/search-index\.json\1\)/g, `fetch('${BASE}/search-index.json')`)
+            .replace(refresh, `$1${BASE}/`);
+          writeFileSync(p, s);
+        } else if (p.endsWith('search-index.json')) {
+          const items = JSON.parse(readFileSync(p, 'utf8')).map((/** @type {any} */ e) => ({ ...e, href: BASE + e.href }));
+          writeFileSync(p, JSON.stringify(items));
+        }
+      });
+      walk(fileURLToPath(dir));
+    },
+  },
+});
+
 export default defineConfig({
   site: 'https://passkeel.com',
+  base: BASE || undefined,
   trailingSlash: 'ignore',
   // Short URLs people may type or that other products link to.
   redirects: {
@@ -18,6 +59,6 @@ export default defineConfig({
     '/signin': '/account',
     '/login': '/account',
   },
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404') })],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404') }), previewBase()],
   vite: { plugins: [tailwindcss()] },
 });

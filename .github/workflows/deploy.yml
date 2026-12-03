@@ -18,6 +18,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Preview path while passkeel.com DNS is not on GitHub Pages ('/passkeel-website'); empty in production.
+      SITE_BASE: ${{ vars.SITE_BASE }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
