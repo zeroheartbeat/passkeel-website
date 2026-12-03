@@ -23,9 +23,9 @@ export const SITE = {
 // The SHA-256 is optional; when empty the download page points to the release notes for it.
 // ---------------------------------------------------------------------------------------------
 export const INSTALLER = {
-  version: '0.2.0 (trial 17)',
-  url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/trial17/PassKeel-0.2.0-trial17-setup.exe',
-  sha256: '',
+  version: '0.2.0 (trial 18)',
+  url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/trial18/PassKeel-0.2.0-trial18-setup.exe',
+  sha256: 'a3314f6395edac581b6290ca311f4dfd132778b59c2c3fce1f3aa1dae63362da',
   sizeMb: 220,
   releasesUrl: 'https://github.com/zeroheartbeat/passkeel-downloads/releases',
   platform: 'win-x64',
