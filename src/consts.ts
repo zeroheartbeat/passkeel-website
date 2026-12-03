@@ -31,20 +31,37 @@ export const INSTALLER = {
   platform: 'win-x64',
 };
 
+// ---------------------------------------------------------------------------------------------
+// KEEL_INSTALLER: the standalone Keel browser (preview). Same fields as INSTALLER; product slug 'keel'.
+// ---------------------------------------------------------------------------------------------
+export const KEEL_INSTALLER = {
+  version: '160.0.8180.0 r3.1',
+  url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/keel-r3.1/Keel-160.0.8180.0-r3.1-setup.exe',
+  sha256: '024b6a1f25c42c58097a8fbd84239b9216558820bee96e694faef90986075b60',
+  sizeMb: 153,
+  releasesUrl: 'https://github.com/zeroheartbeat/passkeel-downloads/releases',
+  platform: 'win-x64',
+};
+
 // Download logging (mirrors delta1labs-site). The Delta1 telemetry gateway records a download_events row
-// and 302s to the file. Because its file map can be stale, buttons link DIRECTLY to INSTALLER.url and a
-// GET beacon to DOWNLOAD_ENDPOINT (redirect: 'manual') records the download. See components/DownloadScript.astro.
+// and 302s to the file. Because its file map can be stale, buttons link DIRECTLY to the installer URL and a
+// GET beacon to DOWNLOAD_ENDPOINT (redirect: 'manual') records the download. Each button carries its product
+// slug (data-dl-product): 'passkeel' or 'keel'. See components/DownloadScript.astro.
 export const PRODUCT_SLUG = 'passkeel';
+export const KEEL_PRODUCT_SLUG = 'keel';
 export const DOWNLOAD_ENDPOINT = 'https://telemetry.delta1labs.com/download';
 
 // Analytics. EMPTY = that tracker is off and no script is injected (and no cookie notice is shown).
 // Owner: create a GA4 property and a Clarity project for passkeel.com and paste the IDs here.
 // Never reuse Delta1 Labs' IDs.
+// gtm: the site's Google Tag Manager container (owner, 3 Dec 2026). GA4 and other tags are configured inside
+// GTM, so ga4 stays empty unless a tag is wanted outside it.
 export const ANALYTICS = {
+  gtm: 'GTM-WNSFJRQ8',
   ga4: '', // e.g. 'G-XXXXXXXXXX'
   clarity: '', // e.g. 'abcd1234ef'
 };
-export const ANALYTICS_ON = Boolean(ANALYTICS.ga4 || ANALYTICS.clarity);
+export const ANALYTICS_ON = Boolean(ANALYTICS.gtm || ANALYTICS.ga4 || ANALYTICS.clarity);
 
 // Plans (from passkeel-dev server/src/config.rs; prices are placeholders, checkout is not live yet).
 export type Plan = {

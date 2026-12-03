@@ -2,79 +2,124 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import SectionHead from '../../components/SectionHead.astro';
+import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
+import Logo from '../../components/Logo.astro';
+import KeelMark from '../../components/KeelMark.astro';
+import Shot from '../../components/Shot.astro';
 import { SITE } from '../../consts';
+import { SHOTS } from '../../shots';
 
 const quick = [
-  ['download', 'Download PassKeel', '/download', 'The latest Windows installer'],
-  ['book', 'Getting started', '/docs/getting-started', 'Install, sign up, first profile'],
-  ['file', 'Release notes', '/release-notes', 'What changed in each build'],
-  ['mail', 'E-mail support', `mailto:${SITE.support}?subject=PassKeel%20support`, SITE.support],
+  ['mail', 'tile-blue', 'E-mail support', `mailto:${SITE.support}?subject=PassKeel%20support`],
+  ['book', 'tile-cyan', 'Getting started', '/docs/getting-started'],
+  ['download', 'tile-amber', 'Downloads', '/download'],
 ];
-const resources = [
-  { title: 'Docs', links: [['Getting started', '/docs/getting-started'], ['Local API reference', '/docs/local-api'], ['SDKs', '/docs/sdks'], ['Automation', '/docs/automation'], ['FAQ', '/docs/faq']] },
-  { title: 'Account and data', links: [['Account and sign-in', '/account'], ['Security', '/security'], ['Privacy policy', '/privacy'], ['Telemetry', '/telemetry']] },
-  { title: 'Policies', links: [['Support policy', '/support/policy'], ['Acceptable use', '/aup'], ['Terms of service', '/terms']] },
+const docGroups = [
+  { title: 'PassKeel', head: 'violet', logo: 'pk', links: [['Getting started', '/docs/getting-started'], ['Local API reference', '/docs/local-api'], ['SDKs', '/docs/sdks'], ['Automation', '/docs/automation'], ['FAQ', '/docs/faq'], ['All features', '/products']] },
+  { title: 'Keel Browser', head: 'blue', logo: 'keel', links: [['Overview', '/products/keel-browser'], ['System requirements', '/products/keel-browser#requirements'], ['Download Keel', '/download#keel'], ['Release notes', '/release-notes#keel']] },
+  { title: 'Account and data', head: 'teal', links: [['Account and sign-in', '/account'], ['Security', '/security'], ['Privacy policy', '/privacy'], ['Telemetry', '/telemetry']] },
+  { title: 'Policies', head: 'blue', links: [['Support policy', '/support/policy'], ['Acceptable use', '/aup'], ['Terms of service', '/terms'], ['Cookie policy', '/cookies']] },
+];
+const fixes = [
+  { q: 'A profile won’t open', a: 'Read the dialog: it names the cause and offers a fix (“Fix it for me”, “Edit proxy”, “Retry”). Details hold the browser’s exit code and log.' },
+  { q: '“Open on another computer”', a: 'Ask for it: your own computer hands it over at once; a teammate’s does when they close it or after 10 minutes without input.' },
+  { q: 'Proxy check fails', a: 'Check the address format and credentials on the Proxies screen, then Check again. Some providers allow only listed IP addresses.' },
+  { q: 'Profiles missing on a new computer', a: 'Make sure you are signed in to the same account; PassKeel checks for new profiles shortly after start and every 5 minutes, or use “Check for new profiles”.' },
+  { q: 'Windows SmartScreen warns about the installer', a: 'Our preview builds are new downloads without a long reputation yet. Compare the file’s SHA-256 with the one on the <a class="link" href="/download">download page</a> before you choose to run it.' },
 ];
 ---
-<BaseLayout title="Support" description="Get help with PassKeel: search the docs, send a support bundle, or contact the team.">
-  <PageHero eyebrow="Support" title="How can we help?" lead="Search the docs, check the common fixes below, or write to us. We read every message." crumbs={[{ label: 'Support', href: '/support' }]}>
-    <form data-search-form role="search" class="flex w-full max-w-xl items-center gap-2 rounded-lg border border-line bg-white px-3">
-      <Icon name="search" class="h-5 w-5 text-muted" />
-      <label for="support-q" class="sr-only">Search PassKeel help</label>
-      <input id="support-q" type="search" placeholder="Search help, e.g. proxy, sync, Selenium" class="h-12 w-full bg-transparent outline-none" />
-      <button class="btn btn-primary btn-sm" type="submit">Search</button>
-    </form>
+<BaseLayout title="Support" description="Get help with PassKeel and the Keel browser: search the docs, send a support bundle, or contact the team.">
+  <PageHero eyebrow="Learn & support" title={'How can we <span class="grad">help you?</span>'} lead="Documentation, getting started guides, release notes and support contacts for PassKeel and the Keel browser. We read every message.">
+    <Fragment slot="below">
+      <form data-search-form role="search" class="sup-search mx-auto">
+        <Icon name="search" class="h-5 w-5 shrink-0 text-muted" />
+        <label for="support-q" class="sr-only">Search PassKeel help</label>
+        <input id="support-q" type="search" placeholder="Search help, e.g. proxy, sync, Selenium" class="h-11 w-full min-w-0 bg-transparent text-[16px] text-ink outline-none" />
+        <button class="btn btn-primary btn-sm !shadow-none" type="submit">Search</button>
+      </form>
+      <div class="mx-auto mt-6 grid max-w-[720px] gap-4 sm:grid-cols-3">
+        {quick.map(([i, tone, t, h]) => (
+          <a href={h} class="card card-hover flex items-center gap-3.5 p-4 text-left no-underline">
+            <span class:list={['icon-tile', tone]}><Icon name={i} class="h-5 w-5" /></span>
+            <span class="font-semibold text-ink">{t}</span>
+          </a>
+        ))}
+      </div>
+    </Fragment>
   </PageHero>
 
-  <section class="py-14">
-    <div class="container-x">
-      <SectionHead title="Quick actions" />
-      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {quick.map(([i, t, h, d]) => (
-          <a href={h} class="card flex items-start gap-3 p-5 no-underline hover:border-primary">
-            <Icon name={i} class="mt-0.5 h-6 w-6 shrink-0 text-primary" />
-            <span class="min-w-0"><span class="block font-semibold text-ink">{t}</span><span class="block break-words text-sm text-muted">{d}</span></span>
-          </a>
+  <section class="section bg-band">
+    <div class="container-narrow">
+      <p class="eyebrow">Documentation</p>
+      <h2 class="h-section mt-3">Help documentation</h2>
+      <p class="lead mt-3">Choose a product to get started with guides and reference.</p>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {docGroups.map((g) => (
+          <div class="card overflow-hidden">
+            <p class:list={['flex items-center gap-2.5 px-6 py-3.5 font-display text-[18px] font-extrabold tracking-[-0.3px] text-ink', g.head === 'violet' ? 'bg-violet-50' : g.head === 'teal' ? 'bg-teal-50' : 'bg-blue-50']}>
+              {g.logo === 'keel' && <KeelMark size={20} />}{g.title}
+            </p>
+            <ul class="grid grid-cols-2 gap-x-6 gap-y-3 px-6 py-5">
+              {g.links.map(([l, h]) => <li><a href={h} class="text-[15.5px] text-text no-underline hover:text-primary hover:underline">{l}</a></li>)}
+            </ul>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="bg-surface-2 py-14">
-    <div class="container-x grid gap-10 lg:grid-cols-2">
+  <section class="section">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
       <div>
-        <h2 class="text-2xl">Send a support bundle</h2>
-        <p class="mt-3">The fastest way to get help with a problem. In PassKeel, open the <b>Logs</b> page (or a profile’s <b>Show log</b>) and choose <b>Create a support bundle</b>. It is a zip file with system details, PassKeel and browser logs and crash reports, with API keys, tokens, passwords and proxy credentials removed. Attach it to your e-mail to <a href={`mailto:${SITE.support}`} class="link">{SITE.support}</a>.</p>
-        <p class="mt-3">Also useful: <b>Settings &gt; About &gt; Copy version details</b>, which copies five lines (app, background service, browser, plan and Windows build).</p>
-      </div>
-      <div>
-        <h2 class="text-2xl">Common fixes</h2>
-        <ul class="mt-3 space-y-3">
-          <li class="card p-4"><b class="text-ink">A profile won’t open.</b> Read the dialog: it names the cause and offers a fix (“Fix it for me”, “Edit proxy”, “Retry”). Details hold the browser’s exit code and log.</li>
-          <li class="card p-4"><b class="text-ink">“Open on another computer.”</b> Ask for it: your own computer hands it over at once; a teammate’s does when they close it or after 10 minutes without input.</li>
-          <li class="card p-4"><b class="text-ink">Proxy check fails.</b> Check the address format and credentials on the Proxies screen, then Check again. Some providers allow only listed IP addresses.</li>
-          <li class="card p-4"><b class="text-ink">Profiles missing on a new computer.</b> Make sure you are signed in to the same account; PassKeel checks for new profiles shortly after start and every 5 minutes, or use “Check for new profiles”.</li>
+        <p class="eyebrow">Fastest help</p>
+        <h2 class="h-section mt-3">Send a <span class="grad">support bundle</span></h2>
+        <p class="text-body-lg mt-5">In PassKeel, open the <b class="text-ink">Logs</b> page (or a profile’s <b class="text-ink">Show log</b>) and choose <b class="text-ink">Create a support bundle</b>. It is a zip file with system details, PassKeel and browser logs and crash reports, with API keys, tokens, passwords and proxy credentials removed.</p>
+        <ul class="checks mt-7">
+          <li><span class="ck"><Icon name="check" class="h-3.5 w-3.5" /></span><span>Attach it to your e-mail to <a href={`mailto:${SITE.support}`} class="link">{SITE.support}</a></span></li>
+          <li><span class="ck"><Icon name="check" class="h-3.5 w-3.5" /></span><span><b class="text-ink">Settings › About › Copy version details</b> copies five lines: app, background service, browser, plan and Windows build</span></li>
+          <li><span class="ck"><Icon name="check" class="h-3.5 w-3.5" /></span><span>Abuse reports go to {SITE.abuse}</span></li>
         </ul>
+        <a href={`mailto:${SITE.support}?subject=PassKeel%20support`} class="btn btn-primary mt-9">E-mail support <Icon name="arrow" class="btn-arrow h-4 w-4" /></a>
+      </div>
+      <div class="min-w-0">
+        <Shot src={SHOTS.supportBundle.src} alt={SHOTS.supportBundle.alt} title="PassKeel · Logs" note="Secrets removed" />
       </div>
     </div>
   </section>
 
-  <section class="py-14">
-    <div class="container-x grid gap-8 md:grid-cols-3">
-      {resources.map((r) => (
-        <div>
-          <h2 class="text-lg">{r.title}</h2>
-          <ul class="mt-3 space-y-2">{r.links.map(([l, h]) => <li><a href={h} class="link">{l}</a></li>)}</ul>
-        </div>
-      ))}
+  <section class="section bg-muted-grad">
+    <div class="container-prose">
+      <SectionHead center eyebrow="Common fixes" title="Quick answers first" lead="The problems people ask about most, and what to do." />
+      <div class="mt-10"><Faq items={fixes} openFirst={false} /></div>
     </div>
   </section>
 
-  <section class="bg-navy py-12">
-    <div class="container-x flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-      <div><h2 class="text-2xl !text-white">Still stuck?</h2><p class="mt-1 text-nav-text">Write to us with what you tried and a support bundle. Abuse reports go to {SITE.abuse}.</p></div>
-      <a href="/contact" class="btn btn-primary">Contact us</a>
+  <section class="section">
+    <div class="container-narrow">
+      <SectionHead center eyebrow="Resources" title={'Learn and <span class="grad">support resources</span>'} />
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <div class="card p-7">
+          <span class="icon-tile tile-blue"><Icon name="book" class="h-5 w-5" /></span>
+          <h3 class="mt-5 font-display text-[19px] font-bold text-ink">Learn</h3>
+          <ul class="mt-4 space-y-3 text-[15.5px]">{[['Documentation', '/docs'], ['Blog', '/blog'], ['Release notes', '/release-notes'], ['FAQ', '/docs/faq']].map(([l, h]) => <li><a href={h} class="text-text no-underline hover:text-primary">{l}</a></li>)}</ul>
+        </div>
+        <div class="card p-7 !border-[#9cc2ff] !bg-[#f5f9ff] shadow-[0_24px_48px_-28px_rgba(21,93,252,.45)]">
+          <span class="icon-tile tile-ink"><Icon name="life-buoy" class="h-5 w-5" /></span>
+          <h3 class="mt-5 font-display text-[19px] font-bold text-ink">Support essentials</h3>
+          <ul class="mt-4 space-y-3 text-[15.5px]">{[['Contact us', '/contact'], ['Support policy', '/support/policy'], ['Security', '/security'], ['Account and sign-in', '/account']].map(([l, h]) => <li><a href={h} class="text-text no-underline hover:text-primary">{l}</a></li>)}</ul>
+        </div>
+        <div class="card p-7">
+          <span class="icon-tile tile-cyan"><Icon name="download" class="h-5 w-5" /></span>
+          <h3 class="mt-5 font-display text-[19px] font-bold text-ink">Downloads</h3>
+          <ul class="mt-4 space-y-3 text-[15.5px]">{[['PassKeel for Windows', '/download'], ['Keel Browser', '/download#keel'], ['System requirements', '/download#requirements'], ['All builds', '/release-notes']].map(([l, h]) => <li><a href={h} class="text-text no-underline hover:text-primary">{l}</a></li>)}</ul>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .sup-search { display: flex; align-items: center; gap: 12px; max-width: 720px; background: #fff; border: 1px solid var(--color-line); border-radius: 9999px; padding: 6px 6px 6px 20px; box-shadow: 0 18px 40px -24px rgba(15,23,42,.3); }
+  .sup-search:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 4px rgba(21,93,252,.12); }
+</style>

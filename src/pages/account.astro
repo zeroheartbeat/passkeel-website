@@ -4,17 +4,17 @@ import PageHero from '../components/PageHero.astro';
 import DownloadButton from '../components/DownloadButton.astro';
 ---
 <BaseLayout title="Account and sign-in" description="Your PassKeel account lives in the desktop app. There is no web portal: sign in, manage your plan, devices and security inside PassKeel.">
-  <PageHero eyebrow="Account" title="You sign in inside the PassKeel app" lead="There is no web account portal. Your account, plan, computers and security settings are all managed in the desktop app." crumbs={[{ label: 'Account', href: '/account' }]}>
-    <DownloadButton source="account" />
+  <PageHero eyebrow="Account" title={'You sign in <span class="grad">inside the PassKeel app</span>'} lead="There is no web account portal. Your account, plan, computers and security settings are all managed in the desktop app." crumbs={[{ label: 'Account', href: '/account' }]}>
+    <DownloadButton source="account" icon={false} />
   </PageHero>
-  <section class="py-14">
+  <section class="section">
     <div class="container-x grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      <div class="card p-6"><h2 class="text-lg">New to PassKeel</h2><p class="mt-2">Install the app and choose <b>Create account</b> on the sign-in page. Every user, Free included, has an account.</p></div>
-      <div class="card p-6"><h2 class="text-lg">Already have an account</h2><p class="mt-2">Open PassKeel and sign in with your e-mail and password. On a new computer, your synced profiles appear after sign-in.</p></div>
-      <div class="card p-6"><h2 class="text-lg">Forgot your password</h2><p class="mt-2">Choose <b>Forgot password?</b> on the app’s sign-in page. We e-mail a single-use link; your synced profiles stay usable after the reset.</p></div>
-      <div class="card p-6"><h2 class="text-lg">Account page in the app</h2><p class="mt-2">Open <b>Account</b> from the menu (or Ctrl+9): e-mail and verification, plan and usage, your computers, sign-in sessions, two-step sign-in and account deletion.</p></div>
-      <div class="card p-6"><h2 class="text-lg">Delete your account</h2><p class="mt-2">Account &gt; delete account. There is a 7-day grace period; after it, your data is erased and synced profiles become unreadable.</p></div>
-      <div class="card p-6"><h2 class="text-lg">Need help?</h2><p class="mt-2">Locked out or something looks wrong? <a href="/support" class="link">Contact support</a>.</p></div>
+      <div class="card p-7"><h2 class="h-card !text-[20px]">New to PassKeel</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Install the app and choose <b>Create account</b> on the sign-in page. Every user, Free included, has an account.</p></div>
+      <div class="card p-7"><h2 class="h-card !text-[20px]">Already have an account</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Open PassKeel and sign in with your e-mail and password. On a new computer, your synced profiles appear after sign-in.</p></div>
+      <div class="card p-7"><h2 class="h-card !text-[20px]">Forgot your password</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Choose <b>Forgot password?</b> on the app’s sign-in page. We e-mail a single-use link; your synced profiles stay usable after the reset.</p></div>
+      <div class="card p-7"><h2 class="h-card !text-[20px]">Account page in the app</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Open <b>Account</b> from the menu (or Ctrl+9): e-mail and verification, plan and usage, your computers, sign-in sessions, two-step sign-in and account deletion.</p></div>
+      <div class="card p-7"><h2 class="h-card !text-[20px]">Delete your account</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Account &gt; delete account. There is a 7-day grace period; after it, your data is erased and synced profiles become unreadable.</p></div>
+      <div class="card p-7"><h2 class="h-card !text-[20px]">Need help?</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Locked out or something looks wrong? <a href="/support" class="link">Contact support</a>.</p></div>
     </div>
   </section>
 </BaseLayout>

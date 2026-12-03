@@ -1,24 +1,30 @@
 ---
-// Split showcase: text + bullets on one side, a visual (slot "visual") on the other.
-interface Props { eyebrow?: string; title: string; lead?: string; bullets?: string[]; href?: string; linkLabel?: string; reverse?: boolean; id?: string; tint?: boolean }
-const { eyebrow, title, lead, bullets = [], href, linkLabel = 'Learn more', reverse = false, id, tint = false } = Astro.props;
+// Split showcase: eyebrow, gradient title, lead, blue check bullets and a CTA on one side; a visual (slot
+// "visual") on the other. Backgrounds: white, muted gradient, or tinted band.
+import Icon from './Icon.astro';
+interface Props {
+  eyebrow?: string; title: string; lead?: string; bullets?: string[]; href?: string; linkLabel?: string;
+  reverse?: boolean; id?: string; tint?: boolean | 'band' | 'muted'; button?: boolean; wide?: boolean;
+}
+const { eyebrow, title, lead, bullets = [], href, linkLabel = 'Learn more', reverse = false, id, tint = false, button = false, wide = true } = Astro.props;
+const bg = tint === 'band' ? 'bg-band' : tint ? 'bg-muted-grad' : '';
 ---
-<section class:list={['py-16 sm:py-20', tint && 'bg-surface-2']} id={id}>
-  <div class="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-    <div class:list={[reverse && 'lg:order-2']}>
-      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h2 class="mt-2 text-3xl sm:text-4xl">{title}</h2>
-      {lead && <p class="mt-4 text-lg">{lead}</p>}
+<section class:list={['section relative overflow-hidden', bg]} id={id}>
+  <div class:list={['container-x relative grid items-center gap-12 lg:gap-16', wide ? 'lg:grid-cols-[0.92fr_1.08fr]' : 'lg:grid-cols-2']}>
+    <div class:list={['min-w-0', reverse && 'lg:order-2']}>
+      {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
+      <h2 class="h-section" set:html={title} />
+      {lead && <p class="text-body-lg mt-5" set:html={lead} />}
       {bullets.length > 0 && (
-        <ul class="mt-6 space-y-3">
-          {bullets.map((b) => (
-            <li class="flex gap-3"><svg class="mt-1 h-5 w-5 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span set:html={b} /></li>
-          ))}
+        <ul class="checks mt-7">
+          {bullets.map((b) => (<li><span class="ck"><Icon name="check" class="h-3.5 w-3.5" /></span><span set:html={b} /></li>))}
         </ul>
       )}
       <slot name="after" />
-      {href && <a href={href} class="link mt-7 inline-flex items-center gap-1">{linkLabel} <span aria-hidden="true">→</span></a>}
+      {href && (button
+        ? <a href={href} class="btn btn-primary mt-9">{linkLabel} <Icon name="arrow" class="btn-arrow h-4 w-4" /></a>
+        : <a href={href} class="link-arrow mt-8">{linkLabel} <Icon name="arrow" class="h-4 w-4" /></a>)}
     </div>
-    <div class:list={['min-w-0', reverse && 'lg:order-1']}><slot name="visual" /></div>
+    <div class:list={['relative min-w-0', reverse && 'lg:order-1']}><slot name="visual" /></div>
   </div>
 </section>

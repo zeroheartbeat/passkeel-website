@@ -6,7 +6,9 @@ import DownloadButton from '../components/DownloadButton.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import { PLANS } from '../consts';
+import KeelMark from '../components/KeelMark.astro';
+import Logo from '../components/Logo.astro';
+import { PLANS, KEEL_INSTALLER } from '../consts';
 
 type Cell = string | boolean;
 const rows: { group: string; items: [string, Cell, Cell, Cell][] }[] = [
@@ -37,6 +39,8 @@ const rows: { group: string; items: [string, Cell, Cell, Cell][] }[] = [
     ['Window synchronizer', false, true, true],
   ] },
 ];
+const bestIdx = PLANS.findIndex((p) => p.best);
+const tops = ['#f59e0b', '#155dfc', '#0f172a'];
 
 const faq = [
   { q: 'Can I buy a paid plan today?', a: 'Not yet. Checkout isn’t live, so everyone starts on the Free plan. The prices shown are what we plan to charge and may change before launch. If you need more profiles or seats now, <a class="link" href="/contact">contact us</a>.' },
@@ -44,60 +48,83 @@ const faq = [
   { q: 'What counts as a profile?', a: 'Every profile you keep, synced or kept only on one computer, counts toward your plan. Profiles in the trash are restorable for 30 days.' },
   { q: 'What is a seat?', a: 'A person in your team workspaces. The Team plan includes 10; Free and Solo are for one person.' },
   { q: 'What happens to my profiles if I go over a limit?', a: 'Limits are checked by our server. Creating more profiles than your plan allows is refused, and PassKeel tells you which limit you reached and what you are using.' },
+  { q: 'Is the Keel browser free?', a: 'Yes. The standalone Keel browser is a free preview for Windows. It needs no account and has no plan. PassKeel includes its own copy of Keel, so you don’t need to install it separately.' },
   { q: 'Is there a discount for yearly billing or larger teams?', a: 'Not announced yet. <a class="link" href="/contact">Tell us what you need</a> and we’ll take it into account.' },
 ];
-const cell = (c: Cell) => c;
 ---
-<BaseLayout title="Pricing" description="PassKeel pricing: Free for 3 profiles; Solo for 100 profiles; Team for 1,000 profiles and 10 seats. Paid plans coming soon.">
-  <PageHero eyebrow="Pricing" title="Simple plans. Start free." lead="Every plan includes encrypted sync, consistent fingerprints, the proxy library and the local API. Paid plans add room to grow." crumbs={[{ label: 'Pricing', href: '/pricing' }]} />
+<BaseLayout title="Pricing" description="PassKeel pricing: Free for 3 profiles; Solo for 100 profiles; Team for 1,000 profiles and 10 seats. Paid plans coming soon. Keel browser is free.">
+  <PageHero eyebrow="Product pricing" title={'Choose the plan<br class="hidden sm:block" /> that’s <span class="grad">right for you</span>'} lead="Every plan includes encrypted sync, consistent fingerprints, the proxy library and the local API. Paid plans add room to grow, and everyone starts free." blobs="pricing" waves={false}>
+    <Fragment slot="below">
+      <div class="seg" role="navigation" aria-label="Pricing sections">
+        <a href="#plans" class="seg-btn is-on no-underline">PassKeel plans</a>
+        <a href="#products" class="seg-btn no-underline">Free products</a>
+      </div>
+      <p class="mt-4 text-[15px] text-muted">Already using PassKeel? <a href="/account" class="link">Your plan lives in the app</a></p>
+    </Fragment>
+  </PageHero>
 
-  <section class="py-14">
+  <section id="plans" class="pb-6 pt-14 sm:pt-16">
     <div class="container-x">
-      <div class="grid gap-6 lg:grid-cols-3">
-        {PLANS.map((p) => (
-          <div class:list={['card relative flex flex-col p-7', p.best && '!border-primary ring-2 ring-primary']}>
-            {p.best && <span class="absolute -top-3.5 left-7 rounded-full bg-primary px-3 py-1 text-xs font-bold text-white">Best value</span>}
-            <h2 class="text-2xl">{p.name}</h2>
-            <p class="mt-1">{p.blurb}</p>
-            <p class="mt-6"><span class="text-5xl font-bold text-ink">${p.price}</span><span class="text-muted"> / month</span></p>
-            <p class="mt-1 text-sm text-muted">{p.price === 0 ? 'No card needed' : 'Paid plans coming soon'}</p>
-            <div class="mt-6">
-              {p.price === 0
-                ? <DownloadButton source={`pricing-${p.id}`} block />
-                : <a href="/contact" class="btn btn-outline w-full">Contact us</a>}
-            </div>
-            <ul class="mt-7 space-y-3 text-[0.95rem]">
-              {p.highlights.map((h) => <li class="flex gap-3"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-primary" /><span>{h}</span></li>)}
+      <div class="grid items-start gap-6 lg:grid-cols-3">
+        {PLANS.map((p, i) => (
+          <div class:list={['plan', p.best && 'plan--best']} style={`--top:${tops[i]}`}>
+            {p.best && <span class="plan-flag">Best value</span>}
+            <h2 class="font-display text-[24px] font-bold tracking-[-0.5px] text-ink">{p.name}</h2>
+            <p class="mt-3"><span class="font-display text-[44px] font-extrabold leading-none tracking-[-1px] text-ink">${p.price}</span><span class="ml-1 text-[15px] font-semibold text-body">/ month</span></p>
+            <p class="mt-2 text-[14px] text-muted">{p.price === 0 ? 'No card needed · free forever' : 'Per account · paid plans coming soon'}</p>
+            <ul class="mt-6 space-y-3 text-[15px] leading-[1.5] text-text">
+              {p.highlights.map((h) => <li class="flex gap-2.5"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>{h}</span></li>)}
             </ul>
+            <div class="mt-7 border-t border-line pt-6">
+              <p class="mm-eyebrow-lite">Plan limits</p>
+              <ul class="mt-3 grid gap-2">
+                {[['Profiles', p.profiles], ['Seats', p.seats], ['Cloud storage', p.storage]].map(([k, v], j) => (
+                  <li class:list={['plan-row', j === 0 && p.best && 'plan-row--on']}><span>{k}</span><b>{v}</b></li>
+                ))}
+              </ul>
+            </div>
+            <div class="mt-7">
+              {p.price === 0
+                ? <DownloadButton source={`pricing-${p.id}`} block variant={p.best ? 'primary' : 'outline'} icon={false} label="Download free" />
+                : <a href="/contact" class:list={['btn w-full', p.best ? 'btn-primary' : 'btn-outline']}>Contact us</a>}
+            </div>
           </div>
         ))}
       </div>
-      <p class="mt-6 text-center text-sm text-muted">Prices in US dollars, before any taxes. Paid plans are coming soon and prices may change before launch.</p>
+      <p class="mt-8 text-center text-[14px] text-muted">Prices in US dollars, before any taxes. Paid plans are coming soon and prices may change before launch.</p>
     </div>
   </section>
 
-  <section id="compare" class="bg-surface-2 py-16">
-    <div class="container-x">
-      <SectionHead title="Compare plans" />
-      <div class="mt-8 overflow-x-auto rounded-xl border border-line bg-white">
-        <table class="w-full min-w-[560px] text-left text-sm">
+  <section id="compare" class="pb-20 pt-6">
+    <div class="container-narrow">
+      <div class="text-center">
+        <button type="button" class="btn btn-outline" aria-expanded="true" aria-controls="compare-table" id="compare-toggle"><span data-label>Hide detailed comparison</span> <Icon name="chevron" class="compare-chev h-4 w-4" /></button>
+        <p class="mt-4 text-[15px] text-body">Every feature, plan by plan. Questions? <a href="/contact" class="link">Ask us</a>.</p>
+      </div>
+      <div id="compare-table" class="mt-8 overflow-x-auto rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">
+        <table class="w-full min-w-[620px] border-separate border-spacing-0 text-left text-[15px]">
           <caption class="sr-only">Plan comparison</caption>
-          <thead class="sticky top-0 bg-white">
-            <tr class="border-b border-line">
-              <th scope="col" class="p-4 font-semibold text-ink">Feature</th>
-              {PLANS.map((p) => <th scope="col" class="w-28 p-4 text-center font-semibold text-ink">{p.name}{p.best && <span class="ml-1 align-middle text-[0.65rem] font-bold uppercase text-primary">Best</span>}</th>)}
+          <thead>
+            <tr>
+              <th scope="col" class="p-5 align-bottom"><span class="mm-eyebrow-lite">Features included</span></th>
+              {PLANS.map((p, i) => (
+                <th scope="col" class:list={['w-36 px-3 pb-5 text-center align-bottom font-display text-[16px] font-bold text-ink', i === bestIdx && 'bg-primary-soft']}>
+                  {i === bestIdx && <span class="mb-2 block bg-primary py-1 text-[11px] font-semibold tracking-[.14em] text-white uppercase">Best value</span>}
+                  {p.name}
+                </th>
+              ))}
             </tr>
           </thead>
           {rows.map((g) => (
             <tbody>
-              <tr><th scope="rowgroup" colspan="4" class="bg-surface-3 px-4 py-2 text-xs font-bold uppercase tracking-wide text-muted">{g.group}</th></tr>
+              <tr><th scope="rowgroup" colspan="4" class="border-t border-line bg-surface-2 px-5 py-3 text-left"><span class="mm-eyebrow-lite">{g.group}</span></th></tr>
               {g.items.map(([label, ...vals]) => (
-                <tr class="border-t border-line">
-                  <th scope="row" class="p-4 font-medium text-ink">{label}</th>
-                  {vals.map((v) => (
-                    <td class="p-4 text-center">
-                      {typeof cell(v) === 'string' ? v : v
-                        ? <span class="inline-flex text-ok"><Icon name="check" class="h-5 w-5" label="Included" /></span>
+                <tr class="cmp-row">
+                  <th scope="row" class="border-t border-line px-5 py-3.5 font-normal text-text">{label}</th>
+                  {vals.map((v, i) => (
+                    <td class:list={['border-t border-line px-3 py-3.5 text-center', i === bestIdx && 'bg-[#f5f9ff]']}>
+                      {typeof v === 'string' ? <span class="font-semibold text-ink">{v}</span> : v
+                        ? <span class="inline-flex text-primary"><Icon name="check" class="h-5 w-5" label="Included" /></span>
                         : <span class="inline-flex text-muted"><Icon name="minus" class="h-5 w-5" label="Not included" /></span>}
                     </td>
                   ))}
@@ -110,12 +137,64 @@ const cell = (c: Cell) => c;
     </div>
   </section>
 
-  <section id="faq" class="py-16">
-    <div class="container-x grid gap-10 lg:grid-cols-[1fr_2fr]">
-      <SectionHead eyebrow="FAQ" title="Pricing questions" />
-      <Faq items={faq} />
+  <section id="products" class="section bg-band">
+    <div class="container-x">
+      <SectionHead center eyebrow="Free products" title="Free to download, today" />
+      <h3 class="mt-12 font-display text-[22px] font-bold tracking-[-0.4px] text-ink">From Delta1 Labs <span class="ml-1 font-sans text-[14px] font-normal text-muted">2 products</span></h3>
+      <div class="mt-5 grid gap-6 md:grid-cols-3">
+        <div class="card flex flex-col p-7">
+          <Logo size={28} />
+          <p class="mt-5 text-[15px] leading-[1.6] text-body">The browser profile manager: isolated profiles, consistent fingerprints, proxies, encrypted sync and automation.</p>
+          <p class="mt-5"><span class="font-display text-[26px] font-extrabold text-ink">Free</span> <span class="text-[14px] text-muted">for 3 profiles · paid plans coming soon</span></p>
+          <div class="mt-auto border-t border-line pt-6"><DownloadButton source="pricing-products" icon={false} /></div>
+        </div>
+        <div class="card flex flex-col p-7">
+          <KeelMark size={28} word />
+          <p class="mt-5 text-[15px] leading-[1.6] text-body">Our Chromium 160-based browser for Windows, with Memory Saver on by default and Gemini, Lens, Shopping and Privacy Sandbox Topics switched off.</p>
+          <p class="mt-5"><span class="font-display text-[26px] font-extrabold text-ink">Free</span> <span class="text-[14px] text-muted">preview · {KEEL_INSTALLER.version}</span></p>
+          <div class="mt-auto flex flex-wrap gap-3 border-t border-line pt-6"><DownloadButton source="pricing-products" product="keel" icon={false} /><a href="/products/keel-browser" class="btn btn-outline">Learn more</a></div>
+        </div>
+        <div class="card flex flex-col p-7">
+          <span class="icon-tile tile-violet"><Icon name="users" class="h-5 w-5" /></span>
+          <h4 class="mt-5 font-display text-[19px] font-bold text-ink">Bigger teams</h4>
+          <p class="mt-2 text-[15px] leading-[1.6] text-body">Need more than 1,000 profiles or 10 seats, or paid features before checkout opens? Tell us what you run and we’ll set it up.</p>
+          <div class="mt-auto border-t border-line pt-6"><a href="/contact" class="btn btn-outline">Contact us <Icon name="arrow" class="btn-arrow h-4 w-4" /></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="container-prose">
+      <SectionHead center title="Pricing questions" lead="Plans, seats, limits and the free Keel browser." />
+      <div class="mt-10"><Faq items={faq} /></div>
     </div>
   </section>
 
   <CtaBand source="pricing-cta" />
 </BaseLayout>
+
+<style>
+  .plan { position: relative; background: #fff; border: 1px solid var(--color-line); border-top: 3px solid var(--top); border-radius: 18px; padding: 30px 28px 28px; box-shadow: var(--shadow-card); }
+  .plan--best { background: linear-gradient(#f5f9ff, #fff 40%); border-color: #9cc2ff; border-top-color: var(--top); box-shadow: 0 24px 48px -24px rgba(21,93,252,.35); }
+  @media (min-width: 1024px) { .plan--best { margin-top: -10px; padding-top: 38px; } }
+  .plan-flag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--color-primary); color: #fff; border-radius: 6px; padding: 3px 10px; font: 600 11px/1.4 var(--font-display); letter-spacing: .14em; text-transform: uppercase; }
+  .plan-row { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--color-line); border-radius: 10px; padding: 9px 14px; font-size: 15px; color: var(--color-body); }
+  .plan-row b { color: var(--color-ink); font-weight: 700; }
+  .plan-row--on { background: var(--color-primary-soft); border-color: #c9dbff; }
+  .mm-eyebrow-lite { font: 600 12px/1.4 var(--font-display); letter-spacing: .16em; text-transform: uppercase; color: var(--color-muted); }
+  .cmp-row:hover th, .cmp-row:hover td { background: #fafbfd; }
+  :global(.compare-chev) { transition: transform .16s; transform: rotate(180deg); }
+  :global(#compare-toggle[aria-expanded="false"] .compare-chev) { transform: none; }
+</style>
+
+<script>
+  const t = document.getElementById('compare-toggle') as HTMLButtonElement | null;
+  const tbl = document.getElementById('compare-table');
+  t?.addEventListener('click', () => {
+    const open = t.getAttribute('aria-expanded') === 'true';
+    t.setAttribute('aria-expanded', String(!open));
+    if (tbl) tbl.hidden = open;
+    const l = t.querySelector('[data-label]'); if (l) l.textContent = open ? 'Show detailed comparison' : 'Hide detailed comparison';
+  });
+</script>

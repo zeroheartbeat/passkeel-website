@@ -58,6 +58,8 @@ export default defineConfig({
     '/changelog': '/release-notes',
     '/signin': '/account',
     '/login': '/account',
+    '/products/keel-engine': '/products/keel-browser',
+    '/keel': '/products/keel-browser',
   },
   integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404') && !/\/admin(\/|$)/.test(page) }), previewBase()],
   vite: { plugins: [tailwindcss()] },

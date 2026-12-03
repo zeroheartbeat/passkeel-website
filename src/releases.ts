@@ -60,3 +60,42 @@ export const RELEASES: Release[] = [
     sha256: '45dd60dc0877255dd3c14db5b12b9e785ca3376b9a4b044fd90264d4d424a404',
   },
 ];
+
+// Keel browser builds (Chromium 160.0.8180.0), newest first. Text from keel-dev docs/keel-log.md. "engine" builds
+// ship inside PassKeel only; "browser" builds have a standalone Keel installer. Add an entry when KEEL_INSTALLER changes.
+export type KeelRelease = { version: string; tag: string; date: string; kind: 'browser' | 'engine'; notes: string[]; sha256?: string };
+
+export const KEEL_RELEASES: KeelRelease[] = [
+  {
+    version: 'r4', tag: 'keel-r4', date: '2026-12-01', kind: 'engine',
+    notes: [
+      'Keel Engine only (inside PassKeel 0.2.0 trial 15 and later): a profile keeps its claimed GPU when it opens on a computer with different graphics hardware.',
+    ],
+  },
+  {
+    version: 'r3.1', tag: 'keel-r3.1', date: '2026-11-29', kind: 'browser',
+    notes: [
+      'With monitors in extended mode, menus, bubbles and pop-ups open on the right monitor again (12 of 12 placements in our three-monitor check, up from 2 of 12).',
+      'The app menu’s profile row shows the profile’s name instead of “Your Chromium”.',
+      'Windows installer for the Keel browser (per-user, no administrator rights).',
+    ],
+    sha256: '024b6a1f25c42c58097a8fbd84239b9216558820bee96e694faef90986075b60',
+  },
+  {
+    version: 'r3', tag: 'keel-r3', date: '2026-11-29', kind: 'engine',
+    notes: ['Keel Engine only: an opt-in lets PassKeel open a macOS profile on Windows.'],
+  },
+  {
+    version: 'r2.1', tag: 'keel-r2.1', date: '2026-11-27', kind: 'browser',
+    notes: [
+      'No more “unsupported command-line flag” bar on every start.',
+      'No more false “Action required” next to the profile icon caused by another vendor’s extension registry entry.',
+    ],
+  },
+  {
+    version: 'r2', tag: 'keel-r2', date: '2026-11-26', kind: 'browser',
+    notes: [
+      'First Windows try-me installer: installs to your user folder, adds Start-menu shortcuts, and registers no default browser, services or updater. Uninstalling keeps your browsing data.',
+    ],
+  },
+];

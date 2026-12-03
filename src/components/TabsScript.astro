@@ -1,0 +1,36 @@
+---
+// ARIA tabs for any [data-tabs] container: buttons [role=tab] with aria-controls; arrow keys, Home, End.
+---
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (t: HTMLButtonElement, focus = true) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      if (focus) t.focus();
+    };
+    // A #fragment that points into a hidden panel (e.g. /release-notes#keel) opens that panel.
+    const showHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const el = id ? document.getElementById(id) : null;
+      const panel = el?.closest<HTMLElement>('[role="tabpanel"]');
+      const tab = panel && tabs.find((x) => x.getAttribute('aria-controls') === panel.id);
+      if (tab) { select(tab, false); requestAnimationFrame(() => el!.scrollIntoView()); }
+    };
+    showHash();
+    window.addEventListener('hashchange', showHash);
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t, false));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); select(tabs[(i + 1) % tabs.length]); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); select(tabs[(i - 1 + tabs.length) % tabs.length]); }
+        if (e.key === 'Home') { e.preventDefault(); select(tabs[0]); }
+        if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1]); }
+      });
+    });
+  });
+</script>

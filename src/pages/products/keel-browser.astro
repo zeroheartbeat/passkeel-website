@@ -1,0 +1,180 @@
+---
+// Keel Browser product page. Every claim comes from keel-dev (README, docs/keel-log.md, KNOWN_DIFFERENCES.md,
+// KEEL_REQUIREMENTS_FOR_PASSKEEL.md); measured numbers name their test.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import FeatureCard from '../../components/FeatureCard.astro';
+import Split from '../../components/Split.astro';
+import Shot from '../../components/Shot.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import KeelMark from '../../components/KeelMark.astro';
+import Icon from '../../components/Icon.astro';
+import { KEEL_INSTALLER } from '../../consts';
+import { KEEL_RELEASES } from '../../releases';
+import { SHOTS } from '../../shots';
+
+const keelFile = KEEL_INSTALLER.url.split('/').pop();
+const engine = [
+  ['zap', 'Settings applied natively', 'A profile’s settings reach the browser, network, GPU and page processes before the first navigation, in every frame, popup and worker. No extension, injected script or DevTools overrides.'],
+  ['key', 'Secrets only through a pipe', 'Proxy passwords and the profile’s storage key reach the engine over a private pipe, never in a file or on the command line.'],
+  ['shield', 'No debugging port', 'In managed mode the engine refuses remote-debugging ports. Your tools connect through PassKeel’s token-protected bridge.'],
+  ['globe', 'Strict proxy routing', 'With a proxy set, nothing falls back to a direct connection, host names resolve through the proxy, and UDP that can’t be proxied is blocked.'],
+  ['check', 'Consistency checks', 'Settings that contradict each other are refused with a clear error, instead of producing a half-real identity.'],
+  ['mouse', 'Native input broadcast', 'The window synchronizer uses the engine’s own input capture and replay, faster and more reliable than scripted input.'],
+];
+const faq = [
+  { q: 'Is Keel the same browser PassKeel uses?', a: 'Same code, two builds. <b>Keel</b> is the branded browser you can install on its own. <b>Keel Engine</b> is the build PassKeel launches for profiles; it presents as plain Chromium and adds the managed mode PassKeel needs. PassKeel installs its own engine, so you don’t need Keel to use PassKeel.' },
+  { q: 'Which Chromium version is it?', a: `Chromium 160.0.8180.0. The current browser build is ${KEEL_INSTALLER.version}.` },
+  { q: 'Why does Windows SmartScreen warn about the installer?', a: 'Preview builds are test-signed while we set up code signing, so Windows doesn’t know the file yet. Compare the SHA-256 on this page with the file you downloaded before you choose to run it.' },
+  { q: 'Does it sync with a Google account?', a: 'No. Google sign-in is off by default, and Google services that need Google’s API keys (sign-in, Translate, server speech recognition, network location) don’t work in Keel.' },
+  { q: 'Can I watch protected video?', a: 'Widevine is enabled and downloads by itself a few minutes after the first start. Hardware-level protection (used by some services for their highest resolutions) isn’t available.' },
+  { q: 'What about macOS and Linux?', a: 'Windows 10 and 11 (64-bit) only for now. macOS and Linux are planned.' },
+];
+---
+<BaseLayout title="Keel Browser" description={`Keel is Delta1 Labs' Chromium 160-based browser for Windows: Memory Saver on by default, Gemini, Lens, Shopping and Topics off, and the engine inside PassKeel. Free preview ${KEEL_INSTALLER.version}.`}>
+  <ProductHero
+    id="keel-hero" mark="keel" area="Browser"
+    crumbs={[{ label: 'Products', href: '/products' }, { label: 'Keel Browser', href: '/products/keel-browser' }]}
+    title={'A quieter Chromium,<br class="hidden sm:block" /> <span class="grad">built for many tabs</span>'}
+    lead="Keel is our own browser, built from Chromium 160. Idle tabs go to sleep by default, Gemini, Lens, Shopping and Privacy Sandbox Topics are switched off, and it is the engine every PassKeel profile runs in."
+    checks={['Chromium 160', 'Windows 10 and 11, 64-bit', 'Free preview', 'No administrator rights']}
+    tabs={[
+      { label: 'New tab', title: 'New tab page', desc: 'A fresh profile, with the Customize Keel button.', tag: KEEL_INSTALLER.version, src: SHOTS.keelNewTab.src, alt: SHOTS.keelNewTab.alt },
+      { label: 'Browsing', title: 'Everyday browsing', desc: 'Tabs, the toolbar and a normal web page.', tag: 'Chromium 160.0.8180.0', src: SHOTS.keelTabs.src, alt: SHOTS.keelTabs.alt },
+      { label: 'Memory Saver', title: 'Memory Saver settings', desc: 'On by default; choose how eagerly tabs sleep.', tag: 'Settings › Performance', src: SHOTS.keelMemorySaver.src, alt: SHOTS.keelMemorySaver.alt },
+      { label: 'About', title: 'About Keel', desc: 'The version you are running.', tag: 'Settings › About', src: SHOTS.keelAbout.src, alt: SHOTS.keelAbout.alt },
+    ]}
+    stats={['<b class="text-ink">Chromium</b> 160.0.8180.0', `<b class="text-ink">${KEEL_INSTALLER.sizeMb} MB</b> installer`, '<b class="text-ink">Per-user</b> install', '<b class="text-ink">No</b> updater or services']}
+  >
+    <DownloadButton source="keel-hero" product="keel" size="lg" icon={false} label="Download Keel" />
+    <a href="#requirements" class="btn btn-outline btn-lg">System requirements</a>
+  </ProductHero>
+
+  <section class="section">
+    <div class="container-x">
+      <SectionHead center eyebrow="Why Keel" title={'Three things <span class="grad">Keel does differently</span>'} lead="It is Chromium underneath, so sites work as they do in Chrome. What changes is what runs by default." />
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <FeatureCard icon="layers" tone="teal" title="Tabs that sleep" href="#memory">Memory Saver is on from the first start. Idle tabs are discarded and come back when you click them, dimmed in the tab strip so you can tell.</FeatureCard>
+        <FeatureCard icon="shield" tone="violet" title="Quieter by default" href="#privacy">Gemini, Google’s on-device AI model service, shopping, Lens and Privacy Sandbox Topics are removed or switched off. No usage statistics or crash reports by default.</FeatureCard>
+        <FeatureCard icon="monitor" tone="sky" title="Fixes that matter" href="#monitors">Menus, bubbles and pop-ups open on the right monitor in extended mode, a Chromium bug we found and fixed for our own users.</FeatureCard>
+      </div>
+    </div>
+  </section>
+
+  <Split id="memory" tint eyebrow="Memory Saver" title={'Idle tabs <span class="grad">go to sleep</span>'} lead="Keel ships with Memory Saver turned on. Tabs you haven’t used for a while are discarded, freeing their memory, and reload when you come back to them." bullets={[
+    'Sleeping tabs are easy to spot: a dimmed title and a grey, faded icon',
+    'Feed sites (YouTube, Reddit, X, Facebook, Instagram, LinkedIn, TikTok) wait five times longer before they sleep',
+    'When a sleeping tab comes back, Keel restores where you had scrolled to on most sites',
+    'Change how eagerly tabs sleep, or turn it off, in Settings › Performance',
+  ]}>
+    <Fragment slot="visual">
+      <Shot src={SHOTS.keelSleeping.src} alt={SHOTS.keelSleeping.alt} title="Keel · sleeping tabs" note="Memory Saver" />
+      <div class="callout -bottom-6 -left-4"><b class="grad-cyan">−75% memory</b><span>background tabs, 12-minute test*</span></div>
+    </Fragment>
+    <p slot="after" class="mt-6 text-[13.5px] leading-[1.55] text-muted">*Our background-tab test: private memory fell from about 2.6 GB to about 590 MB over 12 minutes as tabs were discarded, with the discard time shortened to 5 minutes for the test. With 10 sites open and nothing discarded, Keel used slightly less memory than Chrome and Edge (2.27 GB, 2.33 GB, 2.64 GB); at idle with one tab, Edge used less.</p>
+  </Split>
+
+  <Split id="privacy" reverse eyebrow="Quieter by default" title={'Less running <span class="grad">in the background</span>'} lead="Keel keeps Chromium’s web platform and leaves out or switches off the Google features most people never asked for." bullets={[
+    'Removed from the build: Gemini resources, the on-device AI model service, VR and AR, Chrome Remote Desktop host, Cast and Live Caption',
+    'Switched off: Gemini in Chrome, Privacy Sandbox Topics and attribution reporting, Optimization Guide hints and model downloads, Shopping and Lens',
+    'Google sign-in off by default; no usage statistics or crash reports unless you turn them on',
+    'H.264, AAC and MP3 playback included; Widevine downloads by itself after the first start',
+  ]}>
+    <div slot="visual" class="mx-auto max-w-[340px]"><Shot src={SHOTS.keelMenu.src} alt={SHOTS.keelMenu.alt} title="Keel · menu" size="sm" /></div>
+  </Split>
+
+  <Split id="monitors" tint="band" eyebrow="Multi-monitor" title={'Menus open on <span class="grad">the right screen</span>'} lead="With monitors in extended mode, Chromium could open menus, bubbles and pop-ups on the wrong monitor when the display scale was forced. Keel r3.1 fixes it at the source." bullets={[
+    'In our three-monitor check, 12 of 12 menu placements landed correctly, up from 2 of 12',
+    'Fixed in the display code, so it covers menus, bubbles, pop-ups and window positions alike',
+    'The app menu’s profile row shows the profile’s own name',
+  ]} href="/release-notes#keel" linkLabel="Keel release notes">
+    <Shot slot="visual" src={SHOTS.keelTabs.src} alt={SHOTS.keelTabs.alt} title="Keel" />
+  </Split>
+
+  <section id="engine" class="section">
+    <div class="container-x">
+      <SectionHead center eyebrow="Inside PassKeel" title={'Keel Engine: <span class="grad">the build PassKeel runs</span>'} lead="Every PassKeel profile runs in Keel Engine, a build of the same code with a managed mode made for profile managers. It presents as plain Chromium, so a profile can claim Chrome or Edge consistently." />
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {engine.map(([i, t, d], k) => (
+          <div class="card p-7">
+            <span class:list={['icon-tile', ['tile-blue', 'tile-violet', 'tile-teal', 'tile-sky', 'tile-amber', 'tile-pink'][k]]}><Icon name={i} class="h-5 w-5" /></span>
+            <h3 class="h-card mt-5 !text-[20px]">{t}</h3>
+            <p class="mt-2 text-[15.5px] leading-[1.6] text-body">{d}</p>
+          </div>
+        ))}
+      </div>
+      <div class="card mt-6 grid gap-6 p-7 md:grid-cols-[1.2fr_1fr] md:items-center md:p-9">
+        <div>
+          <h3 class="font-display text-[24px] font-extrabold tracking-[-0.6px] text-ink">A profile keeps its device on any computer</h3>
+          <p class="mt-3 text-[16px] leading-[1.6] text-body">Since engine r4, a profile keeps the GPU it claims when it opens on a computer with different graphics hardware, and PassKeel can open a macOS profile on Windows when you opt in. Drawing still comes from this computer’s GPU, and fonts, emoji and form controls stay the host’s.</p>
+        </div>
+        <ul class="grid grid-cols-2 gap-3">
+          {[['r4', 'own GPU everywhere'], ['r3', 'cross-OS opt-in'], ['160', 'Chromium version'], ['0', 'debugging ports']].map(([n, l]) => (
+            <li class="rounded-xl border border-line bg-surface-2 p-4"><span class="block font-display text-[26px] font-extrabold tracking-[-0.5px] text-ink">{n}</span><span class="text-[14px] text-body">{l}</span></li>
+          ))}
+        </ul>
+      </div>
+      <p class="mt-6 text-center"><a href="/products/fingerprints" class="link-arrow">How PassKeel uses the engine for fingerprints <Icon name="arrow" class="h-4 w-4" /></a></p>
+    </div>
+  </section>
+
+  <section id="requirements" class="section bg-band">
+    <div class="container-narrow grid gap-10 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow">System requirements</p>
+        <h2 class="h-section mt-3">Runs on <span class="grad">Windows 10 and 11</span></h2>
+        <ul class="checks mt-7">
+          {['Windows 10 or 11, 64-bit (x64)', `About ${KEEL_INSTALLER.sizeMb} MB to download`, 'Installs to your user folder (%LOCALAPPDATA%\\Programs\\Keel); no administrator rights', 'Doesn’t make itself the default browser, and adds no services, scheduled tasks or updater', 'Uninstalling keeps your browsing data'].map((t) => <li><span class="ck"><Icon name="check" class="h-3.5 w-3.5" /></span><span>{t}</span></li>)}
+        </ul>
+      </div>
+      <div class="card p-7">
+        <h3 class="font-display text-[20px] font-bold text-ink">Preview: good to know</h3>
+        <ul class="mt-4 space-y-3 text-[15.5px] leading-[1.55] text-body">
+          <li class="flex gap-2.5"><Icon name="help" class="mt-0.5 h-5 w-5 shrink-0 text-amber" /><span>Installers are test-signed for now, so Windows SmartScreen may warn. Check the SHA-256 below.</span></li>
+          <li class="flex gap-2.5"><Icon name="help" class="mt-0.5 h-5 w-5 shrink-0 text-amber" /><span>Some settings pages still say “Chromium”.</span></li>
+          <li class="flex gap-2.5"><Icon name="help" class="mt-0.5 h-5 w-5 shrink-0 text-amber" /><span>Features that need Google’s API keys (sign-in, Translate, server speech recognition, network location) don’t work.</span></li>
+          <li class="flex gap-2.5"><Icon name="help" class="mt-0.5 h-5 w-5 shrink-0 text-amber" /><span>No automatic updates yet: download new builds from this page.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="section">
+    <div class="container-narrow">
+      <div class="keel-dl">
+        <div class="relative">
+          <KeelMark size={44} />
+          <h2 class="mt-5 font-display text-[clamp(28px,4vw,38px)] font-extrabold leading-[1.1] tracking-[-0.9px] text-white">Download <span class="grad-cyan">Keel {KEEL_INSTALLER.version.split(' ')[1]}</span></h2>
+          <p class="mt-3 text-[16px] text-[#c7cfdc]">Version {KEEL_INSTALLER.version} · Windows 10 and 11, 64-bit · about {KEEL_INSTALLER.sizeMb} MB · free preview</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <DownloadButton source="keel-page" product="keel" size="lg" icon={true} label="Download Keel" />
+            <a href="/release-notes#keel" class="btn btn-ghost-dark btn-lg">Release notes</a>
+          </div>
+          <p class="mt-6 break-all text-[13px] text-[#aab4c4]">File <code class="text-white">{keelFile}</code><br />SHA-256 <code class="text-white">{KEEL_INSTALLER.sha256}</code></p>
+        </div>
+        <ul class="relative space-y-3">
+          {KEEL_RELEASES.filter((r) => r.kind === 'browser').slice(0, 3).map((r) => (
+            <li class="rounded-xl border border-white/10 bg-white/[.04] p-4"><p class="font-display text-[16px] font-bold text-white">Keel {r.version} <span class="ml-1 font-sans text-[13px] font-normal text-[#aab4c4]">{r.date}</span></p><p class="mt-1 text-[14px] text-[#c7cfdc]">{r.notes[0]}</p></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-muted-grad">
+    <div class="container-prose">
+      <SectionHead center title="Common questions" lead="Keel, Keel Engine and PassKeel, plainly." />
+      <div class="mt-10"><Faq items={faq} /></div>
+    </div>
+  </section>
+
+  <CtaBand source="keel-cta" product="keel" title={'Try <span class="grad">Keel</span> on Windows'} lead="A free preview. Install it next to your current browser; it won’t change your defaults." />
+</BaseLayout>
+
+<style>
+  .keel-dl { position: relative; overflow: hidden; display: grid; gap: 32px; border-radius: 24px; padding: clamp(24px, 4vw, 44px); background: radial-gradient(60% 70% at 100% 0%, rgba(152,16,250,.35), transparent 65%), radial-gradient(50% 60% at 0% 100%, rgba(0,153,255,.25), transparent 65%), #0f172a; box-shadow: var(--shadow-panel); }
+  @media (min-width: 1024px) { .keel-dl { grid-template-columns: 1.3fr 1fr; align-items: center; } }
+</style>

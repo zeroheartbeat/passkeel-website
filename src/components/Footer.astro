@@ -1,40 +1,73 @@
 ---
 import Logo from './Logo.astro';
+import KeelMark from './KeelMark.astro';
 import Icon from './Icon.astro';
 import DownloadButton from './DownloadButton.astro';
-import { FOOTER } from '../nav';
-import { SITE } from '../consts';
+import { FOOTER, LEGAL } from '../nav';
+import { SITE, INSTALLER, KEEL_INSTALLER } from '../consts';
 const year = new Date().getFullYear();
 ---
-<footer class="bg-navy-2 text-nav-text" aria-labelledby="footer-heading">
+<footer class="ftr" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">Footer</h2>
-  <div class="container-x py-14">
-    <div class="flex flex-col gap-6 border-b border-white/10 pb-10 md:flex-row md:items-center md:justify-between">
-      <div>
-        <Logo dark />
-        <p class="mt-3 max-w-md text-sm">Many isolated browser profiles on Windows, each with its own fingerprint, proxy and cookies. Built by Delta1 Labs on our own Chromium-based engine, Keel.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <DownloadButton source="footer" />
-        <a href="/pricing" class="btn btn-ghost-dark">See pricing</a>
-        {SITE.github && <a href={SITE.github} class="icon-link" aria-label="PassKeel on GitHub"><Icon name="github" class="h-5 w-5" /></a>}
+  <div class="container-x relative">
+    <div class="flex flex-col gap-5 border-b border-white/10 py-10 sm:flex-row sm:items-center sm:justify-between">
+      <a href="/" class="no-underline" aria-label="PassKeel home"><Logo dark size={30} /></a>
+      <div class="flex items-center gap-2.5">
+        <button type="button" class="ftr-round" data-search-open aria-label="Search the site"><Icon name="search" class="h-4 w-4" /></button>
+        <a href={`mailto:${SITE.support}`} class="ftr-round" aria-label={`E-mail ${SITE.support}`}><Icon name="mail" class="h-4 w-4" /></a>
+        <a href="/release-notes" class="ftr-round" aria-label="Release notes"><Icon name="file" class="h-4 w-4" /></a>
+        {SITE.github && <a href={SITE.github} class="ftr-round" aria-label="PassKeel on GitHub"><Icon name="github" class="h-4 w-4" /></a>}
       </div>
     </div>
-    <div class="grid grid-cols-2 gap-8 pt-10 sm:grid-cols-3 lg:grid-cols-6">
+
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 py-10 sm:grid-cols-3 lg:grid-cols-5">
       {FOOTER.map((col) => (
         <div>
-          <p class="text-sm font-semibold text-white">{col.heading}</p>
-          <ul class="mt-3 space-y-2 text-sm">
-            {col.items.map((it) => <li><a href={it.href} class="no-underline hover:text-white hover:underline">{it.label}</a></li>)}
+          <p class="ftr-head">{col.heading}</p>
+          <ul class="mt-4 space-y-2.5">
+            {col.items.map((it) => <li><a href={it.href} class="ftr-link">{it.label}</a></li>)}
           </ul>
         </div>
       ))}
     </div>
+
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-6">
+      <span class="ftr-head !mb-0">Our products</span>
+      <a href="/products" class="ftr-link !text-white">PassKeel</a>
+      <a href="/products/keel-browser" class="ftr-link inline-flex items-center gap-1.5 !text-white"><KeelMark size={16} /> Keel Browser</a>
+    </div>
+
+    <div class="ftr-box mt-6">
+      <div>
+        <p class="font-display text-[22px] font-extrabold tracking-[-0.5px] text-white">Get PassKeel for Windows</p>
+        <p class="mt-1 text-[15px] text-[#c7cfdc]">Version {INSTALLER.version} · free for 3 profiles · Keel browser {KEEL_INSTALLER.version.split(' ')[1]} preview also available.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <DownloadButton source="footer" icon={false} />
+        <a href="/download#keel" class="btn btn-ghost-dark">Get Keel Browser</a>
+      </div>
+    </div>
   </div>
-  <div class="border-t border-white/10">
-    <div class="container-x flex flex-col gap-2 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
-      <p>© {year} <a href={SITE.companyUrl} class="hover:text-white">Delta1 Labs</a>. PassKeel and Keel are products of Delta1 Labs.</p>
-      <p class="flex flex-wrap gap-x-4 gap-y-1"><a href="/privacy" class="hover:text-white">Privacy</a><a href="/terms" class="hover:text-white">Terms</a><a href="/aup" class="hover:text-white">Acceptable use</a><a href="/cookies" class="hover:text-white">Cookies</a><a href="/sitemap-index.xml" class="hover:text-white">Sitemap</a></p>
+  <div class="relative mt-12 border-t border-white/10">
+    <div class="container-x py-7 text-sm">
+      <ul class="flex flex-wrap items-center gap-y-2">
+        {LEGAL.map((l, i) => <li class:list={['ftr-legal', i > 0 && 'ftr-legal--sep']}><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+      <p class="mt-4 text-[13px] text-[#aab4c4]">© {year} <a href={SITE.companyUrl} class="hover:text-white">Delta1 Labs</a>. PassKeel and Keel are products of Delta1 Labs. All rights reserved.</p>
     </div>
   </div>
 </footer>
+
+<style>
+  .ftr { position: relative; overflow: hidden; background: radial-gradient(60% 50% at 100% 0%, rgba(152,16,250,.32), transparent 70%), radial-gradient(45% 40% at 0% 100%, rgba(13,148,136,.22), transparent 70%), linear-gradient(180deg, #111a33 0%, #0b1120 100%); color: #d5dbe5; }
+  .ftr-round { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9999px; border: 1px solid rgba(255,255,255,.18); color: #d5dbe5; background: transparent; cursor: pointer; }
+  .ftr-round:hover { border-color: #fff; color: #fff; }
+  .ftr-head { font: 600 12px/1.4 var(--font-display); letter-spacing: .16em; text-transform: uppercase; color: #9aa4b8; }
+  .ftr-link { font-size: 15px; line-height: 1.5; color: #d5dbe5; text-decoration: none; }
+  .ftr-link:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .ftr-box { display: flex; flex-direction: column; gap: 20px; justify-content: space-between; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.035); border-radius: 18px; padding: 24px; }
+  @media (min-width: 768px) { .ftr-box { flex-direction: row; align-items: center; padding: 28px 32px; } }
+  .ftr-legal a { color: #d5dbe5; text-decoration: none; }
+  .ftr-legal a:hover { color: #fff; text-decoration: underline; }
+  .ftr-legal--sep { padding-left: 12px; margin-left: 12px; border-left: 1px solid rgba(255,255,255,.2); }
+</style>

@@ -3,52 +3,31 @@
 export type Link = { label: string; href: string; desc?: string };
 export type Column = { heading: string; href?: string; items: Link[] };
 
-export const PRODUCTS_MENU: Column[] = [
-  {
-    heading: 'Profiles & fingerprints',
-    href: '/products/fingerprints',
-    items: [
-      { label: 'Consistent fingerprints', href: '/products/fingerprints', desc: 'One believable device per profile' },
-      { label: 'Profiles on any computer', href: '/products/fingerprints#any-hardware', desc: 'A profile keeps its identity everywhere' },
-      { label: 'Templates, groups and tags', href: '/products#organise', desc: 'Organise hundreds of profiles' },
-      { label: 'Cookies and extensions', href: '/products#cookies', desc: 'Import, export, assign per profile' },
-    ],
-  },
-  {
-    heading: 'Proxies',
-    href: '/products/proxies',
-    items: [
-      { label: 'Proxy library', href: '/products/proxies', desc: 'HTTP, HTTPS and SOCKS5, named and checked' },
-      { label: 'Location matching', href: '/products/proxies#location', desc: 'Time zone, language, geolocation from the exit IP' },
-      { label: 'No direct fallback', href: '/products/proxies#kill-switch', desc: 'A dead proxy blocks traffic, never leaks it' },
-    ],
-  },
-  {
-    heading: 'Sync & teams',
-    href: '/products/sync-teams',
-    items: [
-      { label: 'Encrypted cloud sync', href: '/products/sync-teams', desc: 'Your profiles on every computer' },
-      { label: 'Automatic hand-over', href: '/products/sync-teams#handover', desc: 'Open where you are, it closes elsewhere' },
-      { label: 'Teams and permissions', href: '/products/sync-teams#teams', desc: 'Roles, seats, per-profile access' },
-      { label: 'Share and transfer', href: '/products/sync-teams#share', desc: 'Give access without passwords' },
-    ],
-  },
-  {
-    heading: 'Automation & API',
-    href: '/products/automation',
-    items: [
-      { label: 'Window synchronizer', href: '/products/automation#synchronizer', desc: 'Drive many windows at once' },
-      { label: 'No-code recorder', href: '/products/automation#recorder', desc: 'Record, edit, run, schedule' },
-      { label: 'Local API and SDKs', href: '/products/automation#api', desc: 'Node.js and Python' },
-      { label: 'Puppeteer, Playwright, Selenium', href: '/products/automation#tools', desc: 'Connect your usual tools' },
-    ],
-  },
-];
+// Products mega menu: one box per product (PassKeel, Keel Browser), like a product-line column layout.
+export const PASSKEEL_MENU: { lead: Link; areas: Link[]; more: Link[] } = {
+  lead: { label: 'PassKeel', href: '/products', desc: 'Browser profile manager for Windows' },
+  areas: [
+    { label: 'Fingerprints', href: '/products/fingerprints', desc: 'One consistent device per profile' },
+    { label: 'Proxies', href: '/products/proxies', desc: 'Named, checked, location-matched' },
+    { label: 'Sync & teams', href: '/products/sync-teams', desc: 'Encrypted sync, roles, sharing' },
+    { label: 'Automation & API', href: '/products/automation', desc: 'Synchronizer, recorder, local API' },
+  ],
+  more: [
+    { label: 'Templates & bulk actions', href: '/products#organise' },
+    { label: 'Cookies & extensions', href: '/products#cookies' },
+    { label: 'PIN-locked profiles', href: '/products#privacy' },
+    { label: 'Security', href: '/security' },
+  ],
+};
 
-export const ENGINE_BLOCK: Link = {
-  label: 'Keel engine',
-  href: '/products/keel-engine',
-  desc: 'Our own Chromium-based browser. Settings are applied inside the engine before the first page loads, not patched in afterwards.',
+export const KEEL_MENU: { lead: Link; items: Link[] } = {
+  lead: { label: 'Keel Browser', href: '/products/keel-browser', desc: 'Our Chromium 160-based browser' },
+  items: [
+    { label: 'Memory Saver', href: '/products/keel-browser#memory', desc: 'Sleeping tabs, on by default' },
+    { label: 'Quieter by default', href: '/products/keel-browser#privacy', desc: 'Gemini, Lens, Shopping and Topics off' },
+    { label: 'Inside PassKeel', href: '/products/keel-browser#engine', desc: 'Keel Engine, managed mode' },
+    { label: 'Download Keel', href: '/download#keel', desc: 'Windows 10 and 11, preview' },
+  ],
 };
 
 export const DOCS_MENU: Link[] = [
@@ -65,7 +44,7 @@ export const LEARN_MENU: Column[] = [
     items: [
       { label: 'Documentation', href: '/docs', desc: 'Guides and reference' },
       { label: 'Blog', href: '/blog', desc: 'Product news and how-tos' },
-      { label: 'Release notes', href: '/release-notes', desc: 'What changed in each build' },
+      { label: 'Release notes', href: '/release-notes', desc: 'PassKeel and Keel builds' },
     ],
   },
   {
@@ -81,14 +60,14 @@ export const LEARN_MENU: Column[] = [
 
 export const FOOTER: Column[] = [
   {
-    heading: 'Product',
+    heading: 'Products',
     items: [
-      { label: 'Features', href: '/products' },
+      { label: 'PassKeel', href: '/products' },
       { label: 'Fingerprints', href: '/products/fingerprints' },
       { label: 'Proxies', href: '/products/proxies' },
       { label: 'Sync & teams', href: '/products/sync-teams' },
       { label: 'Automation & API', href: '/products/automation' },
-      { label: 'Keel engine', href: '/products/keel-engine' },
+      { label: 'Keel Browser', href: '/products/keel-browser' },
       { label: 'Download', href: '/download' },
     ],
   },
@@ -128,16 +107,15 @@ export const FOOTER: Column[] = [
       { label: 'Account', href: '/account' },
     ],
   },
-  {
-    heading: 'Legal',
-    items: [
-      { label: 'Privacy policy', href: '/privacy' },
-      { label: 'Terms of service', href: '/terms' },
-      { label: 'Acceptable use', href: '/aup' },
-      { label: 'Telemetry', href: '/telemetry' },
-      { label: 'Cookie policy', href: '/cookies' },
-    ],
-  },
+];
+
+export const LEGAL: Link[] = [
+  { label: 'Privacy policy', href: '/privacy' },
+  { label: 'Terms of service', href: '/terms' },
+  { label: 'Acceptable use', href: '/aup' },
+  { label: 'Telemetry', href: '/telemetry' },
+  { label: 'Cookie policy', href: '/cookies' },
+  { label: 'Sitemap', href: '/sitemap-index.xml' },
 ];
 
 // Site search index (rendered to /search-index.json). Keep one entry per page; keywords help short queries.
@@ -145,14 +123,15 @@ export type SearchEntry = { title: string; href: string; desc: string; section: 
 
 export const SEARCH: SearchEntry[] = [
   { title: 'Home', href: '/', section: 'PassKeel', desc: 'Run many isolated browser profiles side by side on Windows.', keywords: 'antidetect anti-detect multi account browser profile manager' },
-  { title: 'Features', href: '/products', section: 'Product', desc: 'Everything PassKeel does, in one place.', keywords: 'features overview templates groups tags cookies extensions pin hidden' },
-  { title: 'Fingerprints', href: '/products/fingerprints', section: 'Product', desc: 'Consistent device identity per profile: user agent, screen, GPU, fonts, time zone, language.', keywords: 'fingerprint user agent client hints webgl webgpu gpu fonts canvas screen' },
-  { title: 'Proxies', href: '/products/proxies', section: 'Product', desc: 'HTTP, HTTPS and SOCKS5 proxy library with checks, names and location lookup.', keywords: 'proxy socks5 http https check import location kill switch' },
-  { title: 'Sync & teams', href: '/products/sync-teams', section: 'Product', desc: 'Encrypted cloud sync, automatic hand-over, teams, sharing and transfers.', keywords: 'sync cloud encrypted team seats roles share transfer hand-over handover' },
-  { title: 'Automation & API', href: '/products/automation', section: 'Product', desc: 'Window synchronizer, no-code recorder, local API, SDKs and CDP/WebDriver bridge.', keywords: 'automation api sdk puppeteer playwright selenium synchronizer recorder schedule rpa' },
-  { title: 'Keel engine', href: '/products/keel-engine', section: 'Product', desc: 'The Chromium-based browser engine inside PassKeel.', keywords: 'keel chromium engine browser managed mode' },
+  { title: 'PassKeel features', href: '/products', section: 'PassKeel', desc: 'Everything PassKeel does, in one place.', keywords: 'features overview templates groups tags cookies extensions pin hidden' },
+  { title: 'Fingerprints', href: '/products/fingerprints', section: 'PassKeel', desc: 'Consistent device identity per profile: user agent, screen, GPU, fonts, time zone, language.', keywords: 'fingerprint user agent client hints webgl webgpu gpu fonts canvas screen' },
+  { title: 'Proxies', href: '/products/proxies', section: 'PassKeel', desc: 'HTTP, HTTPS and SOCKS5 proxy library with checks, names and location lookup.', keywords: 'proxy socks5 http https check import location kill switch' },
+  { title: 'Sync & teams', href: '/products/sync-teams', section: 'PassKeel', desc: 'Encrypted cloud sync, automatic hand-over, teams, sharing and transfers.', keywords: 'sync cloud encrypted team seats roles share transfer hand-over handover' },
+  { title: 'Automation & API', href: '/products/automation', section: 'PassKeel', desc: 'Window synchronizer, no-code recorder, local API, SDKs and CDP/WebDriver bridge.', keywords: 'automation api sdk puppeteer playwright selenium synchronizer recorder schedule rpa' },
+  { title: 'Keel Browser', href: '/products/keel-browser', section: 'Keel Browser', desc: 'Our Chromium 160-based browser for Windows, and the engine inside PassKeel.', keywords: 'keel chromium browser engine memory saver sleeping tabs discard managed mode download' },
+  { title: 'Download Keel', href: '/download#keel', section: 'Keel Browser', desc: 'Keel browser preview for Windows 10 and 11 (64-bit).', keywords: 'keel download installer setup exe sha-256' },
   { title: 'Pricing', href: '/pricing', section: 'Pricing', desc: 'Free, Solo and Team plans compared.', keywords: 'price plan free solo team seats storage cost' },
-  { title: 'Download', href: '/download', section: 'Download', desc: 'PassKeel for Windows 10 and 11 (64-bit).', keywords: 'download installer windows setup exe sha-256 system requirements' },
+  { title: 'Download', href: '/download', section: 'Download', desc: 'PassKeel and Keel Browser for Windows 10 and 11 (64-bit).', keywords: 'download installer windows setup exe sha-256 system requirements' },
   { title: 'Documentation', href: '/docs', section: 'Docs', desc: 'Guides and reference for PassKeel.', keywords: 'docs help guide' },
   { title: 'Getting started', href: '/docs/getting-started', section: 'Docs', desc: 'Install PassKeel, create an account and open your first profile.', keywords: 'install sign up first profile proxy import' },
   { title: 'Local API reference', href: '/docs/local-api', section: 'Docs', desc: 'The HTTP API on 127.0.0.1, API keys, endpoints and automation connections.', keywords: 'api key x-api-key openapi endpoint port 50325 websocket events' },
@@ -161,7 +140,7 @@ export const SEARCH: SearchEntry[] = [
   { title: 'FAQ', href: '/docs/faq', section: 'Docs', desc: 'Short answers to common questions.', keywords: 'faq questions detect ban macos linux offline' },
   { title: 'Support', href: '/support', section: 'Support', desc: 'Get help, send a support bundle, contact the team.', keywords: 'help support bundle contact logs crash' },
   { title: 'Support policy', href: '/support/policy', section: 'Support', desc: 'What support covers and how quickly we answer.', keywords: 'support policy response time sla' },
-  { title: 'Release notes', href: '/release-notes', section: 'Learn', desc: 'What changed in each PassKeel build.', keywords: 'changelog release notes version trial' },
+  { title: 'Release notes', href: '/release-notes', section: 'Learn', desc: 'What changed in each PassKeel and Keel build.', keywords: 'changelog release notes version trial keel r3.1' },
   { title: 'Blog', href: '/blog', section: 'Learn', desc: 'Product news and how-tos.', keywords: 'blog news' },
   { title: 'Security', href: '/security', section: 'Company', desc: 'How PassKeel protects your profiles, keys and account.', keywords: 'security encryption escrow vulnerability report two-step totp pin' },
   { title: 'Contact', href: '/contact', section: 'Company', desc: 'Reach the PassKeel team.', keywords: 'contact email sales' },

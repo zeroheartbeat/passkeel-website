@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import SearchOverlay from '../components/SearchOverlay.astro';
 import Analytics from '../components/Analytics.astro';
 import DownloadScript from '../components/DownloadScript.astro';
+import TabsScript from '../components/TabsScript.astro';
 import { SITE } from '../consts';
 
 interface Props { title: string; description?: string; image?: string; noindex?: boolean; type?: 'website' | 'article' }
@@ -25,7 +26,7 @@ const ogImage = new URL(image, Astro.site).toString();
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#111827" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.name} />
@@ -78,5 +79,6 @@ const ogImage = new URL(image, Astro.site).toString();
     <Footer />
     <SearchOverlay />
     <DownloadScript />
+    <TabsScript />
   </body>
 </html>

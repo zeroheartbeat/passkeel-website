@@ -2,18 +2,19 @@
 // Download logging, mirroring delta1labs-site's download page. Every [data-dl-source] link points straight
 // at the installer file (the gateway's file map can be stale), so on click we fire a GET beacon to the
 // Delta1 telemetry gateway with redirect:'manual' (we only want the log row, not the file a second time).
+// The product slug comes from the link's data-dl-product ('passkeel' or 'keel'; default 'passkeel').
 //  * GET, not navigator.sendBeacon: sendBeacon always POSTs and the gateway's /download route only logs GET.
 //  * keepalive must NOT be combined with redirect:'manual' (Chrome throws synchronously). A download click
 //    does not unload the page, so the plain fetch completes.
 import { DOWNLOAD_ENDPOINT, PRODUCT_SLUG, INSTALLER } from '../consts';
 ---
-<script is:inline define:vars={{ ENDPOINT: DOWNLOAD_ENDPOINT, PRODUCT: PRODUCT_SLUG, PLAT: INSTALLER.platform }}>
+<script is:inline define:vars={{ ENDPOINT: DOWNLOAD_ENDPOINT, DEFAULT_PRODUCT: PRODUCT_SLUG, PLAT: INSTALLER.platform }}>
   (function () {
     function q(name) { try { return localStorage.getItem(name) || ''; } catch (_e) { return ''; } }
-    function beacon(source) {
+    function beacon(product, source) {
       try {
         var vid = window.__d1vid || q('d1_vid');
-        var url = ENDPOINT + '?product=' + encodeURIComponent(PRODUCT) + '&source=' + encodeURIComponent(source) +
+        var url = ENDPOINT + '?product=' + encodeURIComponent(product) + '&source=' + encodeURIComponent(source) +
           '&plat=' + encodeURIComponent(PLAT) +
           (vid ? '&vid=' + encodeURIComponent(vid) : '') +
           (q('d1_fp') ? '&fp=' + encodeURIComponent(q('d1_fp')) : '') +
@@ -25,8 +26,11 @@ import { DOWNLOAD_ENDPOINT, PRODUCT_SLUG, INSTALLER } from '../consts';
       var a = e.target && e.target.closest ? e.target.closest('[data-dl-source]') : null;
       if (!a) return;
       var source = a.getAttribute('data-dl-source') || 'site';
-      if (window.gtag) window.gtag('event', 'download', { product: PRODUCT, source: source, method: 'website' });
-      beacon(source);
+      var product = a.getAttribute('data-dl-product') || DEFAULT_PRODUCT;
+      // dataLayer event for Google Tag Manager (only sent on to Google if GTM loaded, i.e. after consent).
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'download', product: product, source: source, method: 'website' });
+      beacon(product, source);
     });
   })();
 </script>

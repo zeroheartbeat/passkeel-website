@@ -1,0 +1,16 @@
+---
+// Keel browser mark ("Midnight coral" Fin, small variant, from keel-dev/branding) + optional wordmark.
+interface Props { size?: number; word?: boolean; dark?: boolean }
+const { size = 24, word = false, dark = false } = Astro.props;
+---
+<span class="inline-flex items-center gap-2">
+  <svg width={size} height={size} viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="keel-mark-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E293B" /><stop offset="1" stop-color="#0B1120" /></linearGradient></defs>
+    <circle cx="512" cy="512" r="500" fill="url(#keel-mark-bg)" />
+    <line x1="340" y1="708" x2="110" y2="826" stroke="#fff" stroke-width="52" stroke-linecap="round" />
+    <line x1="780" y1="708" x2="914" y2="826" stroke="#fff" stroke-width="52" stroke-linecap="round" />
+    <polygon points="393,608 395,567 400,527 406,487 413,448 422,410 431,374 442,338 454,305 467,273 480,243 494,216 510,190 525,168 542,148 560,131 578,117 597,106 616,98 636,94 657,92 717,608" fill="#FF6B57" />
+    <polygon points="300,644 820,644 790,716 330,716" fill="#fff" />
+  </svg>
+  {word && <span class:list={['font-display text-[1.15rem] font-extrabold tracking-[-0.4px]', dark ? 'text-white' : 'text-ink']}>Keel</span>}
+</span>

@@ -1,0 +1,13 @@
+---
+// A code sample in a dark editor frame (dots + file name), JetBrains Mono.
+interface Props { code: string; file: string; lang?: string }
+const { code, file, lang = '' } = Astro.props;
+---
+<figure class="overflow-hidden rounded-[14px] border border-[#1e293b] bg-[#0f172a] shadow-[var(--shadow-frame-sm)]">
+  <div class="flex h-[38px] items-center gap-3 border-b border-[#1e293b] bg-[#111a2e] px-3.5" aria-hidden="true">
+    <span class="inline-flex gap-1.5"><i class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"></i><i class="h-2.5 w-2.5 rounded-full bg-[#febc2e]"></i><i class="h-2.5 w-2.5 rounded-full bg-[#28c840]"></i></span>
+    <span class="truncate font-mono text-[12px] text-[#9aa4b8]">{file}</span>
+    {lang && <span class="ml-auto rounded-full border border-white/10 px-2 py-0.5 font-mono text-[11px] text-[#9aa4b8]">{lang}</span>}
+  </div>
+  <pre class="overflow-x-auto p-5 text-[13px] leading-[1.7] text-[#e6e9ef]" aria-label={lang ? `${lang} example` : 'Code example'}><code set:text={code} /></pre>
+</figure>

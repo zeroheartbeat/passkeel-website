@@ -19,7 +19,13 @@ When you click a download button, the website sends a download record (product, 
 
 ## Analytics
 
-Third-party analytics (Google Analytics, Microsoft Clarity) are **not active** on this site at the moment. If we turn them on, a notice will ask for your consent first, nothing will load unless you accept, and this page will list their cookies.
+This site uses **Google Tag Manager** (container `GTM-WNSFJRQ8`) to run Google Analytics. A notice asks for your consent first, and **nothing loads unless you click Accept**: no Google script is fetched and no Google cookie is set before that. If you accept, Google may set its analytics cookies, for example:
+
+| Name | Set by | Purpose | Lasts |
+|---|---|---|---|
+| `_ga`, `_ga_<id>` | Google Analytics (via Tag Manager) | Count visits and see which pages help people | Up to 2 years |
+
+When you accept, download clicks are also recorded as an analytics event (product and the page you clicked on). To change your mind, clear this site's data in your browser; the notice then appears again. Microsoft Clarity is not active.
 
 ## Your choices
 

@@ -1,0 +1,49 @@
+---
+// Decorative hero/section background: soft radial colour blobs and a fan of thin wave lines, drawn here
+// (generated paths, no external artwork). Purely decorative: aria-hidden, pointer-events none.
+interface Props { waves?: boolean; blobs?: 'hero' | 'soft' | 'pricing' | 'none'; wavePos?: 'right' | 'bottom' }
+const { waves = true, blobs = 'hero', wavePos = 'right' } = Astro.props;
+
+// A fan of cubic curves that drift and spread across the box.
+const lines = Array.from({ length: 30 }, (_, i) => {
+  const t = i / 29;
+  const y0 = 520 + t * 60;
+  const c1y = 300 - t * 120;
+  const c2y = 620 + t * 160;
+  const y1 = 120 + t * 520;
+  return `M-40 ${y0.toFixed(1)} C 380 ${c1y.toFixed(1)}, 860 ${c2y.toFixed(1)}, 1480 ${y1.toFixed(1)}`;
+});
+---
+<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+  {blobs === 'hero' && (<>
+    <div class="blob blob-violet" style="width:620px;height:620px;left:-140px;top:-120px"></div>
+    <div class="blob blob-blue" style="width:680px;height:680px;right:-160px;top:-60px"></div>
+    <div class="blob blob-pink" style="width:520px;height:520px;left:38%;bottom:-260px"></div>
+  </>)}
+  {blobs === 'soft' && (<>
+    <div class="blob blob-blue" style="width:560px;height:560px;left:-180px;bottom:-200px"></div>
+    <div class="blob blob-violet" style="width:560px;height:560px;right:-160px;top:-160px"></div>
+  </>)}
+  {blobs === 'pricing' && (<>
+    <div class="blob blob-teal" style="width:640px;height:640px;left:-160px;top:-120px"></div>
+    <div class="blob blob-violet" style="width:700px;height:700px;right:-180px;top:-80px"></div>
+    <div class="blob blob-blue" style="width:520px;height:520px;left:42%;bottom:-300px"></div>
+  </>)}
+  {waves && (
+    <svg class:list={['hero-waves', wavePos === 'bottom' && 'hero-waves--bottom']} viewBox="0 0 1440 760" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="hw-fade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#0099ff" stop-opacity="0" />
+          <stop offset=".45" stop-color="#0099ff" stop-opacity=".16" />
+          <stop offset="1" stop-color="#6d5dfc" stop-opacity=".22" />
+        </linearGradient>
+      </defs>
+      {lines.map((d) => <path d={d} stroke="url(#hw-fade)" stroke-width="1" vector-effect="non-scaling-stroke" />)}
+    </svg>
+  )}
+</div>
+
+<style>
+  .hero-waves { position: absolute; right: 0; bottom: 0; width: 100%; height: 100%; opacity: .9; }
+  .hero-waves--bottom { top: auto; height: 70%; }
+</style>

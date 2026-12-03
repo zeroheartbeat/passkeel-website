@@ -1,18 +1,35 @@
 ---
+// Closing call to action: centred, light background with soft colour blobs, product chips underneath.
 import DownloadButton from './DownloadButton.astro';
-interface Props { title?: string; lead?: string; source: string }
-const { title = 'Start with three free profiles', lead = 'Download PassKeel for Windows, create a free account in the app, and open your first isolated profile in minutes.', source } = Astro.props;
+import Icon from './Icon.astro';
+import KeelMark from './KeelMark.astro';
+interface Props { title?: string; lead?: string; source: string; product?: 'passkeel' | 'keel' }
+const {
+  title = 'Start with <span class="grad">three free profiles</span>',
+  lead = 'Download PassKeel for Windows, create a free account in the app, and open your first isolated profile in minutes.',
+  source, product = 'passkeel',
+} = Astro.props;
 ---
-<section class="relative overflow-hidden bg-navy">
-  <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-coral/20 blur-3xl" aria-hidden="true"></div>
-  <div class="container-x relative flex flex-col items-start gap-6 py-16 md:flex-row md:items-center md:justify-between">
-    <div class="max-w-2xl">
-      <h2 class="text-3xl !text-white sm:text-4xl">{title}</h2>
-      <p class="mt-3 text-lg text-nav-text">{lead}</p>
+<section class="relative overflow-hidden bg-[linear-gradient(#fff,#fafbff)] py-20 sm:py-24">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="blob blob-blue" style="width:560px;height:560px;left:2%;top:-140px"></div>
+    <div class="blob blob-violet" style="width:620px;height:620px;right:0;top:-60px"></div>
+  </div>
+  <div class="container-x relative text-center">
+    <h2 class="h-section mx-auto max-w-[820px]" set:html={title} />
+    <p class="lead mx-auto mt-4 max-w-[640px]">{lead}</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <DownloadButton source={source} size="lg" product={product} icon={false} label={product === 'keel' ? 'Download Keel' : 'Download free'} />
+      <a href="/contact" class="btn btn-outline btn-lg">Contact us</a>
     </div>
-    <div class="flex flex-wrap gap-3">
-      <DownloadButton source={source} size="lg" />
-      <a href="/contact" class="btn btn-ghost-dark !px-6 !py-3.5 !text-base">Contact us</a>
+    <p class="mt-9 text-[17px] text-body"><b class="font-semibold text-ink">Choose a product</b> to explore features and downloads:</p>
+    <div class="pills mt-4">
+      <a href="/products" class="chip no-underline hover:border-primary"><Icon name="layers" class="h-4 w-4 text-violet" />PassKeel</a>
+      <a href="/products/fingerprints" class="chip no-underline hover:border-primary"><Icon name="fingerprint" class="h-4 w-4 text-teal" />Fingerprints</a>
+      <a href="/products/proxies" class="chip no-underline hover:border-primary"><Icon name="globe" class="h-4 w-4 text-primary" />Proxies</a>
+      <a href="/products/sync-teams" class="chip no-underline hover:border-primary"><Icon name="cloud" class="h-4 w-4 text-pink" />Sync &amp; teams</a>
+      <a href="/products/automation" class="chip no-underline hover:border-primary"><Icon name="code" class="h-4 w-4 text-amber" />Automation</a>
+      <a href="/products/keel-browser" class="chip no-underline hover:border-primary"><KeelMark size={16} />Keel Browser</a>
     </div>
   </div>
 </section>

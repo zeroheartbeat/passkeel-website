@@ -3,25 +3,52 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import FeatureCard from '../../components/FeatureCard.astro';
 import Icon from '../../components/Icon.astro';
+import Shot from '../../components/Shot.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { SHOTS } from '../../shots';
 ---
 <BaseLayout title="Documentation" description="PassKeel documentation: getting started, the local API, SDKs, automation and FAQ.">
-  <PageHero eyebrow="Docs" title="PassKeel documentation" lead="Everything you need to install PassKeel, set up profiles and proxies, and automate them." crumbs={[{ label: 'Docs', href: '/docs' }]}>
-    <form data-search-form role="search" class="flex w-full max-w-xl items-center gap-2 rounded-lg border border-line bg-white px-3">
+  <PageHero eyebrow="Docs" title={'PassKeel <span class="grad">documentation</span>'} lead="Everything you need to install PassKeel, set up profiles and proxies, and automate them." crumbs={[{ label: 'Docs', href: '/docs' }]}>
+    <form data-search-form role="search" class="flex w-full max-w-xl items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-5 pr-1.5 shadow-[var(--shadow-card)]">
       <Icon name="search" class="h-5 w-5 text-muted" />
       <label for="docs-q" class="sr-only">Search the docs</label>
-      <input id="docs-q" type="search" placeholder="Search docs…" class="h-12 w-full bg-transparent outline-none" />
+      <input id="docs-q" type="search" placeholder="Search docs…" class="h-11 w-full bg-transparent outline-none" />
       <button class="btn btn-primary btn-sm" type="submit">Search</button>
     </form>
   </PageHero>
 
-  <section class="py-14">
+  <section class="section">
     <div class="container-x grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <FeatureCard icon="book" title="Getting started" href="/docs/getting-started">Install the app, create your account, add proxies and open your first profile.</FeatureCard>
-      <FeatureCard icon="terminal" title="Local API reference" href="/docs/local-api">API keys, endpoints, events and the connection details for automation tools.</FeatureCard>
-      <FeatureCard icon="code" title="SDKs" href="/docs/sdks">Python and Node.js clients, with Playwright, Puppeteer and Selenium examples.</FeatureCard>
-      <FeatureCard icon="refresh" title="Automation" href="/docs/automation">Recorder, runs across profiles, CSV variables, schedules and the window synchronizer.</FeatureCard>
-      <FeatureCard icon="help" title="FAQ" href="/docs/faq">Short answers about sync, fingerprints, proxies, plans and platforms.</FeatureCard>
-      <FeatureCard icon="life-buoy" title="Support" href="/support">Send a support bundle, read the support policy or contact us.</FeatureCard>
+      <FeatureCard icon="book" tone="blue" title="Getting started" href="/docs/getting-started">Install the app, create your account, add proxies and open your first profile.</FeatureCard>
+      <FeatureCard icon="terminal" tone="violet" title="Local API reference" href="/docs/local-api">API keys, endpoints, events and the connection details for automation tools.</FeatureCard>
+      <FeatureCard icon="code" tone="amber" title="SDKs" href="/docs/sdks">Python and Node.js clients, with Playwright, Puppeteer and Selenium examples.</FeatureCard>
+      <FeatureCard icon="refresh" tone="teal" title="Automation" href="/docs/automation">Recorder, runs across profiles, CSV variables, schedules and the window synchronizer.</FeatureCard>
+      <FeatureCard icon="help" tone="sky" title="FAQ" href="/docs/faq">Short answers about sync, fingerprints, proxies, plans and platforms.</FeatureCard>
+      <FeatureCard icon="life-buoy" tone="pink" title="Support" href="/support">Send a support bundle, read the support policy or contact us.</FeatureCard>
+    </div>
+  </section>
+
+  <section class="section bg-band">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+      <div>
+        <p class="eyebrow mb-3">Start here</p>
+        <h2 class="h-section">Your first profile <span class="grad">in five steps</span></h2>
+        <p class="text-body-lg mt-5">Install PassKeel, create your account, add a proxy, create a profile and open it. The getting-started guide walks through each screen.</p>
+        <a href="/docs/getting-started" class="btn btn-primary mt-8">Getting started</a>
+      </div>
+      <div class="min-w-0"><Shot src={SHOTS.newProfile.src} alt={SHOTS.newProfile.alt} title="New profile" /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+      <div class="min-w-0"><Shot src={SHOTS.apiPanel.src} alt={SHOTS.apiPanel.alt} title="Settings · API" /></div>
+      <div>
+        <p class="eyebrow mb-3">For developers</p>
+        <h2 class="h-section">Automate with <span class="grad">the local API</span></h2>
+        <p class="text-body-lg mt-5">Create an API key in the app, then use the Python or Node.js SDK, or connect Puppeteer, Playwright or Selenium to any profile.</p>
+        <div class="mt-8 flex flex-wrap gap-3"><a href="/docs/local-api" class="btn btn-primary">API reference</a><a href="/docs/sdks" class="btn btn-outline">SDKs</a></div>
+      </div>
     </div>
   </section>
 </BaseLayout>
