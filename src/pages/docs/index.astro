@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import FeatureCard from '../../components/FeatureCard.astro';
+import Icon from '../../components/Icon.astro';
+---
+<BaseLayout title="Documentation" description="PassKeel documentation: getting started, the local API, SDKs, automation and FAQ.">
+  <PageHero eyebrow="Docs" title="PassKeel documentation" lead="Everything you need to install PassKeel, set up profiles and proxies, and automate them." crumbs={[{ label: 'Docs', href: '/docs' }]}>
+    <form data-search-form role="search" class="flex w-full max-w-xl items-center gap-2 rounded-lg border border-line bg-white px-3">
+      <Icon name="search" class="h-5 w-5 text-muted" />
+      <label for="docs-q" class="sr-only">Search the docs</label>
+      <input id="docs-q" type="search" placeholder="Search docs…" class="h-12 w-full bg-transparent outline-none" />
+      <button class="btn btn-primary btn-sm" type="submit">Search</button>
+    </form>
+  </PageHero>
+
+  <section class="py-14">
+    <div class="container-x grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <FeatureCard icon="book" title="Getting started" href="/docs/getting-started">Install the app, create your account, add proxies and open your first profile.</FeatureCard>
+      <FeatureCard icon="terminal" title="Local API reference" href="/docs/local-api">API keys, endpoints, events and the connection details for automation tools.</FeatureCard>
+      <FeatureCard icon="code" title="SDKs" href="/docs/sdks">Python and Node.js clients, with Playwright, Puppeteer and Selenium examples.</FeatureCard>
+      <FeatureCard icon="refresh" title="Automation" href="/docs/automation">Recorder, runs across profiles, CSV variables, schedules and the window synchronizer.</FeatureCard>
+      <FeatureCard icon="help" title="FAQ" href="/docs/faq">Short answers about sync, fingerprints, proxies, plans and platforms.</FeatureCard>
+      <FeatureCard icon="life-buoy" title="Support" href="/support">Send a support bundle, read the support policy or contact us.</FeatureCard>
+    </div>
+  </section>
+</BaseLayout>

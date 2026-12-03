@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../consts';
+const cards = [
+  ['life-buoy', 'Product support', 'Problems, questions, bug reports. Attach a support bundle if you can.', SITE.support, 'PassKeel support'],
+  ['users', 'Plans and teams', 'More profiles or seats, team setups, paid plans before checkout is live.', SITE.sales, 'PassKeel plans'],
+  ['shield', 'Privacy requests', 'Access, correction or deletion of your personal data.', SITE.privacy, 'Privacy request'],
+  ['activity', 'Report abuse', 'Misuse of PassKeel that breaks the acceptable use policy.', SITE.abuse, 'Abuse report'],
+];
+---
+<BaseLayout title="Contact" description="Contact the PassKeel team at Delta1 Labs: support, plans, privacy and abuse reports.">
+  <PageHero eyebrow="Company" title="Contact us" lead="PassKeel is made by Delta1 Labs. Pick the address that fits; every message is read by a person." crumbs={[{ label: 'Contact', href: '/contact' }]} />
+  <section class="py-14">
+    <div class="container-x grid gap-6 sm:grid-cols-2">
+      {cards.map(([i, t, d, e, s]) => (
+        <div class="card p-6">
+          <Icon name={i} class="h-6 w-6 text-primary" />
+          <h2 class="mt-3 text-xl">{t}</h2>
+          <p class="mt-1">{d}</p>
+          <a href={`mailto:${e}?subject=${encodeURIComponent(s)}`} class="link mt-4 inline-flex items-center gap-2 break-all"><Icon name="mail" class="h-4 w-4" />{e}</a>
+        </div>
+      ))}
+    </div>
+    <div class="container-x mt-10">
+      <p class="text-sm text-muted">Security vulnerabilities: please follow the steps on our <a href="/security#report" class="link">Security page</a>. About the company: <a href="https://delta1labs.com" class="link">delta1labs.com</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

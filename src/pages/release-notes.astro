@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import { RELEASES } from '../releases';
+import { INSTALLER } from '../consts';
+const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<BaseLayout title="Release notes" description="What changed in each PassKeel build.">
+  <PageHero eyebrow="Learn" title="Release notes" lead="PassKeel 0.2.0 is a preview. Each build below lists what changed, and its SHA-256 so you can check the installer you downloaded." crumbs={[{ label: 'Release notes', href: '/release-notes' }]}>
+    <DownloadButton source="release-notes" />
+    <a href={INSTALLER.releasesUrl} class="btn btn-outline" rel="noopener">All builds on GitHub</a>
+  </PageHero>
+  <section class="py-14">
+    <div class="container-x max-w-4xl">
+      <ol class="relative space-y-8 border-l-2 border-line pl-6">
+        {RELEASES.map((r, i) => (
+          <li id={r.tag} class="relative">
+            <span class:list={['absolute -left-[33px] top-1.5 h-4 w-4 rounded-full border-2 border-white', i === 0 ? 'bg-primary' : 'bg-[#8a94a6]']} aria-hidden="true"></span>
+            <div class="flex flex-wrap items-baseline gap-x-3">
+              <h2 class="text-xl">PassKeel {r.version}</h2>
+              <time datetime={r.date} class="text-sm text-muted">{fmt(r.date)}</time>
+              {i === 0 && <span class="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-bold text-primary-hover">Latest</span>}
+            </div>
+            <ul class="mt-2 list-disc space-y-1 pl-5">{r.notes.map((n) => <li>{n}</li>)}</ul>
+            {r.sha256 && <p class="mt-2 break-all text-xs text-muted">SHA-256: <code>{r.sha256}</code></p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
