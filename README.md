@@ -20,14 +20,13 @@ Node 18.20+ (CI uses the version withastro/action picks).
 Every push to `main` runs `.github/workflows/deploy.yml` (withastro/action builds, actions/deploy-pages
 publishes). The repository's Pages source is "GitHub Actions".
 
-**Preview until DNS moves.** The repo variable `SITE_BASE=/passkeel-website` makes the build serve from
-<https://zeroheartbeat.github.io/passkeel-website/> (Astro `base` plus a post-build hook in `astro.config.mjs`
-that prefixes the hand-written links). When passkeel.com points at GitHub Pages:
+The Pages custom domain is set to `passkeel.com` (`public/CNAME` plus the Pages setting), so
+`zeroheartbeat.github.io/passkeel-website` redirects there.
 
-1. `gh variable delete SITE_BASE -R zeroheartbeat/passkeel-website`
-2. Set the custom domain: `gh api -X PUT repos/zeroheartbeat/passkeel-website/pages -f cname=passkeel.com`
-   (with Actions deployments, `public/CNAME` alone does not set it), then enable **Enforce HTTPS** once the certificate is issued.
-3. Re-run the deploy workflow (or push).
+**Optional preview mode.** If the site ever has to be served from the github.io path instead (no custom domain),
+set the repo variable `SITE_BASE=/passkeel-website` (`MSYS_NO_PATHCONV=1 gh variable set SITE_BASE --body /passkeel-website`
+from Git Bash) and remove the Pages custom domain; Astro `base` plus a post-build hook in `astro.config.mjs` then
+prefix every link. Delete the variable again before going back to passkeel.com, or every link breaks there.
 
 ## Where things live
 
@@ -71,7 +70,9 @@ in `src/layouts/BaseLayout.astro`; device label in `src/lib/deviceHash.ts` (copi
 
 ## DNS for passkeel.com (owner)
 
-At the DNS provider for passkeel.com:
+At the DNS provider for passkeel.com (as of 3 Dec 2026 the four GitHub A records and the `www` CNAME already exist,
+but the apex **also** has a Vercel A record `216.198.79.1`; delete it, or visitors alternate between the two sites
+and GitHub cannot issue the HTTPS certificate):
 
 | Type | Name | Value |
 |---|---|---|
