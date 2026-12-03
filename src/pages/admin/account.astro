@@ -1,0 +1,149 @@
+---
+import AdminLayout from '../../lib/admin/AdminLayout.astro';
+---
+<AdminLayout title="Account" active="accounts">
+  <p><a class="link" href="/admin/accounts">‹ All accounts</a></p>
+  <div id="app"></div>
+  <script>
+    import { get, post, cachedMe, ADMIN } from '../../lib/admin/api';
+    import { h, $, num, bytes, date, ago, badge, statusBadge, errorPanel, loading, toast, confirmAction } from '../../lib/admin/ui';
+
+    const app = $('#app');
+    const id = new URLSearchParams(location.search).get('id') || '';
+    const me = cachedMe();
+    const enc = encodeURIComponent;
+
+    const row = (k: string, v: any) => [h('dt', {}, k), h('dd', {}, v ?? '–')];
+    const table = (head: string[], rows: any[][], empty: string, rightFrom = 99) =>
+      h('div', { class: 'adm-table-wrap' }, h('table', { class: 'adm-table' },
+        h('thead', {}, h('tr', {}, ...head.map((t, i) => h('th', { class: i >= rightFrom ? 'text-right' : '' }, t)))),
+        h('tbody', {}, ...(rows.length ? rows.map((r) => h('tr', {}, ...r.map((c, i) => h('td', { class: i >= rightFrom ? 'text-right tabular-nums' : '' }, c)))) : [h('tr', {}, h('td', { colspan: head.length, class: 'adm-empty' }, empty))]))));
+
+    function auditDetail(d: any): string {
+      if (!d || typeof d !== 'object') return '';
+      return Object.entries(d)
+        .filter(([, v]) => v !== null && v !== '' && !(Array.isArray(v) && !v.length))
+        .map(([k, v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`)
+        .join(' · ');
+    }
+
+    async function act(title: string, path: string, opts: { body?: string; confirm: string; danger?: boolean; fields?: any[]; done: string; build?: (v: Record<string, string>) => any }) {
+      const ok = await confirmAction({
+        title, body: opts.body, confirm: opts.confirm, danger: opts.danger, fields: opts.fields,
+        run: async (v) => { await post(path, opts.build ? opts.build(v) : v); },
+      });
+      if (ok) {
+        toast(opts.done);
+        await load();
+      }
+    }
+
+    async function load() {
+      if (!id) {
+        app.replaceChildren(errorPanel(new Error('No account given (?id=…).')));
+        return;
+      }
+      if (!app.childElementCount) app.replaceChildren(loading());
+      let a: any;
+      try {
+        a = await get(`/v1/admin/accounts/${enc(id)}`);
+      } catch (e) {
+        app.replaceChildren(errorPanel(e));
+        return;
+      }
+      document.title = `${a.email} | PassKeel admin`;
+      const base = `/v1/admin/accounts/${enc(a.id)}`;
+      const self = me?.accountId === a.id;
+      const plans = (me?.plans || []).map((p) => ({ value: p.id, label: `${p.name}${p.public ? '' : ' (not sold)'} · ${num(p.maxProfiles)} profiles` }));
+
+      const actions = h('div', { class: 'adm-actions' },
+        h('button', { type: 'button', class: 'btn btn-sm btn-outline', id: 'act-plan', onclick: () => act('Change plan', `${base}/plan`, {
+          body: `${a.email} is on ${a.planName}. The new limits reach the account's computers at their next licence check-in. No payment is involved.`,
+          confirm: 'Change plan', done: 'Plan changed',
+          fields: [
+            { name: 'plan', label: 'New plan', type: 'select', required: true, options: plans, value: a.plan },
+            { name: 'reason', label: 'Reason', placeholder: 'e.g. beta tester, refund, support case', hint: 'Goes into the audit log.' },
+          ],
+        }) }, 'Change plan…'),
+        a.status === 'suspended'
+          ? h('button', { type: 'button', class: 'btn btn-sm btn-outline', id: 'act-unsuspend', onclick: () => act('Lift the suspension', `${base}/unsuspend`, {
+              body: `${a.email} can sign in and open profiles again.`, confirm: 'Unsuspend', done: 'Suspension lifted',
+              fields: [{ name: 'reason', label: 'Reason', placeholder: 'e.g. appeal accepted' }],
+            }) }, 'Unsuspend…')
+          : h('button', { type: 'button', class: 'btn btn-sm btn-outline', id: 'act-suspend', disabled: self || a.status === 'deleting', title: self ? "You can't suspend your own admin account" : undefined, onclick: () => act('Suspend this account', `${base}/suspend`, {
+              body: `Every computer of ${a.email} stops opening and creating profiles at its next check-in (at most 4 hours). The account sees the reason.`,
+              confirm: 'Suspend', danger: true, done: 'Account suspended',
+              fields: [{ name: 'reason', label: 'Reason (the user sees it)', type: 'textarea', required: true, placeholder: 'e.g. AUP 2(b): account takeover' }],
+            }) }, 'Suspend…'),
+        a.hold
+          ? h('button', { type: 'button', class: 'btn btn-sm btn-outline', id: 'act-release', onclick: () => act('Release the legal hold', `${base}/release`, {
+              body: 'The account\'s records follow the normal retention again.', confirm: 'Release', done: 'Hold released',
+              fields: [{ name: 'reason', label: 'Reason', placeholder: 'e.g. case closed' }],
+            }) }, 'Release hold…')
+          : h('button', { type: 'button', class: 'btn btn-sm btn-outline', id: 'act-hold', onclick: () => act('Place a legal hold', `${base}/hold`, {
+              body: 'Keeps the account\'s accountability records (addresses, computers, profile use) past the retention period. The user is not told.',
+              confirm: 'Place hold', done: 'Legal hold placed',
+              fields: [
+                { name: 'days', label: 'Days', type: 'number', required: true, value: '90', min: 1, max: 3650 },
+                { name: 'reason', label: 'Authority and reference', required: true, placeholder: 'e.g. Police X, ref 2026-123' },
+              ],
+              build: (v) => ({ days: Number(v.days), reason: v.reason }),
+            }) }, 'Legal hold…'),
+        h('a', { class: 'btn btn-sm btn-outline', href: `${ADMIN}/trace?selector=${enc('account:' + a.id)}` }, 'Trace…'),
+      );
+
+      const devices = (a.devices as any[]).map((d) => [
+        h('span', {}, h('strong', {}, d.name), d.revokedAt ? ' ' : '', d.revokedAt ? badge('removed', 'muted') : null),
+        `${d.platform} · ${d.os}`,
+        d.gpuVendor || '–',
+        h('span', { title: date(d.lastSeen) }, ago(d.lastSeen)),
+        h('span', { class: 'adm-mono' }, d.lastIp, d.country ? ` (${d.country})` : ''),
+        num(d.localProfiles),
+        d.revokedAt ? date(d.revokedAt, false) : num(d.sessions),
+        d.revokedAt ? '' : h('button', { type: 'button', class: 'btn btn-sm btn-outline', 'data-revoke': d.id, onclick: () => act(`Sign out "${d.name}"`, `${base}/devices/${enc(d.id)}/revoke`, {
+          body: 'Its sessions end now and the profiles it holds open are released. It has to sign in again to sync. Profiles it didn\'t upload stay on that computer.',
+          confirm: 'Sign out device', danger: true, done: `${d.name} signed out`,
+          fields: [{ name: 'reason', label: 'Reason', placeholder: 'e.g. lost laptop, user request' }],
+        }) }, 'Sign out…'),
+      ]);
+      const ws = (a.workspaces as any[]).map((w) => [
+        h('strong', {}, w.name), badge(w.kind, w.kind === 'team' ? 'brand' : 'muted'), w.role,
+        w.ownerId === a.id ? 'this account' : h('a', { class: 'link', href: `${ADMIN}/account?id=${w.ownerId}` }, w.ownerEmail),
+        num(w.members), num(w.profiles), bytes(w.profileBytes), bytes(w.storageBytes),
+      ]);
+      const history = (a.planHistory as any[]).map((p) => [date(p.at), p.action === 'invoice' ? 'Purchase' : 'Plan change',
+        p.action === 'invoice' ? `${p.detail.to} · ${(p.detail.amountMinor / 100).toFixed(2)} ${p.detail.currency}` : `${p.detail?.from ?? '?'} → ${p.detail?.to ?? '?'}${p.detail?.by ? ` (by ${p.detail.by})` : ''}`]);
+      const reports = (a.reports as any[]).map((r) => [date(r.createdAt), r.category, statusBadge(r.status === 'open' ? 'open' : 'resolved'), h('span', { class: 'adm-wrap' }, r.details), r.note || '–']);
+      const audit = (a.audit as any[]).map((e) => [date(e.at), h('span', { class: 'adm-mono' }, e.action), e.ip || '–', h('span', { class: 'adm-muted adm-wrap' }, auditDetail(e.detail))]);
+
+      app.replaceChildren(
+        h('div', { style: 'display:flex;gap:1rem;align-items:flex-start;justify-content:space-between;flex-wrap:wrap' },
+          h('div', {}, h('h1', { class: 'adm-h1', id: 'acct-email' }, a.email),
+            h('p', { class: 'adm-sub' }, statusBadge(a.status), ' ', badge(a.planName, a.plan === 'free' ? 'muted' : 'brand'), ' ',
+              a.twoFactor ? badge('two-step on', 'ok') : badge('two-step off'), ' ', a.hold ? badge('legal hold', 'warn') : '', ' ',
+              h('span', { class: 'adm-mono adm-muted' }, a.id))),
+          actions),
+        a.status === 'suspended' ? h('div', { class: 'adm-state adm-state-bad', id: 'suspended-note' }, h('strong', {}, `Suspended ${date(a.suspendedAt)}`), h('p', {}, a.suspendedReason || '')) : '',
+        a.status === 'deleting' ? h('div', { class: 'adm-state adm-state-warn' }, h('strong', {}, `Being deleted; purged ${date(a.deleteAfter)}`)) : '',
+        h('div', { class: 'adm-grid', style: 'margin-top:1rem' },
+          ...[
+            ['Profiles', num(a.usage.profiles), `${num(a.usage.profilesSynced)} synced · ${num(a.usage.profilesLocal)} local · limit ${num(a.limits?.maxProfiles)}`],
+            ['Storage', bytes(a.usage.storageBytes), `limit ${a.limits ? bytes(a.limits.storageMb * 1024 * 1024) : '–'}`],
+            ['Computers', num(a.devices.filter((d: any) => !d.revokedAt).length), `${a.devices.length} ever signed in`],
+            ['Teams owned', num(a.teamsOwned), `${a.workspaces.length} ${a.workspaces.length === 1 ? 'workspace' : 'workspaces'} in all`],
+          ].map(([l, v, n]) => h('div', { class: 'adm-card' }, h('div', { class: 'adm-stat-label' }, l), h('div', { class: 'adm-stat-value' }, v), h('div', { class: 'adm-stat-note' }, n)))),
+        h('div', { class: 'adm-card adm-section' }, h('dl', { class: 'adm-dl' },
+          ...row('Created', date(a.createdAt)), ...row('E-mail confirmed', a.emailVerifiedAt ? date(a.emailVerifiedAt) : 'not needed or not yet'),
+          ...row('Acceptable use policy', `accepted ${date(a.aupAcceptedAt)}`), ...row('Two-step sign-in', a.twoFactor ? `on · ${a.recoveryCodesLeft} recovery codes left` : 'off'),
+          ...row('Legal hold', a.hold ? `until ${date(a.hold.until, false)} · ${a.hold.reason}` : 'none'))),
+        h('section', { class: 'adm-section' }, h('h2', {}, 'Computers'), table(['Name', 'System', 'GPU', 'Last seen', 'Last address', 'Local profiles', 'Sessions', ''], devices, 'No computers.')),
+        h('section', { class: 'adm-section' }, h('h2', {}, 'Workspaces'), h('p', { class: 'adm-muted' }, 'Profile names are encrypted: only counts and sizes are known here.'),
+          table(['Workspace', 'Kind', 'Role', 'Owner', 'Members', 'Profiles', 'Profile size', 'Stored'], ws, 'No workspaces.', 4)),
+        h('section', { class: 'adm-section' }, h('h2', {}, 'Plan history'), table(['When', 'What', 'Detail'], history, 'Always on this plan.')),
+        h('section', { class: 'adm-section' }, h('h2', {}, 'Abuse reports about this account'), table(['When', 'Category', 'Status', 'Details', 'Note'], reports, 'None.')),
+        h('section', { class: 'adm-section' }, h('h2', {}, 'Audit log'), h('p', { class: 'adm-muted' }, 'The last 200 entries by or about this account.'), table(['When', 'Action', 'Address', 'Detail'], audit, 'Nothing yet.')),
+      );
+    }
+    load();
+  </script>
+</AdminLayout>

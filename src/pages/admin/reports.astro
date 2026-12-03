@@ -1,0 +1,57 @@
+---
+import AdminLayout from '../../lib/admin/AdminLayout.astro';
+---
+<AdminLayout title="Abuse reports" active="reports">
+  <h1 class="adm-h1">Abuse reports</h1>
+  <p class="adm-sub">Reports sent to <span class="adm-mono">/v1/abuse/reports</span>, newest first. Resolve one with a note of what was done.</p>
+  <div class="adm-tabs" id="tabs">
+    <button type="button" class="btn btn-sm btn-outline" data-status="open">Open</button>
+    <button type="button" class="btn btn-sm btn-outline" data-status="resolved">Resolved</button>
+    <button type="button" class="btn btn-sm btn-outline" data-status="">All</button>
+  </div>
+  <div id="app"></div>
+  <script>
+    import { get, post, ADMIN } from '../../lib/admin/api';
+    import { h, $, date, badge, dataTable, confirmAction, toast } from '../../lib/admin/ui';
+    const u = new URL(location.href);
+    let status = u.searchParams.get('status') ?? 'open';
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('#tabs button')];
+    const mark = () => tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.status === status)));
+    let table: { reload: () => Promise<void> };
+    const resolve = async (r: any) => {
+      const ok = await confirmAction({
+        title: 'Resolve this report', body: `${r.category}: ${r.subject}`, confirm: 'Resolve',
+        fields: [{ name: 'note', label: 'What was done', type: 'textarea', required: true, placeholder: 'e.g. account suspended; reporter answered' }],
+        run: async (v) => { await post(`/v1/admin/reports/${encodeURIComponent(r.id)}/resolve`, v); },
+      });
+      if (ok) { toast('Report resolved'); await table.reload(); }
+    };
+    const draw = () => {
+      mark();
+      table = dataTable<any>({
+        mount: $('#app'),
+        search: 'Search subject, details, reporter',
+        columns: [
+          { key: 'createdAt', label: 'Received', render: (r) => date(r.createdAt) },
+          { key: 'category', label: 'Category', render: (r) => badge(r.category, 'warn') },
+          { key: 'subject', label: 'Subject', render: (r) => r.accountId ? h('a', { class: 'link', href: `${ADMIN}/account?id=${r.accountId}` }, r.accountEmail || r.subject) : r.subject },
+          { key: 'details', label: 'Details', render: (r) => h('span', { class: 'adm-wrap' }, r.details) },
+          { key: 'reporterEmail', label: 'Reporter', render: (r) => r.reporterEmail || h('span', { class: 'adm-muted' }, 'anonymous') },
+          { key: 'ip', label: 'From', render: (r) => h('span', { class: 'adm-mono' }, r.ip) },
+          { key: 'status', label: 'Status', render: (r) => r.status === 'open' ? badge('open', 'bad') : h('span', { title: r.note || '' }, badge('resolved', 'ok'), ' ', h('span', { class: 'adm-muted adm-wrap' }, r.note || '')) },
+          { key: 'act', label: '', render: (r) => r.status === 'open' ? h('button', { type: 'button', class: 'btn btn-sm btn-outline', 'data-resolve': r.id, onclick: () => resolve(r) }, 'Resolve…') : '' },
+        ],
+        load: (p) => { if (status) p.set('status', status); return get(`/v1/admin/reports?${p}`); },
+        empty: status === 'open' ? 'No open reports.' : 'No reports.',
+      });
+    };
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      status = b.dataset.status || '';
+      const v = new URL(location.href);
+      v.searchParams.set('status', status);
+      history.replaceState(null, '', v);
+      draw();
+    }));
+    draw();
+  </script>
+</AdminLayout>

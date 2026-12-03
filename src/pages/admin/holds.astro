@@ -1,0 +1,52 @@
+---
+import AdminLayout from '../../lib/admin/AdminLayout.astro';
+---
+<AdminLayout title="Holds and mail" active="holds">
+  <h1 class="adm-h1">Legal holds</h1>
+  <p class="adm-sub">Accounts whose accountability records are kept past the retention period (a preservation request). Place or release a hold from the account's page.</p>
+  <div id="holds"></div>
+  <section class="adm-section">
+    <h2>Suppressed e-mail addresses</h2>
+    <p class="adm-muted" style="margin-bottom:.75rem">Amazon SES reported a permanent bounce or a complaint: no mail goes to these addresses. Lift one once the user has fixed their mailbox.</p>
+    <div id="supp"></div>
+  </section>
+  <script>
+    import { get, post, ADMIN } from '../../lib/admin/api';
+    import { h, $, date, badge, dataTable, confirmAction, toast } from '../../lib/admin/ui';
+    const iso = (s: string) => (s ? date(Date.parse(s) / 1000) : '–');
+    dataTable<any>({
+      mount: $('#holds'),
+      search: 'Search account or reason',
+      columns: [
+        { key: 'email', label: 'Account', render: (r) => h('a', { class: 'link', href: `${ADMIN}/account?id=${r.accountId}` }, r.email || r.accountId) },
+        { key: 'reason', label: 'Authority and reference', render: (r) => h('span', { class: 'adm-wrap' }, r.reason) },
+        { key: 'since', label: 'Since', render: (r) => iso(r.since) },
+        { key: 'until', label: 'Until', render: (r) => iso(r.until) },
+      ],
+      load: (p) => get(`/v1/admin/holds?${p}`),
+      empty: 'No legal holds.',
+    });
+    let supp: { reload: () => Promise<void> };
+    const lift = async (r: any) => {
+      const ok = await confirmAction({
+        title: 'Send mail to this address again', body: r.email, confirm: 'Lift suppression',
+        fields: [{ name: 'reason', label: 'Reason', placeholder: 'e.g. user fixed their mailbox' }],
+        run: async (v) => { await post('/v1/admin/suppressions/remove', { email: r.email, reason: v.reason }); },
+      });
+      if (ok) { toast('Mail to that address resumes'); await supp.reload(); }
+    };
+    supp = dataTable<any>({
+      mount: $('#supp'),
+      search: 'Search address',
+      columns: [
+        { key: 'email', label: 'Address', render: (r) => h('span', { class: 'adm-mono' }, r.email) },
+        { key: 'reason', label: 'Why', render: (r) => badge(r.reason, 'warn') },
+        { key: 'createdAt', label: 'Since', render: (r) => date(r.createdAt) },
+        { key: 'detail', label: 'Detail', render: (r) => h('span', { class: 'adm-muted adm-wrap' }, r.detail) },
+        { key: 'act', label: '', render: (r) => h('button', { type: 'button', class: 'btn btn-sm btn-outline', onclick: () => lift(r) }, 'Lift…') },
+      ],
+      load: (p) => get(`/v1/admin/suppressions?${p}`),
+      empty: 'No suppressed addresses.',
+    });
+  </script>
+</AdminLayout>

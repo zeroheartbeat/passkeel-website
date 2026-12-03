@@ -1,0 +1,48 @@
+---
+import AdminLayout from '../../lib/admin/AdminLayout.astro';
+---
+<AdminLayout title="Audit log" active="audit">
+  <h1 class="adm-h1">Audit log</h1>
+  <p class="adm-sub">Everything the server audits, newest first. "Admin actions" shows what admins did here and with the command line.</p>
+  <div class="adm-tabs" id="tabs">
+    <button type="button" class="btn btn-sm btn-outline" data-action="admin.">Admin actions</button>
+    <button type="button" class="btn btn-sm btn-outline" data-action="">Everything</button>
+  </div>
+  <div id="app"></div>
+  <script>
+    import { get, ADMIN } from '../../lib/admin/api';
+    import { h, $, date, dataTable } from '../../lib/admin/ui';
+    const u = new URL(location.href);
+    let action = u.searchParams.get('action') ?? 'admin.';
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('#tabs button')];
+    const detail = (d: any) => (d && typeof d === 'object'
+      ? Object.entries(d).filter(([, v]) => v !== null && v !== '').map(([k, v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join(' · ')
+      : '');
+    const draw = () => {
+      tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.action === action)));
+      dataTable<any>({
+        mount: $('#app'),
+        search: 'Search action, target, address, detail',
+        per: 50,
+        columns: [
+          { key: 'at', label: 'When', render: (r) => date(r.at) },
+          { key: 'action', label: 'Action', render: (r) => h('span', { class: 'adm-mono' }, r.action) },
+          { key: 'who', label: 'Account', render: (r) => r.accountId ? h('a', { class: 'link', href: `${ADMIN}/account?id=${r.accountId}` }, r.accountEmail || r.accountId) : h('span', { class: 'adm-muted' }, r.detail?.operator || '–') },
+          { key: 'target', label: 'Target', render: (r) => h('span', { class: 'adm-mono' }, r.target || '–') },
+          { key: 'ip', label: 'Address', render: (r) => h('span', { class: 'adm-mono' }, r.ip || '–') },
+          { key: 'detail', label: 'Detail', render: (r) => h('span', { class: 'adm-muted adm-wrap' }, detail(r.detail)) },
+        ],
+        load: (p) => { p.set('action', action); return get(`/v1/admin/audit?${p}`); },
+        empty: 'Nothing logged.',
+      });
+    };
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      action = b.dataset.action || '';
+      const v = new URL(location.href);
+      v.searchParams.set('action', action);
+      history.replaceState(null, '', v);
+      draw();
+    }));
+    draw();
+  </script>
+</AdminLayout>

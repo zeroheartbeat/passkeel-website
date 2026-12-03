@@ -1,0 +1,10 @@
+---
+import AdminLayout from '../../lib/admin/AdminLayout.astro';
+---
+<AdminLayout title="Admin" bare>
+  <p class="adm-muted" style="padding:2rem">Opening the dashboard…</p>
+  <script>
+    import { ADMIN } from '../../lib/admin/api';
+    location.replace(ADMIN + '/dashboard' + location.search);
+  </script>
+</AdminLayout>

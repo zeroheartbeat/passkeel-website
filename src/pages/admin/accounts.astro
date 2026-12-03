@@ -1,0 +1,42 @@
+---
+import AdminLayout from '../../lib/admin/AdminLayout.astro';
+---
+<AdminLayout title="Accounts" active="accounts">
+  <h1 class="adm-h1">Accounts</h1>
+  <p class="adm-sub">Every PassKeel account. Click a row for its computers, workspaces, history and actions.</p>
+  <div id="app"></div>
+  <script>
+    import { get, cachedMe, ADMIN } from '../../lib/admin/api';
+    import { h, $, num, bytes, date, ago, badge, statusBadge, dataTable } from '../../lib/admin/ui';
+    const me = cachedMe();
+    const plans = (me?.plans || []).map((p) => ({ value: p.id, label: p.name }));
+    dataTable<any>({
+      mount: $('#app'),
+      search: 'Search e-mail or account ID',
+      urlState: true,
+      defaultSort: 'created',
+      per: 50,
+      filters: [
+        { name: 'plan', label: 'Plan', options: plans },
+        { name: 'status', label: 'Status', options: [{ value: 'active', label: 'Active' }, { value: 'suspended', label: 'Suspended' }, { value: 'deleting', label: 'Being deleted' }] },
+      ],
+      columns: [
+        { key: 'email', label: 'E-mail', sort: 'email', render: (r) => h('a', { class: 'link', href: `${ADMIN}/account?id=${r.id}` }, r.email) },
+        { key: 'plan', label: 'Plan', sort: 'plan', render: (r) => badge(r.planName, r.plan === 'free' ? 'muted' : 'brand') },
+        { key: 'status', label: 'Status', sort: 'status', render: (r) => statusBadge(r.status) },
+        { key: 'profiles', label: 'Profiles', sort: 'profiles', align: 'right', render: (r) => h('span', { title: `${r.profilesSynced} synced, ${r.profilesLocal} only on computers` }, num(r.profiles)) },
+        { key: 'profilesSynced', label: 'Synced', align: 'right', render: (r) => num(r.profilesSynced) },
+        { key: 'profilesLocal', label: 'Local only', align: 'right', render: (r) => num(r.profilesLocal) },
+        { key: 'storageBytes', label: 'Storage', sort: 'storage', align: 'right', render: (r) => bytes(r.storageBytes) },
+        { key: 'devices', label: 'Computers', sort: 'devices', align: 'right' },
+        { key: 'teamsOwned', label: 'Teams', sort: 'teams', align: 'right' },
+        { key: 'twoFactor', label: '2-step', render: (r) => (r.twoFactor ? badge('on', 'ok') : badge('off')) },
+        { key: 'createdAt', label: 'Created', sort: 'created', render: (r) => date(r.createdAt, false) },
+        { key: 'lastSeen', label: 'Last seen', sort: 'lastSeen', render: (r) => h('span', { title: date(r.lastSeen) }, ago(r.lastSeen)) },
+      ],
+      load: (p) => get(`/v1/admin/accounts?${p}`),
+      rowHref: (r) => `${ADMIN}/account?id=${r.id}`,
+      empty: 'No accounts match.',
+    });
+  </script>
+</AdminLayout>

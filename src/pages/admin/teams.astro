@@ -1,0 +1,31 @@
+---
+import AdminLayout from '../../lib/admin/AdminLayout.astro';
+---
+<AdminLayout title="Teams" active="teams">
+  <h1 class="adm-h1">Teams</h1>
+  <p class="adm-sub">Team workspaces, their owners and size. Personal workspaces are on each account's page.</p>
+  <div id="app"></div>
+  <script>
+    import { get, ADMIN } from '../../lib/admin/api';
+    import { h, $, num, bytes, date, badge, dataTable } from '../../lib/admin/ui';
+    dataTable<any>({
+      mount: $('#app'),
+      search: 'Search team, owner e-mail or ID',
+      urlState: true,
+      defaultSort: 'created',
+      columns: [
+        { key: 'name', label: 'Team', sort: 'name', render: (r) => h('strong', {}, r.name) },
+        { key: 'ownerEmail', label: 'Owner', sort: 'owner', render: (r) => h('a', { class: 'link', href: `${ADMIN}/account?id=${r.ownerId}` }, r.ownerEmail) },
+        { key: 'plan', label: "Owner's plan", render: (r) => badge(r.planName, r.plan === 'free' ? 'muted' : 'brand') },
+        { key: 'members', label: 'Members', sort: 'members', align: 'right' },
+        { key: 'pendingInvites', label: 'Invites', align: 'right' },
+        { key: 'profiles', label: 'Profiles', sort: 'profiles', align: 'right', render: (r) => num(r.profiles) },
+        { key: 'storageBytes', label: 'Storage', sort: 'storage', align: 'right', render: (r) => bytes(r.storageBytes) },
+        { key: 'createdAt', label: 'Created', sort: 'created', render: (r) => date(r.createdAt, false) },
+      ],
+      load: (p) => get(`/v1/admin/teams?${p}`),
+      rowHref: (r) => `${ADMIN}/account?id=${r.ownerId}`,
+      empty: 'No teams yet.',
+    });
+  </script>
+</AdminLayout>

@@ -59,6 +59,6 @@ export default defineConfig({
     '/signin': '/account',
     '/login': '/account',
   },
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404') }), previewBase()],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404') && !/\/admin(\/|$)/.test(page) }), previewBase()],
   vite: { plugins: [tailwindcss()] },
 });

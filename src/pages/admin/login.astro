@@ -1,0 +1,78 @@
+---
+import AdminLayout from '../../lib/admin/AdminLayout.astro';
+import Logo from '../../components/Logo.astro';
+---
+<AdminLayout title="Sign in" bare>
+  <div class="adm-login">
+    <form id="login" class="adm-login-card" novalidate>
+      <Logo size={34} />
+      <div>
+        <h1>Admin sign-in</h1>
+        <p class="adm-muted">Your PassKeel account, its password and the code from your authenticator app. Only accounts on the server's admin list can sign in.</p>
+      </div>
+      <div id="note" class="adm-state" hidden></div>
+      <label class="adm-field" for="email"><span>E-mail address</span>
+        <input id="email" name="email" type="email" autocomplete="username" required />
+      </label>
+      <label class="adm-field" for="password"><span>Password</span>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+      </label>
+      <label class="adm-field" for="totp"><span>Two-step code</span>
+        <input id="totp" name="totp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456" required />
+      </label>
+      <p id="err" class="adm-dlg-err" role="alert" hidden></p>
+      <button id="go" type="submit" class="btn btn-primary">Sign in</button>
+      <p class="adm-muted" style="font-size:.8rem">The password never leaves this browser: it derives the same sign-in key the PassKeel app sends. The session ends after 30 minutes idle, 8 hours at most, or when this tab closes.</p>
+    </form>
+  </div>
+  <script>
+    import { signIn, token, apiBase, ApiError, OFF, UNREACHABLE, ADMIN } from '../../lib/admin/api';
+    const q = new URLSearchParams(location.search);
+    const next = (() => {
+      const n = q.get('next') || '';
+      return n.startsWith(ADMIN + '/') && !n.startsWith('//') ? n : ADMIN + '/dashboard';
+    })();
+    if (token()) location.replace(next);
+    const note = document.getElementById('note')!;
+    const say = (t: string) => { note.textContent = t; note.hidden = false; };
+    if (q.get('expired')) say('Your admin session ended. Sign in again.');
+    if (q.get('signedout')) say('Signed out.');
+    if (!apiBase().startsWith('https://api.passkeel.com')) say(`Testing against ${apiBase()}`);
+    const form = document.getElementById('login') as HTMLFormElement;
+    const err = document.getElementById('err')!;
+    const go = document.getElementById('go') as HTMLButtonElement;
+    const val = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+    const messages: Record<string, string> = {
+      invalid_credentials: 'Wrong e-mail address or password.',
+      not_admin: "This account isn't an admin of this server.",
+      totp_not_enabled: 'Admins must use two-step sign-in. Turn it on in the PassKeel app (Settings, Account, Two-step sign-in), then sign in here.',
+      totp_required: 'Enter the 6-digit code from your authenticator app.',
+      totp_invalid: 'That code is wrong or was already used. Wait for the next code.',
+      suspended: "This account isn't active.",
+      [OFF]: 'The admin API is off on this server (no admin list is set).',
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const email = val('email'), password = (document.getElementById('password') as HTMLInputElement).value, totp = val('totp');
+      if (!email || !password || !/^\d{6}$/.test(totp)) {
+        err.textContent = 'Enter your e-mail address, password and the 6-digit code.';
+        err.hidden = false;
+        return;
+      }
+      go.disabled = true;
+      go.textContent = 'Signing in…';
+      try {
+        await signIn(email, password, totp);
+        location.replace(next);
+      } catch (x) {
+        const a = x instanceof ApiError ? x : null;
+        err.textContent = (a && messages[a.code]) || (a?.code === UNREACHABLE ? a.message : a ? a.message : String(x));
+        err.hidden = false;
+        go.disabled = false;
+        go.textContent = 'Sign in';
+        if (a?.code === 'totp_invalid') (document.getElementById('totp') as HTMLInputElement).select();
+      }
+    });
+  </script>
+</AdminLayout>

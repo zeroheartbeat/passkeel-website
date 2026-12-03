@@ -1,0 +1,70 @@
+---
+// The admin pages' layout (passkeel.com/admin; DESIGN.md D548 in passkeel-dev). Not part of
+// the public site: noindex, no analytics or visitor ids, no header/footer links to it, left
+// out of the sitemap (astro.config.mjs) and of the search index (nav.ts never lists it).
+import '../../styles/global.css';
+import './admin.css';
+import Logo from '../../components/Logo.astro';
+
+interface Props { title: string; active?: string; bare?: boolean }
+const { title, active = '', bare = false } = Astro.props;
+const nav = [
+  ['dashboard', 'Dashboard', '/admin/dashboard'],
+  ['accounts', 'Accounts', '/admin/accounts'],
+  ['teams', 'Teams', '/admin/teams'],
+  ['reports', 'Reports', '/admin/reports'],
+  ['holds', 'Holds & mail', '/admin/holds'],
+  ['audit', 'Audit log', '/admin/audit'],
+  ['trace', 'Trace', '/admin/trace'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light" />
+    <title>{title} | PassKeel admin</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="adm-body" data-bare={bare ? '1' : undefined}>
+    {!bare && (
+      <header class="adm-top">
+        <div class="adm-top-inner">
+          <a href="/admin/dashboard" class="adm-brand" aria-label="PassKeel admin: dashboard">
+            <Logo dark size={28} /><span class="adm-brand-tag">Admin</span>
+          </a>
+          <nav class="adm-nav" aria-label="Admin">
+            {nav.map(([id, label, href]) => (
+              <a href={href} aria-current={active === id ? 'page' : undefined}>{label}</a>
+            ))}
+          </nav>
+          <div class="adm-who">
+            <span id="adm-who-email" class="adm-who-email"></span>
+            <button id="adm-signout" type="button" class="btn btn-sm btn-ghost-dark">Sign out</button>
+          </div>
+        </div>
+      </header>
+    )}
+    <main id="main" class="adm-main" tabindex="-1">
+      <slot />
+    </main>
+    {!bare && (
+      <script>
+        import { cachedMe, requireSession, signOut, apiBase, ADMIN } from './api';
+        if (requireSession()) {
+          const me = cachedMe();
+          const who = document.getElementById('adm-who-email');
+          if (who && me) who.textContent = me.email;
+          if (who && !apiBase().startsWith('https://api.passkeel.com')) who.textContent += ` · ${apiBase()}`;
+          document.getElementById('adm-signout')?.addEventListener('click', async () => {
+            await signOut();
+            location.href = ADMIN + '/login?signedout=1';
+          });
+        }
+      </script>
+    )}
+  </body>
+</html>

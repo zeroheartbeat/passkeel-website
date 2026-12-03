@@ -1,0 +1,65 @@
+---
+import AdminLayout from '../../lib/admin/AdminLayout.astro';
+---
+<AdminLayout title="Dashboard" active="dashboard">
+  <h1 class="adm-h1">Dashboard</h1>
+  <p class="adm-sub" id="when">Everyone using PassKeel, by plan.</p>
+  <div id="app"></div>
+  <script>
+    import { get, ADMIN } from '../../lib/admin/api';
+    import { h, $, num, bytes, date, errorPanel, loading, barChart, hbars } from '../../lib/admin/ui';
+    const app = $('#app');
+    const stat = (label: string, value: string, note?: string, href?: string) =>
+      h(href ? 'a' : 'div', { class: 'adm-card', href, style: href ? 'text-decoration:none' : undefined, 'data-stat': label },
+        h('div', { class: 'adm-stat-label' }, label), h('div', { class: 'adm-stat-value' }, value), note ? h('div', { class: 'adm-stat-note' }, note) : null);
+    async function load() {
+      app.replaceChildren(loading());
+      try {
+        const o = await get('/v1/admin/overview');
+        $('#when').textContent = `Everyone using PassKeel, by plan. As of ${date(o.generatedAt)}.`;
+        const st = o.accounts.byStatus || {};
+        const plans = [...o.accounts.byPlan].sort((a: any, b: any) => b.accounts - a.accounts || a.plan.localeCompare(b.plan));
+        const days = o.signupsPerDay as { day: string; count: number }[];
+        const last7 = days.slice(-7).reduce((s, d) => s + d.count, 0);
+        const last30 = days.reduce((s, d) => s + d.count, 0);
+        app.replaceChildren(
+          h('div', { class: 'adm-grid' },
+            stat('Accounts', num(o.accounts.total), `${num(st.active || 0)} active · ${num(st.suspended || 0)} suspended${st.deleting ? ` · ${num(st.deleting)} being deleted` : ''}`, ADMIN + '/accounts'),
+            stat('New sign-ups', num(last7), `last 7 days · ${num(last30)} in 30 days`),
+            stat('Profiles', num(o.profiles.total), `${num(o.profiles.synced)} synced · ${num(o.profiles.local)} only on computers`),
+            stat('Storage used', bytes(o.storageBytes), 'encrypted profile data in the cloud'),
+            stat('Computers', num(o.devices.total), `${num(o.devices.active7d)} seen in 7 days · ${num(o.devices.active30d)} in 30`),
+            stat('Teams', num(o.teams), undefined, ADMIN + '/teams'),
+            stat('Open reports', num(o.openReports), 'abuse reports to handle', ADMIN + '/reports'),
+            stat('Holds · suppressed mail', `${num(o.holds)} · ${num(o.suppressions)}`, 'legal holds · bouncing addresses', ADMIN + '/holds'),
+          ),
+          h('div', { class: 'adm-grid-2 adm-section' },
+            h('div', { class: 'adm-card' }, h('h3', {}, 'New sign-ups per day (30 days, UTC)'),
+              barChart(days.map((d) => ({ label: d.day.slice(5), value: d.count })), { title: 'New sign-ups per day, last 30 days' })),
+            h('div', { class: 'adm-card' }, h('h3', {}, 'Accounts per plan'),
+              hbars(plans.map((p: any) => ({ label: p.name, value: p.accounts }))),
+              h('p', { class: 'adm-muted', style: 'margin-top:.75rem' }, `${num(o.accounts.twoFactor)} ${o.accounts.twoFactor === 1 ? 'account uses' : 'accounts use'} two-step sign-in · ${num(o.accounts.pendingSignups)} ${o.accounts.pendingSignups === 1 ? 'sign-up' : 'sign-ups'} waiting for e-mail confirmation`)),
+          ),
+          h('section', { class: 'adm-section' }, h('h2', {}, 'Plans'),
+            h('div', { class: 'adm-table-wrap' }, h('table', { class: 'adm-table', id: 'plans' },
+              h('thead', {}, h('tr', {}, ...['Plan', 'Accounts', 'Profiles', 'Synced', 'Only on computers', 'Profiles per account', 'Storage'].map((t, i) => h('th', { class: i ? 'text-right' : '' }, t)))),
+              h('tbody', {}, ...plans.map((p: any) => h('tr', { class: 'adm-row-link', onclick: () => (location.href = `${ADMIN}/accounts?plan=${encodeURIComponent(p.plan)}`) },
+                h('td', {}, h('strong', {}, p.name), ' ', h('span', { class: 'adm-muted adm-mono' }, p.plan)),
+                h('td', { class: 'text-right tabular-nums' }, num(p.accounts)),
+                h('td', { class: 'text-right tabular-nums' }, num(p.profiles)),
+                h('td', { class: 'text-right tabular-nums' }, num(p.profilesSynced)),
+                h('td', { class: 'text-right tabular-nums' }, num(p.profilesLocal)),
+                h('td', { class: 'text-right tabular-nums' }, p.accounts ? (p.profiles / p.accounts).toFixed(1) : '–'),
+                h('td', { class: 'text-right tabular-nums' }, bytes(p.storageBytes)),
+              ))),
+            )),
+            h('p', { class: 'adm-muted', style: 'margin-top:.5rem' }, 'Profiles are counted as the plan limits count them: synced profiles once, plus the profiles each signed-in computer keeps only on itself.'),
+          ),
+        );
+      } catch (e) {
+        app.replaceChildren(errorPanel(e));
+      }
+    }
+    load();
+  </script>
+</AdminLayout>

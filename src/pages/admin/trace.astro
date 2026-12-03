@@ -1,0 +1,76 @@
+---
+import AdminLayout from '../../lib/admin/AdminLayout.astro';
+---
+<AdminLayout title="Trace" active="trace">
+  <h1 class="adm-h1">Trace</h1>
+  <p class="adm-sub">The accountability records for a lawful request (DEPLOYMENT.md §15): addresses, computers and profile use. Every trace and export is audited with your account and the reference you give. The subject is never told.</p>
+  <form id="f" class="adm-card" style="display:grid;gap:.8rem;max-width:760px">
+    <label class="adm-field" for="selector"><span>Account, e-mail, IP address or device <span class="adm-req">*</span></span>
+      <input id="selector" name="selector" required placeholder="user@example.com, 203.0.113.7, a device or hardware ID, a MAC" />
+      <small>Prefix with account:, email:, ip: or device: to force the kind.</small>
+    </label>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+      <label class="adm-field" for="since"><span>Since</span><input id="since" name="since" type="date" /></label>
+      <label class="adm-field" for="until"><span>Until</span><input id="until" name="until" type="date" /></label>
+    </div>
+    <label class="adm-field" for="reason"><span>Authority and reference <span class="adm-req">*</span></span>
+      <input id="reason" name="reason" required placeholder="e.g. Police X, ref 2026-123" />
+    </label>
+    <p id="err" class="adm-dlg-err" role="alert" hidden></p>
+    <div class="adm-actions">
+      <button type="submit" class="btn btn-sm btn-primary" id="show">Show trace</button>
+      <button type="button" class="btn btn-sm btn-outline" id="export">Export JSON file</button>
+    </div>
+  </form>
+  <div id="out" class="adm-section"></div>
+  <script>
+    import { post, download } from '../../lib/admin/api';
+    import { h, $, errorText, toast } from '../../lib/admin/ui';
+    const sel = $('#selector') as HTMLInputElement;
+    const q = new URLSearchParams(location.search).get('selector');
+    if (q) sel.value = q;
+    const err = $('#err');
+    const body = () => {
+      const v = (id: string) => ($('#' + id) as HTMLInputElement).value.trim();
+      return { selector: v('selector'), since: v('since') || undefined, until: v('until') || undefined, reason: v('reason') };
+    };
+    const check = (b: any) => {
+      err.hidden = true;
+      if (!b.selector || !b.reason) {
+        err.textContent = 'Give what to trace and the authority and reference.';
+        err.hidden = false;
+        return false;
+      }
+      return true;
+    };
+    $('#f').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const b = body();
+      if (!check(b)) return;
+      $('#out').replaceChildren(h('div', { class: 'adm-state' }, 'Tracing…'));
+      try {
+        const v = await post('/v1/admin/trace', b);
+        const n = (k: string) => (Array.isArray(v[k]) ? v[k].length : 0);
+        $('#out').replaceChildren(
+          h('p', { class: 'adm-muted' }, `${n('accounts')} accounts · ${n('devices')} computers · ${n('ips')} addresses · ${n('timeline')} timeline entries. Audited as admin.trace.`),
+          h('pre', { class: 'adm-pre' }, JSON.stringify(v, null, 2)),
+        );
+      } catch (x) {
+        $('#out').replaceChildren();
+        err.textContent = errorText(x);
+        err.hidden = false;
+      }
+    });
+    $('#export').addEventListener('click', async () => {
+      const b = body();
+      if (!check(b)) return;
+      try {
+        const name = await download('/v1/admin/trace/export', b, 'passkeel-trace.json');
+        toast(`Saved ${name} (audited as admin.export_trace with its SHA-256)`);
+      } catch (x) {
+        err.textContent = errorText(x);
+        err.hidden = false;
+      }
+    });
+  </script>
+</AdminLayout>
