@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { PLANS } from '../consts';
+
+type Cell = string | boolean;
+const rows: { group: string; items: [string, Cell, Cell, Cell][] }[] = [
+  { group: 'Profiles and people', items: [
+    ['Profiles', '3', '100', '1,000'],
+    ['Seats (people)', '1', '1', '10'],
+    ['Templates, groups, tags, bulk actions', true, true, true],
+    ['Import profiles, cookies and extensions', true, true, true],
+    ['PIN-locked and hidden profiles', true, true, true],
+  ] },
+  { group: 'Sync', items: [
+    ['Encrypted sync between your computers', true, true, true],
+    ['Automatic hand-over', true, true, true],
+    ['Sync size cap per profile', '200 MB', '200 MB', '500 MB'],
+    ['Cloud storage', '1 GB', '20 GB', '200 GB'],
+    ['Versions kept per profile', '1', '5', '5'],
+  ] },
+  { group: 'Teams and sharing', items: [
+    ['Transfer a profile to another account', true, true, true],
+    ['Share with accounts outside your workspace', false, true, true],
+    ['Team workspace with members, roles and permissions', false, false, true],
+  ] },
+  { group: 'Automation', items: [
+    ['Local API, SDKs, Puppeteer, Playwright, Selenium', true, true, true],
+    ['No-code recorder', true, true, true],
+    ['Profiles at a time in a run', '1', 'Many', 'Many'],
+    ['Schedules', false, true, true],
+    ['Window synchronizer', false, true, true],
+  ] },
+];
+
+const faq = [
+  { q: 'Can I buy a paid plan today?', a: 'Not yet. Checkout isn’t live, so everyone starts on the Free plan. The prices shown are what we plan to charge and may change before launch. If you need more profiles or seats now, <a class="link" href="/contact">contact us</a>.' },
+  { q: 'Do I need an account for the Free plan?', a: 'Yes. Every user, Free included, creates an account inside the app. It is what makes sync, sharing and plan limits work.' },
+  { q: 'What counts as a profile?', a: 'Every profile you keep, synced or kept only on one computer, counts toward your plan. Profiles in the trash are restorable for 30 days.' },
+  { q: 'What is a seat?', a: 'A person in your team workspaces. The Team plan includes 10; Free and Solo are for one person.' },
+  { q: 'What happens to my profiles if I go over a limit?', a: 'Limits are checked by our server. Creating more profiles than your plan allows is refused, and PassKeel tells you which limit you reached and what you are using.' },
+  { q: 'Is there a discount for yearly billing or larger teams?', a: 'Not announced yet. <a class="link" href="/contact">Tell us what you need</a> and we’ll take it into account.' },
+];
+const cell = (c: Cell) => c;
+---
+<BaseLayout title="Pricing" description="PassKeel pricing: Free for 3 profiles; Solo for 100 profiles; Team for 1,000 profiles and 10 seats. Paid plans coming soon.">
+  <PageHero eyebrow="Pricing" title="Simple plans. Start free." lead="Every plan includes encrypted sync, consistent fingerprints, the proxy library and the local API. Paid plans add room to grow." crumbs={[{ label: 'Pricing', href: '/pricing' }]} />
+
+  <section class="py-14">
+    <div class="container-x">
+      <div class="grid gap-6 lg:grid-cols-3">
+        {PLANS.map((p) => (
+          <div class:list={['card relative flex flex-col p-7', p.best && '!border-primary ring-2 ring-primary']}>
+            {p.best && <span class="absolute -top-3.5 left-7 rounded-full bg-primary px-3 py-1 text-xs font-bold text-white">Best value</span>}
+            <h2 class="text-2xl">{p.name}</h2>
+            <p class="mt-1">{p.blurb}</p>
+            <p class="mt-6"><span class="text-5xl font-bold text-ink">${p.price}</span><span class="text-muted"> / month</span></p>
+            <p class="mt-1 text-sm text-muted">{p.price === 0 ? 'No card needed' : 'Paid plans coming soon'}</p>
+            <div class="mt-6">
+              {p.price === 0
+                ? <DownloadButton source={`pricing-${p.id}`} block />
+                : <a href="/contact" class="btn btn-outline w-full">Contact us</a>}
+            </div>
+            <ul class="mt-7 space-y-3 text-[0.95rem]">
+              {p.highlights.map((h) => <li class="flex gap-3"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-primary" /><span>{h}</span></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 text-center text-sm text-muted">Prices in US dollars, before any taxes. Paid plans are coming soon and prices may change before launch.</p>
+    </div>
+  </section>
+
+  <section id="compare" class="bg-surface-2 py-16">
+    <div class="container-x">
+      <SectionHead title="Compare plans" />
+      <div class="mt-8 overflow-x-auto rounded-xl border border-line bg-white">
+        <table class="w-full min-w-[560px] text-left text-sm">
+          <caption class="sr-only">Plan comparison</caption>
+          <thead class="sticky top-0 bg-white">
+            <tr class="border-b border-line">
+              <th scope="col" class="p-4 font-semibold text-ink">Feature</th>
+              {PLANS.map((p) => <th scope="col" class="w-28 p-4 text-center font-semibold text-ink">{p.name}{p.best && <span class="ml-1 align-middle text-[0.65rem] font-bold uppercase text-primary">Best</span>}</th>)}
+            </tr>
+          </thead>
+          {rows.map((g) => (
+            <tbody>
+              <tr><th scope="rowgroup" colspan="4" class="bg-surface-3 px-4 py-2 text-xs font-bold uppercase tracking-wide text-muted">{g.group}</th></tr>
+              {g.items.map(([label, ...vals]) => (
+                <tr class="border-t border-line">
+                  <th scope="row" class="p-4 font-medium text-ink">{label}</th>
+                  {vals.map((v) => (
+                    <td class="p-4 text-center">
+                      {typeof cell(v) === 'string' ? v : v
+                        ? <span class="inline-flex text-ok"><Icon name="check" class="h-5 w-5" label="Included" /></span>
+                        : <span class="inline-flex text-muted"><Icon name="minus" class="h-5 w-5" label="Not included" /></span>}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="py-16">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_2fr]">
+      <SectionHead eyebrow="FAQ" title="Pricing questions" />
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <CtaBand source="pricing-cta" />
+</BaseLayout>

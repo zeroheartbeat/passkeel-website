@@ -1,0 +1,271 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import SectionHead from '../components/SectionHead.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import Split from '../components/Split.astro';
+import Shot from '../components/Shot.astro';
+import Mock from '../components/Mock.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { PLANS } from '../consts';
+import profilesShot from '../assets/shots/profiles-light.png';
+import settingsShot from '../assets/shots/editor-settings-light.png';
+
+const works = ['Puppeteer', 'Playwright', 'Selenium', 'Node.js SDK', 'Python SDK', 'HTTP proxies', 'HTTPS proxies', 'SOCKS5 proxies', 'Chrome Web Store extensions', 'JSON and Netscape cookies'];
+
+const apiCode = `from passkeel import PassKeel
+from playwright.sync_api import sync_playwright
+
+pk = PassKeel()                      # local API on 127.0.0.1
+with pk.session(profile_id) as s, sync_playwright() as p:
+    browser = p.chromium.connect_over_cdp(**s.playwright_connect_args())
+    page = browser.contexts[0].new_page()
+    page.goto("https://example.com")
+    print(page.title())              # profile closes, saved, on exit`;
+
+const useCases = [
+  {
+    id: 'ecommerce', label: 'E-commerce',
+    title: 'Run separate storefronts and seller accounts',
+    text: 'Keep each brand, region or marketplace account in its own profile, with its own proxy, cookies and logins, so sessions never mix.',
+    points: ['One profile per store or region, organised in groups and tags', 'Time zone, language and location follow each proxy', 'Hand a store to a teammate without sharing its password'],
+  },
+  {
+    id: 'social', label: 'Social media',
+    title: 'Manage many client accounts side by side',
+    text: 'Agencies keep every client account in its own isolated profile and open several at once.',
+    points: ['Window synchronizer to repeat the same steps in many windows', 'Per-profile permissions for each team member', 'Activity log of who opened what, and when'],
+  },
+  {
+    id: 'ads', label: 'Ads and brand safety',
+    title: 'See ads and pages the way other regions see them',
+    text: 'Open the same page through profiles in different countries, each with a matching time zone, language and location.',
+    points: ['Proxy check shows exit IP, country, city and ISP', 'Warnings when a profile’s location contradicts its proxy', 'Schedules to capture pages at set times'],
+  },
+  {
+    id: 'qa', label: 'QA and testing',
+    title: 'Test across devices, locales and regions',
+    text: 'Point your existing Puppeteer, Playwright or Selenium tests at PassKeel profiles through the local API.',
+    points: ['Standard CDP and WebDriver endpoints, no custom driver', 'Headless opens with the same identity as a window', 'Arrange many windows in a grid on one monitor'],
+  },
+];
+
+const faq = [
+  { q: 'What is PassKeel?', a: 'A Windows app for running many browser profiles side by side. Each profile is isolated (its own cookies, storage, proxy and extensions) and presents one consistent device to websites. Profiles run in Keel, our own Chromium-based browser.' },
+  { q: 'Is it free?', a: 'Yes. The Free plan gives you 3 profiles, encrypted sync between your computers and the local API. Solo and Team plans add more profiles, seats, storage and the window synchronizer. <a class="link" href="/pricing">Compare plans</a>.' },
+  { q: 'Does PassKeel make me undetectable?', a: 'No product can promise that, and we don’t. PassKeel makes each profile one consistent, ordinary-looking device and keeps profiles separate. Whether a site allows several accounts is up to that site’s rules, which you must follow.' },
+  { q: 'Which systems does it run on?', a: 'Windows 10 and 11, 64-bit. macOS and Linux are planned; there is no date yet.' },
+  { q: 'Can I use my own proxies?', a: 'Yes. Add HTTP, HTTPS and SOCKS5 proxies one at a time or as a list, check them, name them and assign one per profile. PassKeel is not a proxy provider.' },
+  { q: 'Who can read my synced profiles?', a: 'Profiles are encrypted on your computer before upload, and your password is never sent. So that a forgotten password can be reset by e-mail, the service keeps a sealed recovery copy of your account key, held apart from the database. Profiles set to “Only on this computer” never leave it. <a class="link" href="/security">How your data is protected</a>.' },
+];
+---
+<BaseLayout title="PassKeel" description="PassKeel runs many isolated browser profiles on Windows, each with its own consistent fingerprint, proxy, cookies and extensions. Encrypted sync, teams, automation. Free for 3 profiles.">
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-navy-2">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_-10%,rgba(255,107,87,.22),transparent),radial-gradient(40rem_30rem_at_-10%_110%,rgba(30,41,59,.9),transparent)]" aria-hidden="true"></div>
+    <div class="container-x relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:py-24">
+      <div>
+        <p class="eyebrow !text-coral">Browser profile manager for Windows</p>
+        <h1 class="mt-3 text-4xl !text-white sm:text-5xl xl:text-[3.25rem]">Many browser profiles.<br /><span class="text-coral">Each one its own device.</span></h1>
+        <p class="mt-5 max-w-xl text-lg text-nav-text">Run separate accounts side by side without sessions mixing. Every profile gets its own consistent fingerprint, proxy, cookies and extensions, and syncs encrypted between your computers.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <DownloadButton source="home-hero" size="lg" />
+          <a href="/pricing" class="btn btn-ghost-dark !px-6 !py-3.5 !text-base">See pricing</a>
+        </div>
+        <ul class="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-4">
+          <li><span class="block text-2xl font-bold text-white">3</span><span class="text-nav-text">profiles on the Free plan</span></li>
+          <li><span class="block text-2xl font-bold text-white">160</span><span class="text-nav-text">Chromium version Keel is built on</span></li>
+          <li><span class="block text-2xl font-bold text-white">3</span><span class="text-nav-text">proxy types: HTTP, HTTPS, SOCKS5</span></li>
+          <li><span class="block text-2xl font-bold text-white">0.6 ms</span><span class="text-nav-text">median synchronizer delay, 5 windows</span></li>
+        </ul>
+      </div>
+      <div class="min-w-0">
+        <Shot src={profilesShot} alt="The PassKeel profile list: profiles with tags, open or closed status, proxy, device and engine version, and Open and Edit buttons" eager />
+      </div>
+    </div>
+  </section>
+
+  <!-- Works with -->
+  <section class="border-b border-line bg-white" aria-labelledby="works-heading">
+    <div class="container-x py-8">
+      <p id="works-heading" class="text-center text-sm font-semibold text-muted">Works with the tools and formats you already use</p>
+      <ul class="mt-4 flex flex-wrap justify-center gap-2">
+        {works.map((w) => <li class="rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-sm font-medium text-ink">{w}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="py-16 sm:py-20">
+    <div class="container-x">
+      <SectionHead center eyebrow="Why PassKeel" title="Separate accounts, kept separate" lead="PassKeel is built around three ideas: isolate every profile, make each one look like one ordinary device, and let you work from any of your computers." />
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <FeatureCard icon="layers" title="Isolated by design" href="/products">Each profile has its own storage, cookies, cache, extensions and proxy, encrypted with its own key. Opening one never touches another.</FeatureCard>
+        <FeatureCard icon="fingerprint" title="Consistent by construction" href="/products/fingerprints">Settings are generated as one coherent device and applied inside the browser engine before the first page loads.</FeatureCard>
+        <FeatureCard icon="cloud" title="Yours on every computer" href="/products/sync-teams">Profiles sync encrypted while you are signed in. Open one on your laptop and it closes, saved, on your desktop.</FeatureCard>
+      </div>
+    </div>
+  </section>
+
+  <Split tint eyebrow="Fingerprints" title="One believable device per profile" lead="When you create a profile, PassKeel generates a complete set of settings that belong together, then keeps them stable on every launch." bullets={[
+    'User agent and Client Hints always match the engine version the profile runs on',
+    'Screen, pixel ratio, GPU (WebGL and WebGPU), fonts, voices and media devices from real-device rules',
+    'Time zone, languages and geolocation follow the proxy’s exit location, with a warning when they don’t',
+    'Every value can be generated, taken from this computer, or set by hand',
+  ]} href="/products/fingerprints" linkLabel="How fingerprints work">
+    <Shot slot="visual" src={settingsShot} alt="The profile editor's Generated settings tab: user agent, platform, screen, pixel ratio, time zone, languages, WebRTC, GPU vendor and seed" />
+  </Split>
+
+  <Split reverse eyebrow="Sync and hand-over" title="Pick up a profile on any of your computers" lead="Sign in on a second computer and your profiles are there. Open one that is running elsewhere and PassKeel saves it there, uploads it and opens it here." bullets={[
+    'Sync is on by default while you are signed in; set any profile to “Only on this computer”',
+    'Encrypted on your computer before upload; the server stores ciphertext',
+    'A profile is open on one computer at a time, so changes never collide',
+    'Paid plans keep the last 5 versions of each profile to restore',
+  ]} href="/products/sync-teams" linkLabel="About sync">
+    <Mock slot="visual" kind="sync" />
+  </Split>
+
+  <Split tint eyebrow="Teams and sharing" title="Give access to a profile, not its passwords" lead="Invite teammates into a workspace, choose what each one can do, and see who opened what." bullets={[
+    'Owner, Admin, Manager and Member roles, with seats per plan',
+    'Per-group and per-profile rights: view, open, edit settings, edit proxy, export cookies, delete, share',
+    'Share a profile with another PassKeel account, or transfer it for good',
+    'Removing a member ends access at once and rotates the keys they held',
+  ]} href="/products/sync-teams#teams" linkLabel="About teams">
+    <Mock slot="visual" kind="team" />
+  </Split>
+
+  <Split reverse eyebrow="Automation and API" title="Automate with the tools you know" lead="A local API on your own computer opens profiles and returns standard connection details, so Puppeteer, Playwright and Selenium connect the usual way." bullets={[
+    'Python and Node.js SDKs, an OpenAPI description and a live event stream',
+    'No-code recorder: record, edit the steps, run across many profiles with CSV data',
+    'Schedules by interval or cron, with logs and screenshots for every run',
+    'Automation never changes what a profile presents to websites',
+  ]} href="/products/automation" linkLabel="About automation">
+    <Mock slot="visual" kind="code" lang="Python" code={apiCode} />
+  </Split>
+
+  <!-- How it works -->
+  <section class="bg-navy py-16 sm:py-20">
+    <div class="container-x">
+      <SectionHead dark center eyebrow="How it works" title="From download to first profile in minutes" />
+      <ol class="mt-12 grid gap-6 md:grid-cols-3">
+        {[
+          ['Install and sign up', 'Run the Windows installer (no admin rights needed) and create a free account inside the app. Everything the app needs, including the browser, comes in the one setup.'],
+          ['Add proxies, create profiles', 'Paste your proxies as a list, check them, then create profiles one at a time, from a template, or by importing a file from another app.'],
+          ['Open, sync, automate', 'Open a profile in one click. It syncs when it closes, and the local API lets your scripts open and drive it.'],
+        ].map(([t, d], i) => (
+          <li class="rounded-xl border border-white/10 bg-white/5 p-6">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-coral text-lg font-bold text-navy-2">{i + 1}</span>
+            <h3 class="mt-4 text-xl !text-white">{t}</h3>
+            <p class="mt-2 text-nav-text">{d}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10 text-center"><a href="/docs/getting-started" class="link !text-coral">Read the getting started guide →</a></div>
+    </div>
+  </section>
+
+  <!-- Use cases (tabs) -->
+  <section class="py-16 sm:py-20">
+    <div class="container-x">
+      <SectionHead center eyebrow="Use cases" title="Built for work that needs many identities" lead="PassKeel is for legitimate multi-account work. Fraud, account takeover, spam and ban evasion for those purposes are forbidden by our acceptable use policy." />
+      <div class="mt-10" data-tabs>
+        <div role="tablist" aria-label="Use cases" class="flex gap-2 overflow-x-auto border-b border-line pb-px">
+          {useCases.map((u, i) => (
+            <button role="tab" id={`tab-${u.id}`} aria-controls={`panel-${u.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="tab-btn">{u.label}</button>
+          ))}
+        </div>
+        {useCases.map((u, i) => (
+          <div role="tabpanel" id={`panel-${u.id}`} aria-labelledby={`tab-${u.id}`} hidden={i !== 0} class="grid gap-8 pt-8 md:grid-cols-2">
+            <div>
+              <h3 class="text-2xl">{u.title}</h3>
+              <p class="mt-3 text-lg">{u.text}</p>
+            </div>
+            <ul class="space-y-3 rounded-xl border border-line bg-surface-2 p-6">
+              {u.points.map((p) => <li class="flex gap-3"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-primary" /><span>{p}</span></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2x2 grid -->
+  <section class="bg-surface-2 py-16 sm:py-20">
+    <div class="container-x">
+      <SectionHead eyebrow="And more" title="The details that save you time" />
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <FeatureCard icon="mouse" title="Window synchronizer" href="/products/automation#synchronizer">Drive one leader window and have clicks, typing, scrolling and navigation repeat in the others, through Keel’s native input broadcast. A different text per window when you need it.</FeatureCard>
+        <FeatureCard icon="cookie" title="Cookies, extensions, imports" href="/products#cookies">Import and export cookies as JSON or Netscape files, add extensions from the Chrome Web Store or a file, and import profiles from CSV, Excel or another app’s export.</FeatureCard>
+        <FeatureCard icon="lock" title="PIN-locked and hidden profiles" href="/security">Lock sensitive profiles behind your account PIN, which is asked every time they open, and hide profiles from the list until the PIN is entered.</FeatureCard>
+        <FeatureCard icon="activity" title="Activity log and support bundle" href="/support">See every change, open, export and import on this computer. When something breaks, one click builds a support bundle with secrets removed.</FeatureCard>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plans teaser -->
+  <section class="py-16 sm:py-20">
+    <div class="container-x">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <SectionHead eyebrow="Pricing" title="Start free. Grow when you need to." />
+        <a href="/pricing" class="link">Compare all plans →</a>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {PLANS.map((p) => (
+          <div class:list={['card relative p-6', p.best && '!border-primary ring-1 ring-primary']}>
+            {p.best && <span class="absolute -top-3 left-6 rounded-full bg-primary px-3 py-0.5 text-xs font-bold text-white">Best value</span>}
+            <h3 class="text-xl">{p.name}</h3>
+            <p class="mt-1 text-sm">{p.blurb}</p>
+            <p class="mt-4"><span class="text-4xl font-bold text-ink">${p.price}</span><span class="text-muted"> / month</span></p>
+            <p class="mt-2 text-sm text-muted">{p.profiles} profiles · {p.seats} {p.seats === '1' ? 'seat' : 'seats'} · {p.storage} storage</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-4 text-sm text-muted">Paid plans are coming soon; prices may change before launch. Everyone starts on Free.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-surface-2 py-16 sm:py-20">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_2fr]">
+      <div>
+        <SectionHead eyebrow="FAQ" title="Questions, answered" />
+        <p class="mt-4">More in the <a href="/docs/faq" class="link">full FAQ</a>, or <a href="/contact" class="link">ask us</a>.</p>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <CtaBand source="home-cta" />
+</BaseLayout>
+
+<style>
+  .tab-btn { white-space:nowrap; padding:.7rem 1rem; font-weight:600; color: var(--color-muted); border:0; background:none; border-bottom:3px solid transparent; margin-bottom:-1px; cursor:pointer; }
+  .tab-btn[aria-selected="true"] { color: var(--color-ink); border-bottom-color: var(--color-primary); }
+  .tab-btn:hover { color: var(--color-ink); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (t: HTMLButtonElement, focus = true) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t, false));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
+        if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
+        if (e.key === 'Home') select(tabs[0]);
+        if (e.key === 'End') select(tabs[tabs.length - 1]);
+      });
+    });
+  });
+</script>

@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+
+const points = [
+  ['zap', 'Settings applied natively', 'A profile’s settings reach the browser, network, GPU and page processes before the first navigation, and apply in every frame, popup, worker and service worker. No extension, no injected script, no DevTools overrides.'],
+  ['key', 'Secrets only through a pipe', 'Proxy passwords and the profile’s storage key are handed to the engine over a private pipe, never in a file or on the command line.'],
+  ['lock', 'Encrypted with the profile’s own key', 'Cookies, saved passwords and other encrypted data use a key PassKeel supplies per profile, so a profile’s data opens only where PassKeel unlocks it.'],
+  ['shield', 'No debugging port', 'In managed mode the engine refuses remote-debugging ports. Only PassKeel’s background service controls it; your tools connect through PassKeel’s token-protected bridge.'],
+  ['globe', 'Strict proxy routing', 'With a proxy set, nothing falls back to a direct connection, host names resolve through the proxy, and UDP that can’t be proxied is blocked.'],
+  ['check', 'Consistency checks', 'Settings that contradict each other (a platform that doesn’t match the user agent, a GPU of another vendor) are refused with a clear error, instead of producing a half-real identity.'],
+  ['layers', 'Versions side by side', 'Engine versions install in their own folders and never update themselves. Patch updates within a major version apply at a profile’s next launch; moving to a new major is your choice.'],
+  ['mouse', 'Native input broadcast', 'The window synchronizer uses the engine’s own input capture and replay, far faster and more reliable than scripted input.'],
+];
+---
+<BaseLayout title="Keel engine" description="Keel is Delta1 Labs' Chromium-based browser engine. PassKeel runs every profile in Keel's managed mode, with settings applied natively before the first page loads.">
+  <PageHero dark eyebrow="Inside PassKeel" title="Keel: our own Chromium-based engine" lead="Every PassKeel profile runs in Keel, a browser we build from Chromium (currently version 160). Owning the engine lets us apply a profile’s settings where they belong: inside the browser, from the first moment." crumbs={[{ label: 'Features', href: '/products' }, { label: 'Keel engine', href: '/products/keel-engine' }]}>
+    <DownloadButton source="keel-hero" />
+  </PageHero>
+
+  <section class="py-16">
+    <div class="container-x">
+      <SectionHead title="What the engine does for PassKeel" lead="PassKeel launches Keel in a managed mode made for profile managers. Here is what that mode guarantees." />
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {points.map(([i, t, d]) => (
+          <div class="flex gap-4 rounded-xl border border-line bg-white p-5">
+            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary"><Icon name={i} class="h-5 w-5" /></span>
+            <div><h3 class="text-lg">{t}</h3><p class="mt-1 text-[0.95rem]">{d}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-2 py-16">
+    <div class="container-x grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="text-3xl">Matched to Google Chrome where it counts</h2>
+        <p class="mt-4 text-lg">“Matches Chrome” has a precise meaning for us: Google Chrome stable of the same version, on the same operating system, freshly installed with default settings. When a profile claims Chrome, the Client Hints brand list and its order match Chrome of that version exactly. What can’t match is written down, with how a website could notice it.</p>
+      </div>
+      <div>
+        <h2 class="text-3xl">Installed for you</h2>
+        <p class="mt-4 text-lg">The PassKeel installer includes the engine, so one setup gives you a working app. PassKeel installs and updates its engine separately from any other browser on your computer, and removes versions no profile uses.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand source="keel-cta" />
+</BaseLayout>

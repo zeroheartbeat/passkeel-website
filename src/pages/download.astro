@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import Icon from '../components/Icon.astro';
+import { INSTALLER } from '../consts';
+import { RELEASES } from '../releases';
+const latest = RELEASES[0];
+const fileName = INSTALLER.url.split('/').pop();
+---
+<BaseLayout title="Download" description={`Download PassKeel ${INSTALLER.version} for Windows 10 and 11 (64-bit). One installer includes the app and its browser engine.`}>
+  <PageHero eyebrow="Download" title="PassKeel for Windows" lead="One installer gives you the app, its background service and the Keel browser engine. No administrator rights needed." crumbs={[{ label: 'Download', href: '/download' }]} />
+
+  <section class="py-14">
+    <div class="container-x grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <div class="card min-w-0 p-7">
+        <div class="flex items-start gap-4">
+          <span class="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-navy text-white"><Icon name="windows" class="h-7 w-7" /></span>
+          <div class="min-w-0">
+            <h2 class="text-2xl">Windows 10 and 11, 64-bit</h2>
+            <p class="mt-1 text-sm text-muted">Version {INSTALLER.version} · about {INSTALLER.sizeMb} MB · preview build</p>
+          </div>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <DownloadButton source="download-page" size="lg" label="Download for Windows" />
+          <a href="/release-notes" class="btn btn-outline">Release notes</a>
+        </div>
+        <p class="mt-4 break-all text-xs text-muted">File: <code>{fileName}</code></p>
+
+        <h3 class="mt-8 text-lg">Check the file (SHA-256)</h3>
+        {INSTALLER.sha256
+          ? <p class="mt-2 text-sm">Expected SHA-256: <code class="break-all rounded bg-surface-3 px-1.5 py-0.5 text-ink">{INSTALLER.sha256}</code></p>
+          : <p class="mt-2 text-sm">Each build’s SHA-256 is published with its <a href={INSTALLER.releasesUrl} class="link">release</a> and on our <a href="/release-notes" class="link">release notes</a> page.</p>}
+        <p class="mt-2 text-sm">In PowerShell, compare it with:</p>
+        <pre class="mt-2 overflow-x-auto rounded-lg bg-navy-2 p-3 text-sm text-[#e6e9ef]"><code>Get-FileHash .\{fileName} -Algorithm SHA256</code></pre>
+
+        <h3 class="mt-8 text-lg">Install in three steps</h3>
+        <ol class="mt-3 list-decimal space-y-2 pl-5">
+          <li>Run the installer. It installs for your Windows user only.</li>
+          <li>Create a free account in the app (or sign in) and accept the <a href="/aup" class="link">usage policy</a>.</li>
+          <li>Create your first profile. The <a href="/docs/getting-started" class="link">getting started guide</a> walks you through it.</li>
+        </ol>
+        <p class="mt-4 text-sm text-muted">If Windows SmartScreen warns about a new download, check the SHA-256 above before you choose to run it.</p>
+      </div>
+
+      <aside class="space-y-6">
+        <div class="rounded-xl border border-line bg-surface-2 p-6">
+          <h2 class="text-lg">System requirements</h2>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li class="flex gap-2"><Icon name="windows" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />Windows 10 or 11, 64-bit (x64)</li>
+            <li class="flex gap-2"><Icon name="cpu" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />Memory: plan for about 600 MB per open profile today; 16 GB lets you keep many open</li>
+            <li class="flex gap-2"><Icon name="file" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />Disk: about 1 GB for the app and browser, plus your profiles</li>
+            <li class="flex gap-2"><Icon name="globe" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />An internet connection for sign-in, licence checks and sync</li>
+            <li class="flex gap-2"><Icon name="monitor" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />A graphics driver is recommended; computers without one (virtual machines, remote desktops) are supported with software rendering</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-line bg-white p-6">
+          <h2 class="text-lg">Latest changes</h2>
+          <p class="mt-1 text-xs text-muted">{latest.version} · {latest.date}</p>
+          <ul class="mt-3 list-disc space-y-1 pl-5 text-sm">{RELEASES[1].notes.map((n) => <li>{n}</li>)}</ul>
+          <a href="/release-notes" class="link mt-3 inline-block text-sm">All release notes →</a>
+        </div>
+        <div class="rounded-xl border border-line bg-white p-6">
+          <h2 class="text-lg">macOS and Linux</h2>
+          <p class="mt-2 text-sm">Planned, with no date yet. <a href="/contact" class="link">Tell us</a> if you need them.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Split from '../../components/Split.astro';
+import Mock from '../../components/Mock.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+
+const roles = [
+  ['Owner', 'Everything, including billing, handing the team over and making admins.'],
+  ['Admin', 'Every profile; invites people; changes roles of and removes managers and members.'],
+  ['Manager', 'Works with the groups and profiles they are given; sees the audit log.'],
+  ['Member', 'Opens and edits what they are given, within their permissions.'],
+];
+---
+<BaseLayout title="Sync & teams" description="Encrypted cloud sync between your computers, automatic hand-over, team workspaces with roles and per-profile permissions, sharing with other accounts and transfers.">
+  <PageHero eyebrow="Sync & teams" title="Your profiles on every computer, and with your team" lead="Profiles sync encrypted between your computers while you are signed in. Teams get workspaces, roles, per-profile permissions and an audit log." crumbs={[{ label: 'Features', href: '/products' }, { label: 'Sync & teams', href: '/products/sync-teams' }]}>
+    <DownloadButton source="sync-hero" />
+    <a href="/pricing" class="btn btn-outline">Compare plans</a>
+  </PageHero>
+
+  <Split eyebrow="Encrypted sync" title="Sign in on another computer and your profiles are there" lead="Every profile syncs by default while you are signed in, after the browser confirms a clean close, and downloads before it opens elsewhere. New profiles from your other computers appear by themselves." bullets={[
+    'Encrypted on your computer (AES-GCM) before upload; the server stores ciphertext and never receives your password',
+    'Only the files a profile needs are synced, in chunks, sending only what changed',
+    'A per-profile size cap (200 MB on Free and Solo, 500 MB on Team) and a warning that names the largest sites',
+    'Paid plans keep the last 5 versions of each profile, to restore any of them',
+    'Mark a profile “Only on this computer” and it never uploads',
+  ]}>
+    <Mock slot="visual" kind="sync" />
+  </Split>
+
+  <section id="handover" class="bg-surface-2 py-16">
+    <div class="container-x grid gap-10 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow">Automatic hand-over</p>
+        <h2 class="mt-2 text-3xl">One profile, open in one place at a time</h2>
+        <p class="mt-4 text-lg">Opening a profile takes a lock, so two computers never write to it at once. If it is open somewhere else, PassKeel tells you where and since when, and asks for it.</p>
+      </div>
+      <ul class="space-y-4">
+        {[
+          ['Your own computers', 'The other computer saves the profile, uploads it and closes it at once; then it opens here with its tabs and logins.'],
+          ['A teammate’s computer', 'They are asked to hand it over. By default it is handed over by itself after 10 minutes without input (you can change or turn this off).'],
+          ['A computer that went away', 'If a computer stops responding for 10 minutes, an admin can release its lock, with a warning that unsynced changes are lost.'],
+        ].map(([t, d]) => <li class="card p-5"><p class="font-semibold text-ink">{t}</p><p class="mt-1 text-sm">{d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Split id="teams" reverse eyebrow="Teams" title="Workspaces with roles and seats" lead="Create a team, invite people by e-mail, and give each one exactly the access they need. Seats come with your plan (Team: 10)." bullets={[
+    'Per-group and per-profile permissions: view, open, edit settings, edit proxy, export cookies, delete, share',
+    'Sensitive actions are permissioned separately: exporting cookies, seeing proxy passwords',
+    'Audit log of sign-ins, opens and closes (who, when, from which computer), settings changes, exports and permission changes',
+    'Removing a member ends their access at once, closes profiles they hold and rotates the keys they could use',
+  ]}>
+    <Mock slot="visual" kind="team" />
+  </Split>
+
+  <section class="py-14">
+    <div class="container-x">
+      <SectionHead title="Roles at a glance" />
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {roles.map(([r, d]) => <div class="card p-5"><p class="font-semibold text-ink">{r}</p><p class="mt-1 text-sm">{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="share" class="bg-surface-2 py-16">
+    <div class="container-x">
+      <SectionHead title="Share or transfer, without passwords" lead="Give someone a profile with its saved session: they open it and are already signed in, without ever seeing the password." />
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <div class="card p-6"><Icon name="users" class="h-6 w-6 text-primary" /><h3 class="mt-3 text-xl">Share</h3><p class="mt-2">Share a profile with a teammate, or with any other PassKeel account outside your workspace (paid plans). Sharing is revocable at any time; when access ends, their copy is removed.</p></div>
+        <div class="card p-6"><Icon name="send" class="h-6 w-6 text-primary" /><h3 class="mt-3 text-xl">Transfer</h3><p class="mt-2">Hand a profile over to another account for good, on any plan. The recipient accepts it, and the profile’s key is sealed to their account. Share and Transfer are right in the profile list.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="container-x">
+      <div class="rounded-xl border border-line bg-white p-6">
+        <h2 class="text-xl">Plainly stated: who can read synced data</h2>
+        <p class="mt-2 max-w-3xl">Profile data and keys are encrypted on your computer and the server stores only ciphertext. So that a forgotten password can be reset by e-mail without losing your profiles, the service also keeps a sealed recovery copy of your account key, under a key held apart from the database and its backups and used only for resets. That means PassKeel could technically decrypt synced profiles; we tell you this up front. Profiles kept “Only on this computer” never reach us. <a href="/security" class="link">Security details</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand source="sync-cta" />
+</BaseLayout>
