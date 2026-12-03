@@ -4,8 +4,20 @@ export type Release = { version: string; tag: string; date: string; notes: strin
 
 export const RELEASES: Release[] = [
   {
+    version: '0.2.0 trial 18', tag: 'trial18', date: '2026-12-03',
+    notes: [
+      'An anonymous install ping when PassKeel starts: a random install ID, the app version and the Windows version. Turn it off in Settings › Privacy or with PASSKEEL_NO_TELEMETRY=1.',
+      'Includes everything below.',
+    ],
+    sha256: 'a3314f6395edac581b6290ca311f4dfd132778b59c2c3fce1f3aa1dae63362da',
+  },
+  {
     version: '0.2.0 trial 17', tag: 'trial17', date: '2026-12-03',
-    notes: ['The current preview build. Includes everything below.'],
+    notes: [
+      'Share… and Transfer… from the profile list and the profile panel, also for several profiles at once.',
+      'Plain-language sharing errors.',
+    ],
+    sha256: '2e7e4e577c0bd19a0ea3e6adcd9451793856d09e459435881c24208ec910504b',
   },
   {
     version: '0.2.0 trial 16', tag: 'trial16', date: '2026-12-03',
