@@ -10,6 +10,8 @@
 // Disclosed in the Privacy Policy. Everything is wrapped so a locked-down / private browser simply
 // yields weaker-but-valid values (or empty strings), never an exception.
 //
+// The canvas text was changed from the Delta1 string on 4 Dec 2026 (owner): device labels computed after
+// that differ from earlier ones and from other sites using the old string.
 // NOTE: the exact string fed to the hash (see `signalString`) is intentionally frozen — changing it
 // would make the same physical device hash differently before/after a deploy and break matching.
 
@@ -30,9 +32,9 @@ function canvasHash(): string {
     ctx.fillStyle = '#f60';
     ctx.fillRect(2, 2, 100, 20);
     ctx.fillStyle = '#069';
-    ctx.fillText('Delta1 ⚓ fp 0123456789', 4, 4);
+    ctx.fillText('PassKeel ⚓ fp 0123456789', 4, 4);
     ctx.fillStyle = 'rgba(102,0,51,0.7)';
-    ctx.fillText('Delta1 ⚓ fp 0123456789', 6, 6);
+    ctx.fillText('PassKeel ⚓ fp 0123456789', 6, 6);
     return c.toDataURL();
   } catch {
     return '';
