@@ -1,0 +1,13 @@
+---
+// passkeel.com/manage: the stable link in e-mails and on the site for managing a subscription.
+// Forwards to Polar's customer portal (POLAR_PORTAL), where customers sign in with an e-mailed code.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { POLAR_PORTAL } from '../consts';
+---
+<BaseLayout title="Manage your plan" description="Change, renew or cancel your PassKeel plan." noindex>
+  <PageHero eyebrow="Your plan" title={'Opening the <span class="grad">customer portal</span>…'} lead="Change your plan or seats, update your card, download invoices or cancel. Sign in with the e-mail you paid with; you’ll get a one-time code." />
+  <section class="section pt-6"><div class="container-x"><p><a class="btn btn-primary" href={POLAR_PORTAL}>Open the customer portal</a></p>
+  <p class="mt-4 text-muted">Payments are handled by Polar, our payment provider. Questions: <a href="mailto:support@passkeel.com">support@passkeel.com</a>.</p></div></section>
+  <script is:inline define:vars={{ to: POLAR_PORTAL }}>location.replace(to);</script>
+</BaseLayout>

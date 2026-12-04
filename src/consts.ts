@@ -96,6 +96,10 @@ export const PLANS: Plan[] = normalizePlans(PLAN_DATA)
 /** Extra seats on the Team plan, US dollars a month each. */
 export const TEAM_EXTRA_SEAT = PLANS.find((p) => p.id === 'team')?.extraSeat ?? 2;
 /** Date the competitor prices on /pricing were taken from public price pages. */
+// Polar's customer portal. The org slug is fixed by Polar, so customers get passkeel.com/manage
+// (server PK_POLAR_PORTAL_URL) and this page forwards them here. Change only this line if the slug changes.
+export const POLAR_PORTAL = 'https://polar.sh/corebridge-software-llc/portal';
+
 export const PRICES_COMPARED_ON = '4 December 2026';
 
 export const PAID_PLANS_LIVE = false;
