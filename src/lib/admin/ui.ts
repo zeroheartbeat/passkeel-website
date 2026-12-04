@@ -472,3 +472,42 @@ export function dataTable<T extends Record<string, any>>(o: TableOpts<T>): { rel
   void reload();
   return { reload };
 }
+
+// ---- money (passkeel-dev D580) ----
+
+/** `$0.50` for US dollars, `0.50 EUR` otherwise; amounts are minor units (cents). */
+export function money(minor: number | null | undefined, currency?: string | null): string {
+  if (minor === null || minor === undefined) return '—';
+  const c = (currency || 'USD').toUpperCase();
+  const s = `${minor < 0 ? '-' : ''}${(Math.abs(minor) / 100).toFixed(2)}`;
+  return c === 'USD' ? s.replace(/^(-?)/, '$1$') : `${s} ${c}`;
+}
+
+/** What one stored order charged: the total, with "net + tax" when Polar reported tax. */
+export function paidText(o: any): string {
+  if (!o) return '—';
+  const total = money(o.totalAmount, o.currency);
+  if (o.source === 'audit') return `${total} (total only)`;
+  return o.taxAmount ? `${total} (${money(o.netAmount, o.currency)} + ${money(o.taxAmount, o.currency)} tax)` : total;
+}
+
+/** The subscription's list price, e.g. `$42.00 / year`. */
+export function listPriceText(p: any): string {
+  return p ? `${money(p.amount, p.currency)} / ${p.interval === 'year' ? 'year' : 'month'}` : '—';
+}
+
+/** The discount of the latest order (code or name, amount off), or the subscription's. */
+export function discountText(o: any, snapshotDiscount?: string | null, snapshotDiscountId?: string | null): string {
+  const name = o?.discountCode || o?.discountName || snapshotDiscount;
+  const off = o?.discountAmount ? ` (−${money(o.discountAmount, o.currency)})` : '';
+  if (name) return `${name}${off}`;
+  if (o?.discountAmount) return `discount${off}`;
+  return snapshotDiscountId ? `discount ${snapshotDiscountId.slice(0, 8)}…` : '';
+}
+
+/** Orders so far: `2 orders · $46.70 paid` (and refunded, per currency). */
+export function ordersText(x: any): string {
+  if (!x || !x.count) return '—';
+  const t = (x.totals || []).map((c: any) => `${money(c.paid, c.currency)} paid${c.refunded ? `, ${money(c.refunded, c.currency)} refunded` : ''}`).join(' · ');
+  return `${x.count} ${x.count === 1 ? 'order' : 'orders'} · ${t}`;
+}

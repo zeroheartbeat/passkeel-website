@@ -7,7 +7,7 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
   <div id="app"></div>
   <script>
     import { get, ADMIN } from '../../lib/admin/api';
-    import { h, $, num, bytes, date, errorPanel, loading, barChart, hbars } from '../../lib/admin/ui';
+    import { h, $, num, bytes, date, errorPanel, loading, barChart, hbars, money } from '../../lib/admin/ui';
     const app = $('#app');
     const stat = (label: string, value: string, note?: string, href?: string) =>
       h(href ? 'a' : 'div', { class: 'adm-card', href, style: href ? 'text-decoration:none' : undefined, 'data-stat': label },
@@ -32,7 +32,10 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
             stat('Teams', num(o.teams), undefined, ADMIN + '/teams'),
             stat('Open reports', num(o.openReports), 'abuse reports to handle', ADMIN + '/reports'),
             stat('Billing reviews', o.billingReviews === undefined ? '–' : num(o.billingReviews), 'refunds, disputes, duplicates, held purchases', ADMIN + '/billing'),
+            stat('Revenue', o.revenue === undefined ? '–' : (o.revenue.length ? o.revenue.map((c: any) => money(c.all.net, c.currency)).join(' · ') : money(0, 'USD')),
+              o.revenue === undefined ? 'not shown by this server version' : (o.revenue.length ? o.revenue.map((c: any) => `today ${money(c.today.net, c.currency)} · this month ${money(c.month.net, c.currency)}${c.all.refunded ? ` · ${money(c.all.refunded, c.currency)} refunded` : ''} · ${num(c.all.orders)} ${c.all.orders === 1 ? 'order' : 'orders'}`).join(' / ') : 'no paid orders yet') + ' (all time, after refunds, incl. tax)', ADMIN + '/billing'),
             stat('Pending purchases', o.pendingPurchases === undefined ? '–' : num(o.pendingPurchases), 'paid, waiting for an account with that e-mail', ADMIN + '/billing'),
+            ...(o.billingMailsUnconfirmed ? [stat('Billing mails unconfirmed', num(o.billingMailsUnconfirmed), 'sale mails without the mail provider\'s answer after 15 min', ADMIN + '/billing')] : []),
             stat('Holds · suppressed mail', `${num(o.holds)} · ${num(o.suppressions)}`, 'legal holds · bouncing addresses', ADMIN + '/holds'),
           ),
           h('div', { class: 'adm-grid-2 adm-section' },

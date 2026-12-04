@@ -5,7 +5,7 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
   <h1 class="adm-h1">Billing</h1>
   <section class="adm-section" id="purchases-section">
     <h2>Purchases</h2>
-    <p class="adm-sub">Plans bought on passkeel.com follow the e-mail typed at Polar's checkout (passkeel-dev D572). <strong>Pending</strong>: no confirmed account with that e-mail yet (attached by itself once one is created and confirmed). <strong>Attached</strong>: the account has it. <strong>Held</strong>: the account's plan was set by hand (Owner, a grant), so nothing changed and a review is open. Attach a pending or held purchase to the right account by hand (a typo at checkout, another address); it is audited.</p>
+    <p class="adm-sub">Plans bought on passkeel.com follow the e-mail typed at Polar's checkout (passkeel-dev D572). <strong>Pending</strong>: no confirmed account with that e-mail yet (attached by itself once one is created and confirmed). <strong>Attached</strong>: the account has it. <strong>Held</strong>: the account's plan was set by hand (Owner, a grant), so nothing changed and a review is open. Attach a pending or held purchase to the right account by hand (a typo at checkout, another address); it is audited. <strong>Paid</strong>: what the latest order charged (after discounts; net + tax when Polar reports tax), with the list price and the discount used; <strong>Orders</strong>: every order so far (renewals add up); "—" when the amount of an order from before 4 Dec 2026 couldn't be read from Polar.</p>
     <div class="adm-tabs" id="ptabs">
       <button type="button" class="btn btn-sm btn-outline" data-state="pending">Pending</button>
       <button type="button" class="btn btn-sm btn-outline" data-state="held">Held</button>
@@ -22,7 +22,7 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
   <div id="app"></div>
   <script>
     import { get, post, ADMIN } from '../../lib/admin/api';
-    import { h, $, date, badge, errorPanel, loading, confirmAction, toast } from '../../lib/admin/ui';
+    import { h, $, date, badge, errorPanel, loading, confirmAction, toast, paidText, listPriceText, discountText, ordersText } from '../../lib/admin/ui';
     const app = $('#app');
     const u = new URL(location.href);
     let status = u.searchParams.get('status') === 'all' ? 'all' : 'open';
@@ -110,17 +110,23 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
         return;
       }
       const rows: any[] = res.purchases || [];
-      const head = ['Bought', 'E-mail', 'Plan', 'Polar status', 'State', 'Account', 'Updated', ''];
+      const head = ['Bought', 'E-mail', 'Plan', 'Paid', 'Orders', 'Renews / ends', 'Polar status', 'State', 'Account', ''];
       pbox.replaceChildren(h('div', { class: 'adm-table-wrap' }, h('table', { class: 'adm-table', id: 'purchases-table' },
         h('thead', {}, h('tr', {}, ...head.map((t) => h('th', {}, t)))),
         h('tbody', {}, ...(rows.length ? rows.map((p) => h('tr', {},
           h('td', {}, date(p.createdAt)),
           h('td', {}, p.email),
-          h('td', {}, `${p.planId} · ${p.interval === 'year' ? 'yearly' : 'monthly'}${p.seats ? ` · ${p.seats} seats` : ''}`),
-          h('td', {}, badge(p.status, p.status === 'active' ? 'ok' : 'muted'), p.cancelAtPeriodEnd ? ' ' : '', p.cancelAtPeriodEnd ? badge(`ends ${date(p.currentPeriodEnd, false)}`, 'warn') : ''),
+          h('td', {}, `${p.planId} · ${p.interval === 'year' ? 'yearly' : 'monthly'}${p.seats ? ` · ${p.seats} seats` : ''}`,
+            h('div', { class: 'adm-muted' }, `list ${listPriceText(p.listPrice)}`)),
+          h('td', { class: 'tabular-nums', 'data-paid': p.id },
+            h('strong', {}, paidText(p.latestOrder)),
+            discountText(p.latestOrder, p.snapshotDiscount, p.snapshotDiscountId) ? h('div', { class: 'adm-muted' }, discountText(p.latestOrder, p.snapshotDiscount, p.snapshotDiscountId)) : '',
+            p.latestOrder ? h('div', { class: 'adm-muted' }, `${p.latestOrder.billingReason.replace(/_/g, ' ')} · ${date(p.latestOrder.paidAt)}`) : ''),
+          h('td', { class: 'tabular-nums' }, ordersText(p.orders)),
+          h('td', {}, p.endedAt ? `ended ${date(p.endedAt, false)}` : p.currentPeriodEnd ? (p.cancelAtPeriodEnd ? h('span', {}, badge(`ends ${date(p.currentPeriodEnd, false)}`, 'warn'), h('div', { class: 'adm-muted' }, 'cancelled: won\'t renew')) : `renews ${date(p.currentPeriodEnd, false)}`) : '—'),
+          h('td', {}, badge(p.status, p.status === 'active' ? 'ok' : 'muted')),
           h('td', {}, badge(p.state, tone(p.state))),
           h('td', {}, (p.accountId || p.heldAccountId) ? h('a', { class: 'link', href: `${ADMIN}/account?id=${encodeURIComponent(p.accountId || p.heldAccountId)}` }, p.accountEmail || p.accountId || p.heldAccountId) : h('span', { class: 'adm-muted' }, 'no account yet')),
-          h('td', {}, date(p.updatedAt)),
           h('td', {}, p.state !== 'attached' ? h('button', { type: 'button', class: 'btn btn-sm btn-outline', 'data-attach': p.id, onclick: () => attach(p) }, 'Attach…') : h('span', { class: 'adm-muted' }, p.attachedBy || '')),
         )) : [h('tr', {}, h('td', { colspan: head.length, class: 'adm-empty' }, pstate === 'all' ? 'No purchases yet.' : `No ${pstate} purchases.`))])),
       )));

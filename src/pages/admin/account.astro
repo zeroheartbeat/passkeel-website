@@ -6,11 +6,11 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
   <div id="app"></div>
   <script>
     import { get, post, put, del, cachedMe, ADMIN } from '../../lib/admin/api';
-    import { h, $, num, bytes, date, ago, badge, statusBadge, errorPanel, errorText, loading, toast, confirmAction } from '../../lib/admin/ui';
+    import { h, $, num, bytes, date, ago, badge, statusBadge, errorPanel, errorText, loading, toast, confirmAction, paidText, ordersText } from '../../lib/admin/ui';
     import { LIMITS, show, formFields, readForm, diffTable } from '../../lib/admin/limits';
 
     const app = $('#app');
-    const id = new URLSearchParams(location.search).get('id') || '';
+    let id = new URLSearchParams(location.search).get('id') || '';
     const me = cachedMe();
     const enc = encodeURIComponent;
 
@@ -130,6 +130,27 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
             { name: 'reason', label: 'Reason', placeholder: 'e.g. beta tester, refund, support case', hint: 'Goes into the audit log.' },
           ],
         }) }, 'Change plan…'),
+        h('button', { type: 'button', class: 'btn btn-sm btn-outline', id: 'act-email', disabled: self || a.status === 'deleting', title: self ? "An admin account's address is changed in PK_ADMIN_EMAILS" : undefined, onclick: async () => {
+          const ok = await confirmAction({
+            title: 'Change e-mail address',
+            body: `Now ${a.email}. After the change: the user signs in with the new address and the same password (keys and data are unchanged); the new address is unconfirmed until the user opens the link we e-mail to it; the old address gets a short notice; every computer and browser of the account is signed out now; purchases already attached stay attached, and purchases bought with the new address attach once it is confirmed. Refused for admin accounts, the Owner plan, and an address another account has.`,
+            confirm: 'Change e-mail', danger: true,
+            fields: [
+              { name: 'email', label: 'New e-mail address', type: 'email', required: true, placeholder: 'name@example.com' },
+              { name: 'reason', label: 'Reason', type: 'textarea', required: true, placeholder: 'e.g. typo at sign-up, confirmed with the customer by e-mail', hint: 'Goes into the audit log.' },
+            ],
+            run: async (v) => { await post(`${base}/email`, { email: v.email, reason: v.reason }); },
+          });
+          if (ok) {
+            // The page may have been opened by the old address: keep it on the account id.
+            id = a.id;
+            const u = new URL(location.href);
+            u.searchParams.set('id', a.id);
+            history.replaceState(null, '', u);
+            toast('E-mail changed: confirmation sent to the new address');
+            await load();
+          }
+        } }, 'Change e-mail…'),
         a.status === 'suspended'
           ? h('button', { type: 'button', class: 'btn btn-sm btn-outline', id: 'act-unsuspend', onclick: () => act('Lift the suspension', `${base}/unsuspend`, {
               body: `${a.email} can sign in and open profiles again.`, confirm: 'Unsuspend', done: 'Suspension lifted',
@@ -192,8 +213,9 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
               ...row('Polar subscription', h('span', { class: 'adm-mono' }, sub.id))))
           : h('p', { class: 'adm-muted' }, a.subscription === undefined ? 'Not shown by this server version.' : 'No subscription (not a paying customer, or the plan was set by an admin).'),
         (a.purchases || []).length ? h('h3', { style: 'margin-top:1rem' }, 'Purchases on passkeel.com') : null,
-        (a.purchases || []).length ? table(['Bought', 'E-mail', 'Plan', 'Polar status', 'State', 'Polar subscription'], (a.purchases as any[]).map((p) => [
+        (a.purchases || []).length ? table(['Bought', 'E-mail', 'Plan', 'Paid', 'Orders', 'Polar status', 'State', 'Polar subscription'], (a.purchases as any[]).map((p) => [
           date(p.createdAt), p.email, `${p.planId} · ${p.interval === 'year' ? 'yearly' : 'monthly'}${p.seats ? ` · ${p.seats} seats` : ''}`,
+          paidText(p.latestOrder), ordersText(p.orders),
           p.status, badge(p.state, p.state === 'attached' ? 'ok' : p.state === 'held' ? 'bad' : 'warn'), h('span', { class: 'adm-mono' }, p.subscriptionId),
         ]), '') : null,
         reviews.length ? h('h3', { style: 'margin-top:1rem' }, 'Refunds, disputes and other reviews') : null,
