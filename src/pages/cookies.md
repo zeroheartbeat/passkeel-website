@@ -11,11 +11,11 @@ This policy covers the **passkeel.com website**. The PassKeel app is covered by 
 
 | Name | Type | Purpose | Lasts |
 |---|---|---|---|
-| `d1_vid` | First-party cookie and local storage | A random visitor ID, so we can tell new from returning visitors and link a visit to a download of the installer. Set by this site only. | 1 year |
+| `d1_vid` | First-party cookie and local storage | A random visitor ID, so we can tell new from returning visitors and link a visit to a download. Set by this site only. | 1 year |
 | `d1_fp`, `d1_fpd`, `d1_fp_ts` | Local storage | A pseudonymous device label computed in your browser (from screen, time zone, language, graphics and similar values) and its readable summary, sent with download records to tell devices apart and spot abuse. Not your identity; it changes over time. | Recomputed about monthly |
 | `pk_consent` | Local storage | Remembers your answer to the analytics notice, if one is shown. | Until you clear it |
 
-When you click a download button, the website sends a download record (product, the page you clicked on, platform, and the values above) to our download log.
+When you click a **Download from the Microsoft Store** badge or copy a winget command, the website sends a download record (product, Store badge or winget command, platform, and the values above) to our download log.
 
 ## Analytics
 

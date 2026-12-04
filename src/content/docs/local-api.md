@@ -18,7 +18,7 @@ This page explains the concepts. For every endpoint with its parameters, see the
 
 <div class="pk-note pk-tip">
 
-If your scripts run on a schedule or start before you open the app, turn on **Start PassKeel when Windows starts** in Settings. The service then starts with Windows and uses little memory while idle.
+If your scripts run on a schedule or start before you open the app, keep the background service starting with Windows: it is on by default, under Windows **Settings > Apps > Startup** (**PassKeel background service**). The service uses little memory while idle.
 
 </div>
 

@@ -12,11 +12,11 @@ import CtaBand from '../../components/CtaBand.astro';
 import DownloadButton from '../../components/DownloadButton.astro';
 import KeelMark from '../../components/KeelMark.astro';
 import Icon from '../../components/Icon.astro';
-import { KEEL_INSTALLER } from '../../consts';
+import { STORE, wingetCommand } from '../../consts';
+import WingetCommand from '../../components/WingetCommand.astro';
 import { KEEL_RELEASES } from '../../releases';
 import { SHOTS } from '../../shots';
 
-const keelFile = KEEL_INSTALLER.url.split('/').pop();
 const engine = [
   ['zap', 'Settings applied natively', 'A profile’s settings reach the browser, network, GPU and page processes before the first navigation, in every frame, popup and worker. No extension, injected script or DevTools overrides.'],
   ['key', 'Secrets only through a pipe', 'Proxy passwords and the profile’s storage key reach the engine over a private pipe, never in a file or on the command line.'],
@@ -27,29 +27,29 @@ const engine = [
 ];
 const faq = [
   { q: 'Is Keel the same browser PassKeel uses?', a: 'Same code, two builds. <b>Keel</b> is the branded browser you can install on its own. <b>Keel Engine</b> is the build PassKeel launches for profiles; it presents as plain Chromium and adds the managed mode PassKeel needs. PassKeel installs its own engine, so you don’t need Keel to use PassKeel.' },
-  { q: 'Which Chromium version is it?', a: `Chromium 160.0.8180.0. The current browser build is ${KEEL_INSTALLER.version}.` },
-  { q: 'Why does Windows SmartScreen warn about the installer?', a: 'A new installer has no download reputation with Windows yet, so SmartScreen may not know the file. Compare the SHA-256 on this page with the file you downloaded before you choose to run it.' },
+  { q: 'Which Chromium version is it?', a: `Chromium 160.0.8180.0. The current browser build is ${STORE.keel.version}.` },
+  { q: 'Where do I get Keel?', a: `From the Microsoft Store (search for Keel Browser, or use the Download from the Microsoft Store badge on this page), or from a terminal: ${wingetCommand(STORE.keel)}. The Store keeps it up to date.` },
   { q: 'Does it sync with a Google account?', a: 'No. Google sign-in is off by default, and Google services that need Google’s API keys (sign-in, Translate, server speech recognition, network location) don’t work in Keel.' },
   { q: 'Can I watch protected video?', a: 'Widevine is enabled and downloads by itself a few minutes after the first start. Hardware-level protection (used by some services for their highest resolutions) isn’t available.' },
   { q: 'What about macOS and Linux?', a: 'Windows 10 and 11 (64-bit) only for now. macOS and Linux are planned.' },
 ];
 ---
-<BaseLayout title="Keel Browser" description={`Keel is our Chromium 160-based browser for Windows: Memory Saver on by default, Gemini, Lens, Shopping and Topics off, and the engine inside PassKeel. Free${KEEL_INSTALLER.preview ? ' preview' : ''} ${KEEL_INSTALLER.version}.`}>
+<BaseLayout title="Keel Browser" description={`Keel is our Chromium 160-based browser for Windows: Memory Saver on by default, Gemini, Lens, Shopping and Topics off, and the engine inside PassKeel. Free in the Microsoft Store, version ${STORE.keel.version}.`}>
   <ProductHero
     id="keel-hero" mark="keel" area="Browser"
     crumbs={[{ label: 'Products', href: '/products' }, { label: 'Keel Browser', href: '/products/keel-browser' }]}
     title={'A quieter Chromium,<br class="hidden sm:block" /> <span class="grad">built for many tabs</span>'}
     lead="Keel is our own browser, built from Chromium 160. Idle tabs go to sleep by default, Gemini, Lens, Shopping and Privacy Sandbox Topics are switched off, and it is the engine every PassKeel profile runs in."
-    checks={['Chromium 160', 'Windows 10 and 11, 64-bit', KEEL_INSTALLER.preview ? 'Free preview' : 'Free', 'No administrator rights']}
+    checks={['Chromium 160', 'Windows 10 and 11, 64-bit', 'Free', 'Microsoft Store']}
     tabs={[
-      { label: 'New tab', title: 'New tab page', desc: 'A fresh profile, with the Customize Keel button.', tag: KEEL_INSTALLER.version, src: SHOTS.keelNewTab.src, alt: SHOTS.keelNewTab.alt },
+      { label: 'New tab', title: 'New tab page', desc: 'A fresh profile, with the Customize Keel button.', tag: STORE.keel.version, src: SHOTS.keelNewTab.src, alt: SHOTS.keelNewTab.alt },
       { label: 'Browsing', title: 'Everyday browsing', desc: 'Tabs, the toolbar and a normal web page.', tag: 'Chromium 160.0.8180.0', src: SHOTS.keelTabs.src, alt: SHOTS.keelTabs.alt },
       { label: 'Memory Saver', title: 'Memory Saver settings', desc: 'On by default; choose how eagerly tabs sleep.', tag: 'Settings › Performance', src: SHOTS.keelMemorySaver.src, alt: SHOTS.keelMemorySaver.alt },
       { label: 'About', title: 'About Keel', desc: 'The version you are running.', tag: 'Settings › About', src: SHOTS.keelAbout.src, alt: SHOTS.keelAbout.alt },
     ]}
-    stats={['<b class="text-ink">Chromium</b> 160.0.8180.0', `<b class="text-ink">${KEEL_INSTALLER.sizeMb} MB</b> installer`, '<b class="text-ink">Per-user</b> install', '<b class="text-ink">No</b> updater or services']}
+    stats={['<b class="text-ink">Chromium</b> 160.0.8180.0', '<b class="text-ink">Microsoft</b> Store', '<b class="text-ink">Automatic</b> updates', '<b class="text-ink">No</b> services']}
   >
-    <DownloadButton source="keel-hero" product="keel" size="lg" icon={false} label="Download Keel" />
+    <DownloadButton source="keel-hero" product="keel" size="lg" />
     <a href="#requirements" class="btn btn-outline btn-lg">System requirements</a>
   </ProductHero>
 
@@ -127,15 +127,15 @@ const faq = [
         <p class="eyebrow">System requirements</p>
         <h2 class="h-section mt-3">Runs on <span class="grad">Windows 10 and 11</span></h2>
         <ul class="checks mt-7">
-          {['Windows 10 or 11, 64-bit (x64)', `About ${KEEL_INSTALLER.sizeMb} MB to download`, 'Installs to your user folder (%LOCALAPPDATA%\\Programs\\Keel); no administrator rights', 'Doesn’t make itself the default browser, and adds no services, scheduled tasks or updater', 'Uninstalling keeps your browsing data'].map((t) => <li><span class="ck"><Icon name="check" class="h-3.5 w-3.5" /></span><span>{t}</span></li>)}
+          {['Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64)', 'About 150 MB to download from the Microsoft Store', 'Installs for your Windows account; no administrator rights', 'Doesn’t make itself the default browser, and adds no services or scheduled tasks', 'Uninstall it in Settings › Apps; uninstalling also removes its browsing data from this computer'].map((t) => <li><span class="ck"><Icon name="check" class="h-3.5 w-3.5" /></span><span>{t}</span></li>)}
         </ul>
       </div>
       <div class="card p-7">
-        <h3 class="font-display text-[20px] font-bold text-ink">{KEEL_INSTALLER.preview ? 'Preview: good to know' : 'Good to know'}</h3>
+        <h3 class="font-display text-[20px] font-bold text-ink">Good to know</h3>
         <ul class="mt-4 space-y-3 text-[15.5px] leading-[1.55] text-body">
-          <li class="flex gap-2.5"><Icon name="help" class="mt-0.5 h-5 w-5 shrink-0 text-amber" /><span>Windows SmartScreen may warn about a new installer. Check the SHA-256 below.</span></li>
+          <li class="flex gap-2.5"><Icon name="help" class="mt-0.5 h-5 w-5 shrink-0 text-amber" /><span>Want Keel as your default browser? Choose it in Windows Settings › Apps › Default apps.</span></li>
           <li class="flex gap-2.5"><Icon name="help" class="mt-0.5 h-5 w-5 shrink-0 text-amber" /><span>Features that need Google’s API keys (sign-in, Translate, server speech recognition, network location) don’t work.</span></li>
-          <li class="flex gap-2.5"><Icon name="help" class="mt-0.5 h-5 w-5 shrink-0 text-amber" /><span>No automatic updates yet: download new builds from this page.</span></li>
+          <li class="flex gap-2.5"><Icon name="help" class="mt-0.5 h-5 w-5 shrink-0 text-amber" /><span>Updates arrive automatically through the Microsoft Store.</span></li>
         </ul>
       </div>
     </div>
@@ -146,13 +146,13 @@ const faq = [
       <div class="keel-dl">
         <div class="relative">
           <KeelMark size={44} />
-          <h2 class="mt-5 font-display text-[clamp(28px,4vw,38px)] font-extrabold leading-[1.1] tracking-[-0.9px] text-white">Download <span class="grad-cyan">Keel {KEEL_INSTALLER.short}</span></h2>
-          <p class="mt-3 text-[16px] text-[#c7cfdc]">Version {KEEL_INSTALLER.version} · Windows 10 and 11, 64-bit · about {KEEL_INSTALLER.sizeMb} MB · {KEEL_INSTALLER.preview ? 'free preview' : 'free'}</p>
+          <h2 class="mt-5 font-display text-[clamp(28px,4vw,38px)] font-extrabold leading-[1.1] tracking-[-0.9px] text-white">Get <span class="grad-cyan">Keel {STORE.keel.version}</span></h2>
+          <p class="mt-3 text-[16px] text-[#c7cfdc]">Version {STORE.keel.version} · Windows 10 and 11, 64-bit · free in the Microsoft Store</p>
           <div class="mt-7 flex flex-wrap gap-3">
-            <DownloadButton source="keel-page" product="keel" size="lg" icon={true} label="Download Keel" />
+            <DownloadButton source="keel-page" product="keel" size="lg" theme="light" />
             <a href="/release-notes#keel" class="btn btn-ghost-dark btn-lg">Release notes</a>
           </div>
-          <p class="mt-6 break-all text-[13px] text-[#aab4c4]">File <code class="text-white">{keelFile}</code><br />SHA-256 <code class="text-white">{KEEL_INSTALLER.sha256}</code></p>
+          <div class="mt-6"><WingetCommand product="keel" source="keel-page" dark /></div>
         </div>
         <ul class="relative space-y-3">
           {KEEL_RELEASES.filter((r) => r.kind === 'browser' && !r.earlier).slice(0, 3).map((r) => (
@@ -170,7 +170,7 @@ const faq = [
     </div>
   </section>
 
-  <CtaBand source="keel-cta" product="keel" title={'Try <span class="grad">Keel</span> on Windows'} lead={`${KEEL_INSTALLER.preview ? 'A free preview' : 'Free'}. Install it next to your current browser; it won’t change your defaults.`} />
+  <CtaBand source="keel-cta" product="keel" title={'Try <span class="grad">Keel</span> on Windows'} lead="Free in the Microsoft Store. Install it next to your current browser; it won’t change your defaults." />
 </BaseLayout>
 
 <style>

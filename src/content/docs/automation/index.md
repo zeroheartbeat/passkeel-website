@@ -90,7 +90,7 @@ The **Schedules** tab shows each schedule's next and last run, an **On** switch,
 
 <div class="pk-note pk-tip">
 
-Schedules run in PassKeel's background service, which keeps running when you close the window. Keep **Start PassKeel when Windows starts** on (Settings) so schedules survive a restart.
+Schedules run in PassKeel's background service, which keeps running when you close the window. Keep the background service starting with Windows (Windows **Settings > Apps > Startup**, **PassKeel background service**, on by default) so schedules survive a restart.
 
 </div>
 

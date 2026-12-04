@@ -1,8 +1,8 @@
 ---
 layout: ../layouts/LegalLayout.astro
 title: Telemetry
-description: The one launch ping PassKeel sends and the one install ping the Keel setup sends, what it contains, what it never contains, and how to turn it off.
-updated: 3 December 2026
+description: The one launch ping PassKeel sends, what it contains, what it never contains, and how to turn it off.
+updated: 4 December 2026
 ---
 
 PassKeel sends **one small message when it starts**, so we can count installs and see which app and Windows versions are in use. That is the whole of the app's telemetry.
@@ -34,9 +34,9 @@ Turning telemetry off changes nothing else in PassKeel.
 
 ## Keel Browser
 
-The Keel Browser **setup** sends one message after a successful install, so we can count installs: a random install ID (kept in `%LOCALAPPDATA%\Keel\install-id`, so reinstalling doesn't count twice), the Keel version and the Windows version. The browser itself sends nothing of this kind while you browse, and the Microsoft Store version sends nothing (the Store counts its own installs).
+Keel Browser from the Microsoft Store sends no install or usage ping (the Store counts its own installs), and the browser sends nothing of this kind while you browse.
 
-To turn it off, run the setup with **`/NOTELEMETRY`**, or set **`KEEL_NO_TELEMETRY=1`** for your Windows user before installing.
+The earlier Keel Browser **setup program**, which we no longer offer, sent one message after a successful install: a random install ID (kept in `%LOCALAPPDATA%\Keel\install-id`, so reinstalling didn't count twice), the Keel version and the Windows version. It could be turned off with **`/NOTELEMETRY`** or **`KEEL_NO_TELEMETRY=1`**.
 
 ## What is not telemetry
 

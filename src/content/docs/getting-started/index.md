@@ -17,7 +17,7 @@ This page is the short version. Each step links to a page with the details.
 
 ## 1. Install PassKeel
 
-[Download the installer](/download), check its SHA-256 if you like, and run it. It installs for your Windows user only, so it doesn't ask for administrator rights. The browser comes in the same setup.
+Get PassKeel from the Microsoft Store: use the **Download from the Microsoft Store** badge on the [download page](/download), or run `winget install --id 9NVJFL3XC41F --source msstore --accept-package-agreements`. It installs for your Windows user only, so it doesn't ask for administrator rights, and the browser comes with it. The Store keeps PassKeel up to date.
 
 Details: [Install PassKeel](/docs/getting-started/install).
 

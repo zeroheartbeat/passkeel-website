@@ -1,5 +1,4 @@
 // Menus, footer columns and the site-search index all come from here, so they never drift apart.
-import { KEEL_INSTALLER } from './consts';
 
 export type Link = { label: string; href: string; desc?: string };
 export type Column = { heading: string; href?: string; items: Link[] };
@@ -27,7 +26,7 @@ export const KEEL_MENU: { lead: Link; items: Link[] } = {
     { label: 'Memory Saver', href: '/products/keel-browser#memory', desc: 'Sleeping tabs, on by default' },
     { label: 'Quieter by default', href: '/products/keel-browser#privacy', desc: 'Gemini, Lens, Shopping and Topics off' },
     { label: 'Inside PassKeel', href: '/products/keel-browser#engine', desc: 'Keel Engine, managed mode' },
-    { label: 'Download Keel', href: '/download#keel', desc: KEEL_INSTALLER.preview ? 'Windows 10 and 11, preview' : 'Windows 10 and 11, free' },
+    { label: 'Download Keel', href: '/download#keel', desc: 'Free in the Microsoft Store' },
   ],
 };
 
@@ -131,9 +130,9 @@ export const SEARCH: SearchEntry[] = [
   { title: 'Sync & teams', href: '/products/sync-teams', section: 'PassKeel', desc: 'Encrypted cloud sync, automatic hand-over, teams, sharing and transfers.', keywords: 'sync cloud encrypted team seats roles share transfer hand-over handover' },
   { title: 'Automation & API', href: '/products/automation', section: 'PassKeel', desc: 'Window synchronizer, no-code recorder, local API, SDKs and CDP/WebDriver bridge.', keywords: 'automation api sdk puppeteer playwright selenium synchronizer recorder schedule rpa' },
   { title: 'Keel Browser', href: '/products/keel-browser', section: 'Keel Browser', desc: 'Our Chromium 160-based browser for Windows, and the engine inside PassKeel.', keywords: 'keel chromium browser engine memory saver sleeping tabs discard managed mode download' },
-  { title: 'Download Keel', href: '/download#keel', section: 'Keel Browser', desc: `Keel browser${KEEL_INSTALLER.preview ? ' preview' : ''} for Windows 10 and 11 (64-bit).`, keywords: 'keel download installer setup exe sha-256' },
+  { title: 'Download Keel', href: '/download#keel', section: 'Keel Browser', desc: 'Keel Browser for Windows 10 and 11 (64-bit) from the Microsoft Store, or with winget.', keywords: 'keel download install microsoft store winget' },
   { title: 'Pricing', href: '/pricing', section: 'Pricing', desc: 'Free, Solo, Pro, Team and Scale plans compared; every feature on every plan. 50 profiles for $5.', keywords: 'price plan free solo pro team scale seats storage cost yearly annual monthly launch pricing compare adspower gologin multilogin octo dolphin' },
-  { title: 'Download', href: '/download', section: 'Download', desc: 'PassKeel and Keel Browser for Windows 10 and 11 (64-bit).', keywords: 'download installer windows setup exe sha-256 system requirements' },
+  { title: 'Download', href: '/download', section: 'Download', desc: 'PassKeel and Keel Browser for Windows 10 and 11 (64-bit) from the Microsoft Store, or with winget.', keywords: 'download install windows microsoft store winget system requirements' },
   { title: 'Documentation', href: '/docs', section: 'Docs', desc: 'Guides and reference for PassKeel.', keywords: 'docs help guide' },
   { title: 'Getting started', href: '/docs/getting-started', section: 'Docs', desc: 'Install PassKeel, create an account and open your first profile.', keywords: 'install sign up first profile proxy import' },
   { title: 'Local API reference', href: '/docs/local-api', section: 'Docs', desc: 'The HTTP API on 127.0.0.1, API keys, endpoints and automation connections.', keywords: 'api key x-api-key openapi endpoint port 50325 websocket events' },

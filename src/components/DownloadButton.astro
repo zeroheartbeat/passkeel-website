@@ -1,22 +1,46 @@
 ---
-// One-click installer link. href is the direct file (INSTALLER.url or KEEL_INSTALLER.url); the click is logged
-// by the beacon in DownloadScript.astro (data-dl-source names where on the site the click came from,
-// data-dl-product which product: 'passkeel' or 'keel').
-import { INSTALLER, KEEL_INSTALLER, PRODUCT_SLUG, KEEL_PRODUCT_SLUG } from '../consts';
-import Icon from './Icon.astro';
-interface Props { source: string; size?: 'sm' | 'md' | 'lg'; label?: string; block?: boolean; variant?: 'primary' | 'outline' | 'dark' | 'ghost-dark'; product?: 'passkeel' | 'keel'; icon?: boolean }
-const { source, size = 'md', label, block = false, variant = 'primary', product = 'passkeel', icon = true } = Astro.props;
-const keel = product === 'keel';
-const inst = keel ? KEEL_INSTALLER : INSTALLER;
-const text = label ?? (keel ? 'Download Keel' : 'Download free');
+// Microsoft Store badge: PassKeel and Keel Browser are distributed only through the Microsoft Store.
+// The artwork is Microsoft's official Store badge ("Download from the Microsoft Store"), unaltered (public/badges, downloaded from
+// get.microsoft.com/images/en-us%20dark.svg and en-us%20light.svg, the files the apps.microsoft.com/badge
+// generator uses). Only its size changes, in proportion. It opens the product's Store page in a new tab, so the
+// page stays loaded and the click beacon in DownloadScript.astro completes (source=store, data-dl-product the
+// product). data-dl-placement names where on the site the click came from (GTM dataLayer only).
+// The old props (label, variant, icon) are accepted so call sites need no change; `variant` 'ghost-dark' (dark
+// backgrounds) or theme="light" picks the light badge.
+import { STORE } from '../consts';
+interface Props {
+  source: string; size?: 'sm' | 'md' | 'lg'; label?: string; block?: boolean;
+  variant?: 'primary' | 'outline' | 'dark' | 'ghost-dark'; product?: 'passkeel' | 'keel'; icon?: boolean; theme?: 'dark' | 'light';
+}
+const { source, size = 'md', block = false, variant = 'primary', product = 'passkeel', theme } = Astro.props;
+const app = STORE[product === 'keel' ? 'keel' : 'passkeel'];
+const light = theme ? theme === 'light' : variant === 'ghost-dark';
+// The artwork is 161 x 44.
+const h = size === 'sm' ? 40 : size === 'lg' ? 56 : 48;
+const w = Math.round((161 / 44) * h);
 ---
 <a
-  href={inst.url}
-  data-dl-source={source}
-  data-dl-product={keel ? KEEL_PRODUCT_SLUG : PRODUCT_SLUG}
-  class:list={['btn', `btn-${variant}`, size === 'sm' && 'btn-sm', size === 'lg' && 'btn-lg', block && 'w-full']}
-  rel="nofollow"
-  aria-label={`${text}: ${keel ? 'Keel browser' : 'PassKeel'} ${inst.version} for Windows`}
+  href={app.url}
+  target="_blank"
+  rel="noopener"
+  data-dl-source="store"
+  data-dl-placement={source}
+  data-dl-product={app.slug}
+  class:list={['store-badge', block && 'store-badge--block']}
 >
-  {icon && <Icon name="download" class={size === 'sm' ? 'h-4 w-4' : 'h-5 w-5'} />}{text}
+  <img
+    src={light ? '/badges/microsoft-store-badge-light.svg' : '/badges/microsoft-store-badge-dark.svg'}
+    alt="Download from the Microsoft Store"
+    width={w}
+    height={h}
+    decoding="async"
+  /><span class="sr-only"> ({app.name} in the Microsoft Store, opens in a new tab)</span>
 </a>
+
+<style>
+  .store-badge { display: inline-flex; flex-shrink: 0; border-radius: 6px; line-height: 0; transition: transform .15s ease, box-shadow .15s ease; }
+  .store-badge:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -14px rgba(11, 21, 48, .55); }
+  .store-badge:focus-visible { outline: 3px solid #155dfc; outline-offset: 3px; }
+  .store-badge img { display: block; max-width: 100%; height: auto; }
+  .store-badge--block { display: flex; justify-content: center; width: 100%; }
+</style>
