@@ -74,7 +74,7 @@ With profiles selected, the filter bar turns into the bulk bar: "*n* selected" a
 
 ## The row menu
 
-The **⋯** button on each row (or right-click) offers: **Edit**, **Share…**, **Transfer…**, **Open**/**Close**, **Sync…**, **Show log**, **Tags…**, **Proxy…**, **Clone**, **Save as template** and **Move to trash**. Some items appear only when you're signed in or your role allows them.
+The **⋯** button on each row (or right-click) offers: **Edit**, **Share…**, **Transfer…**, **Open**/**Close**, **Sync…**, **Show log**, **Tags…**, **Proxy…**, **Clone**, **Save as template** and **Move to trash**. Some items appear only when you're signed in or your role allows them. On a profile someone shared with you, **Share…** and **Transfer…** don't appear, and **Sync…** and **Move to trash** are turned off: only the owner can use them.
 
 ## Export the list
 

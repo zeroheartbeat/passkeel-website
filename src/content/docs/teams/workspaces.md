@@ -8,7 +8,7 @@ keywords: 'team workspace roles owner admin manager member viewer invite invitat
 
 PassKeel organises profiles in **workspaces**:
 
-- **My profiles**, your personal workspace. Every account has one.
+- **My profiles**, your personal workspace. Every account has one. Profiles others shared with you are listed here too.
 - **Team workspaces**, shared with the people you work with, each with a role.
 
 The workspace switcher also offers **All profiles**, which shows everything you can see in one list.
