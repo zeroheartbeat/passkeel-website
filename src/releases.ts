@@ -5,6 +5,16 @@ export type Release = { version: string; tag: string; date: string; notes: strin
 
 export const RELEASES: Release[] = [
   {
+    version: '2.1.1', tag: 'v2.1.1', date: '2026-12-04',
+    notes: [
+      'Fixes: on a computer shared by several PassKeel accounts, profiles kept ‘Only on this computer’ could show under another account. They now always stay with the account they belong to.',
+      'A profile locked with an account’s PIN or password always stays with that account.',
+      'If several PassKeel accounts use the same computer, sign in to your own account before you install 2.1.1: when it first starts, profiles on the computer that aren’t linked to an account yet go to the account that is signed in.',
+      'Installing over 2.1.0 keeps your profiles and settings. The Keel engine (Chromium 160.0.8180.0) is still included, so the setup works offline.',
+    ],
+    sha256: 'fc63ebba7fea2edffb333551ca604bb5bc27696f7e77175cb23a6d929879f3d4',
+  },
+  {
     version: '2.1.0', tag: 'v2.1.0', date: '2026-12-04',
     notes: [
       'The first public release. Windows 10 and 11 (64-bit), per-user setup; the Keel engine (Chromium 160.0.8180.0) is included, so the setup gives you a working app offline.',

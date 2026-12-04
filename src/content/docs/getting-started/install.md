@@ -27,7 +27,7 @@ Get the installer from the [download page](/download). It is one file, about 220
 The download page shows the installer's **SHA-256**. To compare, open PowerShell in your Downloads folder and run:
 
 ```powershell
-Get-FileHash .\PassKeel-2.1.0-setup.exe -Algorithm SHA256
+Get-FileHash .\PassKeel-2.1.1-setup.exe -Algorithm SHA256
 ```
 
 The `Hash` it prints must equal the one on the download page, letter for letter (case doesn't matter). If it doesn't, delete the file and download it again.
