@@ -96,7 +96,7 @@ export const KEEL_RELEASES: KeelRelease[] = [
   {
     version: 'r2', tag: 'keel-r2', date: '2026-11-26', earlier: true, kind: 'browser',
     notes: [
-      'First Windows try-me installer: installs to your user folder, adds Start-menu shortcuts, and registers no default browser, services or updater. Uninstalling keeps your browsing data.',
+      'First Windows installer: installs to your user folder, adds Start-menu shortcuts, and registers no default browser, services or updater. Uninstalling keeps your browsing data.',
     ],
   },
 ];

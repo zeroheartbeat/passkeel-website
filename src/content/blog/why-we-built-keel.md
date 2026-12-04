@@ -44,7 +44,7 @@ We also say plainly what doesn't work. Features that need Google's API keys, suc
 
 ## Why ship it as a browser too
 
-Once we had a browser we trusted, using it every day was the natural test, and a few changes we'd made for profiles turned out to be what we wanted from a daily browser as well. So Keel also ships as **Keel Browser**, a free preview you can install on its own.
+Once we had a browser we trusted, using it every day was the natural test, and a few changes we'd made for profiles turned out to be what we wanted from a daily browser as well. So Keel also ships as **Keel Browser**, a free browser you can install on its own.
 
 The differences are about what runs by default:
 
@@ -54,7 +54,7 @@ The differences are about what runs by default:
 
 Everything else is Chromium: extensions from the Chrome Web Store, DevTools, the PDF viewer, printing, spellcheck and Safe Browsing all work, and H.264, AAC and MP3 playback are included. Widevine for protected video downloads by itself a few minutes after the first start.
 
-Keel Browser installs per user, without administrator rights, doesn't make itself the default browser, and adds no services, scheduled tasks or updater. Preview installers are test-signed while we set up code signing, so Windows may warn; the download page lists the SHA-256 to check first.
+Keel Browser installs per user, without administrator rights, doesn't make itself the default browser, and adds no services, scheduled tasks or updater. Windows may warn about a new installer; the download page lists the SHA-256 to check first.
 
 ## Two builds, one codebase
 

@@ -112,7 +112,7 @@ const active = (prefixes: string[]) => prefixes.some((p) => path === p || path.s
       <a href="/release-notes" class="mm-promo mm-promo--link col-span-4">
         <span class="mm-promo-badge">Latest builds</span>
         <span class="mm-promo-title">What changed <span class="grad-cyan">recently</span></span>
-        <span class="mm-promo-text">{INSTALLER.preview ? `PassKeel ${INSTALLER.version}: an anonymous launch ping you can turn off, sharing and transfers from the list.` : `PassKeel ${INSTALLER.short} is out.`} {KEEL_INSTALLER.preview ? `Keel ${KEEL_INSTALLER.short}: menus open on the right monitor.` : `Keel ${KEEL_INSTALLER.short} is out.`}</span>
+        <span class="mm-promo-text">PassKeel {INSTALLER.short} and Keel {KEEL_INSTALLER.short}: what changed in each build, with SHA-256 checksums.</span>
         <span class="mm-promo-cta">Release notes <Icon name="arrow" class="h-4 w-4" /></span>
       </a>
     </div>

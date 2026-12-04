@@ -40,4 +40,4 @@ Bundles are saved to `%LOCALAPPDATA%\PassKeel\support\`, named `PassKeel-support
 
 ## Send it
 
-E-mail the bundle to [support@delta1labs.com](mailto:support@delta1labs.com) with what you were doing and what you expected. Include **Settings > About > Copy version details** if you can't create a bundle. See the [Support](/support) page for other ways to reach us.
+E-mail the bundle to [support@passkeel.com](mailto:support@passkeel.com) with what you were doing and what you expected. Include **Settings > About > Copy version details** if you can't create a bundle. See the [Support](/support) page for other ways to reach us.

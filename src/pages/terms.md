@@ -2,14 +2,14 @@
 layout: ../layouts/LegalLayout.astro
 title: Terms of service
 description: The terms for using the PassKeel app, cloud service and website.
-updated: 3 December 2026
+updated: 4 December 2026
 ---
 
-These terms are an agreement between you and **Delta1 Labs** for the PassKeel desktop app, the PassKeel cloud service and this website (together, "PassKeel"). By creating an account or using PassKeel, you accept them.
+These terms are an agreement between you and **Vanguard Systems Group LLC** ("we", "us") for the PassKeel desktop app, the PassKeel cloud service and this website (together, "PassKeel"). By creating an account or using PassKeel, you accept them.
 
-## 1. Preview
+## 1. Changes to PassKeel
 
-PassKeel is in a public preview. Features may change, and builds may contain bugs. Keep your own backups of anything you can't afford to lose. We will try to give notice before removing a feature you rely on.
+PassKeel is updated regularly, and features may change between versions. Keep your own backups of anything you can't afford to lose. We will try to give notice before removing a feature you rely on.
 
 ## 2. Your account
 
@@ -44,7 +44,7 @@ We aim to keep the service available, but it may be interrupted for maintenance 
 
 ## 9. Liability
 
-PassKeel is provided "as is" during the preview. To the extent the law allows, we are not liable for indirect or consequential losses, lost profits, or loss of accounts on third-party websites. Nothing in these terms limits liability that cannot be limited by law.
+PassKeel is provided "as is". To the extent the law allows, we are not liable for indirect or consequential losses, lost profits, or loss of accounts on third-party websites. Nothing in these terms limits liability that cannot be limited by law.
 
 ## 10. Ending
 
@@ -52,4 +52,4 @@ You can delete your account at any time in the app (7 days' grace). We may suspe
 
 ## 11. Contact
 
-[support@delta1labs.com](mailto:support@delta1labs.com)
+[support@passkeel.com](mailto:support@passkeel.com)

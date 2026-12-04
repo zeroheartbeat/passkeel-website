@@ -2,20 +2,20 @@
 
 export const SITE = {
   name: 'PassKeel',
-  company: 'Delta1 Labs',
-  legalName: 'Vanguard Systems Group LLC', // shown in the footer (owner, 4 Dec 2026)
-  companyUrl: 'https://delta1labs.com',
+  company: 'Vanguard Systems Group LLC',
+  legalName: 'Vanguard Systems Group LLC', // the company behind PassKeel and Keel (owner, 4 Dec 2026)
+  companyUrl: 'https://passkeel.com',
   url: 'https://passkeel.com',
   tagline: 'Many browser profiles. One calm workspace.',
   description:
     'PassKeel is a Windows app for running many isolated browser profiles side by side, each with its own consistent fingerprint, proxy, cookies and extensions, powered by Keel, our own Chromium-based browser.',
-  // Contact addresses. support@delta1labs.com is Delta1 Labs' working support inbox; privacy@ and abuse@
+  // Contact addresses, all on passkeel.com (owner, 4 Dec 2026). privacy@ and abuse@
   // are the addresses the app and its privacy notice already name (owner: make sure both mailboxes exist).
-  support: 'support@delta1labs.com',
-  sales: 'support@delta1labs.com',
+  support: 'support@passkeel.com',
+  sales: 'support@passkeel.com',
   privacy: 'privacy@passkeel.com',
   abuse: 'abuse@passkeel.com',
-  security: 'support@delta1labs.com',
+  security: 'support@passkeel.com',
   github: '', // empty = no social row (no public PassKeel GitHub page yet)
 };
 
@@ -27,7 +27,7 @@ export const SITE = {
 export const INSTALLER = {
   version: '0.2.0 (trial 18)',
   short: '0.2.0',
-  preview: true,
+  preview: false,
   url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/trial18/PassKeel-0.2.0-trial18-setup.exe',
   sha256: 'a3314f6395edac581b6290ca311f4dfd132778b59c2c3fce1f3aa1dae63362da',
   sizeMb: 220,
@@ -41,7 +41,7 @@ export const INSTALLER = {
 export const KEEL_INSTALLER = {
   version: '160.0.8180.0 r3.1',
   short: 'r3.1',
-  preview: true,
+  preview: false,
   url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/keel-r3.1/Keel-160.0.8180.0-r3.1-setup.exe',
   sha256: '024b6a1f25c42c58097a8fbd84239b9216558820bee96e694faef90986075b60',
   sizeMb: 153,
@@ -49,7 +49,7 @@ export const KEEL_INSTALLER = {
   platform: 'win-x64',
 };
 
-// Download logging (mirrors delta1labs-site). The Delta1 telemetry gateway records a download_events row
+// Download logging. The telemetry gateway (URL below; never shown as page text) records a download_events row
 // and 302s to the file. Because its file map can be stale, buttons link DIRECTLY to the installer URL and a
 // GET beacon to DOWNLOAD_ENDPOINT (redirect: 'manual') records the download. Each button carries its product
 // slug (data-dl-product): 'passkeel' or 'keel'. See components/DownloadScript.astro.
@@ -59,7 +59,7 @@ export const DOWNLOAD_ENDPOINT = 'https://telemetry.delta1labs.com/download';
 
 // Analytics. EMPTY = that tracker is off and no script is injected (and no cookie notice is shown).
 // Owner: create a GA4 property and a Clarity project for passkeel.com and paste the IDs here.
-// Never reuse Delta1 Labs' IDs.
+// Never reuse another site's IDs.
 // gtm: the site's Google Tag Manager container (owner, 3 Dec 2026). GA4 and other tags are configured inside
 // GTM, so ga4 stays empty unless a tag is wanted outside it.
 export const ANALYTICS = {

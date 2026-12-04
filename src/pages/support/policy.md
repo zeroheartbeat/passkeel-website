@@ -2,14 +2,14 @@
 layout: ../../layouts/LegalLayout.astro
 title: Support policy
 description: What PassKeel support covers, how to reach us and how quickly we aim to answer.
-updated: 3 December 2026
+updated: 4 December 2026
 ---
 
-PassKeel is in a public preview. This policy describes the support we give during the preview; it will be updated when paid plans launch.
+This policy describes the support we give for PassKeel and the Keel browser. It will be updated when paid plans go on sale.
 
 ## How to reach us
 
-- **E-mail:** [support@delta1labs.com](mailto:support@delta1labs.com). Include what you did, what you expected, what happened, and a support bundle (Settings > **Support**; see [Support bundle](/docs/troubleshooting/support-bundle/)).
+- **E-mail:** [support@passkeel.com](mailto:support@passkeel.com). Include what you did, what you expected, what happened, and a support bundle (Settings > **Support**; see [Support bundle](/docs/troubleshooting/support-bundle/)).
 - **Abuse reports:** [abuse@passkeel.com](mailto:abuse@passkeel.com).
 - **Security vulnerabilities:** see [Security](/security#report).
 
@@ -29,7 +29,7 @@ PassKeel is in a public preview. This policy describes the support we give durin
 
 ## Response targets
 
-During the preview we aim to answer every message within **two business days** (Monday to Friday, excluding public holidays). Problems that stop you from opening profiles, or that risk data loss, are looked at first. These are targets, not a contractual service level.
+We aim to answer every message within **two business days** (Monday to Friday, excluding public holidays). Problems that stop you from opening profiles, or that risk data loss, are looked at first. These are targets, not a contractual service level.
 
 ## Versions
 

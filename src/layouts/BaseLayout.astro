@@ -43,11 +43,11 @@ const ogImage = new URL(image, Astro.site).toString();
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'PassKeel', operatingSystem: 'Windows 10, Windows 11',
-      applicationCategory: 'BrowserApplication', url: SITE.url, publisher: { '@type': 'Organization', name: 'Delta1 Labs', url: SITE.companyUrl },
+      applicationCategory: 'BrowserApplication', url: SITE.url, publisher: { '@type': 'Organization', name: SITE.legalName, url: SITE.url },
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     })} />
 
-    <!-- Cross-product visitor id (d1_vid), as on delta1labs.com: a first-party, first-visit id scoped to this
+    <!-- Visitor id (d1_vid): a first-party, first-visit id scoped to this
          site (passkeel.com and its subdomains, 1 year) and mirrored to localStorage. Download beacons carry it
          so a visit can be linked to a download. Anonymous; disclosed in the cookie and privacy policies. -->
     <script is:inline set:html={`
@@ -64,7 +64,7 @@ const ogImage = new URL(image, Astro.site).toString();
         window.__d1vid=id;
       }catch(e){}})();
     `}></script>
-    <!-- Device label (d1_fp / d1_fpd) for download analytics, as on delta1labs.com; see lib/deviceHash.ts. -->
+    <!-- Device label (d1_fp / d1_fpd) for download analytics; see lib/deviceHash.ts. -->
     <script>
       import { ensureDeviceHash } from '../lib/deviceHash';
       ensureDeviceHash();

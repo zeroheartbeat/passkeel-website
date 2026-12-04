@@ -5,7 +5,7 @@ description: What PassKeel and passkeel.com collect, why, how long we keep it, a
 updated: 3 December 2026
 ---
 
-This policy covers the PassKeel desktop app, the PassKeel cloud service and this website. PassKeel is a product of **Delta1 Labs** ("we", "us"). Contact: [privacy@passkeel.com](mailto:privacy@passkeel.com).
+This policy covers the PassKeel desktop app, the PassKeel cloud service and this website. PassKeel is provided by **Vanguard Systems Group LLC** ("we", "us"). Contact: [privacy@passkeel.com](mailto:privacy@passkeel.com).
 
 ## 1. What PassKeel is, and what we can technically access
 
@@ -29,7 +29,7 @@ We do **not** record the websites you visit, page addresses, page content, your 
 
 **App telemetry.** One launch ping with a random install ID, the app version and the Windows version. You can turn it off. See [Telemetry](/telemetry).
 
-**This website.** A random visitor ID (`d1_vid`) and a pseudonymous device label computed in your browser, sent with download records to Delta1 Labs' download log; no analytics unless you consent. See the [cookie policy](/cookies). If you e-mail us, we keep the message and your address to answer it.
+**This website.** A random visitor ID (`d1_vid`) and a pseudonymous device label computed in your browser, sent with download records to our download log; no analytics unless you consent. See the [cookie policy](/cookies). If you e-mail us, we keep the message and your address to answer it.
 
 ## 3. Why, and on what legal basis
 
@@ -53,7 +53,7 @@ We do **not** record the websites you visit, page addresses, page content, your 
 The PassKeel service runs in the European Union (Amazon Web Services, Frankfurt, Germany).
 
 - Our hosting and infrastructure providers, as processors under contract: Amazon Web Services (servers, storage, e-mail), and our payment provider once paid plans launch.
-- Website download records go to Delta1 Labs' download log.
+- Website download records go to our own download log.
 - Authorities, only when the law requires it (for example a court order), and only the records the request covers. Every lookup is logged internally.
 - No one else. We don't sell data or use it for advertising.
 
