@@ -58,7 +58,19 @@ Group shares are for teammates only. Viewers always get no permissions.
 
 ## Shared with me
 
-Profiles others have shared with you appear in your list (filter with **All profiles** or the team), and under **Team > Shared with me**, marked "Shared by *name*".
+Profiles others have shared with you appear in your profile list, in **My profiles** too, also when you aren't in any team. They are also listed under **Team > Shared with me**. To see only them, use the **Shared with me** filter chip above the list.
+
+A shared profile carries a **Shared · *permission*** badge (for example "Shared · Can edit") in the list and in the profile's header. Point at the badge to see "Shared by *e-mail* · *permission*". You aren't its owner, so **Share…** and **Transfer…** don't appear, and **Sync…** and **Move to trash** are turned off ("Only the owner can …").
+
+## Notifications
+
+When a profile is shared with you or someone wants to transfer one to you, PassKeel tells you:
+
+- **In the app:** a count on **Team** in the sidebar, and a banner on **Profiles**: "*e-mail* shared “*name*” with you — **Open**" or "*e-mail* wants to transfer a profile (*size*) to you — **Review**".
+- **Windows notification:** one notification per share or offer, while PassKeel is open. Click it to go to the profile or to **Team > Transfers**.
+- **By e-mail:** a message to your PassKeel e-mail address.
+
+Turn these on or off in **Settings > Notifications > Shares and transfers**: **In the app** (the badge, banners and Windows notifications) and **By e-mail**. Both are on by default.
 
 ## Stop sharing
 
@@ -78,7 +90,8 @@ A **transfer** gives a profile to another account for good: "Permanent: the prof
 
 1. Choose **Transfer…** from the row menu (or the bulk **⋯** menu for several).
 2. Enter **Their PassKeel e-mail** and send.
-3. They see "*You* want to transfer a profile to you" with **Accept** and **Decline**.
+3. They see "*your e-mail* wants to transfer a profile (*size*) to you" with **Accept** and **Decline** under **Team > Transfers > Waiting for you**, and get a notification (see [Notifications](#notifications)). Your offers are listed under **Sent by you**.
+4. When they accept, they see "“*name*” is now in your profiles" and the profile appears in their list.
 
 Until they answer, **Cancel transfer** withdraws the offer; offers expire after 14 days. When they accept, the profile moves with all its versions and data, and its shares, locks and other offers end. Your copies are deleted from your computers. Their plan needs room for it.
 

@@ -1328,7 +1328,7 @@
            "concurrency": {
             "type": "integer",
             "default": 1,
-            "description": "1 to 50; the plan may allow fewer (Free: 1, D372)"
+            "description": "1 to 50 on every plan (D550)"
            },
            "startDelayMinMs": {
             "type": "integer"
@@ -2067,7 +2067,7 @@
                "concurrency": {
                 "type": "integer",
                 "default": 1,
-                "description": "1 to 50; the plan may allow fewer (Free: 1, D372)"
+                "description": "1 to 50 on every plan (D550)"
                },
                "startDelayMinMs": {
                 "type": "integer"
@@ -2248,7 +2248,7 @@
            "concurrency": {
             "type": "integer",
             "default": 1,
-            "description": "1 to 50; the plan may allow fewer (Free: 1, D372)"
+            "description": "1 to 50 on every plan (D550)"
            },
            "startDelayMinMs": {
             "type": "integer"
@@ -2388,7 +2388,7 @@
             "concurrency": {
              "type": "integer",
              "default": 1,
-             "description": "1 to 50; the plan may allow fewer (Free: 1, D372)"
+             "description": "1 to 50 on every plan (D550)"
             },
             "startDelayMinMs": {
              "type": "integer"
@@ -2505,7 +2505,7 @@
       }
      },
      "403": {
-      "description": "`plan_limit` (`kind: rpaMaxSchedules`; over the plan's schedule limit)",
+      "description": "`plan_limit` (`kind: rpaMaxSchedules`; only when an operator's plan sets a lower cap, D550)",
       "content": {
        "application/json": {
         "schema": {
@@ -2612,7 +2612,7 @@
             "concurrency": {
              "type": "integer",
              "default": 1,
-             "description": "1 to 50; the plan may allow fewer (Free: 1, D372)"
+             "description": "1 to 50 on every plan (D550)"
             },
             "startDelayMinMs": {
              "type": "integer"
@@ -2810,7 +2810,7 @@
            "concurrency": {
             "type": "integer",
             "default": 1,
-            "description": "1 to 50; the plan may allow fewer (Free: 1, D372)"
+            "description": "1 to 50 on every plan (D550)"
            },
            "startDelayMinMs": {
             "type": "integer"
@@ -2950,7 +2950,7 @@
             "concurrency": {
              "type": "integer",
              "default": 1,
-             "description": "1 to 50; the plan may allow fewer (Free: 1, D372)"
+             "description": "1 to 50 on every plan (D550)"
             },
             "startDelayMinMs": {
              "type": "integer"
@@ -12640,7 +12640,7 @@
       }
      },
      "403": {
-      "description": "`plan_no_synchronizer` (a plan without the synchronizer) or a licence refusal",
+      "description": "`plan_no_synchronizer` (only when an operator's plan turns it off; every default plan has it, D550) or a licence refusal",
       "content": {
        "application/json": {
         "schema": {

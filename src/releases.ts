@@ -5,6 +5,17 @@ export type Release = { version: string; tag: string; date: string; notes: strin
 
 export const RELEASES: Release[] = [
   {
+    version: '2.1.2', tag: 'v2.1.2', date: '2026-12-04',
+    notes: [
+      'You’re told when a profile is shared or transferred to you: a count on Team, a banner on Profiles, a Windows notification and an e-mail. Turn them off in Settings › Notifications › Shares and transfers.',
+      'Shared profiles look different: a ‘Shared · Can edit’ (or Can open) badge in the list and the profile header, and only the owner can delete one or change its sync. The new Shared with me chip shows only them.',
+      'Team › Transfers has two parts, Waiting for you and Sent by you. After you accept, the profile is in your list right away.',
+      'Fixes: profiles shared with you show in your list even if you aren’t in a team; accepting a transfer of a large profile no longer times out.',
+      'Microsoft Store version: all data stays in the PassKeel folder under %LOCALAPPDATA%, like the setup version, so it survives uninstalling and reinstalling; what 2.1.1 from the Store kept in its private folder moves back at the first start (a backup is kept). The Store updates it.',
+      'If you used the earlier setup version, uninstall it in Settings › Apps (leave ‘Delete the application data’ unticked): your profiles stay and the Store version uses them. The Keel engine (Chromium 160.0.8180.0) is still included.',
+    ],
+  },
+  {
     version: '2.1.1', tag: 'v2.1.1', date: '2026-12-04',
     notes: [
       'Fixes: on a computer shared by several PassKeel accounts, profiles kept ‘Only on this computer’ could show under another account. They now always stay with the account they belong to.',
