@@ -23,14 +23,14 @@ export const SITE = {
 // ---------------------------------------------------------------------------------------------
 // INSTALLER: bump these lines on a new release (version label, short label, direct file URL, SHA-256, size).
 // The SHA-256 is optional; when empty the download page points to the release notes for it.
-// preview: true while builds are test/trial builds; false shows the build as a normal release site-wide.
+// preview: true only for test builds; false shows the build as a normal release site-wide.
 // ---------------------------------------------------------------------------------------------
 export const INSTALLER = {
-  version: '0.2.0 (trial 18)',
-  short: '0.2.0',
+  version: '2.1.0',
+  short: '2.1.0',
   preview: false,
-  url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/trial18/PassKeel-0.2.0-trial18-setup.exe',
-  sha256: 'a3314f6395edac581b6290ca311f4dfd132778b59c2c3fce1f3aa1dae63362da',
+  url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/v2.1.0/PassKeel-2.1.0-setup.exe',
+  sha256: '9cbfb1f46d9b1e431dcc676dd8e714e976e3eb3821aafdd8df84589e4b8b4320',
   sizeMb: 220,
   releasesUrl: 'https://github.com/zeroheartbeat/passkeel-downloads/releases',
   platform: 'win-x64',

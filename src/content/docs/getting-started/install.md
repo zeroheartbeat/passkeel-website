@@ -20,14 +20,14 @@ macOS and Linux versions are planned, with no date yet.
 
 ## 1. Download
 
-Get the installer from the [download page](/download). It is one file, about 220 MB, named like `PassKeel_<version>_x64-setup.exe`. It contains the app, its background service and the Keel browser, so you need nothing else.
+Get the installer from the [download page](/download). It is one file, about 220 MB, named like `PassKeel-<version>-setup.exe`. It contains the app, its background service and the Keel browser, so you need nothing else.
 
 ## 2. Check the file (optional, recommended)
 
 The download page shows the installer's **SHA-256**. To compare, open PowerShell in your Downloads folder and run:
 
 ```powershell
-Get-FileHash .\PassKeel_0.2.0_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\PassKeel-2.1.0-setup.exe -Algorithm SHA256
 ```
 
 The `Hash` it prints must equal the one on the download page, letter for letter (case doesn't matter). If it doesn't, delete the file and download it again.

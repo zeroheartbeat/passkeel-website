@@ -5,6 +5,18 @@ export type Release = { version: string; tag: string; date: string; notes: strin
 
 export const RELEASES: Release[] = [
   {
+    version: '2.1.0', tag: 'v2.1.0', date: '2026-12-04',
+    notes: [
+      'The first public release. Windows 10 and 11 (64-bit), per-user setup; the Keel engine (Chromium 160.0.8180.0) is included, so the setup gives you a working app offline.',
+      'New plans: Free (5 profiles), Solo ($5 a month, 50 profiles), Pro ($15, 200 profiles, 3 seats), Team ($39, 1,000 profiles, 10 seats) and Scale ($99, 5,000 profiles, unlimited seats), with lower prices billed yearly.',
+      'Every plan has every feature: the local API and automation, the window synchronizer, the recorder and schedules, cloud sync, workspaces and sharing outside your workspace. Account › Plan shows your limits and compares the plans.',
+      'A new PassKeel logo in the app, the taskbar, the tray and the installer.',
+      'The About page lists support (support@passkeel.com) and the company, Vanguard Systems Group LLC.',
+      'The setup program isn’t code-signed yet, so Windows SmartScreen may warn: check the SHA-256, then More info › Run anyway.',
+    ],
+    sha256: '9cbfb1f46d9b1e431dcc676dd8e714e976e3eb3821aafdd8df84589e4b8b4320',
+  },
+  {
     version: '0.2.0 trial 18', tag: 'trial18', date: '2026-12-03', earlier: true,
     notes: [
       'An anonymous install ping when PassKeel starts: a random install ID, the app version and the Windows version. Turn it off in Settings › Privacy or with PASSKEEL_NO_TELEMETRY=1.',

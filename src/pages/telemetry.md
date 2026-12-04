@@ -12,7 +12,7 @@ PassKeel sends **one small message when it starts**, so we can count installs an
 | Field | Example | Why |
 |---|---|---|
 | Install ID | a random identifier created when PassKeel is installed | Count installs without knowing who you are |
-| App version | `0.2.0` | Know which versions are in use, and when an old one can be retired |
+| App version | `2.1.0` | Know which versions are in use, and when an old one can be retired |
 | Windows version | `Windows 11 23H2` | Know which Windows versions to test and support |
 
 The install ID is random. It is not derived from your hardware, your account or your e-mail address, and it is not linked to your account by the telemetry.
