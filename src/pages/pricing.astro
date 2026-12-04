@@ -70,7 +70,7 @@ const faq = [
   { q: 'Do paid plans unlock more features?', a: 'No. Every plan, Free included, has every feature: the local API, the window synchronizer, the recorder and schedules, encrypted sync, teams and sharing. Plans differ only in how many profiles and seats, and how much sync storage, you get.' },
   { q: 'Why is yearly billing cheaper?', a: `One payment a year instead of twelve. Yearly works out at up to ${maxSave}% less than paying monthly.` },
   { q: 'Does the Free plan limit how often I can open profiles?', a: 'No. Free has no daily launch limits. Open your 5 profiles as often as you like.' },
-  { q: 'Do I need an account for the Free plan?', a: 'Yes. Every user, Free included, has an account: create it on your account page here or inside the app. It is what makes sync, sharing and plan limits work. No card is needed.' },
+  { q: 'Do I need an account for the Free plan?', a: 'Yes. Every user, Free included, has an account: create it inside the PassKeel app. It is what makes sync, sharing and plan limits work. No card is needed.' },
   { q: 'What counts as a profile?', a: 'Every profile you keep, synced or kept only on one computer, counts toward your plan. Profiles in the trash are restorable for 30 days and still count.' },
   { q: 'What is a seat?', a: `A person in your team workspaces, the owner included. Free and Solo are for one person, Pro includes 3 seats, Team includes 10 (extra seats $${TEAM_EXTRA_SEAT} a month each) and Scale has unlimited seats. Computers aren’t counted.` },
   { q: 'What happens if I go over a limit?', a: 'Limits are checked by our server. Creating more profiles than your plan allows is refused, and PassKeel tells you which limit you reached and what you are using. Nothing is deleted.' },
@@ -85,7 +85,7 @@ const faq = [
         <a href="#how-we-compare" class="seg-btn no-underline">How we compare</a>
         <a href="#products" class="seg-btn no-underline">Free products</a>
       </div>
-      <p class="mt-4 text-[15px] text-muted">Already using PassKeel? <a href="/account" class="link" data-acct-link>Sign in to see your plan</a></p>
+      <p class="mt-4 text-[15px] text-muted" data-when="open" hidden>Already subscribed? <a href="/account" class="link" data-portal-link>Manage or change your plan</a></p>
     </Fragment>
   </PageHero>
 
@@ -124,12 +124,21 @@ const faq = [
             <div class="plan-cta">
               {p.monthly === 0
                 ? <Fragment>
-                    <div data-when-signup="no"><DownloadButton source={`pricing-${p.id}`} block variant="outline" icon={false} label="Start free" /></div>
-                    <div data-when-signup="yes" hidden><a href="/account?plan=free#billing" class="btn btn-outline w-full" data-free-signup>Create free account</a></div>
+                    <a href="/download" class="btn btn-outline w-full" data-free>Download free</a>
                   </Fragment>
                 : <Fragment>
                     <div data-when="closed"><DownloadButton source={`pricing-${p.id}`} block variant={p.popular ? 'primary' : 'outline'} icon={false} label="Download and start free" /></div>
-                    <div data-when="open" hidden><a href="/account#billing" data-choose={p.id} class:list={['btn w-full', p.popular ? 'btn-primary' : 'btn-outline']}>Choose {p.name}</a></div>
+                    <div data-when="open" hidden>
+                      {p.seatMin !== null && (
+                        <label class="seat-field">
+                          <span>Seats</span>
+                          <input type="number" inputmode="numeric" data-seats={p.id} min={p.seatMin} max={p.seatMax ?? undefined} step="1" value={p.seatMin} aria-describedby={`seats-help-${p.id}`} />
+                          <small id={`seats-help-${p.id}`}>You can change seats later</small>
+                        </label>
+                      )}
+                      <button type="button" data-choose={p.id} data-name={p.name} class:list={['btn w-full', p.popular ? 'btn-primary' : 'btn-outline']}>Choose {p.name}</button>
+                      <p class="choose-err" data-choose-err={p.id} role="alert" hidden></p>
+                    </div>
                   </Fragment>}
               <p class="mt-2.5 min-h-[38px] text-center text-[12.5px] leading-[1.5] text-muted" data-cta-note={p.monthly === 0 ? undefined : p.id}>
                 {p.monthly === 0 ? 'Every feature, no time limit.' : 'Checkout opens soon. Launch prices are locked for early customers.'}
@@ -138,7 +147,11 @@ const faq = [
           </div>
         ))}
       </div>
-      <p class="mx-auto mt-8 max-w-[760px] text-center text-[14px] leading-[1.6] text-muted" id="plans-foot">Prices in US dollars, before any taxes. Checkout isn’t open yet: start on Free today, then upgrade in the app when paid plans go on sale. Early customers keep these launch prices for life.</p>
+      <div class="mx-auto mt-8 max-w-[760px] text-center text-[14px] leading-[1.6] text-muted" data-when="open" hidden id="buy-note">
+        <p>You’ll enter your e-mail at checkout. Use the e-mail you use (or will use) for PassKeel.</p>
+        <p class="mt-1">Already subscribed? <a href="/account" class="link" data-portal-link>Manage or change your plan</a></p>
+      </div>
+      <p class="mx-auto mt-4 max-w-[760px] text-center text-[14px] leading-[1.6] text-muted" id="plans-foot">Prices in US dollars, before any taxes. Checkout isn’t open yet: start on Free today, then upgrade in the app when paid plans go on sale. Early customers keep these launch prices for life.</p>
     </div>
   </section>
 
@@ -242,6 +255,12 @@ const faq = [
   .plan { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--color-line); border-top: 3px solid var(--top); border-radius: 18px; padding: 26px 22px 22px; box-shadow: var(--shadow-card); }
   .plan--best { background: linear-gradient(#f5f9ff, #fff 40%); border-color: #9cc2ff; border-top-color: var(--top); box-shadow: 0 24px 48px -24px rgba(21,93,252,.35); }
   .plan-cta { margin-top: auto; padding-top: 24px; }
+  .seat-field { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 10px; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--color-ink); }
+  .seat-field input { width: 100%; min-height: 40px; border: 1.5px solid #9aa4b2; border-radius: 10px; padding: 0 10px; font: 500 15px/1.4 var(--font-sans); color: var(--color-ink); background: #fff; }
+  .seat-field input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 4px rgba(21,93,252,.18); }
+  .seat-field small { grid-column: 1 / -1; font-weight: 400; font-size: 12.5px; color: var(--color-muted); }
+  .choose-err { margin-top: 8px; font-size: 13px; line-height: 1.45; color: #b42318; text-align: center; }
+  .choose-err[hidden] { display: none; }
   .plan-flag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--color-primary); color: #fff; border-radius: 6px; padding: 3px 10px; font: 600 11px/1.4 var(--font-display); letter-spacing: .14em; text-transform: uppercase; }
   .plan-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid var(--color-line); border-radius: 10px; padding: 8px 12px; font-size: 14.5px; color: var(--color-body); }
   .plan-row b { color: var(--color-ink); font-weight: 700; text-align: right; }
@@ -266,23 +285,31 @@ const faq = [
   });
 
   // Live plan numbers from the API; the build-time values stay when it can't be reached.
-  import { PLANS_API, normalizePlans, view, cells } from '../lib/plans';
+  import { normalizePlans, view, cells } from '../lib/plans';
+  import { apiBase, portalUrl } from '../lib/apiBase';
   (async () => {
     try {
       const ctl = new AbortController();
       const timer = setTimeout(() => ctl.abort(), 5000);
-      const r = await fetch(`${PLANS_API}/v1/plans`, { signal: ctl.signal, credentials: 'omit', cache: 'no-store' });
+      const r = await fetch(`${apiBase()}/v1/plans`, { signal: ctl.signal, credentials: 'omit', cache: 'no-store' });
       clearTimeout(timer);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const body = await r.json();
-      if (body && body.webSignup === true) openSignup();
-      if (body && body.checkout === true) openCheckout();
+      // Buy first, the plan follows the e-mail (no sign-in on the site): only a server that
+      // takes guest checkouts gets working "Choose" buttons; otherwise the honest text stays.
+      if (body && body.checkout === true && body.guestCheckout === true) openCheckout(portalUrl(body));
       for (const p of normalizePlans(body)) {
-        const c = cells(view(p)) as Record<string, string>;
+        const v = view(p);
+        const c = cells(v) as Record<string, string>;
         document.querySelectorAll<HTMLElement>(`[data-plan="${CSS.escape(p.id)}"][data-pv]`).forEach((el) => {
-          const v = c[el.dataset.pv!];
-          if (v !== undefined && el.textContent !== v) el.textContent = v;
+          const t = c[el.dataset.pv!];
+          if (t !== undefined && el.textContent !== t) el.textContent = t;
         });
+        const seats = document.querySelector<HTMLInputElement>(`[data-seats="${CSS.escape(p.id)}"]`);
+        if (seats && v.seatMin !== null && v.seatMax !== null) {
+          seats.min = String(v.seatMin);
+          seats.max = String(v.seatMax);
+        }
       }
     } catch (e) {
       console.warn('PassKeel: live plan limits unavailable, showing the published ones.', e instanceof Error ? e.message : e);
@@ -291,43 +318,80 @@ const faq = [
 
   const plans = document.getElementById('plans');
   const bills = document.querySelectorAll<HTMLButtonElement>('[data-bill]');
-  const chooseLinks = () => document.querySelectorAll<HTMLAnchorElement>('[data-choose]');
-  const setIntervals = () => {
-    const iv = plans?.getAttribute('data-billing') === 'annual' ? 'year' : 'month';
-    chooseLinks().forEach((a) => { a.href = `/account?plan=${encodeURIComponent(a.dataset.choose!)}&interval=${iv}#billing`; });
-  };
   bills.forEach((b) => b.addEventListener('click', () => {
     plans?.setAttribute('data-billing', b.dataset.bill || 'monthly');
     bills.forEach((o) => { const on = o === b; o.classList.toggle('is-on', on); o.setAttribute('aria-pressed', String(on)); });
-    setIntervals();
   }));
 
-  // The server takes sign-ups from this site (D567): Free's button creates the account here.
-  function openSignup() {
-    document.querySelectorAll<HTMLElement>('[data-when-signup="no"]').forEach((el) => { el.hidden = true; });
-    document.querySelectorAll<HTMLElement>('[data-when-signup="yes"]').forEach((el) => { el.hidden = false; });
-  }
+  // "Choose <plan>": a guest checkout (no sign-in), then the browser goes to Polar, which asks
+  // for the e-mail. The plan follows that e-mail (passkeel-dev server, billing).
+  document.querySelectorAll<HTMLButtonElement>('[data-choose]').forEach((btn) => btn.addEventListener('click', async () => {
+    const planId = btn.dataset.choose!;
+    const err = document.querySelector<HTMLElement>(`[data-choose-err="${CSS.escape(planId)}"]`);
+    const say = (m: string) => { if (err) { err.textContent = m; err.hidden = !m; } };
+    say('');
+    const interval = plans?.getAttribute('data-billing') === 'annual' ? 'year' : 'month';
+    const body: Record<string, unknown> = { planId, interval };
+    const seatsEl = document.querySelector<HTMLInputElement>(`[data-seats="${CSS.escape(planId)}"]`);
+    if (seatsEl) {
+      const n = Number(seatsEl.value);
+      const min = Number(seatsEl.min) || 1;
+      const max = Number(seatsEl.max) || Infinity;
+      if (!Number.isInteger(n) || n < min || n > max) {
+        say(Number.isFinite(max) ? `Choose between ${min} and ${max} seats.` : `Choose at least ${min} seats.`);
+        seatsEl.focus();
+        return;
+      }
+      body.seats = n;
+    }
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = 'Opening checkout…';
+    const done = () => { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = label; };
+    try {
+      const r = await fetch(`${apiBase()}/v1/billing/checkout`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), credentials: 'omit', cache: 'no-store',
+      });
+      let j: any = null;
+      try { j = await r.json(); } catch { /* not JSON */ }
+      if (r.ok && j && typeof j.url === 'string' && /^https?:\/\//.test(j.url)) {
+        location.assign(j.url);
+        return; // the button stays busy while the browser leaves
+      }
+      let m = (j && typeof j.message === 'string' && j.message) || `Checkout couldn’t start (HTTP ${r.status}). Try again in a minute.`;
+      if (r.status === 429) {
+        const ra = r.headers.get('retry-after');
+        if (ra) m = `${m.replace(/\.?$/, '.')} Try again in ${ra} seconds.`;
+      }
+      say(m);
+    } catch {
+      say('Can’t reach the PassKeel service right now. Try again in a minute.');
+    }
+    done();
+  }));
+  // Back from Polar with the browser's back button: the page may come from the back/forward cache.
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    document.querySelectorAll<HTMLButtonElement>('[data-choose][aria-busy]').forEach((b) => {
+      b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = `Choose ${b.dataset.name}`;
+    });
+  });
 
-  // Checkout is open (the server's billing provider is live): "Choose <plan>" goes to
-  // /account, which signs in and starts the checkout. Until then the honest text stays.
-  function openCheckout() {
+  // Checkout is open (the server's billing provider is live and takes guest checkouts).
+  function openCheckout(portal: string | null) {
     document.querySelectorAll<HTMLElement>('[data-when="closed"]').forEach((el) => { el.hidden = true; });
     document.querySelectorAll<HTMLElement>('[data-when="open"]').forEach((el) => { el.hidden = false; });
     document.querySelectorAll<HTMLElement>('[data-cta-note]').forEach((el) => {
       el.textContent = el.dataset.ctaNote === 'team' ? 'From 10 seats. Secure checkout by Polar; cancel any time.' : 'Secure checkout by Polar; cancel any time.';
     });
+    if (portal) document.querySelectorAll<HTMLAnchorElement>('[data-portal-link]').forEach((a) => { a.href = portal; a.rel = 'noopener'; });
     const foot = document.getElementById('plans-foot');
-    if (foot) foot.textContent = 'Prices in US dollars, before any taxes. Buy, change or cancel a plan on your account page; Polar, our payment provider and merchant of record, sends receipts and invoices. Launch prices are locked for early customers for as long as they stay subscribed.';
-    const acct = document.querySelector<HTMLAnchorElement>('[data-acct-link]');
-    if (acct) acct.textContent = 'Manage your plan';
+    if (foot) foot.textContent = 'Prices in US dollars, before any taxes. Polar, our payment provider and merchant of record, sends receipts and invoices; change or cancel a plan in Polar’s customer portal. Launch prices are locked for early customers for as long as they stay subscribed.';
     const faq = [...document.querySelectorAll<HTMLElement>('#pricing-faq details')].find((d) => d.querySelector('summary')?.textContent?.includes('Can I buy a paid plan today?'));
     const a = faq?.querySelector<HTMLElement>('.faq-a');
     if (a) {
-      a.replaceChildren(
-        'Yes. Choose a plan above, create your PassKeel account (or sign in) on ',
-        Object.assign(document.createElement('a'), { className: 'link', href: '/account', textContent: 'your account page' }),
-        ' and pay securely through Polar, our merchant of record. Your plan changes within seconds and your computers get the new limits at their next check-in. Launch prices are locked for as long as you stay subscribed.');
+      a.textContent = 'Yes. Choose a plan above and pay securely through Polar, our merchant of record, with the e-mail of your PassKeel account. The plan follows that e-mail: if you already have an account, it changes within seconds; if not, create your account in the PassKeel app with the same e-mail and the plan is applied once you confirm it. Launch prices are locked for as long as you stay subscribed.';
     }
-    setIntervals();
   }
 </script>

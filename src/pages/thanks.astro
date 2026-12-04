@@ -1,0 +1,30 @@
+---
+// Where Polar's checkout returns after payment (?checkout_id=...): buy first, the plan follows
+// the e-mail entered at checkout (passkeel-dev server, billing). No sign-in on the site.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import Icon from '../components/Icon.astro';
+---
+<BaseLayout title="Payment received" description="Your PassKeel plan follows the e-mail you entered at checkout." noindex>
+  <PageHero eyebrow="Thank you" title={'Payment received. <span class="grad">Check your e-mail.</span>'} lead="We’ve sent a message to the e-mail you entered at checkout. Your plan belongs to that e-mail address." />
+
+  <section class="section pt-10" aria-label="What happens next">
+    <div class="container-x grid gap-6 md:grid-cols-2">
+      <div class="card p-7" id="thanks-existing">
+        <span class="icon-tile tile-blue"><Icon name="check" class="h-5 w-5" /></span>
+        <h2 class="h-card mt-5 !text-[20px]">Already have a PassKeel account with that e-mail?</h2>
+        <p class="mt-2 text-[15.5px] leading-[1.6] text-body">Your plan is active. Open PassKeel: your new limits arrive within a minute, at the app’s next check-in.</p>
+      </div>
+      <div class="card p-7" id="thanks-new">
+        <span class="icon-tile tile-violet"><Icon name="download" class="h-5 w-5" /></span>
+        <h2 class="h-card mt-5 !text-[20px]">New to PassKeel?</h2>
+        <p class="mt-2 text-[15.5px] leading-[1.6] text-body">Download PassKeel and create your account with the same e-mail; your plan is applied once you confirm it.</p>
+        <div class="mt-5"><DownloadButton source="thanks" label="Download PassKeel" /></div>
+      </div>
+    </div>
+    <div class="container-x">
+      <p class="mx-auto mt-10 max-w-[720px] text-center text-[14.5px] leading-[1.6] text-muted">Polar, our payment provider and merchant of record, sends your receipt separately. Used a different e-mail by mistake, or paid twice? Write to <a href="mailto:support@passkeel.com" class="link">support@passkeel.com</a> and we’ll sort it out.</p>
+    </div>
+  </section>
+</BaseLayout>

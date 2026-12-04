@@ -66,6 +66,11 @@ export type PlanView = {
   /** The whole year's price. */
   annualTotal: number | null;
   extraSeat: number | null;
+  /** Seat-based plans (extra seats sold): the most seats a checkout can ask for (included +
+   *  max_extra_seats); null for plans without extra seats. */
+  seatMax: number | null;
+  /** Seats included in the plan (the checkout minimum of a seat-based plan). */
+  seatMin: number | null;
   profiles: string;
   seats: string;
   storage: string;
@@ -93,6 +98,8 @@ export function view(p: ApiPlan): PlanView {
     annual,
     annualTotal: p.annual_cents ? p.annual_cents / 100 : null,
     extraSeat,
+    seatMin: extraSeat && p.max_seats ? p.max_seats : null,
+    seatMax: extraSeat && p.max_seats ? p.max_seats + (p.max_extra_seats ?? 0) : null,
     profiles: count(p.max_profiles),
     seats,
     storage: size(p.storage_bytes),

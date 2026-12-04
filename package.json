@@ -12,8 +12,7 @@
     "astro": "astro",
     "test:admin": "node src/lib/admin/kdf.check.mjs",
     "sync:plans": "node scripts/sync-plans.mjs",
-    "test:e2e": "npm run build && playwright test",
-    "test:pkweb": "node src/lib/web/pkweb.check.mjs"
+    "test:e2e": "npm run build && playwright test"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",

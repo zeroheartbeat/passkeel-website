@@ -40,19 +40,28 @@ Prices are in US dollars, before taxes. Yearly billing is cheaper because it is 
 
 ## Buying, changing and cancelling a plan
 
-When checkout is open, paid plans are bought on [passkeel.com/account](/account), not in the app. **Change plan** in the app (Account) opens the [pricing page](/pricing).
+When checkout is open, paid plans are bought on the [pricing page](/pricing), not in the app, and there is no sign-in on the website: **your plan follows the e-mail address you pay with**. **Change plan** in the app (Account) opens the pricing page.
 
-1. Choose a plan on [Pricing](/pricing), or open [your account page](/account) directly.
-2. Sign in with your PassKeel account: the same e-mail address, password and (if you turned it on) two-step code as in the app. Your password never leaves the browser. No account yet? Choose **Create account** there: once you confirm your e-mail address, the page goes straight on to checkout for the plan you chose ([details](/docs/getting-started/account#create-an-account-on-passkeelcom)).
-3. Pick monthly or yearly billing and, for Team, the number of seats (10 or more; each seat over 10 is billed as an extra seat).
-4. **Continue to checkout** opens the secure payment page of **Polar**, our payment provider and merchant of record. Polar takes the payment, works out any sales tax or VAT, and e-mails your receipt and invoices.
-5. Back on your account page, the new plan shows within seconds. Your computers get the new limits at their next check-in; **Check now** on the app's Account page fetches them at once.
+### Buy a plan
 
-On your account page, signed in:
+1. On [Pricing](/pricing), pick monthly or yearly billing and choose a plan. For Team, set the number of seats first (10 or more; each seat over 10 is billed as an extra seat; Polar's checkout can change it too).
+2. Polar's secure checkout opens. **Polar** is our payment provider and merchant of record: it takes the payment, works out any sales tax or VAT, and e-mails your receipt and invoices.
+3. At checkout, enter the **e-mail address of your PassKeel account** (or the one you will create it with).
+4. After payment you see **Payment received** and we e-mail you what happens next:
+   - **You already have an account with that e-mail:** it moves to the new plan within seconds. Your computers get the new limits at their next check-in; **Check now** on the app's Account page fetches them at once.
+   - **No account with that e-mail yet:** [download PassKeel](/download) and [create your account in the app](/docs/getting-started/account#create-an-account-in-the-app) with that same e-mail. The plan is applied as soon as you confirm the address.
 
-- **Change plan** moves to another plan, to the other billing period or, on Team, to a different number of seats. Upgrades and extra seats take effect at once and the difference is charged right away; a smaller plan or fewer seats takes effect at the next renewal.
-- **Manage subscription** opens Polar's customer page: payment method, invoices and receipts, and **cancel**. A cancelled plan stays until the end of the period you paid for; then the account moves to Free. Nothing is deleted (see below).
-- If a payment fails, the plan stays while Polar retries it; update your payment method under **Manage subscription**.
+### Change or cancel a plan
+
+Subscriptions are managed in **Polar's customer portal**: open it with **Manage subscription** on [Manage plan](/account) and sign in there with the e-mail you paid with (Polar e-mails you a one-time code). There you can:
+
+- Move to another plan or to the other billing period, or change the number of Team seats.
+- Update your payment method, and see invoices and receipts.
+- **Cancel.** A cancelled plan stays until the end of the period you paid for; then the account moves to Free. Nothing is deleted (see below).
+
+If a payment fails, the plan stays while Polar retries it; update your payment method in the customer portal.
+
+Bought a plan twice, or paid with the wrong e-mail address? Write to [support@passkeel.com](mailto:support@passkeel.com): we refund duplicate purchases and can move a plan to the right account.
 
 Questions about a payment or a refund: [support@passkeel.com](mailto:support@passkeel.com).
 

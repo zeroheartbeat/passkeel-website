@@ -30,7 +30,7 @@ Yes, with 5 profiles, every feature and no daily launch limits. Paid plans (Solo
 
 ### Can I create my account on the website?
 
-Yes. Choose **Create account** on [passkeel.com/account](/account), or a plan on [Pricing](/pricing), confirm your e-mail address, and (for a paid plan) go straight to checkout. Your encryption keys are made in your browser with the same code the app uses, so the account works fully in the app: sign in there with the same e-mail address and password. You can also create it inside the app. See [Create your account](/docs/getting-started/account).
+No. You create your account inside the PassKeel app; the website has no sign-in or sign-up. You can buy a plan on [Pricing](/pricing) first: enter the e-mail address you use (or will use) for PassKeel at checkout. The plan follows that e-mail; if there is no account with it yet, create one in the app with the same e-mail and the plan is applied once you confirm it. See [Create your account](/docs/getting-started/account) and [Buy a plan](/docs/account/plans#buy-a-plan).
 
 ## Profiles and fingerprints
 

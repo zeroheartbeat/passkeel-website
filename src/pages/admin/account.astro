@@ -191,7 +191,12 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
               ...row(sub.cancelAtPeriodEnd ? 'Ends' : 'Renews', date(sub.currentPeriodEnd, false)),
               ...row('Polar subscription', h('span', { class: 'adm-mono' }, sub.id))))
           : h('p', { class: 'adm-muted' }, a.subscription === undefined ? 'Not shown by this server version.' : 'No subscription (not a paying customer, or the plan was set by an admin).'),
-        reviews.length ? h('h3', { style: 'margin-top:1rem' }, 'Refunds and disputes') : null,
+        (a.purchases || []).length ? h('h3', { style: 'margin-top:1rem' }, 'Purchases on passkeel.com') : null,
+        (a.purchases || []).length ? table(['Bought', 'E-mail', 'Plan', 'Polar status', 'State', 'Polar subscription'], (a.purchases as any[]).map((p) => [
+          date(p.createdAt), p.email, `${p.planId} · ${p.interval === 'year' ? 'yearly' : 'monthly'}${p.seats ? ` · ${p.seats} seats` : ''}`,
+          p.status, badge(p.state, p.state === 'attached' ? 'ok' : p.state === 'held' ? 'bad' : 'warn'), h('span', { class: 'adm-mono' }, p.subscriptionId),
+        ]), '') : null,
+        reviews.length ? h('h3', { style: 'margin-top:1rem' }, 'Refunds, disputes and other reviews') : null,
         reviews.length ? table(['When', 'Kind', 'Amount', 'Polar reference', 'Status', ''], reviews.map((r) => [
           date(r.createdAt), badge(r.kind, r.kind === 'dispute' ? 'bad' : 'warn'), money(r.amountMinor, r.currency),
           h('span', { class: 'adm-mono' }, r.providerRef || '–'),

@@ -54,7 +54,7 @@ export const LEARN_MENU: Column[] = [
       { label: 'Contact support', href: '/support', desc: 'Get help from the team' },
       { label: 'Support policy', href: '/support/policy', desc: 'What we cover and how fast' },
       { label: 'Security', href: '/security', desc: 'How your data is protected' },
-      { label: 'Account and sign-in', href: '/account', desc: 'Where your PassKeel account lives' },
+      { label: 'Manage plan', href: '/account', desc: 'Change or cancel your subscription' },
     ],
   },
 ];
@@ -106,7 +106,7 @@ export const FOOTER: Column[] = [
     items: [
       { label: 'About PassKeel', href: '/blog/introducing-passkeel' },
       { label: 'Contact', href: '/contact' },
-      { label: 'Account', href: '/account' },
+      { label: 'Manage plan', href: '/account' },
     ],
   },
 ];
@@ -146,7 +146,7 @@ export const SEARCH: SearchEntry[] = [
   { title: 'Blog', href: '/blog', section: 'Learn', desc: 'Product news and how-tos.', keywords: 'blog news' },
   { title: 'Security', href: '/security', section: 'Company', desc: 'How PassKeel protects your profiles, keys and account.', keywords: 'security encryption escrow vulnerability report two-step totp pin' },
   { title: 'Contact', href: '/contact', section: 'Company', desc: 'Reach the PassKeel team.', keywords: 'contact email sales' },
-  { title: 'Account and sign-in', href: '/account', section: 'Company', desc: 'You sign in inside the PassKeel app; there is no web portal.', keywords: 'account sign in login password reset forgot' },
+  { title: 'Manage your plan', href: '/account', section: 'Company', desc: 'Your plan follows the e-mail you pay with; change or cancel it in Polar’s customer portal.', keywords: 'account plan billing subscription cancel change invoice portal' },
   { title: 'Privacy policy', href: '/privacy', section: 'Legal', desc: 'What we collect and why.', keywords: 'privacy gdpr data' },
   { title: 'Terms of service', href: '/terms', section: 'Legal', desc: 'The terms for using PassKeel.', keywords: 'terms conditions' },
   { title: 'Acceptable use policy', href: '/aup', section: 'Legal', desc: 'What PassKeel must not be used for.', keywords: 'aup acceptable use fraud abuse usage policy' },
