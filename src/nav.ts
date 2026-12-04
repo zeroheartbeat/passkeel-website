@@ -1,4 +1,5 @@
 // Menus, footer columns and the site-search index all come from here, so they never drift apart.
+import { KEEL_INSTALLER } from './consts';
 
 export type Link = { label: string; href: string; desc?: string };
 export type Column = { heading: string; href?: string; items: Link[] };
@@ -26,7 +27,7 @@ export const KEEL_MENU: { lead: Link; items: Link[] } = {
     { label: 'Memory Saver', href: '/products/keel-browser#memory', desc: 'Sleeping tabs, on by default' },
     { label: 'Quieter by default', href: '/products/keel-browser#privacy', desc: 'Gemini, Lens, Shopping and Topics off' },
     { label: 'Inside PassKeel', href: '/products/keel-browser#engine', desc: 'Keel Engine, managed mode' },
-    { label: 'Download Keel', href: '/download#keel', desc: 'Windows 10 and 11, preview' },
+    { label: 'Download Keel', href: '/download#keel', desc: KEEL_INSTALLER.preview ? 'Windows 10 and 11, preview' : 'Windows 10 and 11, free' },
   ],
 };
 
@@ -130,7 +131,7 @@ export const SEARCH: SearchEntry[] = [
   { title: 'Sync & teams', href: '/products/sync-teams', section: 'PassKeel', desc: 'Encrypted cloud sync, automatic hand-over, teams, sharing and transfers.', keywords: 'sync cloud encrypted team seats roles share transfer hand-over handover' },
   { title: 'Automation & API', href: '/products/automation', section: 'PassKeel', desc: 'Window synchronizer, no-code recorder, local API, SDKs and CDP/WebDriver bridge.', keywords: 'automation api sdk puppeteer playwright selenium synchronizer recorder schedule rpa' },
   { title: 'Keel Browser', href: '/products/keel-browser', section: 'Keel Browser', desc: 'Our Chromium 160-based browser for Windows, and the engine inside PassKeel.', keywords: 'keel chromium browser engine memory saver sleeping tabs discard managed mode download' },
-  { title: 'Download Keel', href: '/download#keel', section: 'Keel Browser', desc: 'Keel browser preview for Windows 10 and 11 (64-bit).', keywords: 'keel download installer setup exe sha-256' },
+  { title: 'Download Keel', href: '/download#keel', section: 'Keel Browser', desc: `Keel browser${KEEL_INSTALLER.preview ? ' preview' : ''} for Windows 10 and 11 (64-bit).`, keywords: 'keel download installer setup exe sha-256' },
   { title: 'Pricing', href: '/pricing', section: 'Pricing', desc: 'Free, Solo, Pro, Team and Scale plans compared; every feature on every plan. 50 profiles for $5.', keywords: 'price plan free solo pro team scale seats storage cost yearly annual monthly launch pricing compare adspower gologin multilogin octo dolphin' },
   { title: 'Download', href: '/download', section: 'Download', desc: 'PassKeel and Keel Browser for Windows 10 and 11 (64-bit).', keywords: 'download installer windows setup exe sha-256 system requirements' },
   { title: 'Documentation', href: '/docs', section: 'Docs', desc: 'Guides and reference for PassKeel.', keywords: 'docs help guide' },
@@ -141,7 +142,7 @@ export const SEARCH: SearchEntry[] = [
   { title: 'FAQ', href: '/docs/faq', section: 'Docs', desc: 'Short answers to common questions.', keywords: 'faq questions detect ban macos linux offline' },
   { title: 'Support', href: '/support', section: 'Support', desc: 'Get help, send a support bundle, contact the team.', keywords: 'help support bundle contact logs crash' },
   { title: 'Support policy', href: '/support/policy', section: 'Support', desc: 'What support covers and how quickly we answer.', keywords: 'support policy response time sla' },
-  { title: 'Release notes', href: '/release-notes', section: 'Learn', desc: 'What changed in each PassKeel and Keel build.', keywords: 'changelog release notes version trial keel r3.1' },
+  { title: 'Release notes', href: '/release-notes', section: 'Learn', desc: 'What changed in each PassKeel and Keel build.', keywords: 'changelog release notes version earlier test builds trial keel' },
   { title: 'Blog', href: '/blog', section: 'Learn', desc: 'Product news and how-tos.', keywords: 'blog news' },
   { title: 'Security', href: '/security', section: 'Company', desc: 'How PassKeel protects your profiles, keys and account.', keywords: 'security encryption escrow vulnerability report two-step totp pin' },
   { title: 'Contact', href: '/contact', section: 'Company', desc: 'Reach the PassKeel team.', keywords: 'contact email sales' },

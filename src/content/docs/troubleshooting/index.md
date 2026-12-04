@@ -76,7 +76,7 @@ When the computer runs low on memory, PassKeel shows a banner suggesting you clo
 ## Install and start-up
 
 - **"VCRUNTIME140.dll was not found"** on start-up: you have an early build. Download and install the [current version](/download), which doesn't need it.
-- **SmartScreen warns about the installer**: preview builds are test-signed. Check the SHA-256 on the download page, then choose **More info > Run anyway**. See [Install PassKeel](/docs/getting-started/install).
+- **SmartScreen warns about the installer**: a new installer has no download reputation with Windows yet. Check the SHA-256 on the download page, then choose **More info > Run anyway**. See [Install PassKeel](/docs/getting-started/install).
 
 ## Sync problems
 

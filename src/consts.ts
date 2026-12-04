@@ -20,11 +20,14 @@ export const SITE = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// INSTALLER: bump these three lines on a new release (version label, direct file URL, SHA-256).
+// INSTALLER: bump these lines on a new release (version label, short label, direct file URL, SHA-256, size).
 // The SHA-256 is optional; when empty the download page points to the release notes for it.
+// preview: true while builds are test/trial builds; false shows the build as a normal release site-wide.
 // ---------------------------------------------------------------------------------------------
 export const INSTALLER = {
   version: '0.2.0 (trial 18)',
+  short: '0.2.0',
+  preview: true,
   url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/trial18/PassKeel-0.2.0-trial18-setup.exe',
   sha256: 'a3314f6395edac581b6290ca311f4dfd132778b59c2c3fce1f3aa1dae63362da',
   sizeMb: 220,
@@ -33,10 +36,12 @@ export const INSTALLER = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// KEEL_INSTALLER: the standalone Keel browser (preview). Same fields as INSTALLER; product slug 'keel'.
+// KEEL_INSTALLER: the standalone Keel browser. Same fields as INSTALLER; product slug 'keel'.
 // ---------------------------------------------------------------------------------------------
 export const KEEL_INSTALLER = {
   version: '160.0.8180.0 r3.1',
+  short: 'r3.1',
+  preview: true,
   url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/keel-r3.1/Keel-160.0.8180.0-r3.1-setup.exe',
   sha256: '024b6a1f25c42c58097a8fbd84239b9216558820bee96e694faef90986075b60',
   sizeMb: 153,

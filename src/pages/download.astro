@@ -24,7 +24,7 @@ const products = [
   {
     id: 'keel', name: 'Keel Browser', tone: 'blue', inst: KEEL_INSTALLER, file: keelFile, source: 'download-page',
     blurb: 'Our Chromium 160-based browser on its own: Memory Saver on by default, Gemini, Lens, Shopping and Topics off.',
-    facts: ['Free preview, no account needed', 'Installs to your user folder; no default-browser change, services or updater', 'Uninstalling keeps your browsing data'],
+    facts: [KEEL_INSTALLER.preview ? 'Free preview, no account needed' : 'Free, no account needed', 'Installs to your user folder; no default-browser change, services or updater', 'Uninstalling keeps your browsing data'],
     notes: keelLatest, notesDate: keelLatest.date,
   },
 ] as const;
@@ -38,7 +38,7 @@ const products = [
         <article id={p.id} class:list={['dl-card card', p.id === 'passkeel' && 'dl-card--main']}>
           <div class:list={['flex items-center justify-between gap-3 px-7 py-4', p.tone === 'violet' ? 'bg-violet-50' : 'bg-blue-50']}>
             {p.id === 'passkeel' ? <Logo size={28} /> : <KeelMark size={28} word />}
-            <span class="chip chip-sm !bg-white">{p.id === 'passkeel' ? 'Preview' : 'Browser preview'}</span>
+            <span class="chip chip-sm !bg-white">{p.inst.preview ? (p.id === 'passkeel' ? 'Preview' : 'Browser preview') : (p.id === 'passkeel' ? 'Profile manager' : 'Browser')}</span>
           </div>
           <div class="flex flex-1 flex-col p-7">
             <h2 class="font-display text-[26px] font-extrabold tracking-[-0.6px] text-ink">{p.name} for Windows</h2>

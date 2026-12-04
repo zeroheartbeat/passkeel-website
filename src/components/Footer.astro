@@ -40,7 +40,7 @@ const year = new Date().getFullYear();
     <div class="ftr-box mt-6">
       <div>
         <p class="font-display text-[22px] font-extrabold tracking-[-0.5px] text-white">Get PassKeel for Windows</p>
-        <p class="mt-1 text-[15px] text-[#c7cfdc]">Version {INSTALLER.version} · free for 5 profiles · Keel browser {KEEL_INSTALLER.version.split(' ')[1]} preview also available.</p>
+        <p class="mt-1 text-[15px] text-[#c7cfdc]">Version {INSTALLER.version} · free for 5 profiles · Keel browser {KEEL_INSTALLER.short}{KEEL_INSTALLER.preview ? ' preview' : ''} also available.</p>
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <DownloadButton source="footer" icon={false} />

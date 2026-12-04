@@ -65,8 +65,8 @@ const active = (prefixes: string[]) => prefixes.some((p) => path === p || path.s
         <span class="mm-promo-badge">Two products</span>
         <p class="mm-promo-title">One engine, <span class="grad-cyan">two ways to use it</span></p>
         <p class="mm-promo-text">PassKeel runs every profile in Keel. Keel is also a browser of its own.</p>
-        <a href="/download" class="mm-promo-card"><b>PassKeel {INSTALLER.version.split(' ')[0]}</b><span>Profile manager · free for 5 profiles</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
-        <a href="/download#keel" class="mm-promo-card"><b>Keel {KEEL_INSTALLER.version.split(' ')[1]}</b><span>Browser preview · Windows</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
+        <a href="/download" class="mm-promo-card"><b>PassKeel {INSTALLER.short}</b><span>Profile manager · free for 5 profiles</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
+        <a href="/download#keel" class="mm-promo-card"><b>Keel {KEEL_INSTALLER.short}</b><span>{KEEL_INSTALLER.preview ? 'Browser preview · Windows' : 'Free browser · Windows'}</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
         <a href="/pricing" class="mm-promo-card"><b>Plans</b><span>Five plans, every feature on each</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
       </div>
     </div>
@@ -112,7 +112,7 @@ const active = (prefixes: string[]) => prefixes.some((p) => path === p || path.s
       <a href="/release-notes" class="mm-promo mm-promo--link col-span-4">
         <span class="mm-promo-badge">Latest builds</span>
         <span class="mm-promo-title">What changed <span class="grad-cyan">recently</span></span>
-        <span class="mm-promo-text">PassKeel {INSTALLER.version}: an anonymous launch ping you can turn off, sharing and transfers from the list. Keel {KEEL_INSTALLER.version.split(' ')[1]}: menus open on the right monitor.</span>
+        <span class="mm-promo-text">{INSTALLER.preview ? `PassKeel ${INSTALLER.version}: an anonymous launch ping you can turn off, sharing and transfers from the list.` : `PassKeel ${INSTALLER.short} is out.`} {KEEL_INSTALLER.preview ? `Keel ${KEEL_INSTALLER.short}: menus open on the right monitor.` : `Keel ${KEEL_INSTALLER.short} is out.`}</span>
         <span class="mm-promo-cta">Release notes <Icon name="arrow" class="h-4 w-4" /></span>
       </a>
     </div>
