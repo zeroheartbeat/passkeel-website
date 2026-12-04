@@ -4,6 +4,7 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
 <AdminLayout title="Plans" active="plans">
   <h1 class="adm-h1">Plans</h1>
   <p class="adm-sub">Prices and limits of every plan, Owner included. Changes reach accounts' computers at their next licence check-in; the public pricing page reads them live.</p>
+  <p class="adm-sub">Paid plans are sold through Polar (merchant of record). A plan's two Polar product IDs (monthly and yearly) link it to Polar: set them with <b>Polar…</b>. When the server is on Polar, changing a price here changes the Polar product's price first; if Polar refuses, nothing changes here and the error shows. New prices apply to new subscribers; existing subscribers keep the price they signed up at (Polar keeps their subscription on the old price).</p>
   <div id="app"></div>
   <script>
     import { get, patch } from '../../lib/admin/api';
@@ -15,8 +16,44 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
     const COLS = ['monthly_cents', 'annual_cents', 'extra_seat_cents', 'max_profiles', 'max_seats', 'storage_bytes', 'profile_cap_bytes', 'versions', 'max_run_profiles', 'max_schedules', 'max_followers', 'kyc_required'];
     const defs = Object.fromEntries(PLAN_FIELDS.map((d) => [d.key, d]));
 
+    const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    /** "Polar prices updated" when the server changed Polar's prices (PATCH answer `polarSync`). */
+    function polarNote(r: any): string {
+      const s: any[] = Array.isArray(r?.polarSync) ? r.polarSync : [];
+      if (!s.length) return '';
+      return `Saved. Polar prices updated (${s.map((x) => `${x.interval}${x.ok === false ? ' failed' : ''}`).join(', ')}).`;
+    }
+
+    /** Polar product IDs of a plan (PATCH polarProductMonthly / polarProductYearly). */
+    async function polar(p: any) {
+      const ok = await confirmAction({
+        title: `${p.name}: Polar products`,
+        body: 'The Polar product IDs this plan is sold as (Polar dashboard, Products, the product, its ID). Blank = not sold that way. The server checks them with Polar when it is connected.',
+        confirm: 'Save',
+        fields: [
+          { name: 'polarProductMonthly', label: 'Monthly product ID', value: p.polarProductMonthly || '', placeholder: '00000000-0000-0000-0000-000000000000' },
+          { name: 'polarProductYearly', label: 'Yearly product ID', value: p.polarProductYearly || '', placeholder: '00000000-0000-0000-0000-000000000000' },
+        ],
+        run: async (v) => {
+          const body: Record<string, string | null> = {};
+          for (const k of ['polarProductMonthly', 'polarProductYearly']) {
+            const x = v[k] || null;
+            if (x && !UUID.test(x)) throw new Error(`${k === 'polarProductMonthly' ? 'Monthly' : 'Yearly'} product ID: expected a UUID like 3f369215-faa8-4160-b065-a8863c55b729.`);
+            if (x !== (p[k] || null)) body[k] = x;
+          }
+          if (!Object.keys(body).length) throw new Error('Nothing changed.');
+          await patch(`/v1/admin/plans/${enc(p.id)}`, body);
+        },
+      });
+      if (ok) {
+        toast(`${p.name}: Polar products saved`);
+        await load();
+      }
+    }
+
     async function edit(p: any) {
       let body: Record<string, any> = {};
+      let saved: any = null;
       const filled = await confirmAction({
         title: `Edit ${p.name}`,
         body: 'Prices in US dollars a month; storage in MB.',
@@ -41,10 +78,10 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
             : null),
         confirm: 'Save plan',
         danger: d.anyLowered,
-        run: async () => { await patch(`/v1/admin/plans/${enc(p.id)}`, changed); },
+        run: async () => { saved = await patch(`/v1/admin/plans/${enc(p.id)}`, changed); },
       });
       if (done) {
-        toast(`${p.name} saved`);
+        toast(polarNote(saved) || `${p.name} saved`);
         await load();
       }
     }
@@ -69,7 +106,12 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
             h('td', { class: 'text-right tabular-nums' }, num(p.accounts)),
             ...COLS.map((k) => h('td', { class: 'text-right tabular-nums' }, show(defs[k], p[k]))),
             h('td', { class: 'adm-muted' }, p.updated_at ? `${date(typeof p.updated_at === 'string' ? Date.parse(p.updated_at) / 1000 : p.updated_at)}${p.updated_by ? ` · ${p.updated_by}` : ''}` : '–'),
-            h('td', {}, h('button', { type: 'button', class: 'btn btn-sm btn-outline', 'data-edit': p.id, onclick: () => edit(p) }, 'Edit…')),
+            h('td', {}, h('div', { class: 'adm-actions' },
+              h('button', { type: 'button', class: 'btn btn-sm btn-outline', 'data-edit': p.id, onclick: () => edit(p) }, 'Edit…'),
+              p.public && (p.monthlyCents || p.annualCents)
+                ? h('button', { type: 'button', class: 'btn btn-sm btn-outline', 'data-polar': p.id, title: `Polar: monthly ${p.polarProductMonthly || 'not set'} · yearly ${p.polarProductYearly || 'not set'}`, onclick: () => polar(p) },
+                    'Polar… ', (p.polarProductMonthly ? 1 : 0) + (p.polarProductYearly ? 1 : 0) === 2 ? badge('linked', 'ok') : badge(p.polarProductMonthly || p.polarProductYearly ? 'partly' : 'not linked', 'warn'))
+                : null)),
           ))))),
         h('p', { class: 'adm-muted', style: 'margin-top:.75rem' },
           'Every plan has every feature; plans differ only in these limits. One account can get its own limits on its page (Limit overrides). Docs and blog pages on passkeel.com quote limits in their text and need a rebuild (npm run sync:plans, then build) after a change.'),

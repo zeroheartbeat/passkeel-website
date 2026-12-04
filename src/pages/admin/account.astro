@@ -171,6 +171,30 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
       const history = (a.planHistory as any[]).map((p) => [date(p.at), p.action === 'invoice' ? 'Purchase' : 'Plan change',
         p.action === 'invoice' ? `${p.detail.to} · ${(p.detail.amountMinor / 100).toFixed(2)} ${p.detail.currency}` : `${p.detail?.from ?? '?'} → ${p.detail?.to ?? '?'}${p.detail?.by ? ` (by ${p.detail.by})` : ''}`]);
       const reports = (a.reports as any[]).map((r) => [date(r.createdAt), r.category, statusBadge(r.status === 'open' ? 'open' : 'resolved'), h('span', { class: 'adm-wrap' }, r.details), r.note || '–']);
+      // Subscription (Polar) and billing reviews (refunds, disputes).
+      const sub = a.subscription;
+      const money = (m: number, c: string) => `${((m || 0) / 100).toFixed(2)} ${(c || 'USD').toUpperCase()}`;
+      const reviews: any[] = a.billingReviews || [];
+      const billing = h('section', { class: 'adm-section', id: 'billing' }, h('h2', {}, 'Subscription'),
+        sub
+          ? h('div', { class: 'adm-card' }, h('dl', { class: 'adm-dl' },
+              ...row('Plan', `${sub.planName || sub.planId} · billed ${sub.interval === 'year' ? 'yearly' : 'monthly'}${sub.seats ? ` · ${num(sub.seats)} seats` : ''}`),
+              ...row('Status', h('span', {}, statusBadge(sub.status === 'active' || sub.status === 'trialing' ? 'active' : sub.status), sub.pastDue ? ' ' : '', sub.pastDue ? badge('payment failed', 'bad') : '', sub.cancelAtPeriodEnd ? ' ' : '', sub.cancelAtPeriodEnd ? badge(`ends ${date(sub.currentPeriodEnd, false)}`, 'warn') : '')),
+              ...row(sub.cancelAtPeriodEnd ? 'Ends' : 'Renews', date(sub.currentPeriodEnd, false)),
+              ...row('Polar subscription', h('span', { class: 'adm-mono' }, sub.id))))
+          : h('p', { class: 'adm-muted' }, a.subscription === undefined ? 'Not shown by this server version.' : 'No subscription (not a paying customer, or the plan was set by an admin).'),
+        reviews.length ? h('h3', { style: 'margin-top:1rem' }, 'Refunds and disputes') : null,
+        reviews.length ? table(['When', 'Kind', 'Amount', 'Polar reference', 'Status', ''], reviews.map((r) => [
+          date(r.createdAt), badge(r.kind, r.kind === 'dispute' ? 'bad' : 'warn'), money(r.amountMinor, r.currency),
+          h('span', { class: 'adm-mono' }, r.providerRef || '–'),
+          r.status === 'open' ? badge('open', 'bad') : h('span', { class: 'adm-muted adm-wrap' }, `resolved: ${r.note || ''}`),
+          r.status === 'open' ? h('button', { type: 'button', class: 'btn btn-sm btn-outline', 'data-review': r.id, onclick: () => act(`Resolve this ${r.kind}`, `/v1/admin/billing/reviews/${enc(r.id)}/resolve`, {
+            body: `${money(r.amountMinor, r.currency)} (${r.providerRef}). Decide first: keep or change the plan, suspend for fraud, answer a dispute in Polar.`,
+            confirm: 'Resolve', done: 'Review resolved',
+            fields: [{ name: 'note', label: 'What was done', type: 'textarea', required: true }],
+          }) }, 'Resolve…') : '',
+        ]), '') : null,
+      );
       const audit = (a.audit as any[]).map((e) => [date(e.at), h('span', { class: 'adm-mono' }, e.action), e.ip || '–', h('span', { class: 'adm-muted adm-wrap' }, auditDetail(e.detail))]);
 
       app.replaceChildren(
@@ -196,6 +220,7 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
         h('section', { class: 'adm-section' }, h('h2', {}, 'Computers'), table(['Name', 'System', 'GPU', 'Last seen', 'Last address', 'Local profiles', 'Sessions', ''], devices, 'No computers.')),
         h('section', { class: 'adm-section' }, h('h2', {}, 'Workspaces'), h('p', { class: 'adm-muted' }, 'Profile names are encrypted: only counts and sizes are known here.'),
           table(['Workspace', 'Kind', 'Role', 'Owner', 'Members', 'Profiles', 'Profile size', 'Stored'], ws, 'No workspaces.', 4)),
+        billing,
         ovBox,
         h('section', { class: 'adm-section' }, h('h2', {}, 'Plan history'), table(['When', 'What', 'Detail'], history, 'Always on this plan.')),
         h('section', { class: 'adm-section' }, h('h2', {}, 'Abuse reports about this account'), table(['When', 'Category', 'Status', 'Details', 'Note'], reports, 'None.')),
