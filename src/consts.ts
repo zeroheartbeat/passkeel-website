@@ -40,12 +40,12 @@ export const INSTALLER = {
 // KEEL_INSTALLER: the standalone Keel browser. Same fields as INSTALLER; product slug 'keel'.
 // ---------------------------------------------------------------------------------------------
 export const KEEL_INSTALLER = {
-  version: '160.0.8180.0 r3.1',
-  short: 'r3.1',
+  version: '160.0.8180.0',
+  short: '160.0.8180.0',
   preview: false,
-  url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/keel-r3.1/Keel-160.0.8180.0-r3.1-setup.exe',
-  sha256: '024b6a1f25c42c58097a8fbd84239b9216558820bee96e694faef90986075b60',
-  sizeMb: 153,
+  url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/keel-160.0.8180.0/Keel-160.0.8180.0-setup.exe',
+  sha256: 'ce15f525657d86c4515dfb25f12c838c13439f154720c3dda155a0af21177383',
+  sizeMb: 146,
   releasesUrl: 'https://github.com/zeroheartbeat/passkeel-downloads/releases',
   platform: 'win-x64',
 };

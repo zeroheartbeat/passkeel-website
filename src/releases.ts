@@ -80,6 +80,19 @@ export type KeelRelease = { version: string; tag: string; date: string; kind: 'b
 
 export const KEEL_RELEASES: KeelRelease[] = [
   {
+    version: '160.0.8180.0', tag: 'keel-160.0.8180.0', date: '2026-12-04', kind: 'browser',
+    notes: [
+      'The first public release of Keel Browser for Windows (64-bit). It installs for your Windows account only and needs no administrator rights.',
+      'Release build: Keel is now built with the same optimisations as Google Chrome’s own releases, so pages and scripts run faster than in earlier test builds.',
+      'Keel’s name throughout: Settings, the About page, the “didn’t shut down correctly” message and other screens say Keel instead of Chromium.',
+      'Fewer AI extras: the “AI innovations” section in Settings and the “AI Mode” button in the address bar are gone, and Keel no longer checks with Google whether AI Mode is available.',
+      'Help in the menu, F1 and “Get help” in Settings open the Keel page on passkeel.com.',
+      'Menus and pop-ups open on the same monitor as the window; no “unsupported command-line flag” bar at start-up; no false “Action required” next to the profile picture.',
+      'Signed with a test certificate for now, so Windows SmartScreen may warn: check the SHA-256, then More info › Run anyway.',
+    ],
+    sha256: 'ce15f525657d86c4515dfb25f12c838c13439f154720c3dda155a0af21177383',
+  },
+  {
     version: 'r4', tag: 'keel-r4', date: '2026-12-01', earlier: true, kind: 'engine',
     notes: [
       'Keel Engine only (inside PassKeel 0.2.0 trial 15 and later): a profile keeps its claimed GPU when it opens on a computer with different graphics hardware.',

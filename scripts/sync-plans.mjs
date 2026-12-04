@@ -6,9 +6,9 @@
 import { writeFileSync } from 'node:fs';
 
 const api = (process.argv[2] || 'https://api.passkeel.com').replace(/\/$/, '');
-const KEYS = ['id', 'name', 'public', 'sort', 'monthly_cents', 'annual_cents', 'extra_seat_cents', 'max_profiles', 'max_seats',
-  'storage_bytes', 'profile_cap_bytes', 'versions', 'max_run_profiles', 'max_schedules', 'max_followers', 'kyc_required'];
-const snake = (k) => k.replace(/[A-Z]/g, (c) => '_' + c.toLowerCase());
+// The fields kept, as GET /v1/plans names them (passkeel-dev server/src/plans.rs, D556).
+const KEYS = ['id', 'name', 'public', 'sort', 'monthlyCents', 'annualCents', 'extraSeatCents', 'maxExtraSeats', 'maxProfiles', 'maxSeats',
+  'storageBytes', 'profileCapBytes', 'versions', 'maxRunProfiles', 'maxSchedules', 'maxFollowers', 'outsideSharing', 'kycRequired'];
 
 const r = await fetch(`${api}/v1/plans`, { cache: 'no-store' });
 if (!r.ok) { console.error(`${api}/v1/plans: HTTP ${r.status}`); process.exit(1); }
@@ -17,9 +17,9 @@ const list = Array.isArray(body) ? body : body?.plans;
 if (!Array.isArray(list)) { console.error('Unexpected answer: no plan list.'); process.exit(1); }
 const plans = [];
 for (const raw of list) {
-  const o = Object.fromEntries(Object.entries(raw).map(([k, v]) => [snake(k), v]));
-  if (typeof o.id !== 'string' || typeof o.max_profiles !== 'number' || typeof o.monthly_cents !== 'number') {
-    console.error(`Plan ${o.id ?? '?'} is not in the server-controlled format (max_profiles, monthly_cents, ...). Is the server updated?`);
+  const o = raw;
+  if (typeof o.id !== 'string' || typeof o.maxProfiles !== 'number' || !('monthlyCents' in o) || typeof o.storageBytes !== 'number') {
+    console.error(`Plan ${o.id ?? '?'} is not in the server-controlled format (maxProfiles, monthlyCents, ...). Is the server updated?`);
     process.exit(1);
   }
   if (o.public === false) continue;
@@ -29,4 +29,4 @@ if (!plans.length) { console.error('No public plans in the answer; nothing writt
 plans.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
 const out = new URL('../src/data/plans.json', import.meta.url);
 writeFileSync(out, '[\n' + plans.map((p) => '  ' + JSON.stringify(p)).join(',\n') + '\n]\n');
-console.log(`Wrote ${plans.length} plans to src/data/plans.json: ${plans.map((p) => `${p.name} ${p.max_profiles}`).join(', ')}. Now run npm run build.`);
+console.log(`Wrote ${plans.length} plans to src/data/plans.json: ${plans.map((p) => `${p.name} ${p.maxProfiles}`).join(', ')}. Now run npm run build.`);

@@ -14,7 +14,7 @@ Keel is our own browser, built from Chromium 160. It comes in two builds from th
 
 ## Install Keel Browser
 
-1. Download the installer from the [download page](/download#keel) (about 153 MB, Windows 10 and 11, 64-bit).
+1. Download the installer from the [download page](/download#keel) (about 146 MB, Windows 10 and 11, 64-bit).
 2. Compare its SHA-256 with the one on the page (PowerShell: `Get-FileHash .\file.exe`).
 3. Run it. It installs for your Windows user, to `%LOCALAPPDATA%\Programs\Keel`, without administrator rights, and adds a Start menu shortcut (a desktop shortcut is optional).
 

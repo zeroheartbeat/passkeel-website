@@ -86,7 +86,7 @@ const faq = [
     <div slot="visual" class="mx-auto max-w-[340px]"><Shot src={SHOTS.keelMenu.src} alt={SHOTS.keelMenu.alt} title="Keel · menu" size="sm" /></div>
   </Split>
 
-  <Split id="monitors" tint="band" eyebrow="Multi-monitor" title={'Menus open on <span class="grad">the right screen</span>'} lead="With monitors in extended mode, Chromium could open menus, bubbles and pop-ups on the wrong monitor when the display scale was forced. Keel r3.1 fixes it at the source." bullets={[
+  <Split id="monitors" tint="band" eyebrow="Multi-monitor" title={'Menus open on <span class="grad">the right screen</span>'} lead="With monitors in extended mode, Chromium could open menus, bubbles and pop-ups on the wrong monitor when the display scale was forced. Keel fixes it at the source." bullets={[
     'In our three-monitor check, 12 of 12 menu placements landed correctly, up from 2 of 12',
     'Fixed in the display code, so it covers menus, bubbles, pop-ups and window positions alike',
     'The app menu’s profile row shows the profile’s own name',
@@ -134,7 +134,6 @@ const faq = [
         <h3 class="font-display text-[20px] font-bold text-ink">{KEEL_INSTALLER.preview ? 'Preview: good to know' : 'Good to know'}</h3>
         <ul class="mt-4 space-y-3 text-[15.5px] leading-[1.55] text-body">
           <li class="flex gap-2.5"><Icon name="help" class="mt-0.5 h-5 w-5 shrink-0 text-amber" /><span>Windows SmartScreen may warn about a new installer. Check the SHA-256 below.</span></li>
-          <li class="flex gap-2.5"><Icon name="help" class="mt-0.5 h-5 w-5 shrink-0 text-amber" /><span>Some settings pages still say “Chromium”.</span></li>
           <li class="flex gap-2.5"><Icon name="help" class="mt-0.5 h-5 w-5 shrink-0 text-amber" /><span>Features that need Google’s API keys (sign-in, Translate, server speech recognition, network location) don’t work.</span></li>
           <li class="flex gap-2.5"><Icon name="help" class="mt-0.5 h-5 w-5 shrink-0 text-amber" /><span>No automatic updates yet: download new builds from this page.</span></li>
         </ul>
@@ -156,7 +155,7 @@ const faq = [
           <p class="mt-6 break-all text-[13px] text-[#aab4c4]">File <code class="text-white">{keelFile}</code><br />SHA-256 <code class="text-white">{KEEL_INSTALLER.sha256}</code></p>
         </div>
         <ul class="relative space-y-3">
-          {KEEL_RELEASES.filter((r) => r.kind === 'browser').slice(0, 3).map((r) => (
+          {KEEL_RELEASES.filter((r) => r.kind === 'browser' && !r.earlier).slice(0, 3).map((r) => (
             <li class="rounded-xl border border-white/10 bg-white/[.04] p-4"><p class="font-display text-[16px] font-bold text-white">Keel {r.version} <span class="ml-1 font-sans text-[13px] font-normal text-[#aab4c4]">{r.date}</span></p><p class="mt-1 text-[14px] text-[#c7cfdc]">{r.notes[0]}</p></li>
           ))}
         </ul>

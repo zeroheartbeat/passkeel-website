@@ -40,7 +40,7 @@ Owning the engine also let us fix a problem that outside approaches can't. Profi
 
 Maintaining a Chromium fork is real work. Chromium is enormous, it moves fast, and a fork that falls behind becomes a security problem. Our approach is to keep the changes small and well-contained, to carry them as patches we refresh onto new Chromium versions, and to test each build against the sites and checks our users depend on. A profile's browser version always matches the Keel it actually runs, because a browser that claims one version while supporting another's features is easy to catch.
 
-We also say plainly what doesn't work. Features that need Google's API keys, such as Google sign-in and sync, Translate, server speech recognition and network location, don't work in Keel. Some settings pages still say "Chromium". And for now, Keel runs on Windows 10 and 11 only; macOS and Linux are planned.
+We also say plainly what doesn't work. Features that need Google's API keys, such as Google sign-in and sync, Translate, server speech recognition and network location, don't work in Keel. And for now, Keel runs on Windows 10 and 11 only; macOS and Linux are planned.
 
 ## Why ship it as a browser too
 

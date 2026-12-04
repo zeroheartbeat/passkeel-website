@@ -2,15 +2,18 @@
 // GET <API>/v1/plans and re-renders the numbers with the same functions, so both always agree).
 // src/data/plans.json is the build-time copy; `npm run sync:plans` refreshes it from the API.
 
-/** One plan as the API returns it (snake_case; camelCase is accepted too). */
+/** One plan from GET /v1/plans (passkeel-dev server/src/plans.rs `public_json`, D556), keys in
+ *  snake_case after normalizePlans. Prices in cents: monthly per month (null = not sold monthly, e.g.
+ *  Free), annual for the WHOLE year (null = no yearly option), extra seat per month (null = not sold). */
 export type ApiPlan = {
   id: string;
   name: string;
   public?: boolean;
   sort?: number;
-  monthly_cents: number;
+  monthly_cents: number | null;
   annual_cents: number | null;
   extra_seat_cents: number | null;
+  max_extra_seats?: number;
   max_profiles: number;
   max_seats: number | null;
   storage_bytes: number;
@@ -19,6 +22,7 @@ export type ApiPlan = {
   max_run_profiles?: number;
   max_schedules?: number;
   max_followers?: number;
+  outside_sharing?: boolean;
   kyc_required?: boolean;
 };
 
@@ -26,7 +30,8 @@ export const PLANS_API = 'https://api.passkeel.com';
 
 const snake = (k: string) => k.replace(/[A-Z]/g, (c) => '_' + c.toLowerCase());
 
-/** Accepts an array or { plans: [...] }, snake_case or camelCase; drops anything malformed. */
+/** Accepts { plans: [...] } or an array, camelCase or snake_case. Plans without the D556 fields
+ *  (an older server: no monthlyCents/maxProfiles at the top level) are dropped. */
 export function normalizePlans(raw: unknown): ApiPlan[] {
   const list = Array.isArray(raw) ? raw : raw && typeof raw === 'object' && Array.isArray((raw as any).plans) ? (raw as any).plans : [];
   const out: ApiPlan[] = [];
@@ -34,7 +39,7 @@ export function normalizePlans(raw: unknown): ApiPlan[] {
     if (!r || typeof r !== 'object') continue;
     const o: any = {};
     for (const [k, v] of Object.entries(r)) o[snake(k)] = v;
-    if (typeof o.id !== 'string' || typeof o.max_profiles !== 'number' || typeof o.monthly_cents !== 'number') continue;
+    if (typeof o.id !== 'string' || typeof o.max_profiles !== 'number' || !('monthly_cents' in o) || typeof o.storage_bytes !== 'number') continue;
     out.push(o as ApiPlan);
   }
   return out.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
@@ -56,7 +61,10 @@ export type PlanView = {
   id: string;
   name: string;
   monthly: number;
+  /** Per month, billed yearly. */
   annual: number | null;
+  /** The whole year's price. */
+  annualTotal: number | null;
   extraSeat: number | null;
   profiles: string;
   seats: string;
@@ -67,8 +75,9 @@ export type PlanView = {
 };
 
 export function view(p: ApiPlan): PlanView {
-  const monthly = p.monthly_cents / 100;
-  const annual = p.monthly_cents > 0 && p.annual_cents ? p.annual_cents / 100 : null;
+  const monthly = (p.monthly_cents ?? 0) / 100;
+  // Per month when billed yearly, rounded to the cent (4200 a year -> 3.50).
+  const annual = p.annual_cents ? Math.round(p.annual_cents / 12) / 100 : null;
   const extraSeat = p.extra_seat_cents ? p.extra_seat_cents / 100 : null;
   const seats = p.max_seats === null || p.max_seats === undefined ? 'Unlimited' : extraSeat ? `${count(p.max_seats)} included` : count(p.max_seats);
   const seatText = p.max_seats === null || p.max_seats === undefined ? 'unlimited seats' : `${count(p.max_seats)} ${p.max_seats === 1 ? 'seat' : 'seats'}${extraSeat ? ' included' : ''}`;
@@ -82,6 +91,7 @@ export function view(p: ApiPlan): PlanView {
     name: p.name,
     monthly,
     annual,
+    annualTotal: p.annual_cents ? p.annual_cents / 100 : null,
     extraSeat,
     profiles: count(p.max_profiles),
     seats,
@@ -100,7 +110,7 @@ export function cells(v: PlanView): Record<string, string> {
     monthlyCell: `$${dollars(v.monthly)}`,
     annualCell: `$${dollars(v.annual ?? 0)}`,
     monthlyNote: v.monthly === 0 ? 'No card needed · free forever' : `Billed monthly · $${dollars(v.annual ?? v.monthly)} / month yearly`,
-    annualNote: v.monthly === 0 ? 'No card needed · free forever' : `Billed $${dollars(Math.round((v.annual ?? v.monthly) * 1200) / 100)} once a year`,
+    annualNote: v.monthly === 0 ? 'No card needed · free forever' : v.annualTotal ? `Billed $${dollars(v.annualTotal)} once a year` : 'Billed monthly only',
     extraSeat: v.extraSeat ? `$${dollars(v.extraSeat)} / month each` : v.seats === 'Unlimited' ? 'Not needed' : '—',
     profiles: v.profiles,
     seats: v.seats,

@@ -13,7 +13,7 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
 
     const app = $('#app');
     const enc = encodeURIComponent;
-    const COLS = ['monthly_cents', 'annual_cents', 'extra_seat_cents', 'max_profiles', 'max_seats', 'storage_bytes', 'profile_cap_bytes', 'versions', 'max_run_profiles', 'max_schedules', 'max_followers', 'kyc_required'];
+    const COLS = ['monthlyCents', 'annualCents', 'extraSeatCents', 'maxProfiles', 'maxSeats', 'storageBytes', 'profileCapBytes', 'versions', 'maxRunProfiles', 'maxSchedules', 'maxFollowers', 'outsideSharing', 'kycRequired'];
     const defs = Object.fromEntries(PLAN_FIELDS.map((d) => [d.key, d]));
 
     const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -56,7 +56,7 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
       let saved: any = null;
       const filled = await confirmAction({
         title: `Edit ${p.name}`,
-        body: 'Prices in US dollars a month; storage in MB.',
+        body: 'Prices in US dollars (the yearly price is for the whole year); storage in MB.',
         confirm: 'Review changes',
         fields: formFields(PLAN_FIELDS, p, false),
         run: async (v) => {
@@ -100,12 +100,12 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
       app.replaceChildren(
         h('div', { class: 'adm-table-wrap' }, h('table', { class: 'adm-table', id: 'plans' },
           h('thead', {}, h('tr', {}, h('th', {}, 'Plan'), h('th', { class: 'text-right' }, 'Accounts'),
-            ...COLS.map((k) => h('th', { class: 'text-right' }, defs[k].label.replace(/ \(.*\)$/, ''))), h('th', {}, 'Updated'), h('th', {}, ''))),
+            ...COLS.map((k) => h('th', { class: 'text-right' }, defs[k].label.replace(/ \(.*\)$/, '').replace('Price billed monthly', 'Monthly').replace('Price billed yearly', 'Yearly (whole year)'))), h('th', {}, 'Updated'), h('th', {}, ''))),
           h('tbody', {}, ...plans.map((p) => h('tr', {},
             h('td', {}, h('strong', {}, p.name), ' ', h('span', { class: 'adm-muted adm-mono' }, p.id), ' ', p.public ? badge('public', 'ok') : badge('not sold')),
             h('td', { class: 'text-right tabular-nums' }, num(p.accounts)),
             ...COLS.map((k) => h('td', { class: 'text-right tabular-nums' }, show(defs[k], p[k]))),
-            h('td', { class: 'adm-muted' }, p.updated_at ? `${date(typeof p.updated_at === 'string' ? Date.parse(p.updated_at) / 1000 : p.updated_at)}${p.updated_by ? ` · ${p.updated_by}` : ''}` : '–'),
+            h('td', { class: 'adm-muted' }, p.updatedAt ? `${date(p.updatedAt)}${p.updatedBy ? ` · ${p.updatedBy}` : ''}` : '–'),
             h('td', {}, h('div', { class: 'adm-actions' },
               h('button', { type: 'button', class: 'btn btn-sm btn-outline', 'data-edit': p.id, onclick: () => edit(p) }, 'Edit…'),
               p.public && (p.monthlyCents || p.annualCents)

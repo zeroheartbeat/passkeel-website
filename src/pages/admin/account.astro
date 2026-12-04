@@ -39,36 +39,40 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
       }
     }
 
-    // ---- limit overrides (GET/PUT/DELETE /v1/admin/accounts/{id}/limits) ----
+    // ---- limit overrides (GET/PUT/DELETE /v1/admin/accounts/{id}/limits; passkeel-dev D556) ----
+    // GET answers { override: {...} | null, effective: {...} }; PUT takes camelCase fields (null or
+    // left out = the plan's value; maxSeats "unlimited") and a note.
     const ovBox = h('section', { class: 'adm-section', id: 'limit-overrides' });
-    const showOv = (d: any, v: any) => (v === null || v === undefined ? 'plan default' : show(d, v));
+    const showOv = (d: any, v: any) => (v === null || v === undefined ? "plan's value" : show(d, v));
     async function loadOverrides(a: any) {
       const path = `/v1/admin/accounts/${enc(a.id)}/limits`;
       ovBox.replaceChildren(h('h2', {}, 'Limit overrides'), loading());
-      let ov: any;
+      let res: any, plan: Record<string, any> = {};
       try {
-        ov = (await get(path)) || {};
+        const [r, pl] = await Promise.all([get(path), get('/v1/admin/plans').catch(() => null)]);
+        res = r || {};
+        plan = ((pl?.plans || pl || []) as any[]).find((x) => x.id === (res.effective?.plan || a.plan)) || {};
       } catch (e) {
         ovBox.replaceChildren(h('h2', {}, 'Limit overrides'), h('p', { class: 'adm-muted' }, `Not available: ${errorText(e)}`));
         return;
       }
+      const ov: Record<string, any> = res.override || {};
+      const eff: Record<string, any> = res.effective || {};
       const set = LIMITS.filter((d) => ov[d.key] !== null && ov[d.key] !== undefined);
-      // The plan's own values, when the admin session lists them.
-      const planDefaults: Record<string, any> = ov.plan_defaults || ov.planDefaults || {};
       const editBtn = h('button', { type: 'button', class: 'btn btn-sm btn-outline', id: 'act-limits', onclick: async () => {
         let body: Record<string, any> = {};
         const filled = await confirmAction({
           title: 'Limit overrides',
           body: `Limits for ${a.email} only, instead of the ${a.planName} plan's. Leave a field blank to use the plan's value. Storage in MB.`,
           confirm: 'Review changes',
-          fields: [...formFields(LIMITS, ov, true, planDefaults), { name: 'note', label: 'Note', type: 'textarea', value: ov.note || '', placeholder: 'e.g. beta tester, agreed by e-mail on …', hint: 'Why; goes into the audit log.' }],
+          fields: [...formFields(LIMITS, ov, true, plan), { name: 'note', label: 'Note', type: 'textarea', value: ov.note || '', placeholder: 'e.g. beta tester, agreed by e-mail on …', hint: 'Why (at most 500 characters); kept with the override and in the audit log.' }],
           run: async (v) => {
             body = { ...readForm(LIMITS, v, true), note: v.note || null };
             if (!diffTable(LIMITS, ov, body, showOv) && (ov.note || null) === body.note) throw new Error('Nothing changed.');
           },
         });
         if (!filled) return;
-        const d = diffTable(LIMITS, ov, body, showOv);
+        const d = diffTable(LIMITS, ov, body, showOv, plan);
         const ok = await confirmAction({
           title: 'Save limit overrides?',
           body: h('div', {}, d ? d.table : h('p', {}, 'Only the note changes.'),
@@ -78,19 +82,23 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
         });
         if (ok) { toast('Limit overrides saved'); await loadOverrides(a); }
       } }, set.length ? 'Edit overrides…' : 'Add overrides…');
-      const clearBtn = set.length ? h('button', { type: 'button', class: 'btn btn-sm btn-outline', id: 'act-limits-clear', onclick: async () => {
+      const clearBtn = res.override ? h('button', { type: 'button', class: 'btn btn-sm btn-outline', id: 'act-limits-clear', onclick: async () => {
         const ok = await confirmAction({
-          title: 'Remove all overrides?', body: `${a.email} gets the ${a.planName} plan's limits again. Existing data is kept; new items over the plan's limits are refused.`,
+          title: 'Remove the overrides?', body: `${a.email} gets the ${a.planName} plan's limits again. Existing data is kept; new items over the plan's limits are refused.`,
           confirm: 'Remove overrides', danger: true, run: async () => { await del(path); },
         });
         if (ok) { toast('Overrides removed'); await loadOverrides(a); }
       } }, 'Remove all…') : null;
       ovBox.replaceChildren(
         h('h2', {}, 'Limit overrides'),
-        h('p', { class: 'adm-muted' }, `Limits for this account only, instead of its plan's. Blank = the plan's value.${ov.note ? ` Note: ${ov.note}` : ''}`),
-        set.length
-          ? table(['Limit', 'This account', 'Plan'], set.map((d) => [d.label, h('strong', {}, show(d, ov[d.key])), d.key in planDefaults ? show(d, planDefaults[d.key]) : '–']), '')
-          : h('p', {}, "None: the plan's limits apply."),
+        h('p', { class: 'adm-muted' }, "Limits for this account only, instead of its plan's. Blank = the plan's value.",
+          ov.note ? ` Note: ${ov.note}` : '', ov.updatedBy ? ` Set by ${ov.updatedBy}, ${date(ov.updatedAt)}.` : ''),
+        table(['Limit', 'In force', 'Override', 'Plan'], LIMITS.map((d) => [
+          d.label,
+          h('strong', {}, show(d, eff[d.key])),
+          ov[d.key] !== null && ov[d.key] !== undefined ? badge(show(d, ov[d.key]), 'brand') : '–',
+          d.key in plan ? show(d, plan[d.key]) : '–',
+        ]), ''),
         h('div', { class: 'adm-actions', style: 'margin-top:.6rem' }, editBtn, clearBtn),
       );
     }
