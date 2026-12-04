@@ -27,7 +27,7 @@ PassKeel is a desktop app for running separate browser profiles. Your profiles (
 
 We do **not** record the websites you visit, page addresses, page content, your browsing history or anything inside your profiles. These records are never shown to websites or to other users. If your whole computer connects through a VPN or a company proxy, the address we see is that one.
 
-**App telemetry.** One launch ping with a random install ID, the app version and the Windows version. You can turn it off. See [Telemetry](/telemetry).
+**App telemetry.** One launch ping from PassKeel, and one install ping from the Keel Browser setup, each with a random install ID, the version and the Windows version. You can turn both off. See [Telemetry](/telemetry).
 
 **This website.** A random visitor ID (`d1_vid`) and a pseudonymous device label computed in your browser, sent with download records to our download log; no analytics unless you consent. See the [cookie policy](/cookies). If you e-mail us, we keep the message and your address to answer it.
 

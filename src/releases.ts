@@ -89,8 +89,9 @@ export const KEEL_RELEASES: KeelRelease[] = [
       'Help in the menu, F1 and “Get help” in Settings open the Keel page on passkeel.com.',
       'Menus and pop-ups open on the same monitor as the window; no “unsupported command-line flag” bar at start-up; no false “Action required” next to the profile picture.',
       'Signed with a test certificate for now, so Windows SmartScreen may warn: check the SHA-256, then More info › Run anyway.',
+      'Setup updated 4 Dec 2026: it sends one anonymous install count (a random install ID, the Keel version and the Windows version). Turn it off with /NOTELEMETRY or KEEL_NO_TELEMETRY=1. The browser itself is unchanged.',
     ],
-    sha256: 'ce15f525657d86c4515dfb25f12c838c13439f154720c3dda155a0af21177383',
+    sha256: 'e33322fff9c5e8237fa5900cb9f6a055c2c4b28557f5de1828487ff3912ff5a8',
   },
   {
     version: 'r4', tag: 'keel-r4', date: '2026-12-01', earlier: true, kind: 'engine',

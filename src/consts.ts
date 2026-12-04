@@ -44,7 +44,7 @@ export const KEEL_INSTALLER = {
   short: '160.0.8180.0',
   preview: false,
   url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/keel-160.0.8180.0/Keel-160.0.8180.0-setup.exe',
-  sha256: 'ce15f525657d86c4515dfb25f12c838c13439f154720c3dda155a0af21177383',
+  sha256: 'e33322fff9c5e8237fa5900cb9f6a055c2c4b28557f5de1828487ff3912ff5a8',
   sizeMb: 146,
   releasesUrl: 'https://github.com/zeroheartbeat/passkeel-downloads/releases',
   platform: 'win-x64',
