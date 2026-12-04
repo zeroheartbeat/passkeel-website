@@ -85,7 +85,7 @@ const faq = [
         <a href="#how-we-compare" class="seg-btn no-underline">How we compare</a>
         <a href="#products" class="seg-btn no-underline">Free products</a>
       </div>
-      <p class="mt-4 text-[15px] text-muted">Already using PassKeel? <a href="/account" class="link">Your plan lives in the app</a></p>
+      <p class="mt-4 text-[15px] text-muted">Already using PassKeel? <a href="/account" class="link" data-acct-link>Your plan lives in the app</a></p>
     </Fragment>
   </PageHero>
 
@@ -124,15 +124,18 @@ const faq = [
             <div class="plan-cta">
               {p.monthly === 0
                 ? <DownloadButton source={`pricing-${p.id}`} block variant="outline" icon={false} label="Start free" />
-                : <DownloadButton source={`pricing-${p.id}`} block variant={p.popular ? 'primary' : 'outline'} icon={false} label="Download and start free" />}
-              <p class="mt-2.5 min-h-[38px] text-center text-[12.5px] leading-[1.5] text-muted">
+                : <Fragment>
+                    <div data-when="closed"><DownloadButton source={`pricing-${p.id}`} block variant={p.popular ? 'primary' : 'outline'} icon={false} label="Download and start free" /></div>
+                    <div data-when="open" hidden><a href="/account#billing" data-choose={p.id} class:list={['btn w-full', p.popular ? 'btn-primary' : 'btn-outline']}>Choose {p.name}</a></div>
+                  </Fragment>}
+              <p class="mt-2.5 min-h-[38px] text-center text-[12.5px] leading-[1.5] text-muted" data-cta-note={p.monthly === 0 ? undefined : p.id}>
                 {p.monthly === 0 ? 'Every feature, no time limit.' : 'Checkout opens soon. Launch prices are locked for early customers.'}
               </p>
             </div>
           </div>
         ))}
       </div>
-      <p class="mx-auto mt-8 max-w-[760px] text-center text-[14px] leading-[1.6] text-muted">Prices in US dollars, before any taxes. Checkout isn’t open yet: start on Free today, then upgrade in the app when paid plans go on sale. Early customers keep these launch prices for life.</p>
+      <p class="mx-auto mt-8 max-w-[760px] text-center text-[14px] leading-[1.6] text-muted" id="plans-foot">Prices in US dollars, before any taxes. Checkout isn’t open yet: start on Free today, then upgrade in the app when paid plans go on sale. Early customers keep these launch prices for life.</p>
     </div>
   </section>
 
@@ -225,7 +228,7 @@ const faq = [
   <section id="faq" class="section bg-band">
     <div class="container-prose">
       <SectionHead center title="Pricing questions" lead="Plans, billing, seats, limits and the free Keel browser." />
-      <div class="mt-10"><Faq items={faq} /></div>
+      <div class="mt-10"><Faq items={faq} id="pricing-faq" /></div>
     </div>
   </section>
 
@@ -268,7 +271,9 @@ const faq = [
       const r = await fetch(`${PLANS_API}/v1/plans`, { signal: ctl.signal, credentials: 'omit', cache: 'no-store' });
       clearTimeout(timer);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      for (const p of normalizePlans(await r.json())) {
+      const body = await r.json();
+      if (body && body.checkout === true) openCheckout();
+      for (const p of normalizePlans(body)) {
         const c = cells(view(p)) as Record<string, string>;
         document.querySelectorAll<HTMLElement>(`[data-plan="${CSS.escape(p.id)}"][data-pv]`).forEach((el) => {
           const v = c[el.dataset.pv!];
@@ -282,8 +287,37 @@ const faq = [
 
   const plans = document.getElementById('plans');
   const bills = document.querySelectorAll<HTMLButtonElement>('[data-bill]');
+  const chooseLinks = () => document.querySelectorAll<HTMLAnchorElement>('[data-choose]');
+  const setIntervals = () => {
+    const iv = plans?.getAttribute('data-billing') === 'annual' ? 'year' : 'month';
+    chooseLinks().forEach((a) => { a.href = `/account?plan=${encodeURIComponent(a.dataset.choose!)}&interval=${iv}#billing`; });
+  };
   bills.forEach((b) => b.addEventListener('click', () => {
     plans?.setAttribute('data-billing', b.dataset.bill || 'monthly');
     bills.forEach((o) => { const on = o === b; o.classList.toggle('is-on', on); o.setAttribute('aria-pressed', String(on)); });
+    setIntervals();
   }));
+
+  // Checkout is open (the server's billing provider is live): "Choose <plan>" goes to
+  // /account, which signs in and starts the checkout. Until then the honest text stays.
+  function openCheckout() {
+    document.querySelectorAll<HTMLElement>('[data-when="closed"]').forEach((el) => { el.hidden = true; });
+    document.querySelectorAll<HTMLElement>('[data-when="open"]').forEach((el) => { el.hidden = false; });
+    document.querySelectorAll<HTMLElement>('[data-cta-note]').forEach((el) => {
+      el.textContent = el.dataset.ctaNote === 'team' ? 'From 10 seats. Secure checkout by Polar; cancel any time.' : 'Secure checkout by Polar; cancel any time.';
+    });
+    const foot = document.getElementById('plans-foot');
+    if (foot) foot.textContent = 'Prices in US dollars, before any taxes. Buy, change or cancel a plan on your account page; Polar, our payment provider and merchant of record, sends receipts and invoices. Launch prices are locked for early customers for as long as they stay subscribed.';
+    const acct = document.querySelector<HTMLAnchorElement>('[data-acct-link]');
+    if (acct) acct.textContent = 'Manage your plan';
+    const faq = [...document.querySelectorAll<HTMLElement>('#pricing-faq details')].find((d) => d.querySelector('summary')?.textContent?.includes('Can I buy a paid plan today?'));
+    const a = faq?.querySelector<HTMLElement>('.faq-a');
+    if (a) {
+      a.replaceChildren(
+        'Yes. Choose a plan above, sign in with your PassKeel account on ',
+        Object.assign(document.createElement('a'), { className: 'link', href: '/account', textContent: 'your account page' }),
+        ' and pay securely through Polar, our merchant of record. Your plan changes within seconds and your computers get the new limits at their next check-in. Launch prices are locked for as long as you stay subscribed.');
+    }
+    setIntervals();
+  }
 </script>

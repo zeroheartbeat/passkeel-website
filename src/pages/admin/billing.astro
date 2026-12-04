@@ -1,0 +1,71 @@
+---
+import AdminLayout from '../../lib/admin/AdminLayout.astro';
+---
+<AdminLayout title="Billing reviews" active="billing">
+  <h1 class="adm-h1">Billing reviews</h1>
+  <p class="adm-sub">Refunds and disputes (chargebacks) that Polar reported. Nothing changes on the account by itself: look at the account, decide (keep the plan, change it, suspend for fraud), answer a dispute in Polar's dashboard before its deadline, then resolve the review here with a note of what was done.</p>
+  <div class="adm-tabs" id="tabs">
+    <button type="button" class="btn btn-sm btn-outline" data-status="open">Open</button>
+    <button type="button" class="btn btn-sm btn-outline" data-status="all">All</button>
+  </div>
+  <div id="app"></div>
+  <script>
+    import { get, post, ADMIN } from '../../lib/admin/api';
+    import { h, $, date, badge, errorPanel, loading, confirmAction, toast } from '../../lib/admin/ui';
+    const app = $('#app');
+    const u = new URL(location.href);
+    let status = u.searchParams.get('status') === 'all' ? 'all' : 'open';
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('#tabs button')];
+    const mark = () => tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.status === status)));
+    const money = (m: number, c: string) => `${((m || 0) / 100).toFixed(2)} ${(c || 'USD').toUpperCase()}`;
+    const detail = (d: any) => (!d || typeof d !== 'object' ? '' : Object.entries(d)
+      .filter(([, v]) => v !== null && v !== '' && v !== undefined)
+      .map(([k, v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join(' · '));
+
+    async function resolve(r: any) {
+      const ok = await confirmAction({
+        title: `Resolve this ${r.kind}`,
+        body: `${r.email || r.accountId}: ${money(r.amountMinor, r.currency)} (${r.providerRef}).`,
+        confirm: 'Resolve',
+        fields: [{ name: 'note', label: 'What was done', type: 'textarea', required: true, placeholder: 'e.g. refund agreed, plan kept until period end; dispute answered in Polar with the invoice and usage' }],
+        run: async (v) => { await post(`/v1/admin/billing/reviews/${encodeURIComponent(r.id)}/resolve`, v); },
+      });
+      if (ok) { toast('Review resolved'); await load(); }
+    }
+
+    async function load() {
+      mark();
+      app.replaceChildren(loading());
+      let res: any;
+      try {
+        res = await get(`/v1/admin/billing/reviews?status=${status}`);
+      } catch (e) {
+        app.replaceChildren(errorPanel(e));
+        return;
+      }
+      const rows: any[] = res.reviews || [];
+      const head = ['Received', 'Kind', 'Account', 'Amount', 'Polar reference', 'Detail', 'Status', ''];
+      app.replaceChildren(h('div', { class: 'adm-table-wrap' }, h('table', { class: 'adm-table', id: 'reviews' },
+        h('thead', {}, h('tr', {}, ...head.map((t) => h('th', {}, t)))),
+        h('tbody', {}, ...(rows.length ? rows.map((r) => h('tr', {},
+          h('td', {}, date(r.createdAt)),
+          h('td', {}, badge(r.kind, r.kind === 'dispute' ? 'bad' : 'warn')),
+          h('td', {}, r.accountId ? h('a', { class: 'link', href: `${ADMIN}/account?id=${encodeURIComponent(r.accountId)}` }, r.email || r.accountId) : h('span', { class: 'adm-muted' }, 'unknown')),
+          h('td', { class: 'tabular-nums' }, money(r.amountMinor, r.currency)),
+          h('td', {}, h('span', { class: 'adm-mono' }, r.providerRef || '–')),
+          h('td', {}, h('span', { class: 'adm-muted adm-wrap' }, detail(r.detail))),
+          h('td', {}, r.status === 'open' ? badge('open', 'bad') : h('span', {}, badge('resolved', 'ok'), ' ', h('span', { class: 'adm-muted adm-wrap' }, `${r.note || ''}${r.resolvedBy ? ` (${r.resolvedBy}, ${date(r.resolvedAt)})` : ''}`))),
+          h('td', {}, r.status === 'open' ? h('button', { type: 'button', class: 'btn btn-sm btn-outline', 'data-resolve': r.id, onclick: () => resolve(r) }, 'Resolve…') : ''),
+        )) : [h('tr', {}, h('td', { colspan: head.length, class: 'adm-empty' }, status === 'open' ? 'No open reviews.' : 'No refunds or disputes yet.'))])),
+      )));
+    }
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      status = b.dataset.status === 'all' ? 'all' : 'open';
+      const v = new URL(location.href);
+      v.searchParams.set('status', status);
+      history.replaceState(null, '', v);
+      void load();
+    }));
+    void load();
+  </script>
+</AdminLayout>

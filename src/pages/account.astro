@@ -3,18 +3,397 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import DownloadButton from '../components/DownloadButton.astro';
 ---
-<BaseLayout title="Account and sign-in" description="Your PassKeel account lives in the desktop app. There is no web portal: sign in, manage your plan, devices and security inside PassKeel.">
-  <PageHero eyebrow="Account" title={'You sign in <span class="grad">inside the PassKeel app</span>'} lead="There is no web account portal. Your account, plan, computers and security settings are all managed in the desktop app." crumbs={[{ label: 'Account', href: '/account' }]}>
+<BaseLayout title="Account and billing" description="Your PassKeel account lives in the desktop app. Sign in here to buy, change or manage a paid plan.">
+  <PageHero eyebrow="Account" title={'Your account lives <span class="grad">in the PassKeel app</span>'} lead="Profiles, computers and security settings are managed in the desktop app. Sign in on this page to buy, change or manage a paid plan." crumbs={[{ label: 'Account', href: '/account' }]}>
     <DownloadButton source="account" icon={false} />
   </PageHero>
+
+  <section class="section pb-4" id="billing" aria-labelledby="billing-h">
+    <div class="container-x">
+      <div class="card mx-auto max-w-[880px] p-7 sm:p-9">
+        <h2 id="billing-h" class="h-card">Plan and billing</h2>
+        <div id="wb-app" class="mt-4" aria-live="polite">
+          <noscript><p class="text-body">Signing in here needs JavaScript. You can also see your plan in the app: Account.</p></noscript>
+          <p class="wb-muted">Loading…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container-x grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       <div class="card p-7"><h2 class="h-card !text-[20px]">New to PassKeel</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Install the app and choose <b>Create account</b> on the sign-in page. Every user, Free included, has an account.</p></div>
       <div class="card p-7"><h2 class="h-card !text-[20px]">Already have an account</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Open PassKeel and sign in with your e-mail and password. On a new computer, your synced profiles appear after sign-in.</p></div>
       <div class="card p-7"><h2 class="h-card !text-[20px]">Forgot your password</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Choose <b>Forgot password?</b> on the app’s sign-in page. We e-mail a single-use link; your synced profiles stay usable after the reset.</p></div>
       <div class="card p-7"><h2 class="h-card !text-[20px]">Account page in the app</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Open <b>Account</b> from the menu (or Ctrl+9): e-mail and verification, plan and usage, your computers, sign-in sessions, two-step sign-in and account deletion.</p></div>
-      <div class="card p-7"><h2 class="h-card !text-[20px]">Delete your account</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Account &gt; delete account. There is a 7-day grace period; after it, your data is erased and synced profiles become unreadable.</p></div>
-      <div class="card p-7"><h2 class="h-card !text-[20px]">Need help?</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Locked out or something looks wrong? <a href="/support" class="link">Contact support</a>.</p></div>
+      <div class="card p-7"><h2 class="h-card !text-[20px]">Delete your account</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Account &gt; delete account. There is a 7-day grace period; after it, your data is erased and synced profiles become unreadable. Cancel any paid subscription first, with <b>Manage subscription</b> above.</p></div>
+      <div class="card p-7"><h2 class="h-card !text-[20px]">Need help?</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Locked out, a payment question or something looks wrong? <a href="/support" class="link">Contact support</a> or write to <a href="mailto:support@passkeel.com" class="link">support@passkeel.com</a>.</p></div>
     </div>
   </section>
 </BaseLayout>
+
+<style is:global>
+  .wb-muted { color: var(--color-muted); font-size: 14.5px; line-height: 1.6; }
+  .wb-body { color: var(--color-body); font-size: 15.5px; line-height: 1.6; }
+  .wb-form { display: grid; gap: 14px; max-width: 420px; }
+  .wb-field { display: grid; gap: 6px; font-size: 14.5px; font-weight: 600; color: var(--color-ink); }
+  .wb-field[hidden] { display: none; }
+  .wb-field small { font-weight: 400; color: var(--color-muted); }
+  .wb-field input, .wb-field select { border: 1px solid var(--color-line); border-radius: 10px; padding: 10px 12px; font: 400 15.5px/1.4 var(--font-sans); color: var(--color-text); background: #fff; width: 100%; }
+  .wb-field input:focus, .wb-field select:focus { outline: 2px solid var(--color-primary); outline-offset: 1px; border-color: var(--color-primary); }
+  .wb-note { border-radius: 12px; padding: 12px 16px; font-size: 15px; line-height: 1.55; border: 1px solid var(--color-primary-line); background: var(--color-primary-soft); color: var(--color-text); margin-bottom: 10px; }
+  .wb-note--ok { border-color: #b7e4dc; background: var(--color-ok-soft); }
+  .wb-note--warn { border-color: #f6d58f; background: #fff8e6; }
+  .wb-note--bad { border-color: #f5b5ad; background: #fff1ef; }
+  .wb-err { color: #b42318; font-size: 14.5px; }
+  .wb-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .wb-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+  .wb-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .wb-stat { border: 1px solid var(--color-line); border-radius: 12px; padding: 12px 14px; }
+  .wb-stat b { display: block; font: 700 19px/1.3 var(--font-display); color: var(--color-ink); }
+  .wb-stat span { font-size: 13.5px; color: var(--color-muted); }
+  .wb-sec { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--color-line-subtle); }
+  .wb-sec h3 { font: 700 17px/1.4 var(--font-display); color: var(--color-ink); margin-bottom: 10px; }
+  .wb-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .wb-table th, .wb-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--color-line-subtle); }
+  .wb-table th { color: var(--color-muted); font-weight: 600; }
+  .wb-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .wb-pill { display: inline-block; vertical-align: middle; border-radius: 9999px; padding: 1px 10px; font-size: 13px; font-weight: 700; background: var(--color-primary-soft); color: var(--color-badge-text); }
+  .wb-pill--ok { background: var(--color-ok-soft); color: var(--color-ok); }
+  .wb-pill--warn { background: #fff3d6; color: #8a5a00; }
+  .wb-pill--bad { background: #fde8e6; color: #b42318; }
+</style>
+
+<script>
+  import { apiBase, token, cachedMe, signIn, signOut, get, post, plans as fetchPlans, ApiError, UNREACHABLE, MISSING, ENDED } from '../lib/web/api';
+
+  type Plan = { id: string; name: string; monthlyCents: number | null; annualCents: number | null; extraSeatCents: number | null; maxSeats: number | null; maxProfiles: number };
+  const app = document.getElementById('wb-app')!;
+  const q = new URLSearchParams(location.search);
+  const want = { plan: q.get('plan') || '', interval: q.get('interval') === 'year' ? 'year' : 'month', seats: Number(q.get('seats')) || 0 };
+  let checkoutOpen = false;
+  let planList: Plan[] = [];
+  let busy = false;
+
+  // ---- small DOM helpers ----
+  type Kid = Node | string | null | undefined | false;
+  function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, any> = {}, ...kids: Kid[]): HTMLElementTagNameMap[K] {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else el.setAttribute(k, v === true ? '' : String(v));
+    }
+    for (const c of kids) if (c !== null && c !== undefined && c !== false) el.append(c);
+    return el;
+  }
+  const nf = new Intl.NumberFormat('en-US');
+  const num = (n: number | null | undefined) => (n === null || n === undefined ? '–' : nf.format(n));
+  const money = (cents: number, cur = 'USD') => {
+    try {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: (cur || 'USD').toUpperCase() }).format(cents / 100);
+    } catch {
+      return `${(cents / 100).toFixed(2)} ${cur}`;
+    }
+  };
+  const day = (t: number | null | undefined) => (t ? new Date(t * 1000).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '–');
+  function size(b: number | null | undefined): string {
+    if (b === null || b === undefined) return '–';
+    const gb = b / 1024 ** 3;
+    if (gb >= 1) return `${Number.isInteger(gb) ? gb : gb.toFixed(1)} GB`;
+    return `${Math.round(b / 1024 ** 2)} MB`;
+  }
+  type Tone = '' | 'ok' | 'warn' | 'bad';
+  const note = (text: string | Node, tone: Tone = '') => h('div', { class: `wb-note${tone ? ' wb-note--' + tone : ''}`, role: tone === 'bad' ? 'alert' : undefined }, text);
+  const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
+  const planName = (id: string) => planList.find((p) => p.id === id)?.name || id;
+  const sold = () => planList.filter((p) => (p.monthlyCents ?? 0) > 0 || (p.annualCents ?? 0) > 0);
+  const isTeam = (p?: Plan) => !!p && !!p.extraSeatCents;
+  const minSeats = (p?: Plan) => (p && p.maxSeats) || 10;
+
+  const notOpen = () => note(h('span', {}, h('strong', {}, 'Checkout opens soon. '), 'Paid plans aren’t on sale yet. Everyone starts on Free, with every feature; launch prices are locked for early customers. Need more room now? ', h('a', { class: 'link', href: '/contact' }, 'Contact us'), '.'));
+
+  // ---- signed out ----
+  function drawSignIn(message?: string, tone: Tone = '') {
+    const err = h('p', { class: 'wb-err', role: 'alert', hidden: true });
+    const email = h('input', { id: 'wb-email', name: 'email', type: 'email', autocomplete: 'username', required: true });
+    const pw = h('input', { id: 'wb-password', name: 'password', type: 'password', autocomplete: 'current-password', required: true });
+    const code = h('input', { id: 'wb-totp', name: 'totp', inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9]{6}', maxlength: '6', placeholder: '123456' });
+    const codeField = h('label', { class: 'wb-field', for: 'wb-totp', hidden: true }, 'Two-step code', code, h('small', {}, 'The 6-digit code from your authenticator app.'));
+    const go = h('button', { type: 'submit', class: 'btn btn-primary btn-sm', id: 'wb-go' }, 'Sign in');
+    const form = h('form', { class: 'wb-form', novalidate: true },
+      h('label', { class: 'wb-field', for: 'wb-email' }, 'E-mail address', email),
+      h('label', { class: 'wb-field', for: 'wb-password' }, 'Password', pw),
+      codeField, err, h('div', { class: 'wb-row' }, go),
+      h('p', { class: 'wb-muted' }, 'Your PassKeel account, as in the app. Your password never leaves this browser: it derives the same sign-in key the app sends. The session ends after 60 minutes idle, or when this tab closes. No account yet? Install the app and create one; it’s free.'));
+    const messages: Record<string, string> = {
+      invalid_credentials: 'Wrong e-mail address or password.',
+      totp_invalid: 'That code is wrong or was already used. Wait for the next code.',
+      suspended: 'This account isn’t active. Write to support@passkeel.com.',
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const em = email.value.trim(), p = pw.value, c = code.value.trim();
+      if (!em || !p || (!codeField.hidden && !/^\d{6}$/.test(c))) {
+        err.textContent = codeField.hidden ? 'Enter your e-mail address and password.' : 'Enter the 6-digit code from your authenticator app.';
+        err.hidden = false;
+        return;
+      }
+      go.disabled = true;
+      go.textContent = 'Signing in…';
+      try {
+        await signIn(em, p, codeField.hidden ? undefined : c);
+        await drawSignedIn(true);
+      } catch (x) {
+        const a = x instanceof ApiError ? x : null;
+        if (a?.code === 'totp_required') {
+          codeField.hidden = false;
+          code.focus();
+          err.textContent = 'This account uses two-step sign-in: enter the code from your authenticator app.';
+        } else if (a?.code === MISSING) {
+          err.textContent = 'Signing in on passkeel.com isn’t available yet. Your plan is shown in the app (Account); checkout opens soon.';
+        } else {
+          err.textContent = (a && messages[a.code]) || errText(x);
+        }
+        err.hidden = false;
+        go.disabled = false;
+        go.textContent = 'Sign in';
+        if (a?.code === 'totp_invalid') code.select();
+      }
+    });
+    const intro: Node[] = [];
+    if (message) intro.push(note(message, tone));
+    if (!checkoutOpen) intro.push(notOpen());
+    else if (want.plan) intro.push(note(`Sign in to continue to checkout for ${planName(want.plan)}, billed ${want.interval === 'year' ? 'yearly' : 'monthly'}.`));
+    intro.push(h('p', { class: 'wb-body' }, checkoutOpen ? 'Sign in to buy a plan, change it, or manage your subscription (payment method, invoices, cancellation).' : 'Sign in to see your plan and usage.'));
+    if (!apiBase().startsWith('https://api.passkeel.com')) intro.push(note(`Testing against ${apiBase()}`, 'warn'));
+    app.replaceChildren(h('div', {}, ...intro), h('div', { class: 'mt-5' }, form));
+  }
+
+  // ---- plan chooser (checkout for a new subscriber; change for an existing one) ----
+  function chooser(mode: 'checkout' | 'change', current?: any): HTMLElement {
+    const list = sold();
+    const sel = h('select', { id: `wb-plan-${mode}`, name: 'plan' }, ...list.map((p) => h('option', { value: p.id }, p.name)));
+    const iv = h('select', { id: `wb-interval-${mode}`, name: 'interval' }, h('option', { value: 'month' }, 'Monthly'), h('option', { value: 'year' }, 'Yearly'));
+    const seats = h('input', { id: `wb-seats-${mode}`, name: 'seats', type: 'number', min: '10', step: '1', value: '10' });
+    const seatField = h('label', { class: 'wb-field', for: `wb-seats-${mode}` }, 'Team seats (people)', seats, h('small', {}, 'At least the plan’s included seats; each extra seat is billed on top.'));
+    const price = h('p', { class: 'wb-body', 'aria-live': 'polite' });
+    const err = h('p', { class: 'wb-err', role: 'alert', hidden: true });
+    const label = mode === 'checkout' ? 'Continue to checkout' : 'Change plan';
+    const go = h('button', { type: 'submit', class: 'btn btn-primary btn-sm' }, label);
+    const pre = mode === 'change' && current ? current : null;
+    sel.value = want.plan && list.some((p) => p.id === want.plan) ? want.plan : pre?.planId && list.some((p) => p.id === pre.planId) ? pre.planId : (list.find((p) => p.id === 'pro') || list[0])?.id || '';
+    iv.value = want.plan ? want.interval : pre?.interval || 'month';
+    const start = want.seats || pre?.seats || 0;
+    if (start) seats.value = String(start);
+    const update = () => {
+      const p = list.find((x) => x.id === sel.value);
+      const team = isTeam(p);
+      seatField.hidden = !team;
+      const min = minSeats(p);
+      seats.min = String(min);
+      if (team && (Number(seats.value) || 0) < min) seats.value = String(min);
+      if (!p) { price.textContent = ''; return; }
+      const yearly = iv.value === 'year';
+      const base = yearly ? p.annualCents : p.monthlyCents;
+      if (base === null || base === undefined) { price.textContent = `${p.name} isn’t sold ${yearly ? 'yearly' : 'monthly'}.`; return; }
+      const extra = team ? Math.max(0, (Number(seats.value) || min) - min) : 0;
+      const seatCost = extra * (p.extraSeatCents || 0) * (yearly ? 12 : 1);
+      price.textContent = `${money(base + seatCost)} a ${yearly ? 'year' : 'month'}${team ? ` for ${num(min + extra)} seats` : ''}, before any taxes.`;
+    };
+    sel.addEventListener('change', update);
+    iv.addEventListener('change', update);
+    seats.addEventListener('input', update);
+    update();
+    const form = h('form', { class: 'wb-form', novalidate: true },
+      h('label', { class: 'wb-field', for: `wb-plan-${mode}` }, 'Plan', sel),
+      h('label', { class: 'wb-field', for: `wb-interval-${mode}` }, 'Billing', iv),
+      seatField, price, err, h('div', { class: 'wb-row' }, go));
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      err.hidden = true;
+      const p = list.find((x) => x.id === sel.value);
+      const body: Record<string, any> = { planId: sel.value, interval: iv.value };
+      if (isTeam(p)) {
+        const n = Math.floor(Number(seats.value));
+        if (!Number.isFinite(n) || n < minSeats(p)) { err.textContent = `The ${p!.name} plan needs at least ${minSeats(p)} seats.`; err.hidden = false; return; }
+        body.seats = n;
+      }
+      busy = true;
+      go.disabled = true;
+      go.textContent = 'Working…';
+      try {
+        if (mode === 'checkout') {
+          const r = await post('/v1/billing/checkout', body);
+          go.textContent = 'Opening checkout…';
+          location.href = r.url;
+          return;
+        }
+        const r = await post('/v1/billing/change', body);
+        app.prepend(note(r.message || 'Plan change sent. Your plan updates in a few seconds, once the payment provider confirms it.', 'ok'));
+        setTimeout(() => void drawSignedIn(false), 3000);
+      } catch (x) {
+        err.textContent = billingError(x);
+        err.hidden = false;
+      } finally {
+        busy = false;
+        go.disabled = false;
+        go.textContent = label;
+      }
+    });
+    return form;
+  }
+
+  function billingError(x: unknown): string {
+    const a = x instanceof ApiError ? x : null;
+    if (!a) return errText(x);
+    switch (a.code) {
+      case 'already_subscribed': return 'You already have a subscription: use Change plan or Manage subscription.';
+      case 'checkout_unavailable': return 'Checkout isn’t open yet. Paid plans go on sale soon.';
+      case 'no_subscription': return 'You have no subscription to change. Choose a plan to buy one.';
+      case 'same_plan': return 'That’s already your plan and billing period.';
+      case 'no_customer': return 'There’s nothing to manage yet: your billing details appear after your first purchase.';
+      case ENDED: setTimeout(() => drawSignIn('Your session ended. Sign in again.', 'warn'), 0); return a.message;
+      case MISSING: return 'This isn’t available on the server yet. Try again later.';
+      default: return a.message;
+    }
+  }
+
+  async function portal(btn: HTMLButtonElement) {
+    btn.disabled = true;
+    const label = btn.textContent;
+    btn.textContent = 'Opening…';
+    try {
+      const r = await post('/v1/billing/portal', {});
+      location.href = r.url;
+    } catch (x) {
+      app.prepend(note(billingError(x), 'bad'));
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  }
+
+  function signOutBtn(): HTMLElement {
+    const b = h('button', { type: 'button', class: 'btn btn-outline btn-sm', id: 'wb-signout' }, 'Sign out');
+    b.addEventListener('click', async () => {
+      await signOut();
+      drawSignIn('Signed out.', 'ok');
+    });
+    return b;
+  }
+
+  // ---- signed in ----
+  async function drawSignedIn(fresh: boolean, attempt = 0): Promise<void> {
+    let s: any;
+    try {
+      s = await get('/v1/billing/subscription');
+    } catch (x) {
+      const a = x instanceof ApiError ? x : null;
+      if (a?.code === ENDED) return drawSignIn('Your session ended. Sign in again.', 'warn');
+      app.replaceChildren(note(a?.code === MISSING ? 'Billing on passkeel.com isn’t available yet. Your plan is shown in the app (Account).' : errText(x), 'bad'), signOutBtn());
+      return;
+    }
+    if (typeof s.checkout === 'boolean') checkoutOpen = s.checkout;
+    const sub = s.subscription;
+    // Back from the payment page: poll until the subscription shows up.
+    if (q.get('checkout') === 'success' && !sub && attempt < 6) {
+      app.replaceChildren(note('Payment received. Your plan updates in a few seconds…', 'ok'));
+      setTimeout(() => void drawSignedIn(fresh, attempt + 1), 3000);
+      return;
+    }
+    const eff = s.effective || {};
+    const usage = s.usage || {};
+    const parts: Node[] = [];
+    parts.push(h('div', { class: 'wb-head' },
+      h('p', { class: 'wb-body' }, 'Signed in as ', h('strong', {}, s.email || cachedMe()?.email || ''), '.'),
+      signOutBtn()));
+    if (q.get('checkout') === 'success') {
+      parts.push(note(sub
+        ? `Payment received: your ${sub.planName || planName(sub.planId)} plan is active. Your computers get the new limits at their next check-in. Polar, our payment provider, e-mails your receipt.`
+        : 'Payment received, but your plan hasn’t updated yet. Reload this page in a minute; if it still hasn’t, write to support@passkeel.com.', sub ? 'ok' : 'warn'));
+      history.replaceState(null, '', location.pathname + '#billing');
+      q.delete('checkout');
+    }
+    // Plan, limits and usage.
+    const pname = s.plan?.name || eff.planName || 'Free';
+    let status: Node = h('span', { class: 'wb-pill' }, 'No subscription');
+    if (sub) {
+      if (sub.pastDue) status = h('span', { class: 'wb-pill wb-pill--bad' }, 'Payment failed');
+      else if (sub.cancelAtPeriodEnd) status = h('span', { class: 'wb-pill wb-pill--warn' }, `Ends ${day(sub.currentPeriodEnd)}`);
+      else status = h('span', { class: 'wb-pill wb-pill--ok' }, 'Active');
+    }
+    parts.push(h('div', { class: 'wb-sec' },
+      h('h3', {}, `${pname} plan `, status),
+      sub ? h('p', { class: 'wb-body' },
+        `Billed ${sub.interval === 'year' ? 'yearly' : 'monthly'}`,
+        sub.seats ? ` · ${num(sub.seats)} seats` : '',
+        sub.cancelAtPeriodEnd ? ` · cancelled: your plan stays until ${day(sub.currentPeriodEnd)}, then the account moves to Free (nothing is deleted).` : ` · renews ${day(sub.currentPeriodEnd)}.`) : null,
+      sub?.pastDue ? note('Your last payment didn’t go through. Update your payment method with Manage subscription; your plan stays while the payment is retried.', 'bad') : null,
+      h('div', { class: 'wb-grid mt-3' },
+        h('div', { class: 'wb-stat' }, h('b', {}, `${num(usage.profiles)} / ${num(eff.maxProfiles)}`), h('span', {}, 'profiles')),
+        h('div', { class: 'wb-stat' }, h('b', {}, eff.maxSeats === null || eff.maxSeats === undefined ? 'Unlimited' : num(eff.maxSeats)), h('span', {}, `team seats${eff.extraSeats ? ` (${num(eff.extraSeats)} extra)` : ''}`)),
+        h('div', { class: 'wb-stat' }, h('b', {}, `${size(usage.storageBytes)} / ${size(eff.storageBytes)}`), h('span', {}, 'sync storage')),
+        h('div', { class: 'wb-stat' }, h('b', {}, num(eff.versions)), h('span', {}, 'versions kept per profile')),
+      ),
+    ));
+    // Actions.
+    if (sub) {
+      const manage = h('button', { type: 'button', class: 'btn btn-outline btn-sm', id: 'wb-portal' }, 'Manage subscription');
+      manage.addEventListener('click', () => void portal(manage));
+      parts.push(h('div', { class: 'wb-sec' },
+        h('h3', {}, 'Manage subscription'),
+        h('p', { class: 'wb-body' }, 'Payment method, invoices and receipts, cancellation: on the secure page of Polar, our payment provider and merchant of record.'),
+        h('div', { class: 'wb-row mt-3' }, manage)));
+      parts.push(h('div', { class: 'wb-sec', id: 'wb-change' },
+        h('h3', {}, 'Change plan'),
+        h('p', { class: 'wb-body' }, 'Upgrades and extra seats start at once and the difference is charged now; moving to a smaller plan or fewer seats takes effect at the next renewal. Lowering a plan never deletes anything: new profiles over the limit are refused.'),
+        h('div', { class: 'mt-3' }, chooser('change', sub))));
+    } else if (checkoutOpen) {
+      parts.push(h('div', { class: 'wb-sec', id: 'wb-buy' },
+        h('h3', {}, 'Upgrade'),
+        h('p', { class: 'wb-body' }, 'Every plan has every feature; plans differ in profiles, seats and storage. Payment is handled by Polar, our merchant of record, which sends your receipt and invoices. ', h('a', { class: 'link', href: '/pricing' }, 'Compare plans'), '.'),
+        h('div', { class: 'mt-3' }, chooser('checkout'))));
+    } else {
+      parts.push(h('div', { class: 'wb-sec' }, notOpen()));
+    }
+    // Payments.
+    const inv: any[] = (s.invoices || []).slice(0, 12);
+    if (inv.length) {
+      parts.push(h('div', { class: 'wb-sec' },
+        h('h3', {}, 'Payments'),
+        h('div', { style: 'overflow-x:auto' }, h('table', { class: 'wb-table' },
+          h('thead', {}, h('tr', {}, h('th', {}, 'Date'), h('th', {}, 'Plan'), h('th', { class: 'num' }, 'Amount'))),
+          h('tbody', {}, ...inv.map((i) => h('tr', {}, h('td', {}, day(i.createdAt)), h('td', {}, planName(i.planId)), h('td', { class: 'num' }, money(i.amountMinor, i.currency))))))),
+        h('p', { class: 'wb-muted mt-2' }, 'Official receipts and invoices come from Polar by e-mail, and are in Manage subscription.')));
+    }
+    parts.push(h('p', { class: 'wb-muted wb-sec' }, 'Questions about a payment? Write to ', h('a', { class: 'link', href: 'mailto:support@passkeel.com' }, 'support@passkeel.com'), '. PassKeel is made by Vanguard Systems Group LLC.'));
+    app.replaceChildren(...parts);
+    // Came from /pricing with a plan chosen.
+    if (fresh && want.plan && checkoutOpen) {
+      if (!sub) {
+        const p = sold().find((x) => x.id === want.plan);
+        if (p && !isTeam(p)) document.querySelector<HTMLFormElement>('#wb-buy form')?.requestSubmit();
+        else document.getElementById('wb-buy')?.scrollIntoView({ block: 'center' });
+      } else {
+        app.prepend(note('You already have a subscription: use Change plan below to switch plans.', 'warn'));
+        document.getElementById('wb-change')?.scrollIntoView({ block: 'center' });
+      }
+    }
+  }
+
+  (async () => {
+    try {
+      const r = await fetchPlans();
+      checkoutOpen = r.checkout === true;
+      planList = (r.plans || []).filter((p: any) => p && typeof p.id === 'string');
+    } catch (x) {
+      checkoutOpen = false;
+      if (x instanceof ApiError && x.code === UNREACHABLE) console.warn('PassKeel: plans unavailable:', x.message);
+    }
+    const success = q.get('checkout') === 'success';
+    if (token()) await drawSignedIn(true);
+    else drawSignIn(success ? 'Payment received. Sign in to see your plan.' : undefined, success ? 'ok' : '');
+  })();
+</script>

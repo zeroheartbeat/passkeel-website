@@ -1,7 +1,7 @@
 ---
 title: 'Plans and limits'
 slug: account/plans
-description: 'The Free, Solo, Pro, Team and Scale plans: every feature on every plan, every limit in one table, what happens at a limit, and when checkout opens.'
+description: 'The Free, Solo, Pro, Team and Scale plans: every feature on every plan, every limit in one table, what happens at a limit, and how to buy, change or cancel a plan.'
 keywords: 'plans pricing limits free solo pro team scale yearly annual launch pricing profiles seats storage sync versions automation schedules synchronizer upgrade billing payment plan limit'
 ---
 
@@ -34,9 +34,27 @@ Prices are in US dollars, before taxes. Yearly billing is cheaper because it is 
 
 <div class="pk-note pk-planned">
 
-**Checkout opens soon.** Paid plans aren't on sale yet, so everyone starts on Free. These are launch prices: early customers keep them for life. If you need more than Free today, [contact us](/contact). See [Pricing](/pricing).
+**Checkout opens soon.** Until it does, paid plans aren't on sale and everyone starts on Free. These are launch prices: early customers keep them for as long as they stay subscribed. If you need more than Free today, [contact us](/contact). See [Pricing](/pricing): it says so as soon as checkout is open.
 
 </div>
+
+## Buying, changing and cancelling a plan
+
+When checkout is open, paid plans are bought on [passkeel.com/account](/account), not in the app. **Change plan** in the app (Account) opens the [pricing page](/pricing).
+
+1. Choose a plan on [Pricing](/pricing), or open [your account page](/account) directly.
+2. Sign in with your PassKeel account: the same e-mail address, password and (if you turned it on) two-step code as in the app. Your password never leaves the browser.
+3. Pick monthly or yearly billing and, for Team, the number of seats (10 or more; each seat over 10 is billed as an extra seat).
+4. **Continue to checkout** opens the secure payment page of **Polar**, our payment provider and merchant of record. Polar takes the payment, works out any sales tax or VAT, and e-mails your receipt and invoices.
+5. Back on your account page, the new plan shows within seconds. Your computers get the new limits at their next check-in; **Check now** on the app's Account page fetches them at once.
+
+On your account page, signed in:
+
+- **Change plan** moves to another plan, to the other billing period or, on Team, to a different number of seats. Upgrades and extra seats take effect at once and the difference is charged right away; a smaller plan or fewer seats takes effect at the next renewal.
+- **Manage subscription** opens Polar's customer page: payment method, invoices and receipts, and **cancel**. A cancelled plan stays until the end of the period you paid for; then the account moves to Free. Nothing is deleted (see below).
+- If a payment fails, the plan stays while Polar retries it; update your payment method under **Manage subscription**.
+
+Questions about a payment or a refund: [support@passkeel.com](mailto:support@passkeel.com).
 
 ## Where to see your plan
 
