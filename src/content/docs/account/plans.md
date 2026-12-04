@@ -43,7 +43,7 @@ Prices are in US dollars, before taxes. Yearly billing is cheaper because it is 
 When checkout is open, paid plans are bought on [passkeel.com/account](/account), not in the app. **Change plan** in the app (Account) opens the [pricing page](/pricing).
 
 1. Choose a plan on [Pricing](/pricing), or open [your account page](/account) directly.
-2. Sign in with your PassKeel account: the same e-mail address, password and (if you turned it on) two-step code as in the app. Your password never leaves the browser.
+2. Sign in with your PassKeel account: the same e-mail address, password and (if you turned it on) two-step code as in the app. Your password never leaves the browser. No account yet? Choose **Create account** there: once you confirm your e-mail address, the page goes straight on to checkout for the plan you chose ([details](/docs/getting-started/account#create-an-account-on-passkeelcom)).
 3. Pick monthly or yearly billing and, for Team, the number of seats (10 or more; each seat over 10 is billed as an extra seat).
 4. **Continue to checkout** opens the secure payment page of **Polar**, our payment provider and merchant of record. Polar takes the payment, works out any sales tax or VAT, and e-mails your receipt and invoices.
 5. Back on your account page, the new plan shows within seconds. Your computers get the new limits at their next check-in; **Check now** on the app's Account page fetches them at once.

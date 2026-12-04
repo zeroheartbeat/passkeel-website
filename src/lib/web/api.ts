@@ -7,7 +7,10 @@
 // - API base: https://api.passkeel.com. A build can set PUBLIC_PK_API; a page served from
 //   localhost also takes `?api=http://127.0.0.1:8765`. The public site never takes it from the
 //   URL (a link must not send a password-derived key to another server).
-import { deriveAuthKey } from '../admin/kdf.js';
+// - The auth key comes from pk-web: the app's own Rust code as WebAssembly (D567), the same
+//   module that makes a new account's keys on the sign-up form.
+import { loadPkWeb } from './pkweb.js';
+import { deriveAuthKey, webSession } from './account-core.js';
 
 const DEFAULT_API = 'https://api.passkeel.com';
 const TOKEN = 'pk-web-token';
@@ -137,15 +140,53 @@ export async function plans(): Promise<any> {
 
 /** Signs in: prelogin (KDF parameters), the auth key derived here, then the web session. */
 export async function signIn(email: string, password: string, totp?: string): Promise<Me> {
-  const pre = await (await raw('POST', '/v1/auth/prelogin', { email }, false)).json();
-  const authKey = await deriveAuthKey(password, pre.salt, pre.kdf);
-  const body: Record<string, string> = { email, authKey };
-  if (totp) body.totp = totp;
-  const s = await (await raw('POST', '/v1/web/session', body, false)).json();
+  const pk = await loadPkWeb();
+  const authKey = await wrap(() => deriveAuthKey(apiBase(), pk, email, password));
+  return openSession(email, authKey, totp);
+}
+
+/** Opens the web session with an auth key already derived (right after sign-up, D567). */
+export async function openSession(email: string, authKey: string, totp?: string): Promise<Me> {
+  const s = await wrap(() => webSession(apiBase(), email, authKey, totp));
   store()?.setItem(TOKEN, s.token);
   const me: Me = { email: s.email || email, accountId: s.accountId, expiresAt: s.expiresAt };
   store()?.setItem(ME, JSON.stringify(me));
+  remember();
   return me;
+}
+
+/** account-core.js errors as this module's ApiError (same codes and messages as raw()). */
+export async function wrap<T>(f: () => Promise<T>): Promise<T> {
+  try {
+    return await f();
+  } catch (x: any) {
+    if (x && typeof x.status === 'number' && typeof x.code === 'string') {
+      if (x.status === 0) throw new ApiError(0, UNREACHABLE, x.message);
+      if (x.status === 404 && x.code === 'not_found') throw new ApiError(404, MISSING, 'This isn’t available on the server yet.');
+      const m = x.status === 429 && x.retryAfter ? `Too many attempts; try again in ${x.retryAfter} seconds.` : x.message;
+      throw new ApiError(x.status, x.code, m);
+    }
+    throw x;
+  }
+}
+
+const KNOWN = 'pk-web-known';
+
+/** This browser has signed in before: the account page opens on Sign in, not Create account. */
+export function knownHere(): boolean {
+  try {
+    return window.localStorage.getItem(KNOWN) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function remember(): void {
+  try {
+    window.localStorage.setItem(KNOWN, '1');
+  } catch {
+    /* private mode */
+  }
 }
 
 export async function signOut(): Promise<void> {

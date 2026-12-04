@@ -3,28 +3,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import DownloadButton from '../components/DownloadButton.astro';
 ---
-<BaseLayout title="Account and billing" description="Your PassKeel account lives in the desktop app. Sign in here to buy, change or manage a paid plan.">
-  <PageHero eyebrow="Account" title={'Your account lives <span class="grad">in the PassKeel app</span>'} lead="Profiles, computers and security settings are managed in the desktop app. Sign in on this page to buy, change or manage a paid plan." crumbs={[{ label: 'Account', href: '/account' }]}>
+<BaseLayout title="Account and billing" description="Create your PassKeel account, then buy, change or manage a plan. Your encryption keys are made in your browser; your password never leaves it.">
+  <PageHero eyebrow="Account" title={'Your PassKeel account, <span class="grad">plan and billing</span>'} lead="Create your account here or in the app, then buy, change or manage a plan. Profiles, computers and security settings live in the desktop app." crumbs={[{ label: 'Account', href: '/account' }]}>
     <DownloadButton source="account" icon={false} />
   </PageHero>
 
   <section class="section pb-4" id="billing" aria-labelledby="billing-h">
     <div class="container-x">
       <div class="card mx-auto max-w-[880px] p-7 sm:p-9">
-        <h2 id="billing-h" class="h-card">Plan and billing</h2>
+        <h2 id="billing-h" class="h-card">Account, plan and billing</h2>
         <div id="wb-app" class="mt-4" aria-live="polite">
-          <noscript><p class="text-body">Signing in here needs JavaScript. You can also see your plan in the app: Account.</p></noscript>
+          <noscript><p class="text-body">Creating an account or signing in here needs JavaScript. You can also create your account in the app, and see your plan there: Account.</p></noscript>
           <p class="wb-muted">Loading…</p>
         </div>
+        <template id="wb-dl"><DownloadButton source="signup" label="Download PassKeel" /></template>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container-x grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      <div class="card p-7"><h2 class="h-card !text-[20px]">New to PassKeel</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Install the app and choose <b>Create account</b> on the sign-in page. Every user, Free included, has an account.</p></div>
+      <div class="card p-7"><h2 class="h-card !text-[20px]">New to PassKeel</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Choose <b>Create account</b> above (or in the app), confirm your e-mail, then pick a plan or stay on Free. Your encryption keys are made in this browser with the app’s own code; your password never leaves it.</p></div>
       <div class="card p-7"><h2 class="h-card !text-[20px]">Already have an account</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Open PassKeel and sign in with your e-mail and password. On a new computer, your synced profiles appear after sign-in.</p></div>
-      <div class="card p-7"><h2 class="h-card !text-[20px]">Forgot your password</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Choose <b>Forgot password?</b> on the app’s sign-in page. We e-mail a single-use link; your synced profiles stay usable after the reset.</p></div>
+      <div class="card p-7"><h2 class="h-card !text-[20px]">Forgot your password</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Choose <b>Forgot password?</b> on the app’s sign-in page. We e-mail a single-use link; your synced profiles stay usable after the reset, also for accounts created on this site.</p></div>
       <div class="card p-7"><h2 class="h-card !text-[20px]">Account page in the app</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Open <b>Account</b> from the menu (or Ctrl+9): e-mail and verification, plan and usage, your computers, sign-in sessions, two-step sign-in and account deletion.</p></div>
       <div class="card p-7"><h2 class="h-card !text-[20px]">Delete your account</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Account &gt; delete account. There is a 7-day grace period; after it, your data is erased and synced profiles become unreadable. Cancel any paid subscription first, with <b>Manage subscription</b> above.</p></div>
       <div class="card p-7"><h2 class="h-card !text-[20px]">Need help?</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body">Locked out, a payment question or something looks wrong? <a href="/support" class="link">Contact support</a> or write to <a href="mailto:support@passkeel.com" class="link">support@passkeel.com</a>.</p></div>
@@ -63,16 +64,46 @@ import DownloadButton from '../components/DownloadButton.astro';
   .wb-pill--ok { background: var(--color-ok-soft); color: var(--color-ok); }
   .wb-pill--warn { background: #fff3d6; color: #8a5a00; }
   .wb-pill--bad { background: #fde8e6; color: #b42318; }
+  /* Create account (D567) */
+  .wb-tabs { display: inline-flex; gap: 4px; margin-top: 18px; padding: 4px; border-radius: 9999px; background: var(--color-band, #eaf2fc); }
+  .wb-tab { border: 0; background: transparent; border-radius: 9999px; padding: 7px 16px; font: 600 14.5px/1.4 var(--font-sans); color: var(--color-body); cursor: pointer; }
+  .wb-tab.is-on { background: #fff; color: var(--color-ink); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12); }
+  .wb-tab:focus-visible, .wb-linkbtn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .wb-title { font: 700 19px/1.4 var(--font-display); color: var(--color-ink); margin-bottom: 8px; }
+  .wb-linkbtn { border: 0; background: none; padding: 0; font: inherit; color: var(--color-primary); text-decoration: underline; cursor: pointer; }
+  .wb-meter { display: flex; gap: 10px; align-items: center; }
+  .wb-meter[hidden] { display: none; }
+  .wb-bar { flex: 1; height: 6px; border-radius: 9999px; background: var(--color-line); overflow: hidden; }
+  .wb-bar span { display: block; height: 100%; border-radius: 9999px; transition: width 0.15s; }
+  .wb-bar .s0, .wb-bar .s1, .wb-bar .s2 { background: #d92d20; }
+  .wb-bar .s3 { background: #16a34a; }
+  .wb-bar .s4 { background: #15803d; }
+  .wb-hints { display: grid; gap: 4px; }
+  .wb-aup { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 15px; }
+  .wb-check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; color: var(--color-ink); }
+  .wb-check input { width: 18px; height: 18px; accent-color: var(--color-primary); }
+  .wb-aup-text { border: 1px solid var(--color-line); border-radius: 12px; padding: 12px 16px; font-size: 14.5px; line-height: 1.55; color: var(--color-body); }
+  .wb-aup-text[hidden] { display: none; }
+  .wb-aup-text ul { list-style: disc; padding-left: 20px; margin: 6px 0; }
+  .wb-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .wb-ready { margin-bottom: 18px; padding: 18px 20px; border-radius: 14px; border: 1px solid #b7e4dc; background: var(--color-ok-soft); }
+  .wb-ready h3 { font: 700 18px/1.4 var(--font-display); color: var(--color-ink); margin-bottom: 6px; }
 </style>
 
 <script>
-  import { apiBase, token, cachedMe, signIn, signOut, get, post, plans as fetchPlans, ApiError, UNREACHABLE, MISSING, ENDED } from '../lib/web/api';
+  import { apiBase, token, cachedMe, signIn, signOut, openSession, wrap, knownHere, get, post, plans as fetchPlans, ApiError, UNREACHABLE, MISSING, ENDED } from '../lib/web/api';
+  import { loadPkWeb } from '../lib/web/pkweb.js';
+  import { checkSignup, newStatusKey, prepareSignup, sendSignup, signupConfirmed, verifyEmail } from '../lib/web/account-core.js';
 
   type Plan = { id: string; name: string; monthlyCents: number | null; annualCents: number | null; extraSeatCents: number | null; maxSeats: number | null; maxProfiles: number };
   const app = document.getElementById('wb-app')!;
   const q = new URLSearchParams(location.search);
   const want = { plan: q.get('plan') || '', interval: q.get('interval') === 'year' ? 'year' : 'month', seats: Number(q.get('seats')) || 0 };
   let checkoutOpen = false;
+  /** The server takes sign-ups from this site (D567); an older one doesn't: then accounts are made in the app. */
+  let webSignup = false;
+  /** An account was created (or confirmed) in this visit: show "Download PassKeel". */
+  let justCreated = false;
   let planList: Plan[] = [];
   let busy = false;
 
@@ -114,21 +145,56 @@ import DownloadButton from '../components/DownloadButton.astro';
 
   const notOpen = () => note(h('span', {}, h('strong', {}, 'Checkout opens soon. '), 'Paid plans aren’t on sale yet. Everyone starts on Free, with every feature; launch prices are locked for early customers. Need more room now? ', h('a', { class: 'link', href: '/contact' }, 'Contact us'), '.'));
 
-  // ---- signed out ----
-  function drawSignIn(message?: string, tone: Tone = '') {
+  // ---- signed out: sign in, or create an account (D567) ----
+  type Mode = 'signin' | 'signup';
+  function drawSignIn(message?: string, tone: Tone = '', mode?: Mode, prefill = '') {
+    const m: Mode = webSignup ? mode || (knownHere() || q.get('checkout') === 'success' ? 'signin' : 'signup') : 'signin';
+    const intro: Node[] = [];
+    if (message) intro.push(note(message, tone));
+    if (!apiBase().startsWith('https://api.passkeel.com')) intro.push(note(`Testing against ${apiBase()}`, 'warn'));
+    const tabs: Node[] = [];
+    if (webSignup) {
+      const tab = (t: Mode, label: string) => {
+        const b = h('button', { type: 'button', role: 'tab', class: `wb-tab${t === m ? ' is-on' : ''}`, 'aria-selected': String(t === m), id: `wb-tab-${t}` }, label);
+        b.addEventListener('click', () => drawSignIn(message, tone, t, currentEmail()));
+        return b;
+      };
+      tabs.push(h('div', { class: 'wb-tabs', role: 'tablist', 'aria-label': 'Account' }, tab('signup', 'Create account'), tab('signin', 'Sign in')));
+    }
+    const body = m === 'signup' ? signUpForm(prefill) : signInForm(prefill);
+    app.replaceChildren(h('div', {}, ...intro), ...tabs, h('div', { class: 'mt-5' }, body));
+  }
+
+  const currentEmail = () => (document.getElementById('wb-email') as HTMLInputElement | null)?.value.trim() || '';
+
+  function planLine(): string {
+    if (!want.plan) return '';
+    if (want.plan === 'free') return 'Free: every feature, no card needed.';
+    const p = planList.find((x) => x.id === want.plan);
+    if (!p || !checkoutOpen) return '';
+    return `Then pay for ${p.name}, billed ${want.interval === 'year' ? 'yearly' : 'monthly'}, on Polar’s secure checkout.`;
+  }
+
+  function signInForm(prefill: string): HTMLElement {
     const err = h('p', { class: 'wb-err', role: 'alert', hidden: true });
-    const email = h('input', { id: 'wb-email', name: 'email', type: 'email', autocomplete: 'username', required: true });
+    const email = h('input', { id: 'wb-email', name: 'email', type: 'email', autocomplete: 'username', required: true, value: prefill || undefined });
     const pw = h('input', { id: 'wb-password', name: 'password', type: 'password', autocomplete: 'current-password', required: true });
     const code = h('input', { id: 'wb-totp', name: 'totp', inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9]{6}', maxlength: '6', placeholder: '123456' });
     const codeField = h('label', { class: 'wb-field', for: 'wb-totp', hidden: true }, 'Two-step code', code, h('small', {}, 'The 6-digit code from your authenticator app.'));
     const go = h('button', { type: 'submit', class: 'btn btn-primary btn-sm', id: 'wb-go' }, 'Sign in');
-    const form = h('form', { class: 'wb-form', novalidate: true },
+    const newHere = webSignup
+      ? h('p', { class: 'wb-new' }, h('strong', {}, 'New to PassKeel? '), 'Choose ', h('strong', {}, 'Create account'), ' above. It takes a minute; the Free plan needs no payment.')
+      : h('p', { class: 'wb-new' }, h('strong', {}, 'New to PassKeel? '), 'Accounts are created in the app, because your encryption keys are made on your own computer. ',
+          h('a', { href: '/download/' }, 'Download PassKeel'), ', choose ', h('strong', {}, 'Create account'), ', confirm your e-mail, then come back here to sign in and choose a plan. The Free plan needs no payment.');
+    const form = h('form', { class: 'wb-form', novalidate: true, id: 'wb-signin' },
+      h('p', { class: 'wb-body' }, checkoutOpen ? 'Sign in to buy a plan, change it, or manage your subscription (payment method, invoices, cancellation).' : 'Sign in to see your plan and usage.'),
+      want.plan && checkoutOpen && want.plan !== 'free' ? note(`Sign in to continue to checkout for ${planName(want.plan)}, billed ${want.interval === 'year' ? 'yearly' : 'monthly'}.`) : null,
+      !checkoutOpen ? notOpen() : null,
       h('label', { class: 'wb-field', for: 'wb-email' }, 'E-mail address', email),
       h('label', { class: 'wb-field', for: 'wb-password' }, 'Password', pw),
       codeField, err, h('div', { class: 'wb-row' }, go),
-      h('p', { class: 'wb-new' }, h('strong', {}, 'New to PassKeel? '), 'Accounts are created in the app, because your encryption keys are made on your own computer. ',
-        h('a', { href: '/download/' }, 'Download PassKeel'), ', choose ', h('strong', {}, 'Create account'), ', confirm your e-mail, then come back here to sign in and choose a plan. The Free plan needs no payment.'),
-      h('p', { class: 'wb-muted' }, 'Your password never leaves this browser: it derives the same sign-in key the app sends. The session ends after 60 minutes idle, or when this tab closes.'));
+      newHere,
+      h('p', { class: 'wb-muted' }, 'Your password never leaves this browser: it derives the same sign-in key the app sends. The session ends after 60 minutes idle, or when this tab closes. Forgot your password? Use ', h('strong', {}, 'Forgot password?'), ' in the app.'));
     const messages: Record<string, string> = {
       invalid_credentials: 'Wrong e-mail address or password.',
       totp_invalid: 'That code is wrong or was already used. Wait for the next code.',
@@ -165,13 +231,270 @@ import DownloadButton from '../components/DownloadButton.astro';
         if (a?.code === 'totp_invalid') code.select();
       }
     });
-    const intro: Node[] = [];
-    if (message) intro.push(note(message, tone));
-    if (!checkoutOpen) intro.push(notOpen());
-    else if (want.plan) intro.push(note(`Sign in to continue to checkout for ${planName(want.plan)}, billed ${want.interval === 'year' ? 'yearly' : 'monthly'}.`));
-    intro.push(h('p', { class: 'wb-body' }, checkoutOpen ? 'Sign in to buy a plan, change it, or manage your subscription (payment method, invoices, cancellation).' : 'Sign in to see your plan and usage.'));
-    if (!apiBase().startsWith('https://api.passkeel.com')) intro.push(note(`Testing against ${apiBase()}`, 'warn'));
-    app.replaceChildren(h('div', {}, ...intro), h('div', { class: 'mt-5' }, form));
+    return form;
+  }
+
+  // The app's "Usage policy" box (passkeel-dev app/ui: L.aupIntro, aupItems, aupConsequence).
+  const AUP_INTRO = 'PassKeel manages isolated browser profiles so you can run several accounts and identities side by side, for work such as social media management, e-commerce, advertising and testing. By using PassKeel you agree not to use it for:';
+  const AUP_ITEMS = [
+    'fraud of any kind, including payment fraud and ad fraud (fake clicks, impressions or installs);',
+    'taking over, or trying to take over, accounts that are not yours;',
+    'spam, or harassment of any person;',
+    'evading bans or blocks in order to do any of the above;',
+    'any other activity that is illegal where you or the affected people are.',
+  ];
+  const AUP_CONSEQUENCE = 'We suspend accounts that break this policy. PassKeel does not promise that sites will not detect or block your profiles.';
+  const STRENGTH = ['Too weak', 'Weak', 'Weak', 'Good', 'Strong'];
+
+  function signUpForm(prefill: string): HTMLElement {
+    const pkReady = loadPkWeb();
+    pkReady.catch(() => {});
+    const err = h('p', { class: 'wb-err', role: 'alert', hidden: true });
+    const email = h('input', { id: 'wb-email', name: 'email', type: 'email', autocomplete: 'username', required: true, value: prefill || undefined });
+    const pw = h('input', { id: 'wb-password', name: 'password', type: 'password', autocomplete: 'new-password', required: true, 'aria-describedby': 'wb-meter' });
+    // Left empty by people; form-filling bots tend to fill it.
+    const trap = h('input', { id: 'wb-website', name: 'website', type: 'text', tabindex: '-1', autocomplete: 'off' });
+    const aup = h('input', { id: 'wb-aup', name: 'aup', type: 'checkbox' });
+    const aupText = h('div', { class: 'wb-aup-text', id: 'wb-aup-text', hidden: true },
+      h('p', {}, AUP_INTRO), h('ul', {}, ...AUP_ITEMS.map((i) => h('li', {}, i))), h('p', {}, AUP_CONSEQUENCE),
+      h('p', { class: 'wb-muted' }, 'The full policy: ', h('a', { class: 'link', href: '/aup', target: '_blank', rel: 'noopener' }, 'Acceptable use policy'), '.'));
+    const read = h('button', { type: 'button', class: 'wb-linkbtn', 'aria-expanded': 'false', 'aria-controls': 'wb-aup-text', id: 'wb-aup-read' }, 'Read');
+    read.addEventListener('click', () => {
+      aupText.hidden = !aupText.hidden;
+      read.textContent = aupText.hidden ? 'Read' : 'Hide';
+      read.setAttribute('aria-expanded', String(!aupText.hidden));
+    });
+    const bar = h('span', {});
+    const label = h('span', { class: 'wb-muted', id: 'wb-strength-label' });
+    const meter = h('div', { class: 'wb-meter', id: 'wb-meter', hidden: true, 'aria-live': 'polite' }, h('div', { class: 'wb-bar' }, bar), label);
+    const hints = h('div', { class: 'wb-hints' });
+    const blocker = h('p', { class: 'wb-muted', id: 'wb-blocker' });
+    const go = h('button', { type: 'submit', class: 'btn btn-primary btn-sm', id: 'wb-create', disabled: true }, 'Create account');
+    let strong = false;
+    let seq = 0;
+    const update = async () => {
+      const n = ++seq;
+      const p = pw.value, em = email.value.trim();
+      if (!p) {
+        meter.hidden = true;
+        hints.replaceChildren();
+        strong = false;
+      } else {
+        try {
+          const pk = await pkReady;
+          if (n !== seq) return;
+          const st = checkSignup(pk, em, p).strength;
+          // The app's PasswordMeter: one verdict; "Strong" only with a year or more offline.
+          const tooShort = (st.length ?? p.length) < (st.minLength ?? 8);
+          const level = tooShort ? 0 : !st.acceptable ? Math.min(st.score, 2) : st.score >= 4 && st.offlineYears >= 1 ? 4 : 3;
+          bar.style.width = `${(level + 1) * 20}%`;
+          bar.className = `s${level}`;
+          label.textContent = tooShort ? 'Too short' : STRENGTH[level];
+          meter.hidden = false;
+          meter.dataset.ok = String(st.acceptable);
+          const lines: Node[] = [];
+          if (st.acceptable) lines.push(h('p', { class: 'wb-muted' }, st.offlineYears >= 1 ? (st.offlineYears >= 1e6 ? 'Estimated to resist offline guessing for millions of years.' : `Estimated to resist offline guessing for about ${Math.round(st.offlineYears).toLocaleString('en-US')} years.`) : 'Good enough to use. Another word or two makes it much harder to guess.'));
+          for (const f of st.feedback || []) lines.push(h('p', { class: 'wb-muted' }, f));
+          hints.replaceChildren(...lines);
+          strong = !!st.acceptable;
+        } catch {
+          strong = false;
+          label.textContent = '';
+          hints.replaceChildren(h('p', { class: 'wb-err' }, 'This browser couldn’t load PassKeel’s encryption code. Reload the page, or use a current Chrome, Edge, Firefox or Safari.'));
+        }
+      }
+      const why = !email.value.includes('@') ? 'Enter your e-mail address.' : !pw.value ? 'Choose a password.' : !strong ? 'Choose a stronger password.' : !aup.checked ? 'Agree to the Usage policy to continue.' : '';
+      blocker.textContent = why;
+      go.disabled = !!why || busy;
+    };
+    email.addEventListener('input', () => void update());
+    pw.addEventListener('input', () => void update());
+    aup.addEventListener('change', () => void update());
+    const line = planLine();
+    const form = h('form', { class: 'wb-form', novalidate: true, id: 'wb-signup' },
+      h('p', { class: 'wb-body' }, 'Create your PassKeel account. Free for up to 5 profiles, with every feature; no card required.'),
+      line ? note(line) : null,
+      h('label', { class: 'wb-field', for: 'wb-email' }, 'E-mail address', email),
+      h('label', { class: 'wb-field', for: 'wb-password' }, 'Password', pw, h('small', {}, 'At least 8 characters. A few unrelated words make a strong, memorable password.')),
+      meter, hints,
+      h('label', { class: 'wb-trap', for: 'wb-website', 'aria-hidden': 'true' }, 'Leave this empty', trap),
+      h('div', { class: 'wb-aup' }, h('label', { class: 'wb-check', for: 'wb-aup' }, aup, h('span', {}, 'I agree to the Usage policy')), read),
+      aupText,
+      err, h('div', { class: 'wb-row' }, go), blocker,
+      h('p', { class: 'wb-muted' }, 'By creating an account you agree to the ', h('a', { class: 'link', href: '/aup' }, 'Usage policy'), ' and ', h('a', { class: 'link', href: '/privacy' }, 'Privacy notice'), '. Your encryption keys are made in this browser with the same code the PassKeel app uses; your password and keys never leave it. Lose the password and the e-mailed reset link still restores your account.'));
+    const messages: Record<string, string> = {
+      aup_required: 'Agree to the Usage policy to continue.',
+      email_taken: 'An account with this e-mail address exists. Sign in instead.',
+      weak_password: 'Choose a stronger password.',
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (busy || go.disabled) return;
+      err.hidden = true;
+      const em = email.value.trim().toLowerCase();
+      if (trap.value) {
+        // A bot filled the hidden field: say what a person would see, send nothing.
+        drawWaiting({ email: em, body: null, authKey: '', statusKey: '' });
+        return;
+      }
+      busy = true;
+      go.disabled = true;
+      go.textContent = 'Creating your keys…';
+      try {
+        const pk = await pkReady;
+        const statusKey = newStatusKey();
+        const { body, authKey } = await wrap(() => prepareSignup({ api: apiBase(), pk, email: em, password: pw.value, statusKey, plan: want.plan || undefined, interval: want.plan ? want.interval : undefined }));
+        go.textContent = 'Sending…';
+        const status = await wrap(() => sendSignup(apiBase(), body));
+        pw.value = '';
+        busy = false;
+        if (status === 'created') await confirmed({ email: em, body, authKey, statusKey });
+        else drawWaiting({ email: em, body, authKey, statusKey });
+      } catch (x) {
+        const a = x instanceof ApiError ? x : null;
+        err.textContent = (a && messages[a.code]) || errText(x);
+        err.hidden = false;
+        busy = false;
+        go.textContent = 'Create account';
+        void update();
+      }
+    });
+    void update();
+    return form;
+  }
+
+  // ---- "Check your inbox": the page polls the sign-up's status (D470), as the app does ----
+  type Pending = { email: string; body: Record<string, any> | null; authKey: string; statusKey: string };
+  let poller: ReturnType<typeof setInterval> | undefined;
+  let ticker: ReturnType<typeof setInterval> | undefined;
+  function stopWaiting() {
+    clearInterval(poller);
+    clearInterval(ticker);
+    poller = ticker = undefined;
+    window.removeEventListener('focus', onFocus);
+  }
+  let onFocus = () => {};
+
+  function drawWaiting(pd: Pending) {
+    stopWaiting();
+    const started = Date.now();
+    let resendAt = Date.now() + 30_000;
+    const status = h('p', { class: 'wb-muted', id: 'wb-waiting' }, 'Waiting for confirmation…');
+    const resend = h('button', { type: 'button', class: 'btn btn-outline btn-sm', id: 'wb-resend', disabled: true }, 'Resend e-mail (30 s)');
+    const other = h('button', { type: 'button', class: 'wb-linkbtn', id: 'wb-other' }, 'Use a different e-mail');
+    const sent = h('p', { class: 'wb-muted', hidden: true });
+    const tick = () => {
+      const s = Math.max(0, Math.ceil((resendAt - Date.now()) / 1000));
+      resend.textContent = s ? `Resend e-mail (${s} s)` : 'Resend e-mail';
+      resend.disabled = s > 0;
+    };
+    resend.addEventListener('click', async () => {
+      resend.disabled = true;
+      try {
+        // The same keys again: whichever link is opened, the account is the same.
+        if (pd.body) await wrap(() => sendSignup(apiBase(), pd.body!));
+        sent.textContent = `Sent again to ${pd.email}. It can take a minute; check your spam folder too.`;
+        sent.hidden = false;
+      } catch (x) {
+        sent.textContent = errText(x);
+        sent.hidden = false;
+      }
+      resendAt = Date.now() + 30_000;
+      tick();
+    });
+    other.addEventListener('click', () => {
+      stopWaiting();
+      drawSignIn(undefined, '', 'signup');
+    });
+    const check = async () => {
+      if (!pd.body) return;
+      if (Date.now() - started > 3600_000) {
+        stopWaiting();
+        status.textContent = 'Still waiting? Open the link in the e-mail: its page lets you sign in and carry on.';
+        return;
+      }
+      try {
+        if (await wrap(() => signupConfirmed(apiBase(), pd.statusKey))) {
+          stopWaiting();
+          await confirmed(pd);
+        }
+      } catch {
+        /* try again at the next tick */
+      }
+    };
+    onFocus = () => void check();
+    window.addEventListener('focus', onFocus);
+    poller = setInterval(() => void check(), 3000);
+    ticker = setInterval(tick, 1000);
+    const line = planLine();
+    app.replaceChildren(
+      h('h3', { class: 'wb-title' }, 'Check your inbox'),
+      h('p', { class: 'wb-body' }, 'We sent a confirmation link to ', h('strong', {}, pd.email), '.'),
+      h('p', { class: 'wb-body' }, 'Open it to activate your account. Keep this page open: it continues by itself', line && want.plan !== 'free' ? ' to checkout' : '', '.'),
+      status,
+      h('div', { class: 'wb-row mt-3' }, resend, other),
+      sent,
+      h('p', { class: 'wb-muted mt-3' }, 'Already have an account with this address? Then we e-mailed you that instead: ', (() => {
+        const b = h('button', { type: 'button', class: 'wb-linkbtn' }, 'sign in');
+        b.addEventListener('click', () => { stopWaiting(); drawSignIn(undefined, '', 'signin', pd.email); });
+        return b;
+      })(), '.'),
+    );
+  }
+
+  /** The address is confirmed: open the web session with the auth key made at sign-up, then go on. */
+  async function confirmed(pd: Pending) {
+    app.replaceChildren(note('E-mail confirmed. Signing you in…', 'ok'));
+    justCreated = true;
+    try {
+      await openSession(pd.email, pd.authKey);
+    } catch (x) {
+      drawSignIn('Your e-mail address is confirmed and your account is ready. Sign in to continue.', 'ok', 'signin', pd.email);
+      return;
+    }
+    await drawSignedIn(true);
+  }
+
+  // ---- the e-mail link: passkeel.com/account/?verify=<token> (D567) ----
+  function drawVerify(tok: string) {
+    const err = h('p', { class: 'wb-err', role: 'alert', hidden: true });
+    const go = h('button', { type: 'button', class: 'btn btn-primary', id: 'wb-confirm' }, 'Confirm my e-mail address');
+    go.addEventListener('click', async () => {
+      go.disabled = true;
+      go.textContent = 'Confirming…';
+      err.hidden = true;
+      try {
+        const r = await wrap(() => verifyEmail(apiBase(), tok));
+        q.delete('verify');
+        history.replaceState(null, '', location.pathname + (q.toString() ? `?${q}` : '') + '#billing');
+        justCreated = true;
+        const cont = want.plan && want.plan !== 'free' && checkoutOpen ? ` to continue to checkout for ${planName(want.plan)}` : '';
+        const msg = r?.alreadyVerified
+          ? `This link was already used, so your PassKeel account is ready. Sign in${cont}.`
+          : `You’re confirmed: your PassKeel account is ready. If the passkeel.com page you signed up on is still open, it continues there. Or sign in here${cont}.`;
+        if (token()) await drawSignedIn(true);
+        else drawSignIn(msg, 'ok', 'signin', r?.email || '');
+      } catch (x) {
+        err.textContent = errText(x);
+        err.hidden = false;
+        go.disabled = false;
+        go.textContent = 'Confirm my e-mail address';
+      }
+    });
+    app.replaceChildren(
+      h('h3', { class: 'wb-title' }, 'Confirm your e-mail address'),
+      h('p', { class: 'wb-body' }, 'One click to finish creating your PassKeel account.'),
+      h('div', { class: 'wb-row mt-3' }, go), err,
+      h('p', { class: 'wb-muted mt-3' }, 'If you didn’t sign up for PassKeel, close this page: nothing is created.'));
+  }
+
+  /** "Your account is ready": the download, for a new account (Free, or after checkout). */
+  function readyPanel(): HTMLElement {
+    const tpl = document.getElementById('wb-dl') as HTMLTemplateElement | null;
+    return h('div', { class: 'wb-ready', id: 'wb-ready' },
+      h('h3', {}, 'Your account is ready'),
+      h('p', { class: 'wb-body' }, 'Next: download PassKeel for Windows and sign in with your e-mail address and password. Profiles, computers and teams are managed in the app; your plan and billing stay here.'),
+      h('div', { class: 'wb-row mt-3' }, tpl ? tpl.content.cloneNode(true) : h('a', { class: 'btn btn-primary', href: '/download/' }, 'Download PassKeel')));
   }
 
   // ---- plan chooser (checkout for a new subscriber; change for an existing one) ----
@@ -258,7 +581,7 @@ import DownloadButton from '../components/DownloadButton.astro';
       case 'no_subscription': return 'You have no subscription to change. Choose a plan to buy one.';
       case 'same_plan': return 'That’s already your plan and billing period.';
       case 'no_customer': return 'There’s nothing to manage yet: your billing details appear after your first purchase.';
-      case ENDED: setTimeout(() => drawSignIn('Your session ended. Sign in again.', 'warn'), 0); return a.message;
+      case ENDED: setTimeout(() => drawSignIn('Your session ended. Sign in again.', 'warn', 'signin'), 0); return a.message;
       case MISSING: return 'This isn’t available on the server yet. Try again later.';
       default: return a.message;
     }
@@ -282,7 +605,7 @@ import DownloadButton from '../components/DownloadButton.astro';
     const b = h('button', { type: 'button', class: 'btn btn-outline btn-sm', id: 'wb-signout' }, 'Sign out');
     b.addEventListener('click', async () => {
       await signOut();
-      drawSignIn('Signed out.', 'ok');
+      drawSignIn('Signed out.', 'ok', 'signin');
     });
     return b;
   }
@@ -294,7 +617,7 @@ import DownloadButton from '../components/DownloadButton.astro';
       s = await get('/v1/billing/subscription');
     } catch (x) {
       const a = x instanceof ApiError ? x : null;
-      if (a?.code === ENDED) return drawSignIn('Your session ended. Sign in again.', 'warn');
+      if (a?.code === ENDED) return drawSignIn('Your session ended. Sign in again.', 'warn', 'signin');
       app.replaceChildren(note(a?.code === MISSING ? 'Billing on passkeel.com isn’t available yet. Your plan is shown in the app (Account).' : errText(x), 'bad'), signOutBtn());
       return;
     }
@@ -312,9 +635,12 @@ import DownloadButton from '../components/DownloadButton.astro';
     parts.push(h('div', { class: 'wb-head' },
       h('p', { class: 'wb-body' }, 'Signed in as ', h('strong', {}, s.email || cachedMe()?.email || ''), '.'),
       signOutBtn()));
+    // A new account: the download comes first, unless the page goes straight on to checkout.
+    const toCheckout = fresh && want.plan && want.plan !== 'free' && checkoutOpen && !sub;
+    if (justCreated && !toCheckout) parts.push(readyPanel());
     if (q.get('checkout') === 'success') {
       parts.push(note(sub
-        ? `Payment received: your ${sub.planName || planName(sub.planId)} plan is active. Your computers get the new limits at their next check-in. Polar, our payment provider, e-mails your receipt.`
+        ? `Payment received: your ${sub.planName || planName(sub.planId)} plan is active. Your computers get the new limits at their next check-in. Polar, our payment provider, e-mails your receipt. New to PassKeel? Download the app and sign in with this account.`
         : 'Payment received, but your plan hasn’t updated yet. Reload this page in a minute; if it still hasn’t, write to support@passkeel.com.', sub ? 'ok' : 'warn'));
       history.replaceState(null, '', location.pathname + '#billing');
       q.delete('checkout');
@@ -374,7 +700,7 @@ import DownloadButton from '../components/DownloadButton.astro';
     parts.push(h('p', { class: 'wb-muted wb-sec' }, 'Questions about a payment? Write to ', h('a', { class: 'link', href: 'mailto:support@passkeel.com' }, 'support@passkeel.com'), '. PassKeel is made by Vanguard Systems Group LLC.'));
     app.replaceChildren(...parts);
     // Came from /pricing with a plan chosen.
-    if (fresh && want.plan && checkoutOpen) {
+    if (fresh && want.plan && want.plan !== 'free' && checkoutOpen) {
       if (!sub) {
         const p = sold().find((x) => x.id === want.plan);
         if (p && !isTeam(p)) document.querySelector<HTMLFormElement>('#wb-buy form')?.requestSubmit();
@@ -390,13 +716,16 @@ import DownloadButton from '../components/DownloadButton.astro';
     try {
       const r = await fetchPlans();
       checkoutOpen = r.checkout === true;
+      webSignup = r.webSignup === true;
       planList = (r.plans || []).filter((p: any) => p && typeof p.id === 'string');
     } catch (x) {
       checkoutOpen = false;
       if (x instanceof ApiError && x.code === UNREACHABLE) console.warn('PassKeel: plans unavailable:', x.message);
     }
     const success = q.get('checkout') === 'success';
-    if (token()) await drawSignedIn(true);
+    const verify = q.get('verify');
+    if (verify && /^[A-Za-z0-9_-]{16,128}$/.test(verify)) drawVerify(verify);
+    else if (token()) await drawSignedIn(true);
     else drawSignIn(success ? 'Payment received. Sign in to see your plan.' : undefined, success ? 'ok' : '');
   })();
 </script>

@@ -28,6 +28,10 @@ Windows 10 and 11, 64-bit. macOS and Linux are planned.
 
 Yes, with 5 profiles, every feature and no daily launch limits. Paid plans (Solo $5, Pro $15, Team $39 and Scale $99 a month, less when billed yearly) add profiles, seats and storage; checkout opens soon. See [Plans and limits](/docs/account/plans).
 
+### Can I create my account on the website?
+
+Yes. Choose **Create account** on [passkeel.com/account](/account), or a plan on [Pricing](/pricing), confirm your e-mail address, and (for a paid plan) go straight to checkout. Your encryption keys are made in your browser with the same code the app uses, so the account works fully in the app: sign in there with the same e-mail address and password. You can also create it inside the app. See [Create your account](/docs/getting-started/account).
+
 ## Profiles and fingerprints
 
 ### Does every profile get a different fingerprint?

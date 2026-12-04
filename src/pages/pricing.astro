@@ -70,7 +70,7 @@ const faq = [
   { q: 'Do paid plans unlock more features?', a: 'No. Every plan, Free included, has every feature: the local API, the window synchronizer, the recorder and schedules, encrypted sync, teams and sharing. Plans differ only in how many profiles and seats, and how much sync storage, you get.' },
   { q: 'Why is yearly billing cheaper?', a: `One payment a year instead of twelve. Yearly works out at up to ${maxSave}% less than paying monthly.` },
   { q: 'Does the Free plan limit how often I can open profiles?', a: 'No. Free has no daily launch limits. Open your 5 profiles as often as you like.' },
-  { q: 'Do I need an account for the Free plan?', a: 'Yes. Every user, Free included, creates an account inside the app. It is what makes sync, sharing and plan limits work. No card is needed.' },
+  { q: 'Do I need an account for the Free plan?', a: 'Yes. Every user, Free included, has an account: create it on your account page here or inside the app. It is what makes sync, sharing and plan limits work. No card is needed.' },
   { q: 'What counts as a profile?', a: 'Every profile you keep, synced or kept only on one computer, counts toward your plan. Profiles in the trash are restorable for 30 days and still count.' },
   { q: 'What is a seat?', a: `A person in your team workspaces, the owner included. Free and Solo are for one person, Pro includes 3 seats, Team includes 10 (extra seats $${TEAM_EXTRA_SEAT} a month each) and Scale has unlimited seats. Computers aren’t counted.` },
   { q: 'What happens if I go over a limit?', a: 'Limits are checked by our server. Creating more profiles than your plan allows is refused, and PassKeel tells you which limit you reached and what you are using. Nothing is deleted.' },
@@ -85,7 +85,7 @@ const faq = [
         <a href="#how-we-compare" class="seg-btn no-underline">How we compare</a>
         <a href="#products" class="seg-btn no-underline">Free products</a>
       </div>
-      <p class="mt-4 text-[15px] text-muted">Already using PassKeel? <a href="/account" class="link" data-acct-link>Your plan lives in the app</a></p>
+      <p class="mt-4 text-[15px] text-muted">Already using PassKeel? <a href="/account" class="link" data-acct-link>Sign in to see your plan</a></p>
     </Fragment>
   </PageHero>
 
@@ -123,7 +123,10 @@ const faq = [
             </ul>
             <div class="plan-cta">
               {p.monthly === 0
-                ? <DownloadButton source={`pricing-${p.id}`} block variant="outline" icon={false} label="Start free" />
+                ? <Fragment>
+                    <div data-when-signup="no"><DownloadButton source={`pricing-${p.id}`} block variant="outline" icon={false} label="Start free" /></div>
+                    <div data-when-signup="yes" hidden><a href="/account?plan=free#billing" class="btn btn-outline w-full" data-free-signup>Create free account</a></div>
+                  </Fragment>
                 : <Fragment>
                     <div data-when="closed"><DownloadButton source={`pricing-${p.id}`} block variant={p.popular ? 'primary' : 'outline'} icon={false} label="Download and start free" /></div>
                     <div data-when="open" hidden><a href="/account#billing" data-choose={p.id} class:list={['btn w-full', p.popular ? 'btn-primary' : 'btn-outline']}>Choose {p.name}</a></div>
@@ -272,6 +275,7 @@ const faq = [
       clearTimeout(timer);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const body = await r.json();
+      if (body && body.webSignup === true) openSignup();
       if (body && body.checkout === true) openCheckout();
       for (const p of normalizePlans(body)) {
         const c = cells(view(p)) as Record<string, string>;
@@ -298,6 +302,12 @@ const faq = [
     setIntervals();
   }));
 
+  // The server takes sign-ups from this site (D567): Free's button creates the account here.
+  function openSignup() {
+    document.querySelectorAll<HTMLElement>('[data-when-signup="no"]').forEach((el) => { el.hidden = true; });
+    document.querySelectorAll<HTMLElement>('[data-when-signup="yes"]').forEach((el) => { el.hidden = false; });
+  }
+
   // Checkout is open (the server's billing provider is live): "Choose <plan>" goes to
   // /account, which signs in and starts the checkout. Until then the honest text stays.
   function openCheckout() {
@@ -314,7 +324,7 @@ const faq = [
     const a = faq?.querySelector<HTMLElement>('.faq-a');
     if (a) {
       a.replaceChildren(
-        'Yes. Choose a plan above, sign in with your PassKeel account on ',
+        'Yes. Choose a plan above, create your PassKeel account (or sign in) on ',
         Object.assign(document.createElement('a'), { className: 'link', href: '/account', textContent: 'your account page' }),
         ' and pay securely through Polar, our merchant of record. Your plan changes within seconds and your computers get the new limits at their next check-in. Launch prices are locked for as long as you stay subscribed.');
     }

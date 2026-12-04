@@ -6,11 +6,28 @@ description: 'Create your PassKeel account, confirm your e-mail address, sign in
 keywords: 'sign up register create account login sign in verification e-mail confirm link two-step 2fa totp authenticator forgot password reset'
 ---
 
-Everyone who uses PassKeel has a PassKeel account, Free plan included. The account holds your plan, lets you sync profiles between computers and share them with a team. You create it and sign in inside the app; there is no web account page.
+Everyone who uses PassKeel has a PassKeel account, Free plan included. The account holds your plan, lets you sync profiles between computers and share them with a team. You can create it on [passkeel.com/account](/account) before you download anything, or inside the app; it's the same account either way.
 
-## Create an account
+## Create an account on passkeel.com
 
-1. Start PassKeel. It opens on the sign-in page.
+1. Open [your account page](/account), or choose a plan on [Pricing](/pricing) (**Choose Solo**, **Create free account** and so on). The page opens on **Create account**.
+2. Enter your **E-mail address** and a **Password**. The same meter as in the app shows how strong it is (see [Password rules](#password-rules)).
+3. Read the usage policy (**Read** shows it in place) and tick **I agree to the Usage policy**.
+4. Choose **Create account**. The page shows **Check your inbox**.
+5. Open the link in the e-mail and choose **Confirm my e-mail address**. If the page you signed up on is still open, it signs you in by itself; otherwise the link's page asks for your password.
+6. If you chose a paid plan, you go straight on to Polar's secure checkout. On Free (or with no plan chosen) you see **Your account is ready** with **Download PassKeel**.
+
+Then install PassKeel and sign in with the same e-mail address and password. The first time you sign in on a computer, the app may ask you to accept the usage policy once more.
+
+<div class="pk-note pk-info">
+
+Your encryption keys are made in your browser, with the same code the app uses (compiled to WebAssembly). Your password and keys never leave the page; the server receives exactly what the app would send. Sync, sharing, teams and **Forgot password?** work the same as for an account made in the app.
+
+</div>
+
+## Create an account in the app
+
+1. Start PassKeel. It opens on the sign-in page. (Already created your account on passkeel.com? Just sign in.)
 2. Under "New to PassKeel?", choose **Create a free account**. The page is titled **Create your PassKeel account**. The Free plan needs no card.
 3. Enter your **E-mail** address and a **Password**.
 4. Read the usage policy (**Read** shows it in place) and tick **I agree to the Usage policy**.
