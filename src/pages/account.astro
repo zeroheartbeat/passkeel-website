@@ -34,6 +34,7 @@ import DownloadButton from '../components/DownloadButton.astro';
 
 <style is:global>
   .wb-muted { color: var(--color-muted); font-size: 14.5px; line-height: 1.6; }
+  .wb-new { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--color-band, #eaf2fc); font-size: 15px; line-height: 1.6; }
   .wb-body { color: var(--color-body); font-size: 15.5px; line-height: 1.6; }
   .wb-form { display: grid; gap: 14px; max-width: 420px; }
   .wb-field { display: grid; gap: 6px; font-size: 14.5px; font-weight: 600; color: var(--color-ink); }
@@ -125,7 +126,9 @@ import DownloadButton from '../components/DownloadButton.astro';
       h('label', { class: 'wb-field', for: 'wb-email' }, 'E-mail address', email),
       h('label', { class: 'wb-field', for: 'wb-password' }, 'Password', pw),
       codeField, err, h('div', { class: 'wb-row' }, go),
-      h('p', { class: 'wb-muted' }, 'Your PassKeel account, as in the app. Your password never leaves this browser: it derives the same sign-in key the app sends. The session ends after 60 minutes idle, or when this tab closes. No account yet? Install the app and create one; it’s free.'));
+      h('p', { class: 'wb-new' }, h('strong', {}, 'New to PassKeel? '), 'Accounts are created in the app, because your encryption keys are made on your own computer. ',
+        h('a', { href: '/download/' }, 'Download PassKeel'), ', choose ', h('strong', {}, 'Create account'), ', confirm your e-mail, then come back here to sign in and choose a plan. The Free plan needs no payment.'),
+      h('p', { class: 'wb-muted' }, 'Your password never leaves this browser: it derives the same sign-in key the app sends. The session ends after 60 minutes idle, or when this tab closes.'));
     const messages: Record<string, string> = {
       invalid_credentials: 'Wrong e-mail address or password.',
       totp_invalid: 'That code is wrong or was already used. Wait for the next code.',
