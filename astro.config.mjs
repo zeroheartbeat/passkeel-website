@@ -5,6 +5,18 @@ import tailwindcss from '@tailwindcss/vite';
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PRIVACY_EMAIL, PRIVACY_MAILTO } from './src/contacts.mjs';
+
+/** Markdown: %PRIVACY_EMAIL% / %PRIVACY_MAILTO% in text and link targets become the address in src/contacts.mjs. */
+const remarkContacts = () => (/** @type {any} */ tree) => {
+  const fill = (/** @type {string} */ s) => s.replaceAll('%PRIVACY_MAILTO%', PRIVACY_MAILTO).replaceAll('%PRIVACY_EMAIL%', PRIVACY_EMAIL);
+  const walk = (/** @type {any} */ n) => {
+    if (typeof n.value === 'string') n.value = fill(n.value);
+    if (typeof n.url === 'string') n.url = fill(n.url);
+    (n.children || []).forEach(walk);
+  };
+  walk(tree);
+};
 
 // Production is the custom domain (passkeel.com), served from '/'. Until DNS points at GitHub Pages, the
 // preview lives at https://zeroheartbeat.github.io/passkeel-website/: the deploy workflow then gets SITE_BASE
@@ -62,5 +74,6 @@ export default defineConfig({
     '/keel': '/products/keel-browser',
   },
   integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404') && !/\/admin(\/|$)/.test(page) }), previewBase()],
+  markdown: { remarkPlugins: [remarkContacts] },
   vite: { plugins: [tailwindcss()] },
 });

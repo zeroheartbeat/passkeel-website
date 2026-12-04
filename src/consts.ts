@@ -1,3 +1,5 @@
+import { PRIVACY_EMAIL } from './contacts.mjs';
+
 // Central site configuration. Everything a release or the owner needs to change lives here.
 
 export const SITE = {
@@ -9,11 +11,10 @@ export const SITE = {
   tagline: 'Many browser profiles. One calm workspace.',
   description:
     'PassKeel is a Windows app for running many isolated browser profiles side by side, each with its own consistent fingerprint, proxy, cookies and extensions, powered by Keel, our own Chromium-based browser.',
-  // Contact addresses, all on passkeel.com (owner, 4 Dec 2026). privacy@ and abuse@
-  // are the addresses the app and its privacy notice already name (owner: make sure both mailboxes exist).
+  // Contact addresses, all on passkeel.com (owner, 4 Dec 2026): support@, privacy@ (set in src/contacts.mjs) and abuse@.
   support: 'support@passkeel.com',
   sales: 'support@passkeel.com',
-  privacy: 'privacy@passkeel.com',
+  privacy: PRIVACY_EMAIL,
   abuse: 'abuse@passkeel.com',
   security: 'support@passkeel.com',
   github: '', // empty = no social row (no public PassKeel GitHub page yet)
@@ -70,97 +71,30 @@ export const ANALYTICS = {
 export const ANALYTICS_ON = Boolean(ANALYTICS.gtm || ANALYTICS.ga4 || ANALYTICS.clarity);
 
 // Plans. Owner-approved pricing (4 Dec 2026). Every plan has every feature; plans differ only in limits.
+// The numbers come from src/data/plans.json, the build-time copy of the server's GET /v1/plans
+// (`npm run sync:plans` refreshes it); /pricing also reads them live in the browser (lib/plans.ts).
 // Checkout is not live yet (billing is a mock): PAID_PLANS_LIVE stays false until it is.
-export type Plan = {
-  id: string;
-  name: string;
-  /** US dollars per month, billed monthly. */
-  monthly: number;
-  /** US dollars per month, billed yearly (null = no yearly option). */
-  annual: number | null;
-  blurb: string;
-  profiles: string;
-  seats: string;
-  /** Total encrypted sync storage for the account. */
-  storage: string;
-  /** Largest single profile that syncs. */
-  profileCap: string;
-  versions: string;
-  highlights: string[];
-  popular?: boolean;
-};
+import PLAN_DATA from './data/plans.json';
+import { normalizePlans, view, type PlanView } from './lib/plans';
 
-export const PLANS: Plan[] = [
-  {
-    id: 'free',
-    name: 'Free',
-    monthly: 0,
-    annual: null,
-    blurb: 'Every feature, for a handful of profiles.',
-    profiles: '5',
-    seats: '1',
-    storage: '200 MB',
-    profileCap: '200 MB',
-    versions: '1',
-    highlights: ['5 profiles, 1 seat', '200 MB encrypted sync storage', 'No daily launch limits', 'Every feature included'],
-  },
-  {
-    id: 'solo',
-    name: 'Solo',
-    monthly: 5,
-    annual: 3.5,
-    blurb: 'For one person running many accounts.',
-    profiles: '50',
-    seats: '1',
-    storage: '2 GB',
-    profileCap: '200 MB',
-    versions: '5',
-    highlights: ['50 profiles, 1 seat', '2 GB encrypted sync storage', 'Last 5 versions of every profile', 'Every feature included'],
-  },
-  {
-    id: 'pro',
-    name: 'Pro',
-    monthly: 15,
-    annual: 10,
-    blurb: 'For power users and small crews.',
-    profiles: '200',
-    seats: '3',
-    storage: '10 GB',
-    profileCap: '500 MB',
-    versions: '5',
-    popular: true,
-    highlights: ['200 profiles, 3 seats', '10 GB encrypted sync storage', 'A team workspace for up to 3 people', 'Every feature included'],
-  },
-  {
-    id: 'team',
-    name: 'Team',
-    monthly: 39,
-    annual: 29,
-    blurb: 'For agencies and teams sharing profiles.',
-    profiles: '1,000',
-    seats: '10 included',
-    storage: '50 GB',
-    profileCap: '500 MB',
-    versions: '5',
-    highlights: ['1,000 profiles, 10 seats included', 'Extra seats $2 a month each', '50 GB encrypted sync storage', 'Every feature included'],
-  },
-  {
-    id: 'scale',
-    name: 'Scale',
-    monthly: 99,
-    annual: 79,
-    blurb: 'For large operations.',
-    profiles: '5,000',
-    seats: 'Unlimited',
-    storage: '200 GB',
-    profileCap: '500 MB',
-    versions: '5',
-    highlights: ['5,000 profiles, unlimited seats', '200 GB encrypted sync storage', 'Roles, permissions and audit log', 'Every feature included'],
-  },
-];
+export type Plan = PlanView & { blurb: string; popular?: boolean };
+
+const BLURBS: Record<string, string> = {
+  free: 'Every feature, for a handful of profiles.',
+  solo: 'For one person running many accounts.',
+  pro: 'For power users and small crews.',
+  team: 'For agencies and teams sharing profiles.',
+  scale: 'For large operations.',
+};
+/** The plan highlighted as "Most popular". */
+export const POPULAR_PLAN = 'pro';
+
+export const PLANS: Plan[] = normalizePlans(PLAN_DATA)
+  .filter((p) => p.public !== false)
+  .map((p) => ({ ...view(p), blurb: BLURBS[p.id] ?? '', popular: p.id === POPULAR_PLAN }));
 
 /** Extra seats on the Team plan, US dollars a month each. */
-export const TEAM_EXTRA_SEAT = 2;
+export const TEAM_EXTRA_SEAT = PLANS.find((p) => p.id === 'team')?.extraSeat ?? 2;
 /** Date the competitor prices on /pricing were taken from public price pages. */
 export const PRICES_COMPARED_ON = '4 December 2026';
 

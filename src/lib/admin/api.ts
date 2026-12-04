@@ -140,6 +140,16 @@ export async function post<T = any>(path: string, body: unknown = {}): Promise<T
   return (await raw('POST', path, body)).json();
 }
 
+/** PATCH / PUT / DELETE; an empty answer (204) resolves to null. */
+async function send<T>(method: string, path: string, body?: unknown): Promise<T> {
+  const r = await raw(method, path, body);
+  const t = await r.text();
+  return (t ? JSON.parse(t) : null) as T;
+}
+export const patch = <T = any>(path: string, body: unknown) => send<T>('PATCH', path, body);
+export const put = <T = any>(path: string, body: unknown) => send<T>('PUT', path, body);
+export const del = <T = any>(path: string) => send<T>('DELETE', path);
+
 /** A POST whose answer is a file: saves it under the server's name. */
 export async function download(path: string, body: unknown, fallbackName: string): Promise<string> {
   const r = await raw('POST', path, body);

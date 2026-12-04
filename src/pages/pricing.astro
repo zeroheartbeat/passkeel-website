@@ -9,46 +9,49 @@ import Icon from '../components/Icon.astro';
 import KeelMark from '../components/KeelMark.astro';
 import Logo from '../components/Logo.astro';
 import { PLANS, KEEL_INSTALLER, TEAM_EXTRA_SEAT, PRICES_COMPARED_ON } from '../consts';
+import { cells } from '../lib/plans';
 
-const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
-const yearly = (n: number) => fmt(Math.round(n * 12 * 100) / 100);
+const C = Object.fromEntries(PLANS.map((p) => [p.id, cells(p)]));
 const maxSave = Math.max(...PLANS.filter((p) => p.annual !== null && p.monthly > 0).map((p) => Math.round((1 - (p.annual as number) / p.monthly) * 100)));
 
 type Cell = string | boolean;
 const n = PLANS.length;
 const all = (v: Cell): Cell[] => Array(n).fill(v);
-const rows: { group: string; items: [string, ...Cell[]][] }[] = [
+type Row = { label: string; vals: Cell[]; key?: string };
+/** A row whose values come from the plan data (and are refreshed live in the browser). */
+const live = (label: string, key: string): Row => ({ label, key, vals: PLANS.map((p) => C[p.id][key]) });
+const rows: { group: string; items: Row[] }[] = [
   { group: 'Price (US dollars)', items: [
-    ['Billed monthly, per month', ...PLANS.map((p) => `$${fmt(p.monthly)}`)],
-    ['Billed yearly, per month', ...PLANS.map((p) => `$${fmt(p.annual ?? 0)}`)],
-    ['Extra seats', '—', '—', '—', `$${TEAM_EXTRA_SEAT} / month each`, 'Not needed'],
+    live('Billed monthly, per month', 'monthlyCell'),
+    live('Billed yearly, per month', 'annualCell'),
+    live('Extra seats', 'extraSeat'),
   ] },
   { group: 'Limits', items: [
-    ['Profiles', ...PLANS.map((p) => p.profiles)],
-    ['Team seats (people)', ...PLANS.map((p) => p.seats)],
-    ['Encrypted sync storage', ...PLANS.map((p) => p.storage)],
-    ['Size limit per synced profile', ...PLANS.map((p) => p.profileCap)],
-    ['Earlier versions kept per profile', ...PLANS.map((p) => p.versions)],
-    ['Daily launch limits', ...all('None')],
+    live('Profiles', 'profiles'),
+    live('Team seats (people)', 'seats'),
+    live('Encrypted sync storage', 'storage'),
+    live('Size limit per synced profile', 'profileCap'),
+    live('Earlier versions kept per profile', 'versions'),
+    { label: 'Daily launch limits', vals: all('None') },
   ] },
   { group: 'Profiles', items: [
-    ['Consistent fingerprints, proxies, cookies and extensions', ...all(true)],
-    ['Templates, groups, tags and bulk actions', ...all(true)],
-    ['Import profiles, cookies and extensions', ...all(true)],
-    ['PIN-locked and hidden profiles', ...all(true)],
+    { label: 'Consistent fingerprints, proxies, cookies and extensions', vals: all(true) },
+    { label: 'Templates, groups, tags and bulk actions', vals: all(true) },
+    { label: 'Import profiles, cookies and extensions', vals: all(true) },
+    { label: 'PIN-locked and hidden profiles', vals: all(true) },
   ] },
   { group: 'Sync and teams', items: [
-    ['Encrypted sync between your computers', ...all(true)],
-    ['Automatic hand-over', ...all(true)],
-    ['Team workspaces, roles and per-profile permissions', ...all(true)],
-    ['Share with any PassKeel account', ...all(true)],
-    ['Transfer a profile to another account', ...all(true)],
+    { label: 'Encrypted sync between your computers', vals: all(true) },
+    { label: 'Automatic hand-over', vals: all(true) },
+    { label: 'Team workspaces, roles and per-profile permissions', vals: all(true) },
+    { label: 'Share with any PassKeel account', vals: all(true) },
+    { label: 'Transfer a profile to another account', vals: all(true) },
   ] },
   { group: 'Automation', items: [
-    ['Local API, SDKs, Puppeteer, Playwright, Selenium', ...all(true)],
-    ['Window synchronizer', ...all(true)],
-    ['No-code recorder', ...all(true)],
-    ['Schedules', ...all(true)],
+    { label: 'Local API, SDKs, Puppeteer, Playwright, Selenium', vals: all(true) },
+    { label: 'Window synchronizer', vals: all(true) },
+    { label: 'No-code recorder', vals: all(true) },
+    { label: 'Schedules', vals: all(true) },
   ] },
 ];
 const popIdx = PLANS.findIndex((p) => p.popular);
@@ -104,21 +107,19 @@ const faq = [
             <p class="mt-1 min-h-[42px] text-[14px] leading-[1.5] text-body">{p.blurb}</p>
             <p class="mt-4 whitespace-nowrap">
               <span class="font-display text-[40px] font-extrabold leading-none tracking-[-1px] text-ink">
-                <span class="price-m">${fmt(p.monthly)}</span><span class="price-a">${fmt(p.annual ?? 0)}</span>
+                <span class="price-m">$<span data-plan={p.id} data-pv="monthly">{C[p.id].monthly}</span></span><span class="price-a">$<span data-plan={p.id} data-pv="annual">{C[p.id].annual}</span></span>
               </span><span class="ml-1 text-[14px] font-semibold text-body">/ month</span>
             </p>
             <p class="mt-2 min-h-[40px] text-[13.5px] leading-[1.5] text-muted">
-              {p.monthly === 0
-                ? 'No card needed · free forever'
-                : <Fragment><span class="price-m">Billed monthly · ${fmt(p.annual as number)} / month yearly</span><span class="price-a">Billed ${yearly(p.annual as number)} once a year</span></Fragment>}
+              <span class="price-m" data-plan={p.id} data-pv="monthlyNote">{C[p.id].monthlyNote}</span><span class="price-a" data-plan={p.id} data-pv="annualNote">{C[p.id].annualNote}</span>
             </p>
             <ul class="mt-5 grid gap-2">
-              {[['Profiles', p.profiles], ['Seats', p.seats], ['Sync storage', p.storage]].map(([k, v], j) => (
-                <li class:list={['plan-row', j === 0 && p.popular && 'plan-row--on']}><span>{k}</span><b>{v}</b></li>
+              {[['Profiles', 'profiles'], ['Seats', 'seats'], ['Sync storage', 'storage']].map(([k, key], j) => (
+                <li class:list={['plan-row', j === 0 && p.popular && 'plan-row--on']}><span>{k}</span><b data-plan={p.id} data-pv={key}>{C[p.id][key]}</b></li>
               ))}
             </ul>
             <ul class="mt-5 space-y-2.5 text-[14.5px] leading-[1.5] text-text">
-              {p.highlights.map((h) => <li class="flex gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>{h}</span></li>)}
+              {p.highlights.map((h, j) => <li class="flex gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span data-plan={p.id} data-pv={`h${j}`}>{h}</span></li>)}
             </ul>
             <div class="plan-cta">
               {p.monthly === 0
@@ -158,12 +159,12 @@ const faq = [
           {rows.map((g) => (
             <tbody>
               <tr><th scope="rowgroup" colspan={n + 1} class="border-t border-line bg-surface-2 px-5 py-3 text-left"><span class="mm-eyebrow-lite">{g.group}</span></th></tr>
-              {g.items.map(([label, ...vals]) => (
+              {g.items.map(({ label, vals, key }) => (
                 <tr class="cmp-row">
                   <th scope="row" class="border-t border-line px-5 py-3.5 font-normal text-text">{label}</th>
                   {vals.map((v, i) => (
                     <td class:list={['border-t border-line px-3 py-3.5 text-center', i === popIdx && 'bg-[#f5f9ff]']}>
-                      {typeof v === 'string' ? <span class="font-semibold text-ink">{v}</span> : v
+                      {typeof v === 'string' ? <span class="font-semibold text-ink" data-plan={key ? PLANS[i].id : undefined} data-pv={key}>{v}</span> : v
                         ? <span class="inline-flex text-primary"><Icon name="check" class="h-5 w-5" label="Included" /></span>
                         : <span class="inline-flex text-muted"><Icon name="minus" class="h-5 w-5" label="Not included" /></span>}
                     </td>
@@ -257,6 +258,27 @@ const faq = [
     if (tbl) tbl.hidden = open;
     const l = t.querySelector('[data-label]'); if (l) l.textContent = open ? 'Show detailed comparison' : 'Hide detailed comparison';
   });
+
+  // Live plan numbers from the API; the build-time values stay when it can't be reached.
+  import { PLANS_API, normalizePlans, view, cells } from '../lib/plans';
+  (async () => {
+    try {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 5000);
+      const r = await fetch(`${PLANS_API}/v1/plans`, { signal: ctl.signal, credentials: 'omit', cache: 'no-store' });
+      clearTimeout(timer);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      for (const p of normalizePlans(await r.json())) {
+        const c = cells(view(p)) as Record<string, string>;
+        document.querySelectorAll<HTMLElement>(`[data-plan="${CSS.escape(p.id)}"][data-pv]`).forEach((el) => {
+          const v = c[el.dataset.pv!];
+          if (v !== undefined && el.textContent !== v) el.textContent = v;
+        });
+      }
+    } catch (e) {
+      console.warn('PassKeel: live plan limits unavailable, showing the published ones.', e instanceof Error ? e.message : e);
+    }
+  })();
 
   const plans = document.getElementById('plans');
   const bills = document.querySelectorAll<HTMLButtonElement>('[data-bill]');

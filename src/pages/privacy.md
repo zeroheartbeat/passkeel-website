@@ -5,7 +5,7 @@ description: What PassKeel and passkeel.com collect, why, how long we keep it, a
 updated: 3 December 2026
 ---
 
-This policy covers the PassKeel desktop app, the PassKeel cloud service and this website. PassKeel is provided by **Vanguard Systems Group LLC** ("we", "us"). Contact: [privacy@passkeel.com](mailto:privacy@passkeel.com).
+This policy covers the PassKeel desktop app, the PassKeel cloud service and this website. PassKeel is provided by **Vanguard Systems Group LLC** ("we", "us"). Contact: [%PRIVACY_EMAIL%](%PRIVACY_MAILTO%).
 
 ## 1. What PassKeel is, and what we can technically access
 
@@ -59,7 +59,7 @@ The PassKeel service runs in the European Union (Amazon Web Services, Frankfurt,
 
 ## 6. Your rights
 
-You can ask for access to, correction of, or deletion of your personal data, restriction of or objection to its processing, and a copy in a portable format: e-mail [privacy@passkeel.com](mailto:privacy@passkeel.com). Some requests can be refused where the law allows it (for example, accountability records kept for legal claims or a lawful preservation request). You can complain to a data protection authority, in particular in your country of residence.
+You can ask for access to, correction of, or deletion of your personal data, restriction of or objection to its processing, and a copy in a portable format: e-mail [%PRIVACY_EMAIL%](%PRIVACY_MAILTO%). Some requests can be refused where the law allows it (for example, accountability records kept for legal claims or a lawful preservation request). You can complain to a data protection authority, in particular in your country of residence.
 
 ## 7. Credits
 

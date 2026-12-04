@@ -1,0 +1,80 @@
+---
+import AdminLayout from '../../lib/admin/AdminLayout.astro';
+---
+<AdminLayout title="Plans" active="plans">
+  <h1 class="adm-h1">Plans</h1>
+  <p class="adm-sub">Prices and limits of every plan, Owner included. Changes reach accounts' computers at their next licence check-in; the public pricing page reads them live.</p>
+  <div id="app"></div>
+  <script>
+    import { get, patch } from '../../lib/admin/api';
+    import { h, $, num, date, badge, errorPanel, loading, toast, confirmAction } from '../../lib/admin/ui';
+    import { PLAN_FIELDS, show, formFields, readForm, diffTable } from '../../lib/admin/limits';
+
+    const app = $('#app');
+    const enc = encodeURIComponent;
+    const COLS = ['monthly_cents', 'annual_cents', 'extra_seat_cents', 'max_profiles', 'max_seats', 'storage_bytes', 'profile_cap_bytes', 'versions', 'max_run_profiles', 'max_schedules', 'max_followers', 'kyc_required'];
+    const defs = Object.fromEntries(PLAN_FIELDS.map((d) => [d.key, d]));
+
+    async function edit(p: any) {
+      let body: Record<string, any> = {};
+      const filled = await confirmAction({
+        title: `Edit ${p.name}`,
+        body: 'Prices in US dollars a month; storage in MB.',
+        confirm: 'Review changes',
+        fields: formFields(PLAN_FIELDS, p, false),
+        run: async (v) => {
+          body = readForm(PLAN_FIELDS, v, false);
+          if (!diffTable(PLAN_FIELDS, p, body)) throw new Error('Nothing changed.');
+        },
+      });
+      if (!filled) return;
+      const d = diffTable(PLAN_FIELDS, p, body)!;
+      const changed = Object.fromEntries(PLAN_FIELDS.filter((f) => (p[f.key] ?? null) !== (body[f.key] ?? null)).map((f) => [f.key, body[f.key]]));
+      const done = await confirmAction({
+        title: `Save ${p.name}?`,
+        body: h('div', {},
+          d.table,
+          d.anyLowered && p.accounts > 0
+            ? h('div', { class: 'adm-state adm-state-warn', style: 'margin-top:.75rem' },
+                h('strong', {}, `${num(p.accounts)} ${p.accounts === 1 ? 'account is' : 'accounts are'} on this plan.`),
+                h('p', {}, 'Some may be above the lowered limits: existing data is kept; new items are refused.'))
+            : null),
+        confirm: 'Save plan',
+        danger: d.anyLowered,
+        run: async () => { await patch(`/v1/admin/plans/${enc(p.id)}`, changed); },
+      });
+      if (done) {
+        toast(`${p.name} saved`);
+        await load();
+      }
+    }
+
+    async function load() {
+      if (!app.childElementCount) app.replaceChildren(loading());
+      let plans: any[];
+      try {
+        const r = await get('/v1/admin/plans');
+        plans = Array.isArray(r) ? r : r.plans || [];
+      } catch (e) {
+        app.replaceChildren(errorPanel(e));
+        return;
+      }
+      plans.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+      app.replaceChildren(
+        h('div', { class: 'adm-table-wrap' }, h('table', { class: 'adm-table', id: 'plans' },
+          h('thead', {}, h('tr', {}, h('th', {}, 'Plan'), h('th', { class: 'text-right' }, 'Accounts'),
+            ...COLS.map((k) => h('th', { class: 'text-right' }, defs[k].label.replace(/ \(.*\)$/, ''))), h('th', {}, 'Updated'), h('th', {}, ''))),
+          h('tbody', {}, ...plans.map((p) => h('tr', {},
+            h('td', {}, h('strong', {}, p.name), ' ', h('span', { class: 'adm-muted adm-mono' }, p.id), ' ', p.public ? badge('public', 'ok') : badge('not sold')),
+            h('td', { class: 'text-right tabular-nums' }, num(p.accounts)),
+            ...COLS.map((k) => h('td', { class: 'text-right tabular-nums' }, show(defs[k], p[k]))),
+            h('td', { class: 'adm-muted' }, p.updated_at ? `${date(typeof p.updated_at === 'string' ? Date.parse(p.updated_at) / 1000 : p.updated_at)}${p.updated_by ? ` · ${p.updated_by}` : ''}` : '–'),
+            h('td', {}, h('button', { type: 'button', class: 'btn btn-sm btn-outline', 'data-edit': p.id, onclick: () => edit(p) }, 'Edit…')),
+          ))))),
+        h('p', { class: 'adm-muted', style: 'margin-top:.75rem' },
+          'Every plan has every feature; plans differ only in these limits. One account can get its own limits on its page (Limit overrides). Docs and blog pages on passkeel.com quote limits in their text and need a rebuild (npm run sync:plans, then build) after a change.'),
+      );
+    }
+    load();
+  </script>
+</AdminLayout>

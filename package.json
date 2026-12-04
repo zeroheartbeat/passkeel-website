@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "check:links": "node scripts/check-links.mjs",
     "astro": "astro",
-    "test:admin": "node src/lib/admin/kdf.check.mjs"
+    "test:admin": "node src/lib/admin/kdf.check.mjs",
+    "sync:plans": "node scripts/sync-plans.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",

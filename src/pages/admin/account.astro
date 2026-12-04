@@ -5,8 +5,9 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
   <p><a class="link" href="/admin/accounts">‹ All accounts</a></p>
   <div id="app"></div>
   <script>
-    import { get, post, cachedMe, ADMIN } from '../../lib/admin/api';
-    import { h, $, num, bytes, date, ago, badge, statusBadge, errorPanel, loading, toast, confirmAction } from '../../lib/admin/ui';
+    import { get, post, put, del, cachedMe, ADMIN } from '../../lib/admin/api';
+    import { h, $, num, bytes, date, ago, badge, statusBadge, errorPanel, errorText, loading, toast, confirmAction } from '../../lib/admin/ui';
+    import { LIMITS, show, formFields, readForm, diffTable } from '../../lib/admin/limits';
 
     const app = $('#app');
     const id = new URLSearchParams(location.search).get('id') || '';
@@ -36,6 +37,62 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
         toast(opts.done);
         await load();
       }
+    }
+
+    // ---- limit overrides (GET/PUT/DELETE /v1/admin/accounts/{id}/limits) ----
+    const ovBox = h('section', { class: 'adm-section', id: 'limit-overrides' });
+    const showOv = (d: any, v: any) => (v === null || v === undefined ? 'plan default' : show(d, v));
+    async function loadOverrides(a: any) {
+      const path = `/v1/admin/accounts/${enc(a.id)}/limits`;
+      ovBox.replaceChildren(h('h2', {}, 'Limit overrides'), loading());
+      let ov: any;
+      try {
+        ov = (await get(path)) || {};
+      } catch (e) {
+        ovBox.replaceChildren(h('h2', {}, 'Limit overrides'), h('p', { class: 'adm-muted' }, `Not available: ${errorText(e)}`));
+        return;
+      }
+      const set = LIMITS.filter((d) => ov[d.key] !== null && ov[d.key] !== undefined);
+      // The plan's own values, when the admin session lists them.
+      const planDefaults: Record<string, any> = ov.plan_defaults || ov.planDefaults || {};
+      const editBtn = h('button', { type: 'button', class: 'btn btn-sm btn-outline', id: 'act-limits', onclick: async () => {
+        let body: Record<string, any> = {};
+        const filled = await confirmAction({
+          title: 'Limit overrides',
+          body: `Limits for ${a.email} only, instead of the ${a.planName} plan's. Leave a field blank to use the plan's value. Storage in MB.`,
+          confirm: 'Review changes',
+          fields: [...formFields(LIMITS, ov, true, planDefaults), { name: 'note', label: 'Note', type: 'textarea', value: ov.note || '', placeholder: 'e.g. beta tester, agreed by e-mail on …', hint: 'Why; goes into the audit log.' }],
+          run: async (v) => {
+            body = { ...readForm(LIMITS, v, true), note: v.note || null };
+            if (!diffTable(LIMITS, ov, body, showOv) && (ov.note || null) === body.note) throw new Error('Nothing changed.');
+          },
+        });
+        if (!filled) return;
+        const d = diffTable(LIMITS, ov, body, showOv);
+        const ok = await confirmAction({
+          title: 'Save limit overrides?',
+          body: h('div', {}, d ? d.table : h('p', {}, 'Only the note changes.'),
+            d?.anyLowered ? h('div', { class: 'adm-state adm-state-warn', style: 'margin-top:.75rem' }, h('p', {}, 'Some limits go down: existing data is kept; new items are refused.')) : null),
+          confirm: 'Save overrides', danger: !!d?.anyLowered,
+          run: async () => { await put(path, body); },
+        });
+        if (ok) { toast('Limit overrides saved'); await loadOverrides(a); }
+      } }, set.length ? 'Edit overrides…' : 'Add overrides…');
+      const clearBtn = set.length ? h('button', { type: 'button', class: 'btn btn-sm btn-outline', id: 'act-limits-clear', onclick: async () => {
+        const ok = await confirmAction({
+          title: 'Remove all overrides?', body: `${a.email} gets the ${a.planName} plan's limits again. Existing data is kept; new items over the plan's limits are refused.`,
+          confirm: 'Remove overrides', danger: true, run: async () => { await del(path); },
+        });
+        if (ok) { toast('Overrides removed'); await loadOverrides(a); }
+      } }, 'Remove all…') : null;
+      ovBox.replaceChildren(
+        h('h2', {}, 'Limit overrides'),
+        h('p', { class: 'adm-muted' }, `Limits for this account only, instead of its plan's. Blank = the plan's value.${ov.note ? ` Note: ${ov.note}` : ''}`),
+        set.length
+          ? table(['Limit', 'This account', 'Plan'], set.map((d) => [d.label, h('strong', {}, show(d, ov[d.key])), d.key in planDefaults ? show(d, planDefaults[d.key]) : '–']), '')
+          : h('p', {}, "None: the plan's limits apply."),
+        h('div', { class: 'adm-actions', style: 'margin-top:.6rem' }, editBtn, clearBtn),
+      );
     }
 
     async function load() {
@@ -139,10 +196,12 @@ import AdminLayout from '../../lib/admin/AdminLayout.astro';
         h('section', { class: 'adm-section' }, h('h2', {}, 'Computers'), table(['Name', 'System', 'GPU', 'Last seen', 'Last address', 'Local profiles', 'Sessions', ''], devices, 'No computers.')),
         h('section', { class: 'adm-section' }, h('h2', {}, 'Workspaces'), h('p', { class: 'adm-muted' }, 'Profile names are encrypted: only counts and sizes are known here.'),
           table(['Workspace', 'Kind', 'Role', 'Owner', 'Members', 'Profiles', 'Profile size', 'Stored'], ws, 'No workspaces.', 4)),
+        ovBox,
         h('section', { class: 'adm-section' }, h('h2', {}, 'Plan history'), table(['When', 'What', 'Detail'], history, 'Always on this plan.')),
         h('section', { class: 'adm-section' }, h('h2', {}, 'Abuse reports about this account'), table(['When', 'Category', 'Status', 'Details', 'Note'], reports, 'None.')),
         h('section', { class: 'adm-section' }, h('h2', {}, 'Audit log'), h('p', { class: 'adm-muted' }, 'The last 200 entries by or about this account.'), table(['When', 'Action', 'Address', 'Detail'], audit, 'Nothing yet.')),
       );
+      loadOverrides(a);
     }
     load();
   </script>
