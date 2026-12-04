@@ -50,6 +50,134 @@
     }
    }
   },
+  "/v1/account/preferences": {
+   "get": {
+    "summary": "E-mail notification preference",
+    "tags": [
+     "cloud sync"
+    ],
+    "operationId": "get_account_preferences",
+    "description": "The account's e-mail notices for shares and transfer offers (`notifyShares`), kept by the PassKeel server and forwarded with this device's session (D586).",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or invalid API key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "`not_signed_in`",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "The server could not be reached",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "summary": "Change the e-mail notification preference",
+    "tags": [
+     "cloud sync"
+    ],
+    "operationId": "put_account_preferences",
+    "description": "The account's e-mail notices for shares and transfer offers (`notifyShares`), kept by the PassKeel server and forwarded with this device's session (D586).",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "notifyShares": {
+          "type": "boolean"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "`bad_request`",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or invalid API key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "`not_signed_in`",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "The server could not be reached",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/v1/agent": {
    "get": {
     "summary": "Agent version, PID, engine, open profiles and memory",
@@ -5691,6 +5819,131 @@
     }
    }
   },
+  "/v1/notices": {
+   "get": {
+    "summary": "Shares and transfers waiting for this account",
+    "tags": [
+     "teams and sharing"
+    ],
+    "operationId": "get_notices",
+    "description": "Profiles shared with the signed-in account and transfers offered to it (D586): `items` (id `share:<profile>` or `transfer:<transfer>`, kind, from e-mail, profile name or size, `unseen`), `count` for the Team badge.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or invalid API key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/notices/seen": {
+   "post": {
+    "summary": "Mark shares as seen",
+    "tags": [
+     "teams and sharing"
+    ],
+    "operationId": "post_notices_seen",
+    "description": "The share items looked at (`ids`); without a body, all of them. Transfers count until accepted, declined or cancelled. Profiles shared with the signed-in account and transfers offered to it (D586): `items` (id `share:<profile>` or `transfer:<transfer>`, kind, from e-mail, profile name or size, `unseen`), `count` for the Team badge.",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "ids": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "`bad_request`",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or invalid API key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/notices/toasts": {
+   "post": {
+    "summary": "Take the queued Windows notifications",
+    "tags": [
+     "teams and sharing"
+    ],
+    "operationId": "post_notices_toasts",
+    "description": "The app shell takes the notifications queued since the last call and shows them once (D586); empty while Settings > Notifications > Shares and transfers is off.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or invalid API key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/v1/pin": {
    "get": {
     "summary": "The account PIN on this computer (D536)",
@@ -9705,6 +9958,94 @@
        "application/json": {
         "schema": {
          "type": "object"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or invalid API key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/settings/notifications": {
+   "get": {
+    "summary": "Notification settings",
+    "tags": [
+     "updates and support"
+    ],
+    "operationId": "get_settings_notifications",
+    "description": "Settings > Notifications (D586): `sharesAndTransfers` (on by default) turns Windows notifications for new shares and transfer offers on or off; the badge and banners stay.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or invalid API key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "summary": "Change notification settings",
+    "tags": [
+     "updates and support"
+    ],
+    "operationId": "put_settings_notifications",
+    "description": "Settings > Notifications (D586): `sharesAndTransfers` (on by default) turns Windows notifications for new shares and transfer offers on or off; the badge and banners stay.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "sharesAndTransfers": {
+          "type": "boolean"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "`bad_request`",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
         }
        }
       }

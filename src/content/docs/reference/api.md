@@ -3802,6 +3802,8 @@ Sign-in, two-step sign-in, devices and sessions, per-profile sync, versions and 
 
 | Method | Path | What it does |
 |---|---|---|
+| `GET` | `/v1/account/preferences` | E-mail notification preference |
+| `PUT` | `/v1/account/preferences` | Change the e-mail notification preference |
 | `GET` | `/v1/profiles/{id}/sync` | A profile's sync state, its cloud copy (head, size, lock holder) and versions |
 | `PUT` | `/v1/profiles/{id}/sync` | Turn sync on or off for a profile |
 | `DELETE` | `/v1/profiles/{id}/sync` | Delete a profile's cloud copy and all its versions |
@@ -3834,6 +3836,45 @@ Sign-in, two-step sign-in, devices and sessions, per-profile sync, versions and 
 | `POST` | `/v1/sync/totp/disable` | Turn two-step sign-in off |
 | `POST` | `/v1/sync/totp/setup` | Start setting up two-step sign-in |
 | `POST` | `/v1/sync/verify` | Confirm a sign-up with the link from the verification e-mail |
+
+### GET /v1/account/preferences
+
+**E-mail notification preference.** The account's e-mail notices for shares and transfer offers (`notifyShares`), kept by the PassKeel server and forwarded with this device's session.
+
+```bash
+curl -H "X-Api-Key: $KEY" \
+  "http://127.0.0.1:50325/v1/account/preferences"
+```
+
+Responses:
+
+- `200` OK
+- `409`: `not_signed_in`
+- `502`: The server could not be reached
+
+
+### PUT /v1/account/preferences
+
+**Change the e-mail notification preference.** The account's e-mail notices for shares and transfer offers (`notifyShares`), kept by the PassKeel server and forwarded with this device's session.
+
+Request body (JSON):
+
+| Field | Type | Description |
+|---|---|---|
+| `notifyShares` | boolean |  |
+
+```bash
+curl -X PUT -H "X-Api-Key: $KEY" \
+  "http://127.0.0.1:50325/v1/account/preferences"
+```
+
+Responses:
+
+- `200` OK
+- `400`: `bad_request`
+- `409`: `not_signed_in`
+- `502`: The server could not be reached
+
 
 ### GET /v1/profiles/{id}/sync
 
@@ -4606,6 +4647,9 @@ Workspaces, members, invitations, shares and transfers.
 | `POST` | `/v1/groups/{id}/share` | Share a group with a teammate: its team profiles now and every one that joins it later, until it leaves the group; again to change permissions |
 | `POST` | `/v1/invites/{id}/accept` | Accept an invitation to this account's address |
 | `POST` | `/v1/invites/{id}/decline` | Decline an invitation |
+| `GET` | `/v1/notices` | Shares and transfers waiting for this account |
+| `POST` | `/v1/notices/seen` | Mark shares as seen |
+| `POST` | `/v1/notices/toasts` | Take the queued Windows notifications |
 | `GET` | `/v1/profiles/{id}/proxy/password` | The profile's proxy password (own profiles, or a share with `proxy`) |
 | `GET` | `/v1/profiles/{id}/shares` | A profile's shares (key roles: all; others: their own) |
 | `POST` | `/v1/profiles/{id}/shares` | Share a profile with a teammate (`accountId`) or any PassKeel account (`email`, paid plans); again to change permissions |
@@ -4715,6 +4759,55 @@ curl -X POST -H "X-Api-Key: $KEY" \
 Responses:
 
 - `204`: Done
+
+
+### GET /v1/notices
+
+**Shares and transfers waiting for this account.** Profiles shared with the signed-in account and transfers offered to it: `items` (id `share:<profile>` or `transfer:<transfer>`, kind, from e-mail, profile name or size, `unseen`), `count` for the Team badge.
+
+```bash
+curl -H "X-Api-Key: $KEY" \
+  "http://127.0.0.1:50325/v1/notices"
+```
+
+Responses:
+
+- `200` OK
+
+
+### POST /v1/notices/seen
+
+**Mark shares as seen.** The share items looked at (`ids`); without a body, all of them. Transfers count until accepted, declined or cancelled. Profiles shared with the signed-in account and transfers offered to it: `items` (id `share:<profile>` or `transfer:<transfer>`, kind, from e-mail, profile name or size, `unseen`), `count` for the Team badge.
+
+Request body (JSON, optional):
+
+| Field | Type | Description |
+|---|---|---|
+| `ids` | array of string |  |
+
+```bash
+curl -X POST -H "X-Api-Key: $KEY" \
+  "http://127.0.0.1:50325/v1/notices/seen"
+```
+
+Responses:
+
+- `200` OK
+- `400`: `bad_request`
+
+
+### POST /v1/notices/toasts
+
+**Take the queued Windows notifications.** The app shell takes the notifications queued since the last call and shows them once; empty while Settings > Notifications > Shares and transfers is off.
+
+```bash
+curl -X POST -H "X-Api-Key: $KEY" \
+  "http://127.0.0.1:50325/v1/notices/toasts"
+```
+
+Responses:
+
+- `200` OK
 
 
 ### GET /v1/profiles/{id}/proxy/password
@@ -5808,6 +5901,8 @@ App updates, support bundles, first-run state and anonymous usage statistics.
 
 | Method | Path | What it does |
 |---|---|---|
+| `GET` | `/v1/settings/notifications` | Notification settings |
+| `PUT` | `/v1/settings/notifications` | Change notification settings |
 | `GET` | `/v1/settings/telemetry` | Anonymous usage statistics: on or off |
 | `PUT` | `/v1/settings/telemetry` | Turn anonymous usage statistics on or off; dismiss the notice |
 | `GET` | `/v1/setup` | First-run state |
@@ -5821,6 +5916,41 @@ App updates, support bundles, first-run state and anonymous usage statistics.
 | `POST` | `/v1/updates/download` | Download and verify the available installer |
 | `POST` | `/v1/updates/install` | Install the downloaded update (closes profiles, restarts PassKeel) |
 | `DELETE` | `/v1/updates/result` | Stop reporting the last update result |
+
+### GET /v1/settings/notifications
+
+**Notification settings.** Settings > Notifications: `sharesAndTransfers` (on by default) turns Windows notifications for new shares and transfer offers on or off; the badge and banners stay.
+
+```bash
+curl -H "X-Api-Key: $KEY" \
+  "http://127.0.0.1:50325/v1/settings/notifications"
+```
+
+Responses:
+
+- `200` OK
+
+
+### PUT /v1/settings/notifications
+
+**Change notification settings.** Settings > Notifications: `sharesAndTransfers` (on by default) turns Windows notifications for new shares and transfer offers on or off; the badge and banners stay.
+
+Request body (JSON):
+
+| Field | Type | Description |
+|---|---|---|
+| `sharesAndTransfers` | boolean |  |
+
+```bash
+curl -X PUT -H "X-Api-Key: $KEY" \
+  "http://127.0.0.1:50325/v1/settings/notifications"
+```
+
+Responses:
+
+- `200` OK
+- `400`: `bad_request`
+
 
 ### GET /v1/settings/telemetry
 
