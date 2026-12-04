@@ -3045,7 +3045,7 @@ Responses:
 
 - `201`: Created
 - `400`: `bad_request`
-- `403`: `plan_limit` (`kind: rpaMaxSchedules`; the Free plan has none)
+- `403`: `plan_limit` (`kind: rpaMaxSchedules`; over the plan's schedule limit)
 - `404`: No such recording
 
 Response shape (example values):
@@ -3517,7 +3517,7 @@ Responses:
 
 - `200` OK
 - `400`: `bad_request`
-- `403`: `plan_no_synchronizer` (the Free plan) or a licence refusal
+- `403`: `plan_no_synchronizer` (a plan without the synchronizer) or a licence refusal
 - `409`: `synchronizer_active`, `not_open` (`profileId`), `engine_no_input_capture` (the leader's engine is before Keel protocol 1.6), `no_window`
 - `502`: `capture_failed`
 

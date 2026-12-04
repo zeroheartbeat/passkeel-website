@@ -88,12 +88,12 @@ Profiles that are only on one computer still count towards your plan's profile l
 
 ## Plan limits
 
-| | Free | Solo | Team |
-|---|---|---|---|
-| Profiles per account (synced and local together) | 3 | 100 | 1,000 |
-| Size limit per synced profile | 200 MB | 200 MB | 500 MB |
-| Cloud storage | 1 GB | 20 GB | 200 GB |
-| Earlier versions kept per profile | 1 | 5 | 5 |
+| | Free | Solo | Pro | Team | Scale |
+|---|---|---|---|---|---|
+| Profiles per account (synced and local together) | 5 | 50 | 200 | 1,000 | 5,000 |
+| Size limit per synced profile | 200 MB | 200 MB | 500 MB | 500 MB | 500 MB |
+| Encrypted sync storage | 200 MB | 2 GB | 10 GB | 50 GB | 200 GB |
+| Earlier versions kept per profile | 1 | 5 | 5 | 5 | 5 |
 
 - **Profile size:** if a profile is larger than your plan's limit, optional browser data (such as the favicon cache) is left out first, largest first: "Other computers rebuild it." If the essential data alone is too large, the profile doesn't upload.
 - **Plan full:** profiles that don't fit show **Not synced: plan full** and stay on this computer. "It uploads by itself when there's room."

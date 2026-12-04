@@ -96,12 +96,14 @@ Schedules run in PassKeel's background service, which keeps running when you clo
 
 ## Plan limits
 
-| | Free | Solo | Team |
-|---|---|---|---|
-| Profiles at the same time in a run | 1 | Up to 50 | Up to 50 |
-| Schedules | None | Up to 200 | Up to 200 |
+Automation is the same on every plan, Free included:
 
-At a limit: "Your plan runs an automation in at most 1 profile at once; lower the concurrency or upgrade the plan." and "Your plan doesn't include schedules; upgrade the plan to run recordings on a timer."
+| | Every plan |
+|---|---|
+| Profiles at the same time in a run | Up to 50 |
+| Schedules | Up to 200 |
+
+The profiles in a run still count towards your plan's profile limit like any others. See [Plans and limits](/docs/account/plans).
 
 ## Good practice
 

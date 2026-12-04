@@ -66,9 +66,9 @@ Remove the person on the profile's **Access** tab or in **Share…**: "Stop shar
 
 ## Sharing outside the team
 
-**Share with any PassKeel account** lets you share a profile with someone who isn't in your team, for example a client or a contractor: "Paid plans. They need a PassKeel account; the profile counts against your plan only."
+**Share with any PassKeel account** lets you share a profile with someone who isn't in your team, for example a client or a contractor. They need a PassKeel account; the profile counts against your plan only.
 
-- Available on **Solo** and **Team**; not on Free ("Your plan can't share profiles with people outside the team. Upgrade to share.").
+- Available on every plan, Free included.
 - The recipient can be on any plan, Free included.
 - Sharing a profile from **My profiles** (your personal workspace) with anyone counts as sharing outside the team, because nobody else is in your personal workspace.
 

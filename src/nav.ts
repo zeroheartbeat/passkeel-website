@@ -96,13 +96,14 @@ export const FOOTER: Column[] = [
     items: [
       { label: 'Plans', href: '/pricing' },
       { label: 'Compare plans', href: '/pricing#compare' },
+      { label: 'How we compare', href: '/pricing#how-we-compare' },
       { label: 'Pricing FAQ', href: '/pricing#faq' },
     ],
   },
   {
     heading: 'Company',
     items: [
-      { label: 'About Delta1 Labs', href: 'https://delta1labs.com' },
+      { label: 'About PassKeel', href: '/blog/introducing-passkeel' },
       { label: 'Contact', href: '/contact' },
       { label: 'Account', href: '/account' },
     ],
@@ -130,7 +131,7 @@ export const SEARCH: SearchEntry[] = [
   { title: 'Automation & API', href: '/products/automation', section: 'PassKeel', desc: 'Window synchronizer, no-code recorder, local API, SDKs and CDP/WebDriver bridge.', keywords: 'automation api sdk puppeteer playwright selenium synchronizer recorder schedule rpa' },
   { title: 'Keel Browser', href: '/products/keel-browser', section: 'Keel Browser', desc: 'Our Chromium 160-based browser for Windows, and the engine inside PassKeel.', keywords: 'keel chromium browser engine memory saver sleeping tabs discard managed mode download' },
   { title: 'Download Keel', href: '/download#keel', section: 'Keel Browser', desc: 'Keel browser preview for Windows 10 and 11 (64-bit).', keywords: 'keel download installer setup exe sha-256' },
-  { title: 'Pricing', href: '/pricing', section: 'Pricing', desc: 'Free, Solo and Team plans compared.', keywords: 'price plan free solo team seats storage cost' },
+  { title: 'Pricing', href: '/pricing', section: 'Pricing', desc: 'Free, Solo, Pro, Team and Scale plans compared; every feature on every plan. 50 profiles for $5.', keywords: 'price plan free solo pro team scale seats storage cost yearly annual monthly launch pricing compare adspower gologin multilogin octo dolphin' },
   { title: 'Download', href: '/download', section: 'Download', desc: 'PassKeel and Keel Browser for Windows 10 and 11 (64-bit).', keywords: 'download installer windows setup exe sha-256 system requirements' },
   { title: 'Documentation', href: '/docs', section: 'Docs', desc: 'Guides and reference for PassKeel.', keywords: 'docs help guide' },
   { title: 'Getting started', href: '/docs/getting-started', section: 'Docs', desc: 'Install PassKeel, create an account and open your first profile.', keywords: 'install sign up first profile proxy import' },

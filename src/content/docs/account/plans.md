@@ -1,35 +1,40 @@
 ---
 title: 'Plans and limits'
 slug: account/plans
-description: 'What the Free, Solo and Team plans include, every limit in one table, what happens at a limit, and the status of paid plans.'
-keywords: 'plans pricing limits free solo team profiles seats storage sync versions automation schedules synchronizer upgrade billing payment plan limit'
+description: 'The Free, Solo, Pro, Team and Scale plans: every feature on every plan, every limit in one table, what happens at a limit, and when checkout opens.'
+keywords: 'plans pricing limits free solo pro team scale yearly annual launch pricing profiles seats storage sync versions automation schedules synchronizer upgrade billing payment plan limit'
 ---
 
 ## The plans
 
-| | Free | Solo | Team |
-|---|---|---|---|
-| **Price** | $0 | $9 / month | $49 / month |
-| **Profiles** (per account, synced and local together) | 3 | 100 | 1,000 |
-| **Seats** (people in your team workspaces) | 1 | 1 | 10 |
-| **Size limit per synced profile** | 200 MB | 200 MB | 500 MB |
-| **Cloud storage** | 1 GB | 20 GB | 200 GB |
-| **Earlier versions kept per profile** | 1 | 5 | 5 |
-| **Conflict versions kept** | 5 | 5 | 5 |
-| **Cloud sync and hand-over** | Yes | Yes | Yes |
-| **Local API, SDKs, Puppeteer, Playwright, Selenium** | Yes | Yes | Yes |
-| **No-code automation: profiles at once per run** | 1 | Up to 50 | Up to 50 |
-| **Schedules** | No | Up to 200 | Up to 200 |
-| **Window synchronizer** | No | Yes (up to 50 followers) | Yes (up to 50 followers) |
-| **Share with accounts outside your team** | No | Yes | Yes |
-| **Team workspaces with members** | No | No | Yes |
-| **Transfer profiles to another account** | Yes | Yes | Yes |
+Every plan has every feature. Plans differ only in limits: profiles, seats and sync storage.
 
-Prices are in US dollars per month, before taxes. There is no limit on how many computers you use or how many profiles are open at once; your computer's memory is the practical limit (plan for about 600 MB per open profile).
+| | Free | Solo | Pro | Team | Scale |
+|---|---|---|---|---|---|
+| **Price, billed monthly** | $0 | $5 / month | $15 / month | $39 / month | $99 / month |
+| **Price, billed yearly** | $0 | $3.50 / month | $10 / month | $29 / month | $79 / month |
+| **Profiles** (per account, synced and local together) | 5 | 50 | 200 | 1,000 | 5,000 |
+| **Seats** (people in your team workspaces) | 1 | 1 | 3 | 10 included, extra seats $2 / month each | Unlimited |
+| **Encrypted sync storage** | 200 MB | 2 GB | 10 GB | 50 GB | 200 GB |
+| **Size limit per synced profile** | 200 MB | 200 MB | 500 MB | 500 MB | 500 MB |
+| **Earlier versions kept per profile** | 1 | 5 | 5 | 5 | 5 |
+| **Conflict versions kept** | 5 | 5 | 5 | 5 | 5 |
+| **Daily launch limits** | None | None | None | None | None |
+
+Included on every plan, Free too:
+
+- Cloud sync and automatic hand-over
+- Local API, SDKs, Puppeteer, Playwright and Selenium
+- Window synchronizer (up to 50 followers)
+- No-code recorder, runs of up to 50 profiles at once, and up to 200 schedules
+- Team workspaces with roles and per-profile permissions (invite as many people as your seats allow)
+- Sharing with any PassKeel account, and transfers to another account
+
+Prices are in US dollars, before taxes. Yearly billing is cheaper because it is one payment a year instead of twelve. There is no limit on how many computers you use or how many profiles are open at once; your computer's memory is the practical limit (plan for about 600 MB per open profile).
 
 <div class="pk-note pk-planned">
 
-**Paid plans are coming soon.** Checkout isn't live yet, so everyone starts on Free, and prices may change before launch. If you need more than Free today, [contact us](/contact). See [Pricing](/pricing) for the current state.
+**Checkout opens soon.** Paid plans aren't on sale yet, so everyone starts on Free. These are launch prices: early customers keep them for life. If you need more than Free today, [contact us](/contact). See [Pricing](/pricing).
 
 </div>
 
@@ -43,16 +48,12 @@ PassKeel refuses the action and says which limit and what to do. The most common
 
 | Situation | Message |
 |---|---|
-| Creating a profile over the limit | "Your plan allows 3 profiles per account and your account has 3 (synced ones plus those kept only on your computers). Delete profiles, sign out computers you no longer use (Account page, Computers), or upgrade the plan." |
-| Importing more profiles than fit | "Your plan has room for 2 of these 40 profiles (1 of 3 used)…", with **Import the first 2 only** |
+| Creating a profile over the limit | "Your plan allows 5 profiles per account and your account has 5 (synced ones plus those kept only on your computers). Delete profiles, sign out computers you no longer use (Account page, Computers), or upgrade the plan." |
+| Importing more profiles than fit | "Your plan has room for 2 of these 40 profiles (3 of 5 used)…", with **Import the first 2 only** |
 | No room in the cloud | Status **Not synced: plan full**; the profile stays on this computer and uploads when there's room |
 | A profile too large to sync | Optional data is left out first; if that isn't enough, it doesn't upload ("The Free plan syncs up to 200 MB per profile") |
 | Cloud storage full | "The workspace's storage is full" |
-| A run with too many profiles at once | "Your plan runs an automation in at most 1 profile at once; lower the concurrency or upgrade the plan." |
-| A schedule on Free | "Your plan doesn't include schedules; upgrade the plan to run recordings on a timer." |
-| The synchronizer on Free | "Your plan doesn't include mirroring actions across windows. Upgrade your plan to use it." |
-| Inviting over the seat limit | "The Team plan has 10 seats and 10 are in use (members and pending invitations); upgrade for more" |
-| Sharing outside the team on Free | "Your plan can't share profiles with people outside the team. Upgrade to share." |
+| Inviting over the seat limit | "The Pro plan has 3 seats and 3 are in use (members and pending invitations); upgrade for more" |
 
 <div class="pk-note pk-tip">
 

@@ -25,7 +25,7 @@ Details: [Install PassKeel](/docs/getting-started/install).
 
 PassKeel opens on the sign-in page. Choose **Create a free account**, enter your e-mail address and a password, tick **I agree to the Usage policy** and choose **Create account**. Open the confirmation link we e-mail you; the app signs you in by itself.
 
-Every user has an account, Free included. The Free plan holds 3 profiles and needs no card.
+Every user has an account, Free included. The Free plan holds 5 profiles, has every feature and needs no card.
 
 Details: [Create your account and sign in](/docs/getting-started/account).
 

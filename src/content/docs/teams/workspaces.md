@@ -13,7 +13,7 @@ PassKeel organises profiles in **workspaces**:
 
 The workspace switcher also offers **All profiles**, which shows everything you can see in one list.
 
-Team workspaces need the **Team plan**: other plans have one seat (you), so you can create a team but not invite anyone yet.
+Team workspaces are on every plan. How many people you can invite depends on your plan's seats: Free and Solo have one seat (you), so you can create a team but not invite anyone yet; Pro has 3, Team 10 and Scale unlimited.
 
 ## Create a team
 
@@ -41,7 +41,7 @@ In detail:
 | See every team profile | Yes | Yes | Yes | Shared ones | Names and status only |
 | Open profiles | All | All | All | If shared with **Open** | No |
 | Share profiles and groups with teammates | Yes | Yes | Yes | No | No |
-| Share with accounts outside the team (paid plans) | Yes | Yes | Yes | No | No |
+| Share with accounts outside the team | Yes | Yes | Yes | No | No |
 | Transfer a profile to another account | Yes | Yes | No | No | No |
 | Invite people | Any role but owner | Manager, member, viewer | No | No | No |
 | Change roles and remove people | Everyone | Managers, members, viewers | No | No | No |
@@ -71,13 +71,15 @@ Owners, admins and managers who join need the team's key, which an owner's or ad
 
 ## Seats
 
-A **seat** is a person. The seats of a Team plan cover everyone in all the teams the owner owns, the owner included, plus pending invitations to people who aren't members yet. The **Members** tab shows "*n* of 10 seats used".
+A **seat** is a person. The seats of a plan cover everyone in all the teams the owner owns, the owner included, plus pending invitations to people who aren't members yet. The **Members** tab shows "*n* of 10 seats used".
 
 | Plan | Seats |
 |---|---|
 | Free | 1 |
 | Solo | 1 |
-| Team | 10 |
+| Pro | 3 |
+| Team | 10 included; extra seats $2 a month each |
+| Scale | Unlimited |
 
 If an invitation would go over the limit: "The Team plan has 10 seats and 10 are in use (members and pending invitations); upgrade for more". Cancel pending invitations you no longer need to free seats.
 

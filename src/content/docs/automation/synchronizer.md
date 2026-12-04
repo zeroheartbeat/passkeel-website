@@ -72,6 +72,6 @@ PassKeel warns when a window would sit outside the screen its profile reports, w
 
 ## Plans
 
-The synchronizer is available on **Solo** and **Team**. On Free: "Your plan doesn't include mirroring actions across windows. Upgrade your plan to use it."
+The synchronizer is included on every plan, Free too, with up to 50 followers.
 
 From scripts: `/v1/synchronizer/start`, `/pause`, `/resume`, `/text` and `/stop`, and `POST /v1/windows/arrange`. See the [endpoint reference](/docs/reference/api#window-synchronizer).

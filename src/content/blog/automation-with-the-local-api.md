@@ -74,7 +74,7 @@ Because the token in the URL is a credential, treat it like the API key. In a te
 
 ## Many profiles at once
 
-Parallel work is just more of the same: open several profiles, connect to each, close each through the API. The practical limits are your computer's memory, since each open profile is a full browser (plan for about 600 MB each), and, for the recorder and synchronizer, your plan. `GET /v1/resources` reports what each open profile uses.
+Parallel work is just more of the same: open several profiles, connect to each, close each through the API. The practical limits are your computer's memory, since each open profile is a full browser (plan for about 600 MB each), and your plan's profile limit. `GET /v1/resources` reports what each open profile uses.
 
 Opening can fail for reasons a script should handle: the profile is already open (`409 already_open`; connect to the existing session instead), it's open on another of your computers (`409 sync_locked`), the proxy failed its check (`502`), or it's locked with a PIN (`403`). Errors come back as JSON with a stable code and a readable message, and the SDKs raise typed exceptions for them.
 

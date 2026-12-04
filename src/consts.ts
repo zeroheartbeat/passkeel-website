@@ -3,6 +3,7 @@
 export const SITE = {
   name: 'PassKeel',
   company: 'Delta1 Labs',
+  legalName: 'Vanguard Systems Group LLC', // shown in the footer (owner, 4 Dec 2026)
   companyUrl: 'https://delta1labs.com',
   url: 'https://passkeel.com',
   tagline: 'Many browser profiles. One calm workspace.',
@@ -63,78 +64,99 @@ export const ANALYTICS = {
 };
 export const ANALYTICS_ON = Boolean(ANALYTICS.gtm || ANALYTICS.ga4 || ANALYTICS.clarity);
 
-// Plans (from passkeel-dev server/src/config.rs; prices are placeholders, checkout is not live yet).
+// Plans. Owner-approved pricing (4 Dec 2026). Every plan has every feature; plans differ only in limits.
+// Checkout is not live yet (billing is a mock): PAID_PLANS_LIVE stays false until it is.
 export type Plan = {
   id: string;
   name: string;
-  price: number;
+  /** US dollars per month, billed monthly. */
+  monthly: number;
+  /** US dollars per month, billed yearly (null = no yearly option). */
+  annual: number | null;
   blurb: string;
   profiles: string;
   seats: string;
-  syncCap: string;
+  /** Total encrypted sync storage for the account. */
   storage: string;
+  /** Largest single profile that syncs. */
+  profileCap: string;
   versions: string;
   highlights: string[];
-  best?: boolean;
+  popular?: boolean;
 };
 
 export const PLANS: Plan[] = [
   {
     id: 'free',
     name: 'Free',
-    price: 0,
-    blurb: 'Try PassKeel with a few profiles.',
-    profiles: '3',
+    monthly: 0,
+    annual: null,
+    blurb: 'Every feature, for a handful of profiles.',
+    profiles: '5',
     seats: '1',
-    syncCap: '200 MB',
-    storage: '1 GB',
+    storage: '200 MB',
+    profileCap: '200 MB',
     versions: '1',
-    highlights: [
-      '3 profiles, 1 seat',
-      'Encrypted cloud sync between your computers',
-      'Proxies, fingerprints, cookies and extensions',
-      'Local API, Puppeteer, Playwright and Selenium',
-      'No-code automation, one profile at a time',
-    ],
+    highlights: ['5 profiles, 1 seat', '200 MB encrypted sync storage', 'No daily launch limits', 'Every feature included'],
   },
   {
     id: 'solo',
     name: 'Solo',
-    price: 9,
+    monthly: 5,
+    annual: 3.5,
     blurb: 'For one person running many accounts.',
-    profiles: '100',
+    profiles: '50',
     seats: '1',
-    syncCap: '200 MB',
-    storage: '20 GB',
+    storage: '2 GB',
+    profileCap: '200 MB',
     versions: '5',
-    best: true,
-    highlights: [
-      '100 profiles, 1 seat',
-      '20 GB encrypted cloud storage',
-      'Last 5 versions of every profile',
-      'Window synchronizer',
-      'Automation across many profiles, with schedules',
-      'Share profiles with other PassKeel accounts',
-    ],
+    highlights: ['50 profiles, 1 seat', '2 GB encrypted sync storage', 'Last 5 versions of every profile', 'Every feature included'],
+  },
+  {
+    id: 'pro',
+    name: 'Pro',
+    monthly: 15,
+    annual: 10,
+    blurb: 'For power users and small crews.',
+    profiles: '200',
+    seats: '3',
+    storage: '10 GB',
+    profileCap: '500 MB',
+    versions: '5',
+    popular: true,
+    highlights: ['200 profiles, 3 seats', '10 GB encrypted sync storage', 'A team workspace for up to 3 people', 'Every feature included'],
   },
   {
     id: 'team',
     name: 'Team',
-    price: 49,
+    monthly: 39,
+    annual: 29,
     blurb: 'For agencies and teams sharing profiles.',
     profiles: '1,000',
-    seats: '10',
-    syncCap: '500 MB',
-    storage: '200 GB',
+    seats: '10 included',
+    storage: '50 GB',
+    profileCap: '500 MB',
     versions: '5',
-    highlights: [
-      '1,000 profiles, 10 seats',
-      '200 GB encrypted cloud storage',
-      'Roles and per-profile permissions',
-      'Audit log for owners and admins',
-      'Everything in Solo',
-    ],
+    highlights: ['1,000 profiles, 10 seats included', 'Extra seats $2 a month each', '50 GB encrypted sync storage', 'Every feature included'],
+  },
+  {
+    id: 'scale',
+    name: 'Scale',
+    monthly: 99,
+    annual: 79,
+    blurb: 'For large operations.',
+    profiles: '5,000',
+    seats: 'Unlimited',
+    storage: '200 GB',
+    profileCap: '500 MB',
+    versions: '5',
+    highlights: ['5,000 profiles, unlimited seats', '200 GB encrypted sync storage', 'Roles, permissions and audit log', 'Every feature included'],
   },
 ];
+
+/** Extra seats on the Team plan, US dollars a month each. */
+export const TEAM_EXTRA_SEAT = 2;
+/** Date the competitor prices on /pricing were taken from public price pages. */
+export const PRICES_COMPARED_ON = '4 December 2026';
 
 export const PAID_PLANS_LIVE = false;

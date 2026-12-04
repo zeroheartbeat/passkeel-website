@@ -39,7 +39,7 @@ const roles = [
   <Split tint eyebrow="Encrypted sync" title={'Sign in on another computer <span class="grad">and your profiles are there</span>'} lead="Every profile syncs by default while you are signed in, after the browser confirms a clean close, and downloads before it opens elsewhere. New profiles from your other computers appear by themselves." bullets={[
     'Encrypted on your computer (AES-GCM) before upload; the server stores ciphertext and never receives your password',
     'Only the files a profile needs are synced, in chunks, sending only what changed',
-    'A per-profile size cap (200 MB on Free and Solo, 500 MB on Team) and a warning that names the largest sites',
+    'A per-profile size cap (200 MB on Free and Solo, 500 MB on Pro and up) and a warning that names the largest sites',
     'Paid plans keep the last 5 versions of each profile, to restore any of them',
     'Mark a profile “Only on this computer” and it never uploads',
   ]}>
@@ -59,13 +59,13 @@ const roles = [
 
   <Split id="conflicts" tint="band" eyebrow="Safe by default" title={'When two copies differ, <span class="grad">you decide</span>'} lead="If a profile changed in two places, PassKeel never overwrites one with the other silently. It shows both copies and lets you choose, and an empty copy never replaces cloud data." bullets={[
     'Both copies listed with where and when they changed',
-    'Keep either one; the other is kept as a version on paid plans',
+    'Keep either one; the other is kept as a conflict version on every plan',
     'Cookie import and export on a closed profile wait for its sync to finish',
   ]}>
     <Shot slot="visual" src={SHOTS.conflict.src} alt={SHOTS.conflict.alt} title="Sync conflict" />
   </Split>
 
-  <Split id="teams" eyebrow="Teams" title={'Workspaces with <span class="grad">roles and seats</span>'} lead="Create a team, invite people by e-mail, and give each one exactly the access they need. Seats come with your plan (Team: 10)." bullets={[
+  <Split id="teams" eyebrow="Teams" title={'Workspaces with <span class="grad">roles and seats</span>'} lead="Create a team, invite people by e-mail, and give each one exactly the access they need. Seats come with your plan (Pro: 3, Team: 10, Scale: unlimited)." bullets={[
     'Per-group and per-profile permissions: view, open, edit settings, edit proxy, export cookies, delete, share',
     'Sensitive actions are permissioned separately: exporting cookies, seeing proxy passwords',
     'Audit log of sign-ins, opens and closes (who, when, from which computer), settings changes, exports and permission changes',
@@ -87,7 +87,7 @@ const roles = [
     <div class="container-x">
       <SectionHead center eyebrow="Share and transfer" title={'Share or transfer, <span class="grad">without passwords</span>'} lead="Give someone a profile with its saved session: they open it and are already signed in, without ever seeing the password." />
       <div class="mt-12 grid gap-6 md:grid-cols-2">
-        <ShotCard src={SHOTS.shareDetail.src} alt={SHOTS.shareDetail.alt} file="Share profile" eyebrow="Share" title="Revocable access">Share a profile with a teammate, or with any other PassKeel account outside your workspace (paid plans). Sharing is revocable at any time; when access ends, their copy is removed.</ShotCard>
+        <ShotCard src={SHOTS.shareDetail.src} alt={SHOTS.shareDetail.alt} file="Share profile" eyebrow="Share" title="Revocable access">Share a profile with a teammate, or with any other PassKeel account outside your workspace. Sharing is revocable at any time; when access ends, their copy is removed.</ShotCard>
         <ShotCard src={SHOTS.transfer.src} alt={SHOTS.transfer.alt} file="Transfer profile" eyebrow="Transfer" title="Hand it over for good">Hand a profile over to another account, on any plan. The recipient accepts it, and the profile’s key is sealed to their account. Share and Transfer are right in the profile list.</ShotCard>
       </div>
     </div>
