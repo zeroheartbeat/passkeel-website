@@ -73,7 +73,7 @@ export default defineConfig({
     '/products/keel-engine': '/products/keel-browser',
     '/keel': '/products/keel-browser',
   },
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404') && !/\/admin(\/|$)/.test(page) && !/\/thanks\/?$/.test(page) && !/\/fingerprint-check\/?$/.test(page) /* launch gating (D610): back in when the page goes public */ }), previewBase()],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404') && !/\/admin(\/|$)/.test(page) && !/\/thanks\/?$/.test(page) }), previewBase()],
   markdown: { remarkPlugins: [remarkContacts] },
   vite: { plugins: [tailwindcss()] },
 });

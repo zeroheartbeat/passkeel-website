@@ -1,7 +1,6 @@
 ---
 // Browser fingerprint & leak check (passkeel-dev DESIGN.md D610). All checks run in the browser (src/lib/fpcheck.ts);
-// the one server call is GET /v1/tools/ip, which keeps nothing. Launch gating: noindex and no nav/footer/sitemap
-// links until the owner has checked a PassKeel profile against it (the follow-up commit removes noindex and adds the links).
+// the one server call is GET /v1/tools/ip, which keeps nothing. Public since the owner checked a PassKeel profile against it.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -89,7 +88,6 @@ const faqLd = {
   title="Browser fingerprint & leak test — free"
   description="Free browser fingerprint and leak test: checks your IP, time zone and language against your location, WebRTC leaks, canvas and WebGL, automation signs and user agent consistency. Runs in your browser; nothing is stored."
   image="/og-fingerprint-check.png"
-  noindex
   quiet
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
