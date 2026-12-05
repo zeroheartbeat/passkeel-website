@@ -5,6 +5,17 @@ export type Release = { version: string; tag: string; date: string; notes: strin
 
 export const RELEASES: Release[] = [
   {
+    version: '2.1.3', tag: 'v2.1.3', date: '2026-12-05',
+    notes: [
+      'When a profile is too big for your plan’s sync size, the message names the plan that would fit, and you can choose not to sync a site’s offline data (for example a web app’s cache). That data stays on this computer.',
+      'Moving from GoLogin, Dolphin Anty or Octo Browser: their profile lists from the API, and their proxy formats, import without fixing them by hand. Multilogin and Octo’s own encrypted export files get a clear message saying what to import instead.',
+      'A profile you delete forever is removed from your account’s cloud too, so it doesn’t come back on your other computers.',
+      'A profile you last used on this computer opens straight away instead of downloading again.',
+      'When you open a locked profile, the PIN prompt closes as soon as your PIN is accepted and the profile’s row shows the download.',
+      'Signing out first finishes uploading profiles you just closed.',
+    ],
+  },
+  {
     version: '2.1.2', tag: 'v2.1.2', date: '2026-12-04',
     notes: [
       'You’re told when a profile is shared or transferred to you: a count on Team, a banner on Profiles, a Windows notification and an e-mail. Turn them off in Settings › Notifications › Shares and transfers.',
