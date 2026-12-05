@@ -40,6 +40,7 @@ prefix every link. Delete the variable again before going back to passkeel.com, 
 | Colours (from the app's `theme.css`) | `src/styles/global.css` |
 | App screenshots | `src/assets/shots/` (from passkeel-dev `docs/screenshots`; refresh them when the UI changes) |
 | Blog posts | `src/content/blog/*.md` |
+| Free tools | `/fingerprint-check` (`src/pages/fingerprint-check.astro`, checks in `src/lib/fpcheck.ts`; one server call, pk-server `GET /v1/tools/ip`, nothing stored; page is `quiet`: no analytics or device label) and `/proxy-checker` (information page; our server never tests visitor proxies). Decisions: passkeel-dev DESIGN.md D610 |
 | Docs and legal pages | `src/pages/docs/*.md`, `src/pages/{privacy,terms,aup,telemetry,cookies}.md` |
 
 The app links to `https://passkeel.com/privacy` and `https://passkeel.com/aup`; keep those URLs.

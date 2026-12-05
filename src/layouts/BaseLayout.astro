@@ -8,8 +8,9 @@ import DownloadScript from '../components/DownloadScript.astro';
 import TabsScript from '../components/TabsScript.astro';
 import { SITE } from '../consts';
 
-interface Props { title: string; description?: string; image?: string; noindex?: boolean; type?: 'website' | 'article' }
-const { title, description = SITE.description, image = '/og.png', noindex = false, type = 'website' } = Astro.props;
+// quiet: no analytics and no device label on this page (the fingerprint check promises that nothing it learns leaves the browser).
+interface Props { title: string; description?: string; image?: string; noindex?: boolean; type?: 'website' | 'article'; quiet?: boolean }
+const { title, description = SITE.description, image = '/og.png', noindex = false, type = 'website', quiet = false } = Astro.props;
 const fullTitle = title === SITE.name ? `${SITE.name}: many browser profiles, one workspace` : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImage = new URL(image, Astro.site).toString();
@@ -64,12 +65,9 @@ const ogImage = new URL(image, Astro.site).toString();
         window.__d1vid=id;
       }catch(e){}})();
     `}></script>
-    <!-- Device label (d1_fp / d1_fpd) for download analytics; see lib/deviceHash.ts. -->
-    <script>
-      import { ensureDeviceHash } from '../lib/deviceHash';
-      ensureDeviceHash();
-    </script>
-    <Analytics />
+    <!-- Device label (d1_fp / d1_fpd) for download analytics; see lib/deviceHash.ts. Not on quiet pages. -->
+    {!quiet && <script src="../lib/deviceHashInit.ts"></script>}
+    {!quiet && <Analytics />}
   </head>
   <body class="flex min-h-screen flex-col">
     <Header />

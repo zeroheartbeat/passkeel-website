@@ -1,0 +1,153 @@
+---
+// SEO landing page for proxy checking (passkeel-dev DESIGN.md D610). Information only: our server never connects
+// to a proxy a visitor names. Every claim about the app's checker is from passkeel-dev (pk-net parse.rs/check.rs,
+// pk-api proxies.rs, the Proxies screen): HTTP/HTTPS/SOCKS5, the paste formats, 16 checks at a time, what a
+// check reports. It reports no anonymity level, so the page doesn't claim one.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Faq from '../components/Faq.astro';
+import Shot from '../components/Shot.astro';
+import Icon from '../components/Icon.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import { SHOTS } from '../shots';
+
+const FORMATS = [
+  ['host:port', '203.0.113.24:8080', 'No login. The type comes from the list setting (HTTP unless you choose another).'],
+  ['host:port:user:pass', '203.0.113.24:8080:alice:s3cret', 'The most common provider format. The password may contain colons.'],
+  ['user:pass@host:port', 'alice:s3cret@203.0.113.24:8080', 'URL style, as many providers show it.'],
+  ['host:port@user:pass', '203.0.113.24:8080@alice:s3cret', 'Address first, login after the @.'],
+  ['type://user:pass@host:port', 'socks5://alice:s3cret@203.0.113.24:1080', 'Any format can start with http://, https:// or socks5:// to set the type per line.'],
+];
+
+const TERMS = [
+  ['activity', 'tile-teal', 'Alive', 'The proxy accepted the connection and the login, and passed a request through to the internet. “Dead” usually means a wrong address or port, a wrong password, or an expired plan.'],
+  ['clock', 'tile-amber', 'Latency', 'How long a request through the proxy takes, in milliseconds. Under 300 ms feels normal for browsing; a few seconds makes pages crawl.'],
+  ['globe', 'tile-blue', 'Exit IP and country', 'The address websites see when you use the proxy, and where it is. It can differ from the proxy’s own address: rotating and residential proxies exit somewhere else.'],
+  ['shield', 'tile-violet', 'Anonymity', 'Whether a website can tell you use a proxy. “Transparent” proxies pass your real IP on in headers, “anonymous” ones hide it but announce a proxy, “elite” ones look like a normal visitor. For browsing, also check that the exit IP isn’t a known datacenter.'],
+];
+
+const FAQ = [
+  { q: 'Is there a free online proxy checker I can trust with my proxies?', a: 'An online checker has to connect to your proxy from its own server, so it needs the full address and the password. Even an honest site keeps them in its logs or memory, and anyone who has them can use your paid traffic. Check proxies from your own computer instead.' },
+  { q: 'How do I check many proxies at once?', a: 'In PassKeel, open <b>Proxies</b>, choose <b>Add proxy ▾ › Paste a list…</b>, paste one proxy per line, keep <b>Check them after adding</b> ticked, and add them. Later, <b>Check all</b> checks the whole list again, or select rows and choose <b>Check</b>. PassKeel checks 16 proxies at a time.' },
+  { q: 'Which proxy types does PassKeel check?', a: 'HTTP, HTTPS and SOCKS5 (socks5h is read as SOCKS5), with or without a user name and password. SOCKS4 isn’t supported: it resolves host names on your computer, which leaks the sites you visit to your own network.' },
+  { q: 'Does PassKeel show the anonymity level of a proxy?', a: 'No. It shows whether the proxy works, its speed, the exit IP websites will see, where that IP is (country, region, city) and which network it belongs to. That tells you the location and the network a site will see. Proxies that pass your real IP on in headers are rare among paid providers.' },
+  { q: 'Do my proxy passwords leave my computer?', a: 'Not to check a proxy: the check runs on your computer, through the proxy, to public IP-echo pages (ipify, Amazon’s checkip, icanhazip), and the location comes from a database stored on your computer. Passwords are stored encrypted on your computer. If you sync a profile to your account, its proxy settings travel inside that profile’s encrypted sync data, like the rest of the profile.' },
+  { q: 'Is PassKeel’s proxy checker free?', a: 'Yes. PassKeel is free for 5 profiles with every feature included, proxy checks among them. It runs on Windows 10 and 11.' },
+  { q: 'What does “Not working” mean?', a: 'PassKeel tells you why in plain words: it can’t connect, it needs a password, the password is wrong, it’s too slow, the address wasn’t found, or the type is wrong (for example a SOCKS5 proxy added as HTTP).' },
+  { q: 'Why does the proxy’s location matter for my browser?', a: 'Sites compare your IP’s location with your browser’s time zone and languages. In PassKeel, each profile’s time zone, languages and location follow its proxy’s exit by default. <a class="link" href="/products/fingerprints">How fingerprints work in PassKeel</a>.' },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
+};
+---
+<BaseLayout
+  title="Bulk proxy checker: check SOCKS5 and HTTP proxies safely"
+  description="How to check proxies safely: bulk-check HTTP, HTTPS and SOCKS5 proxies on your own computer for free with PassKeel, see alive, latency, exit IP, country and network, and why pasting proxy passwords into online checkers is risky."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <PageHero
+    eyebrow="Proxy checker"
+    title={'Check proxies in bulk, <span class="grad">without giving them away</span>'}
+    lead="A safe way to test HTTP, HTTPS and SOCKS5 proxies: on your own computer, so your proxy passwords never go to a stranger’s server. Free in the PassKeel desktop app."
+  >
+    <DownloadButton source="proxy-checker-hero" size="lg" icon={false} label="Download PassKeel free" />
+    <a href="#how" class="btn btn-outline btn-lg">How to check proxies</a>
+  </PageHero>
+
+  <section class="section" aria-labelledby="risk">
+    <div class="container-narrow grid items-start gap-10 lg:grid-cols-[1.1fr_1fr]">
+      <div>
+        <SectionHead eyebrow="Before you paste" id="risk" title={'Why online proxy checkers <span class="grad">are risky</span>'} />
+        <div class="mt-6 space-y-4 text-[16.5px] leading-[1.7] text-body">
+          <p>To test a proxy, a website has to connect to it from its own server. That means you hand it the full address, the user name and the password. Whatever the site promises, those lines now sit in its request logs, its database or its memory.</p>
+          <p>A proxy login is as good as cash: anyone who has it can spend your paid traffic, get your proxy banned, or run their own traffic through an IP that’s tied to your accounts. Free checkers cost money to run, and some pay for it with what you paste.</p>
+          <p>Checking from your own computer avoids all of that. The only parties that see the proxy are you, your proxy provider and the page the check fetches through it.</p>
+        </div>
+      </div>
+      <div class="card p-6 sm:p-7">
+        <p class="font-display text-[18px] font-bold text-ink">A safe check, in short</p>
+        <ul class="mt-4 space-y-3">
+          {[
+            'Run the check on your own computer, not on someone else’s server',
+            'Test through the proxy against a plain IP-echo page, and compare the exit IP with what you expected',
+            'Look up the exit IP’s country and network from a local database',
+            'Keep the passwords encrypted at rest, and out of logs and screenshots',
+            'Re-check before you use a proxy: residential IPs change and plans expire',
+          ].map((t) => <li class="flex gap-3 text-[15.5px] leading-[1.55] text-body"><span class="mt-0.5 inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#155dfc] text-white"><Icon name="check" class="h-3.5 w-3.5" /></span><span>{t}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-band" aria-labelledby="formats">
+    <div class="container-narrow">
+      <SectionHead center eyebrow="Formats" id="formats" title={'Proxy list formats <span class="grad">PassKeel reads</span>'} lead="One proxy per line. Blank lines and lines starting with # are skipped, duplicates are left out, and a line that can’t be read is reported with its line number." />
+      <div class="mt-10 overflow-x-auto rounded-[16px] border border-line bg-white">
+        <table class="w-full min-w-[640px] text-left text-[15px]">
+          <thead class="bg-surface-2 text-[13px] uppercase tracking-[.08em] text-muted"><tr><th class="px-5 py-3">Format</th><th class="px-5 py-3">Example</th><th class="px-5 py-3">Notes</th></tr></thead>
+          <tbody>
+            {FORMATS.map(([f, ex, n]) => (
+              <tr class="border-t border-line"><td class="px-5 py-3 font-mono text-[13.5px] text-ink">{f}</td><td class="px-5 py-3 font-mono text-[13.5px] text-body">{ex}</td><td class="px-5 py-3 text-body">{n}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-5 text-center text-[15px] text-body">Types: <b class="text-ink">HTTP</b>, <b class="text-ink">HTTPS</b> and <b class="text-ink">SOCKS5</b> (socks5h is read as SOCKS5). IPv6 addresses go in brackets: <code class="font-mono text-[14px]">[2001:db8::1]:1080</code>. SOCKS4 isn’t supported because it resolves host names on your own network.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="terms">
+    <div class="container-narrow">
+      <SectionHead center eyebrow="Reading the results" id="terms" title={'Alive, latency, exit IP <span class="grad">and anonymity</span>'} />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2">
+        {TERMS.map(([i, tone, t, d]) => (
+          <div class="card p-6"><span class:list={['icon-tile', tone]}><Icon name={i} class="h-5 w-5" /></span><p class="mt-5 font-display text-[18px] font-bold text-ink">{t}</p><p class="mt-1.5 text-[15px] leading-[1.6] text-body">{d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-muted-grad" id="how" aria-labelledby="how-title">
+    <div class="container-narrow">
+      <SectionHead center eyebrow="Free, on your computer" id="how-title" title={'Check hundreds of proxies <span class="grad">in PassKeel</span>'} lead="PassKeel’s proxy library checks your proxies from your own computer. Paste a whole list, and it checks 16 at a time and shows each result as it comes in." />
+      <ol class="mx-auto mt-12 grid max-w-[1000px] gap-5 md:grid-cols-4">
+        {[
+          ['Download', 'Install PassKeel for Windows from the Microsoft Store and create a free account in the app.'],
+          ['Open Proxies', 'Choose Proxies in the sidebar.'],
+          ['Paste your list', 'Choose Add proxy ▾ › Paste a list…, paste one proxy per line and pick the type for lines without one.'],
+          ['Check', 'Keep “Check them after adding” ticked, or press Check all at any time.'],
+        ].map(([t, d], n) => (
+          <li class="card p-6"><span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#155dfc] font-display text-[16px] font-bold text-white">{n + 1}</span><p class="mt-4 font-display text-[18px] font-bold text-ink">{t}</p><p class="mt-1.5 text-[15px] leading-[1.55] text-body">{d}</p></li>
+        ))}
+      </ol>
+      <div class="mx-auto mt-12 max-w-[1000px]"><Shot src={SHOTS.proxies.src} alt={SHOTS.proxies.alt} title="Proxies" size="lg" /></div>
+      <div class="mx-auto mt-10 grid max-w-[1000px] gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          ['Working or not, and why', 'Can’t connect, needs a password, wrong password, too slow, address not found or wrong type.'],
+          ['Speed', 'The latency of each proxy in milliseconds.'],
+          ['Exit IP and location', 'The address websites will see, with country, region and city.'],
+          ['Network', 'The provider network (ISP and ASN) the exit IP belongs to.'],
+          ['On your computer', 'Checks go through the proxy to public IP-echo pages; the location comes from a database on your computer.'],
+          ['Passwords stay encrypted', 'Stored encrypted on your computer, never shown in logs, left out of CSV exports.'],
+        ].map(([t, d]) => (
+          <div class="card p-5"><p class="font-display text-[16.5px] font-bold text-ink">{t}</p><p class="mt-1 text-[15px] leading-[1.55] text-body">{d}</p></div>
+        ))}
+      </div>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <DownloadButton source="proxy-checker-how" size="lg" icon={false} label="Download PassKeel free" />
+        <a href="/products/proxies" class="btn btn-outline btn-lg">More about proxies in PassKeel</a>
+      </div>
+      <p class="mt-5 text-center text-[14.5px] text-muted">Free for 5 profiles, every feature included. Windows 10 and 11.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pc-faq">
+    <div class="container-prose">
+      <SectionHead eyebrow="FAQ" title="Proxy checker questions" id="pc-faq" />
+      <div class="mt-8"><Faq items={FAQ} /></div>
+    </div>
+  </section>
+</BaseLayout>
