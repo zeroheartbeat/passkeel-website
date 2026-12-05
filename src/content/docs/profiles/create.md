@@ -66,6 +66,8 @@ If the template has a proxy, every profile made from it shares that proxy. To gi
 | Dolphin Anty, MoreLogin, GoLogin | Their CSV or Excel exports, through the column mapping |
 | Multilogin | Cookies (JSON or Netscape) per profile; its own `.zip` archive isn't supported |
 
+Step by step for each app: [Moving to PassKeel](/docs/migrate).
+
 ### What's imported
 
 | Imported | Never imported |

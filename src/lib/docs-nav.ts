@@ -26,6 +26,13 @@ export const DOCS_NAV: DocsSection[] = [
     heading: 'Guides',
     groups: [
       {
+        heading: 'Moving to PassKeel',
+        items: [
+          { slug: 'migrate' },
+          { slug: 'migrate/adspower' },
+        ],
+      },
+      {
         heading: 'Profiles',
         items: [
           { slug: 'profiles/create' },

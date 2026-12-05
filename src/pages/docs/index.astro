@@ -12,7 +12,7 @@ const guides = DOCS_NAV.find((s) => s.heading === 'Guides')!;
 const STYLE: Record<string, { icon: string; tone: 'blue' | 'sky' | 'violet' | 'teal' | 'pink' | 'amber' | 'cyan' | 'ink' }> = {
   Profiles: { icon: 'layers', tone: 'blue' }, Proxies: { icon: 'globe', tone: 'teal' }, 'Cloud sync': { icon: 'cloud', tone: 'sky' },
   'Teams & sharing': { icon: 'users', tone: 'violet' }, Automation: { icon: 'refresh', tone: 'amber' }, 'Account & plans': { icon: 'key', tone: 'pink' },
-  'Keel Browser': { icon: 'monitor', tone: 'ink' },
+  'Keel Browser': { icon: 'monitor', tone: 'ink' }, 'Moving to PassKeel': { icon: 'download', tone: 'cyan' },
 };
 const pageLink = (slug: string) => ({ href: `/docs/${slug}`, title: docs.get(slug)?.data.nav ?? docs.get(slug)?.data.title ?? slug, desc: docs.get(slug)?.data.description ?? '' });
 const start = DOCS_NAV[0].groups[0].items.filter((i): i is { slug: string } => 'slug' in i).map((i) => pageLink(i.slug));
