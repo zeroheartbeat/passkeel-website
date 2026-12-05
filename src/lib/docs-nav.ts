@@ -30,6 +30,10 @@ export const DOCS_NAV: DocsSection[] = [
         items: [
           { slug: 'migrate' },
           { slug: 'migrate/adspower' },
+          { slug: 'migrate/gologin' },
+          { slug: 'migrate/multilogin' },
+          { slug: 'migrate/dolphin-anty' },
+          { slug: 'migrate/octo-browser' },
         ],
       },
       {

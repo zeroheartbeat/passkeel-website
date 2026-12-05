@@ -45,7 +45,7 @@ What you can bring, and how, depends on what GoLogin lets you export:
 - **Cookies**: GoLogin exports cookies per profile (the profile's **⋯** menu › **Cookies** › **Export**). Import each file in PassKeel to create the profile with those cookies.
 - **Profile lists**: GoLogin's CSV export doesn't publish its column names, so PassKeel maps its columns by name and you can adjust any column in the preview.
 
-The overall steps: [Moving to PassKeel](/docs/migrate).
+Step by step: [Move from GoLogin to PassKeel](/docs/migrate/gologin).
 
 Try PassKeel on the Free plan first: 5 profiles, every feature, no card. [Download PassKeel](/download) or see [all plans](/pricing).
 

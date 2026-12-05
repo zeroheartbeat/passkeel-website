@@ -13,12 +13,11 @@ Pick your current tool:
 | Coming from | What you can bring |
 |---|---|
 | [AdsPower](/docs/migrate/adspower) | Profiles from its TXT or Excel export, with groups, notes, proxies and cookies |
-| GoLogin | Its profile CSV (columns matched by name), cookies per profile, proxies |
-| Multilogin | Cookies per profile (JSON or Netscape), proxies, profile names from a sheet |
-| Dolphin Anty | Its Mass import sheet, cookies (JSON), proxies |
-| Octo Browser | Its Bulk Create sheet, cookies (JSON), proxies |
+| [GoLogin](/docs/migrate/gologin) | Its profile CSV (columns matched by name), cookies per profile, proxies |
+| [Multilogin](/docs/migrate/multilogin) | Cookies per profile (JSON or Netscape), proxies, profile names from a sheet |
+| [Dolphin Anty](/docs/migrate/dolphin-anty) | Its Mass import sheet, cookies (JSON), proxies |
+| [Octo Browser](/docs/migrate/octo-browser) | Its Bulk Create sheet, cookies (JSON), proxies |
 
-Step-by-step guides for GoLogin, Multilogin, Dolphin Anty and Octo Browser are on their way; until then, the steps below and the [import reference](/docs/profiles/create#import-profiles) cover them.
 
 ## The import, in short
 
