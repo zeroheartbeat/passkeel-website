@@ -26,11 +26,11 @@ export const SITE = {
 // preview: true only for test builds; false shows the build as a normal release site-wide.
 // ---------------------------------------------------------------------------------------------
 export const INSTALLER = {
-  version: '2.1.2',
-  short: '2.1.2',
+  version: '2.1.3',
+  short: '2.1.3',
   preview: false,
-  url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/v2.1.2/PassKeel-2.1.2-setup.exe',
-  sha256: '51108f6821e0ce8a95ada644a1c6899401ad8c4ccb47aa607ecd89eeaccf5a1b',
+  url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/v2.1.3/PassKeel-2.1.3-setup.exe',
+  sha256: '3395ea59d7208d38c13b6a06354bb36bf8c26acf16f65e3d87fea061ddda3b12',
   sizeMb: 220,
   releasesUrl: 'https://github.com/zeroheartbeat/passkeel-downloads/releases',
   platform: 'win-x64',
