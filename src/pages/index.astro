@@ -13,7 +13,7 @@ import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
 import KeelMark from '../components/KeelMark.astro';
 import { Image } from 'astro:assets';
-import { INSTALLER, KEEL_INSTALLER } from '../consts';
+import { STORE, KEEL_INSTALLER } from '../consts';
 import { SHOTS } from '../shots';
 
 const useCases = [
@@ -48,7 +48,7 @@ const faq = [
   { q: 'What is Keel Browser?', a: 'Our Chromium 160-based browser. PassKeel runs every profile in it, and you can also install it on its own as an everyday browser, with Memory Saver on and Gemini, Lens, Shopping and Topics off. <a class="link" href="/products/keel-browser">About Keel</a>.' },
   { q: 'Is PassKeel free?', a: 'Yes. The Free plan gives you 5 profiles with every feature, including encrypted sync, the local API and the window synchronizer, and no daily launch limits. Paid plans add profiles, seats and storage: 50 profiles for $5, teams of 10 from $39. <a class="link" href="/pricing">Compare plans</a>.' },
   { q: 'Does PassKeel make me undetectable?', a: 'No product can promise that, and we don’t. PassKeel makes each profile one consistent, ordinary-looking device and keeps profiles separate. Whether a site allows several accounts is up to that site’s rules, which you must follow.' },
-  { q: 'Which systems does it run on?', a: 'Windows 10 and 11, 64-bit. macOS and Linux are planned; there is no date yet.' },
+  { q: 'Which systems does it run on?', a: 'Windows 10 and 11, 64-bit, installed from the Microsoft Store (or with winget), which keeps PassKeel up to date. macOS and Linux are planned; there is no date yet.' },
   { q: 'Can I use my own proxies?', a: 'Yes. Add HTTP, HTTPS and SOCKS5 proxies one at a time or as a list, check them, name them and assign one per profile. PassKeel is not a proxy provider.' },
   { q: 'Who can read my synced profiles?', a: 'Profiles are encrypted on your computer before upload, and your password is never sent. So that a forgotten password can be reset by e-mail, the service keeps a sealed recovery copy of your account key, held apart from the database. Profiles set to “Only on this computer” never leave it. <a class="link" href="/security">How your data is protected</a>.' },
 ];
@@ -93,7 +93,7 @@ const faq = [
       <p class="kicker text-center">Two products, one engine</p>
       <div class="mt-8 grid gap-6 lg:grid-cols-2">
         {[
-          { mark: 'pk', title: 'PassKeel', sub: `Profile manager · ${INSTALLER.version}`, text: 'Isolated browser profiles with consistent fingerprints, a proxy library, encrypted sync, teams and automation.', href: '/products', shot: SHOTS.fingerprintDetail, product: 'passkeel' },
+          { mark: 'pk', title: 'PassKeel', sub: `Profile manager · ${STORE.passkeel.version}`, text: 'Isolated browser profiles with consistent fingerprints, a proxy library, encrypted sync, teams and automation.', href: '/products', shot: SHOTS.fingerprintDetail, product: 'passkeel' },
           { mark: 'keel', title: 'Keel Browser', sub: `Browser · ${KEEL_INSTALLER.version}`, text: 'Our Chromium 160-based browser on its own: Memory Saver on by default, Gemini, Lens, Shopping and Privacy Sandbox Topics switched off.', href: '/products/keel-browser', shot: SHOTS.keelMenu, product: 'keel' },
         ].map((p) => (
           <article class="card card-hover grid overflow-hidden sm:grid-cols-[1fr_1.05fr]">

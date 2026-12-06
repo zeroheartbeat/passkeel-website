@@ -1,14 +1,19 @@
 ---
-// Download logging. Every [data-dl-source] link points straight
-// at the installer file (the gateway's file map can be stale), so on click we fire a GET beacon to the
-// telemetry gateway with redirect:'manual' (we only want the log row, not the file a second time).
-// The product slug comes from the link's data-dl-product ('passkeel' or 'keel'; default 'passkeel').
+// Download logging. On a click on a [data-dl-source] element we fire a GET beacon to the telemetry gateway with
+// redirect:'manual' (we only want the log row). The product slug comes from data-dl-product ('passkeel' or
+// 'keel'; default 'passkeel').
+//  * PassKeel is downloaded in the Microsoft Store, so the site logs the intent: a Store badge click
+//    (data-dl-source="store", DownloadButton.astro) or a winget Copy button (data-dl-source="winget",
+//    WingetCommand.astro). data-dl-placement (where on the site) goes to the GTM dataLayer only.
+//  * Keel Browser's button links straight at its setup file (the gateway's file map can be stale);
+//    data-dl-source is where on the site the click came from.
 //  * GET, not navigator.sendBeacon: sendBeacon always POSTs and the gateway's /download route only logs GET.
 //  * keepalive must NOT be combined with redirect:'manual' (Chrome throws synchronously). A download click
-//    does not unload the page, so the plain fetch completes.
-import { DOWNLOAD_ENDPOINT, PRODUCT_SLUG, INSTALLER } from '../consts';
+//    does not unload the page (the Store badge opens a new tab), so the plain fetch completes.
+// The Copy buttons of [data-copy] blocks are handled here too.
+import { DOWNLOAD_ENDPOINT, PRODUCT_SLUG, DOWNLOAD_PLATFORM } from '../consts';
 ---
-<script is:inline define:vars={{ ENDPOINT: DOWNLOAD_ENDPOINT, DEFAULT_PRODUCT: PRODUCT_SLUG, PLAT: INSTALLER.platform }}>
+<script is:inline define:vars={{ ENDPOINT: DOWNLOAD_ENDPOINT, DEFAULT_PRODUCT: PRODUCT_SLUG, PLAT: DOWNLOAD_PLATFORM }}>
   (function () {
     function q(name) { try { return localStorage.getItem(name) || ''; } catch (_e) { return ''; } }
     function beacon(product, source) {
@@ -22,14 +27,43 @@ import { DOWNLOAD_ENDPOINT, PRODUCT_SLUG, INSTALLER } from '../consts';
         fetch(url, { method: 'GET', redirect: 'manual', cache: 'no-store' }).catch(function () {});
       } catch (_e) {}
     }
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+      return new Promise(function (ok, fail) {
+        try {
+          var t = document.createElement('textarea');
+          t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+          document.body.appendChild(t); t.select();
+          var done = document.execCommand('copy');
+          document.body.removeChild(t);
+          done ? ok() : fail();
+        } catch (e) { fail(e); }
+      });
+    }
     document.addEventListener('click', function (e) {
+      var copy = e.target && e.target.closest ? e.target.closest('[data-copy]') : null;
+      if (copy) {
+        var label = copy.querySelector('[data-copy-label]') || copy;
+        var was = copy.getAttribute('data-label') || 'Copy';
+        copyText(copy.getAttribute('data-copy') || '').then(function () {
+          label.textContent = 'Copied';
+          copy.setAttribute('aria-label', 'Copied to the clipboard');
+        }, function () {
+          label.textContent = 'Select and copy';
+        });
+        setTimeout(function () { label.textContent = was; copy.setAttribute('aria-label', copy.getAttribute('data-aria') || was); }, 2200);
+      }
       var a = e.target && e.target.closest ? e.target.closest('[data-dl-source]') : null;
       if (!a) return;
       var source = a.getAttribute('data-dl-source') || 'site';
       var product = a.getAttribute('data-dl-product') || DEFAULT_PRODUCT;
+      var placement = a.getAttribute('data-dl-placement') || '';
+      var method = source === 'store' ? 'microsoft-store' : source === 'winget' ? 'winget' : 'website';
       // dataLayer event for Google Tag Manager (only sent on to Google if GTM loaded, i.e. after consent).
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'download', product: product, source: source, method: 'website' });
+      window.dataLayer.push(placement
+        ? { event: 'download', product: product, source: source, placement: placement, method: method }
+        : { event: 'download', product: product, source: source, method: method });
       beacon(product, source);
     });
   })();

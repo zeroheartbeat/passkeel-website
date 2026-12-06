@@ -5,13 +5,14 @@
 // A: Choose Solo -> guest checkout (no e-mail, no account) -> Polar -> /thanks; Polar's
 //    order.paid for an e-mail with no account -> "plan is ready" mail (create the account in
 //    the app) and the sales notice says pending.
-// B: /thanks, /account (no password field, no WebAssembly, the portal link), Free goes to
-//    /download, Team seats default 10 and 12 reaches the checkout.
+// B: /thanks, /account (no password field, no WebAssembly, the portal link), Free is the
+//    Microsoft Store badge, Team seats default 10 and 12 reaches the checkout.
 import { test, expect } from '@playwright/test';
 import { BIN, HAVE_SERVER, PORTAL, sendWebhook, startFakePolar, startServer, waitForMail } from './helpers.mjs';
 
 test.skip(!HAVE_SERVER, `no pk-server at ${BIN} (build passkeel-dev or set PK_SERVER_BIN)`);
 
+const STORE_URL = 'https://apps.microsoft.com/detail/9NVJFL3XC41F';
 const SOLO_M = '00000000-0000-4000-8000-0000000000a1';
 const SOLO_Y = '00000000-0000-4000-8000-0000000000a2';
 const TEAM_M = '00000000-0000-4000-8000-0000000000b1';
@@ -96,7 +97,12 @@ test('B: /thanks shows both paths and the download', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Payment received. Check your e-mail.');
   await expect(page.locator('#thanks-existing')).toContainText('Your plan is active');
   await expect(page.locator('#thanks-new')).toContainText('create your account with the same e-mail');
-  await expect(page.locator('#thanks-new a[data-dl-source="thanks"]')).toBeVisible();
+  // PassKeel comes from the Microsoft Store: the official badge (placement "thanks") and the winget command.
+  const badge = page.locator('#thanks-new a[data-dl-source="store"][data-dl-placement="thanks"]');
+  await expect(badge).toBeVisible();
+  await expect(badge).toHaveAttribute('href', STORE_URL);
+  await expect(page.locator('#thanks-new [data-dl-source="winget"]')).toHaveAttribute('data-copy', 'winget install --id 9NVJFL3XC41F --source msstore');
+  await expect(page.locator('#thanks-new a[href*=".exe"], #thanks-new a[href*=".msix"]')).toHaveCount(0);
   await expect(page.locator('body')).toContainText('support@passkeel.com');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
 });
@@ -116,7 +122,7 @@ test('B: /account has no sign-in, no WebAssembly, and links the portal', async (
   await expect(page.locator('.nv-account')).toHaveText('Manage plan');
 });
 
-test('B: Free downloads; Team seats default 10, 12 reaches the checkout', async ({ page }) => {
+test('B: Free is the Store badge; Team seats default 10, 12 reaches the checkout', async ({ page }) => {
   await page.goto(`/pricing?${q()}`);
   await expect(page.locator('[data-choose="team"]')).toBeVisible();
   const seats = page.locator('[data-seats="team"]');
@@ -145,8 +151,10 @@ test('B: Free downloads; Team seats default 10, 12 reaches the checkout', async 
   await expect(page.locator('[data-choose-err="team"]')).toContainText('seats');
   expect(checkouts().length).toBe(before + 1);
 
-  // Free: no checkout, the download page.
-  await page.click('[data-free]');
-  await page.waitForURL(/\/download\/?$/);
+  // Free: no checkout, the Microsoft Store badge (opens the Store page in a new tab; not followed here).
+  const free = page.locator('[data-free] a[data-dl-source="store"]');
+  await expect(free).toBeVisible();
+  await expect(free).toHaveAttribute('href', STORE_URL);
+  await expect(free).toHaveAttribute('target', '_blank');
   expect(checkouts().length).toBe(before + 1);
 });

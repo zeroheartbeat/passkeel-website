@@ -9,7 +9,7 @@ New computers arrive at awkward times: a replacement office PC, a laptop for wor
 
 ## On the new computer
 
-**1. Install PassKeel.** [Download it](/download) and run the setup. It includes the Keel browser engine, so there's nothing else to fetch. The [install guide](/docs/getting-started/install) covers the details.
+**1. Install PassKeel.** [Get it from the Microsoft Store](/download) (or with winget). It includes the Keel browser engine, so there's nothing else to fetch. The [install guide](/docs/getting-started/install) covers the details.
 
 **2. Sign in with your usual account.** Not a new one: each profile belongs to one account, and only that account's profiles come across. If you've turned on two-step sign-in, have your authenticator app ready.
 

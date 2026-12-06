@@ -21,23 +21,23 @@ export const SITE = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// INSTALLER: bump these lines on a new release (version label, short label, direct file URL, SHA-256, size).
-// The SHA-256 is optional; when empty the download page points to the release notes for it.
-// preview: true only for test builds; false shows the build as a normal release site-wide.
+// STORE: PassKeel is distributed only through the Microsoft Store (signed and updated by the Store). Every
+// PassKeel download button on the site is Microsoft's official Store badge (public/badges, unaltered artwork
+// from get.microsoft.com/images) linking to the Store page, plus a winget command. Keel Browser is not in the
+// Store yet and keeps its own setup download (KEEL_INSTALLER below).
+// version = what the Store serves now. Bump it only when a new version is live in the Store, and add its
+// notes in src/releases.ts.
 // ---------------------------------------------------------------------------------------------
-export const INSTALLER = {
-  version: '2.1.3',
-  short: '2.1.3',
-  preview: false,
-  url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/v2.1.3/PassKeel-2.1.3-setup.exe',
-  sha256: '3395ea59d7208d38c13b6a06354bb36bf8c26acf16f65e3d87fea061ddda3b12',
-  sizeMb: 220,
-  releasesUrl: 'https://github.com/zeroheartbeat/passkeel-downloads/releases',
-  platform: 'win-x64',
+export type StoreApp = { slug: 'passkeel'; name: string; productId: string; url: string; version: string };
+export const STORE: { passkeel: StoreApp } = {
+  // 2.1.1 is live in the Store; 2.1.3 is in certification. Change this to '2.1.3' when the Store update is live.
+  passkeel: { slug: 'passkeel', name: 'PassKeel', productId: '9NVJFL3XC41F', url: 'https://apps.microsoft.com/detail/9NVJFL3XC41F', version: '2.1.1' },
 };
+/** The winget command that installs a product from the Microsoft Store source. */
+export const wingetCommand = (app: StoreApp) => `winget install --id ${app.productId} --source msstore`;
 
 // ---------------------------------------------------------------------------------------------
-// KEEL_INSTALLER: the standalone Keel browser. Same fields as INSTALLER; product slug 'keel'.
+// KEEL_INSTALLER: the standalone Keel browser (setup download; not in the Microsoft Store yet). Product slug 'keel'.
 // ---------------------------------------------------------------------------------------------
 export const KEEL_INSTALLER = {
   version: '160.0.8180.0',
@@ -50,13 +50,14 @@ export const KEEL_INSTALLER = {
   platform: 'win-x64',
 };
 
-// Download logging. The telemetry gateway (URL below; never shown as page text) records a download_events row
-// and 302s to the file. Because its file map can be stale, buttons link DIRECTLY to the installer URL and a
-// GET beacon to DOWNLOAD_ENDPOINT (redirect: 'manual') records the download. Each button carries its product
-// slug (data-dl-product): 'passkeel' or 'keel'. See components/DownloadScript.astro.
+// Download logging. A GET beacon to DOWNLOAD_ENDPOINT (redirect: 'manual'; the URL is never shown as page text)
+// records each download: a PassKeel Store badge click (source=store) or winget copy (source=winget), and a Keel
+// setup download (the Keel button links DIRECTLY to the installer file; source = where on the site it was).
+// Each element carries its product slug (data-dl-product): 'passkeel' or 'keel'. See components/DownloadScript.astro.
 export const PRODUCT_SLUG = 'passkeel';
 export const KEEL_PRODUCT_SLUG = 'keel';
 export const DOWNLOAD_ENDPOINT = 'https://telemetry.delta1labs.com/download';
+export const DOWNLOAD_PLATFORM = 'win-x64';
 
 // Analytics. EMPTY = that tracker is off and no script is injected (and no cookie notice is shown).
 // Owner: create a GA4 property and a Clarity project for passkeel.com and paste the IDs here.

@@ -30,4 +30,4 @@ We don't claim PassKeel makes anyone "undetectable", and we don't promise that s
 
 ## Try it
 
-[Download PassKeel for Windows](/download), create a free account in the app, and follow the [getting started guide](/docs/getting-started). Questions or problems: [contact us](/contact). We read everything.
+[Get PassKeel for Windows](/download) from the Microsoft Store, create a free account in the app, and follow the [getting started guide](/docs/getting-started). Questions or problems: [contact us](/contact). We read everything.

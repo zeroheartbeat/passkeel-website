@@ -22,7 +22,7 @@ Every profile runs in Keel Engine, our own build of Chromium 160. See [Keel Brow
 
 ### Which systems does it run on?
 
-Windows 10 and 11, 64-bit. macOS and Linux are planned.
+Windows 10 and 11, 64-bit. PassKeel is installed from the Microsoft Store (or with winget; see [Install PassKeel](/docs/getting-started/install)), which keeps it up to date. macOS and Linux are planned.
 
 ### Is it free?
 

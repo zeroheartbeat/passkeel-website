@@ -7,7 +7,7 @@ import Icon from '../../components/Icon.astro';
 import Logo from '../../components/Logo.astro';
 import KeelMark from '../../components/KeelMark.astro';
 import Shot from '../../components/Shot.astro';
-import { SITE } from '../../consts';
+import { SITE, STORE, wingetCommand } from '../../consts';
 import { SHOTS } from '../../shots';
 
 const quick = [
@@ -26,7 +26,7 @@ const fixes = [
   { q: '“Open on another computer”', a: 'Ask for it: your own computer hands it over at once; a teammate’s does when they close it or after 10 minutes without input.' },
   { q: 'Proxy check fails', a: 'Check the address format and credentials on the Proxies screen, then Check again. Some providers allow only listed IP addresses.' },
   { q: 'Profiles missing on a new computer', a: 'Make sure you are signed in to the same account; PassKeel checks for new profiles shortly after start and every 5 minutes, or use “Check for new profiles”.' },
-  { q: 'Windows SmartScreen warns about the installer', a: 'New installers don’t have a long download reputation with Windows yet. Compare the file’s SHA-256 with the one on the <a class="link" href="/download">download page</a> before you choose to run it.' },
+  { q: 'Where do I download PassKeel?', a: `From the Microsoft Store: use the Download from the Microsoft Store badge on the <a class="link" href="/download">download page</a>, or run <code>${wingetCommand(STORE.passkeel)}</code>. The Store installs updates automatically. Installed it with the earlier setup program? See <a class="link" href="/docs/getting-started/install#moving-from-the-setup-version">moving to the Store version</a>.` },
 ];
 ---
 <BaseLayout title="Support" description="Get help with PassKeel and the Keel browser: search the docs, send a support bundle, or contact the team.">

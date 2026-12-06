@@ -1,7 +1,8 @@
-// Release notes, newest first. Text from the published PassKeel builds (github.com/zeroheartbeat/passkeel-downloads).
-// Add an entry here when you bump INSTALLER in consts.ts.
+// Release notes, newest first. PassKeel is distributed through the Microsoft Store (updates arrive through the
+// Store); the site no longer offers PassKeel setup files or their SHA-256. Add an entry for each release; bump
+// STORE.passkeel.version in consts.ts only when that version is live in the Store.
 // earlier: a trial/test build from before the first public release; listed under "Earlier test builds".
-export type Release = { version: string; tag: string; date: string; notes: string[]; sha256?: string; earlier?: boolean };
+export type Release = { version: string; tag: string; date: string; notes: string[]; earlier?: boolean };
 
 export const RELEASES: Release[] = [
   {
@@ -14,7 +15,6 @@ export const RELEASES: Release[] = [
       'When you open a locked profile, the PIN prompt closes as soon as your PIN is accepted and the profile’s row shows the download.',
       'Signing out first finishes uploading profiles you just closed.',
     ],
-    sha256: '3395ea59d7208d38c13b6a06354bb36bf8c26acf16f65e3d87fea061ddda3b12',
   },
   {
     version: '2.1.2', tag: 'v2.1.2', date: '2026-12-04',
@@ -26,7 +26,6 @@ export const RELEASES: Release[] = [
       'Microsoft Store version: all data stays in the PassKeel folder under %LOCALAPPDATA%, like the setup version, so it survives uninstalling and reinstalling; what 2.1.1 from the Store kept in its private folder moves back at the first start (a backup is kept). The Store updates it.',
       'Use either the setup version or the Store version, not both. Installing over 2.1.1 keeps your profiles and settings; the Keel engine (Chromium 160.0.8180.0) is still included.',
     ],
-    sha256: '51108f6821e0ce8a95ada644a1c6899401ad8c4ccb47aa607ecd89eeaccf5a1b',
   },
   {
     version: '2.1.1', tag: 'v2.1.1', date: '2026-12-04',
@@ -34,21 +33,19 @@ export const RELEASES: Release[] = [
       'Fixes: on a computer shared by several PassKeel accounts, profiles kept ‘Only on this computer’ could show under another account. They now always stay with the account they belong to.',
       'A profile locked with an account’s PIN or password always stays with that account.',
       'If several PassKeel accounts use the same computer, sign in to your own account before you install 2.1.1: when it first starts, profiles on the computer that aren’t linked to an account yet go to the account that is signed in.',
-      'Installing over 2.1.0 keeps your profiles and settings. The Keel engine (Chromium 160.0.8180.0) is still included, so the setup works offline.',
+      'Installing over 2.1.0 keeps your profiles and settings. The Keel engine (Chromium 160.0.8180.0) is still included, so PassKeel works straight after it is installed.',
+      'This is the version in the Microsoft Store now; the Store installs later versions for you when they are live there.',
     ],
-    sha256: 'fc63ebba7fea2edffb333551ca604bb5bc27696f7e77175cb23a6d929879f3d4',
   },
   {
     version: '2.1.0', tag: 'v2.1.0', date: '2026-12-04',
     notes: [
-      'The first public release. Windows 10 and 11 (64-bit), per-user setup; the Keel engine (Chromium 160.0.8180.0) is included, so the setup gives you a working app offline.',
+      'The first public release. Windows 10 and 11 (64-bit), per-user setup; the Keel engine (Chromium 160.0.8180.0) is included, so PassKeel works straight after it is installed.',
       'New plans: Free (5 profiles), Solo ($5 a month, 50 profiles), Pro ($15, 200 profiles, 3 seats), Team ($39, 1,000 profiles, 10 seats) and Scale ($99, 5,000 profiles, unlimited seats), with lower prices billed yearly.',
       'Every plan has every feature: the local API and automation, the window synchronizer, the recorder and schedules, cloud sync, workspaces and sharing outside your workspace. Account › Plan shows your limits and compares the plans.',
       'A new PassKeel logo in the app, the taskbar, the tray and the installer.',
       'The About page lists support (support@passkeel.com) and the company, Vanguard Systems Group LLC.',
-      'The setup program isn’t code-signed yet, so Windows SmartScreen may warn: check the SHA-256, then More info › Run anyway.',
     ],
-    sha256: '9cbfb1f46d9b1e431dcc676dd8e714e976e3eb3821aafdd8df84589e4b8b4320',
   },
   {
     version: '0.2.0 trial 18', tag: 'trial18', date: '2026-12-03', earlier: true,
@@ -56,7 +53,6 @@ export const RELEASES: Release[] = [
       'An anonymous install ping when PassKeel starts: a random install ID, the app version and the Windows version. Turn it off in Settings › Privacy or with PASSKEEL_NO_TELEMETRY=1.',
       'Includes everything below.',
     ],
-    sha256: 'a3314f6395edac581b6290ca311f4dfd132778b59c2c3fce1f3aa1dae63362da',
   },
   {
     version: '0.2.0 trial 17', tag: 'trial17', date: '2026-12-03', earlier: true,
@@ -64,7 +60,6 @@ export const RELEASES: Release[] = [
       'Share… and Transfer… from the profile list and the profile panel, also for several profiles at once.',
       'Plain-language sharing errors.',
     ],
-    sha256: '2e7e4e577c0bd19a0ea3e6adcd9451793856d09e459435881c24208ec910504b',
   },
   {
     version: '0.2.0 trial 16', tag: 'trial16', date: '2026-12-03', earlier: true,
@@ -73,7 +68,6 @@ export const RELEASES: Release[] = [
       'The location database downloads itself, so profiles match their proxy’s time zone and language from the first check.',
       'Includes trial 15’s fixes and Keel engine r4.',
     ],
-    sha256: 'bbf784811875a6ba6429f39b7bae7b4fe345b2d3438a35b3525a4738e5dfe875',
   },
   {
     version: '0.2.0 trial 15', tag: 'trial15', date: '2026-12-02', earlier: true,
@@ -82,7 +76,6 @@ export const RELEASES: Release[] = [
       'Cookie import and export on a closed profile wait for its sync to finish.',
       'Includes Keel engine r4.',
     ],
-    sha256: '14afd8d21faa5b46abb705c685a5c70dbbeb2a3e59b178e406c7dd4fc2c3ca44',
   },
   {
     version: '0.2.0 trial 14', tag: 'trial14', date: '2026-12-01', earlier: true,
@@ -90,7 +83,6 @@ export const RELEASES: Release[] = [
       'Profiles on a computer whose copy never downloaded re-link to the cloud and download.',
       'An empty copy never replaces cloud data.',
     ],
-    sha256: 'bd5693cbf59559119896931706b8567de8923d94e40c4674606efba0a2c8e933',
   },
   {
     version: '0.2.0 trial 13', tag: 'trial13', date: '2026-12-01', earlier: true,
@@ -99,12 +91,10 @@ export const RELEASES: Release[] = [
       'Accounts are kept separate on a shared computer.',
       'CPU and memory use for each open profile.',
     ],
-    sha256: 'f14cf6e6fb1fa0be39ff37a2b41e841dc01687baab20919b9b34370047634057',
   },
   {
     version: '0.2.0 trial 12', tag: 'trial12', date: '2026-12-01', earlier: true,
     notes: ['Fixes “VCRUNTIME140.dll was not found” on a fresh Windows installation.'],
-    sha256: '45dd60dc0877255dd3c14db5b12b9e785ca3376b9a4b044fd90264d4d424a404',
   },
 ];
 

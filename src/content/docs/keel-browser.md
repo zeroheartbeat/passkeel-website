@@ -8,7 +8,7 @@ keywords: 'keel browser chromium 160 install uninstall memory saver sleeping tab
 Keel is our own browser, built from Chromium 160. It comes in two builds from the same code:
 
 - **Keel Browser**, a browser you can install and use on its own, free.
-- **Keel Engine**, the build PassKeel launches for every profile. You don't install it separately: PassKeel's installer brings it.
+- **Keel Engine**, the build PassKeel launches for every profile. You don't install it separately: it comes with PassKeel.
 
 ![The Keel new tab page with its tab strip, toolbar, a search box and a Customize Keel button.](../../assets/shots/keel/keel-new-tab.webp)
 

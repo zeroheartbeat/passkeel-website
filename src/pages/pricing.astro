@@ -124,7 +124,7 @@ const faq = [
             <div class="plan-cta">
               {p.monthly === 0
                 ? <Fragment>
-                    <a href="/download" class="btn btn-outline w-full" data-free>Download free</a>
+                    <div data-free><DownloadButton source={`pricing-${p.id}`} block icon={false} /></div>
                   </Fragment>
                 : <Fragment>
                     <div data-when="closed"><DownloadButton source={`pricing-${p.id}`} block variant={p.popular ? 'primary' : 'outline'} icon={false} label="Download and start free" /></div>
@@ -216,7 +216,7 @@ const faq = [
 
   <section id="products" class="section">
     <div class="container-x">
-      <SectionHead center eyebrow="Free products" title="Free to download, today" />
+      <SectionHead center eyebrow="Free products" title="Free to get, today" />
       <h3 class="mt-12 font-display text-[22px] font-bold tracking-[-0.4px] text-ink">PassKeel and Keel <span class="ml-1 font-sans text-[14px] font-normal text-muted">2 products</span></h3>
       <div class="mt-5 grid gap-6 md:grid-cols-3">
         <div class="card flex flex-col p-7">
