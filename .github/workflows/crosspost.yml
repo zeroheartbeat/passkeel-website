@@ -1,0 +1,62 @@
+name: Cross-post blogs
+
+# Mirrors every PassKeel blog post to dev.to AND Hashnode, each with a canonical URL back to
+# passkeel.com. Runs when blog content changes on main, or on demand. Idempotent: updates existing
+# cross-posts (matched by full passkeel.com canonical URL / stored id) instead of creating duplicates.
+# Each platform no-ops harmlessly if its secret is missing (DEVTO_API_KEY / HASHNODE_TOKEN in
+# Settings → Secrets and variables → Actions). Uses the SAME accounts as delta1labs; Hashnode posts
+# land in the delta1labs publication (resolved by host inside the script).
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/content/blog/**']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish live (true) or create dev.to drafts to review first (false)'
+        type: boolean
+        default: true
+      slug:
+        description: 'Optional: one post slug to sync (blank = ALL posts)'
+        type: string
+        default: ''
+      dedupe:
+        description: 'Maintenance: remove duplicate-canonical Hashnode posts, then exit'
+        type: boolean
+        default: false
+
+concurrency:
+  group: crosspost
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  crosspost:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Sync all blog posts to dev.to + Hashnode
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
+        run: |
+          if [ "${{ inputs.dedupe }}" = "true" ]; then
+            echo "Hashnode maintenance: removing duplicate-canonical posts"
+            node scripts/crosspost.mjs --all --hashnode --dedupe
+          elif [ -n "${{ inputs.slug }}" ]; then
+            echo "Single-post sync: ${{ inputs.slug }} -> dev.to + Hashnode"
+            node scripts/crosspost.mjs "${{ inputs.slug }}" --publish
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.publish }}" = "false" ]; then
+            # Draft mode is dev.to only — Hashnode's API has no draft for a first publish.
+            echo "Creating/updating dev.to DRAFTS (Hashnode skipped in draft mode)"
+            node scripts/crosspost.mjs --all --devto
+          else
+            echo "Publishing live to dev.to + Hashnode"
+            node scripts/crosspost.mjs --all --publish
+          fi
