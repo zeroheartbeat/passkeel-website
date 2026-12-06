@@ -66,7 +66,7 @@ export const DOWNLOAD_ENDPOINT = 'https://telemetry.delta1labs.com/download';
 export const ANALYTICS = {
   gtm: 'GTM-WNSFJRQ8',
   ga4: '', // e.g. 'G-XXXXXXXXXX'
-  clarity: '', // e.g. 'abcd1234ef'
+  clarity: 'zoqq7unzxe', // Microsoft Clarity project for passkeel.com (owner, 6 Dec 2026)
 };
 export const ANALYTICS_ON = Boolean(ANALYTICS.gtm || ANALYTICS.ga4 || ANALYTICS.clarity);
 

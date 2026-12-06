@@ -2,7 +2,7 @@
 layout: ../layouts/LegalLayout.astro
 title: Cookie policy
 description: Cookies and browser storage used on passkeel.com.
-updated: 4 December 2026
+updated: 6 December 2026
 ---
 
 This policy covers the **passkeel.com website**. The PassKeel app is covered by the [privacy policy](/privacy) and the [telemetry](/telemetry) page.
@@ -19,13 +19,16 @@ When you click a download button, the website sends a download record (product, 
 
 ## Analytics
 
-This site uses **Google Tag Manager** (container `GTM-WNSFJRQ8`) to run Google Analytics. A notice asks for your consent first, and **nothing loads unless you click Accept**: no Google script is fetched and no Google cookie is set before that. If you accept, Google may set its analytics cookies, for example:
+This site uses **Google Tag Manager** (container `GTM-WNSFJRQ8`) to run Google Analytics, and **Microsoft Clarity** (project `zoqq7unzxe`) to see how pages are used. A notice asks for your consent first, and **nothing loads unless you click Accept**: no Google or Microsoft script is fetched and no analytics cookie is set before that. If you accept, these services may set their cookies, for example:
 
 | Name | Set by | Purpose | Lasts |
 |---|---|---|---|
 | `_ga`, `_ga_<id>` | Google Analytics (via Tag Manager) | Count visits and see which pages help people | Up to 2 years |
+| `_clck`, `_clsk` | Microsoft Clarity | Recognise a returning visitor and group page views into a session, so we can see where pages confuse people (clicks, scrolling and anonymised session replays; text you type into forms is masked) | Up to 1 year (`_clsk`: 1 day) |
 
-When you accept, download clicks are also recorded as an analytics event (product and the page you clicked on). To change your mind, clear this site's data in your browser; the notice then appears again. Microsoft Clarity is not active.
+When you accept, download clicks are also recorded as an analytics event (product and the page you clicked on). To change your mind, clear this site's data in your browser; the notice then appears again.
+
+Clarity is never loaded on the [fingerprint check](/fingerprint-check), which loads no analytics at all, or on pages that show your account details (account, manage subscription, thank-you and admin pages). Microsoft's handling of Clarity data is described in the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement).
 
 ## Your choices
 

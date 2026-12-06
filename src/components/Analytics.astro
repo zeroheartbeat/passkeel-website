@@ -8,7 +8,10 @@
 // Never rendered on /admin pages (they use their own layout; this guard is a second line).
 import { ANALYTICS, ANALYTICS_ON } from '../consts';
 const { gtm, ga4, clarity } = ANALYTICS;
-const isAdmin = /^\/admin(\/|$)/.test(Astro.url.pathname.replace(/^\/passkeel-website/, ''));
+const path = Astro.url.pathname.replace(/^\/passkeel-website/, '');
+const isAdmin = /^\/admin(\/|$)/.test(path);
+// Clarity records the screen, so it stays off pages that show account details (e-mail, plan, invoices).
+const clarityHere = clarity && !/^\/(account|manage|thanks)(\/|$)/.test(path) ? clarity : '';
 ---
 {ANALYTICS_ON && !isAdmin && (
   <Fragment>
@@ -24,7 +27,7 @@ const isAdmin = /^\/admin(\/|$)/.test(Astro.url.pathname.replace(/^\/passkeel-we
         <button type="button" class="btn btn-outline btn-sm" data-consent="no">Decline</button>
       </div>
     </div>
-    <script is:inline define:vars={{ GTM: gtm, GA4: ga4, CLARITY: clarity }}>
+    <script is:inline define:vars={{ GTM: gtm, GA4: ga4, CLARITY: clarityHere }}>
       (function () {
         function load() {
           window.gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
@@ -40,6 +43,7 @@ const isAdmin = /^\/admin(\/|$)/.test(Astro.url.pathname.replace(/^\/passkeel-we
           }
           if (CLARITY) {
             (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', CLARITY);
+            window.clarity('consentv2', { ad_Storage: 'granted', analytics_Storage: 'granted' });
           }
         }
         var choice = ''; try { choice = localStorage.getItem('pk_consent') || ''; } catch (_e) {}
