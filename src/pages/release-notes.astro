@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import DownloadButton from '../components/DownloadButton.astro';
 import { RELEASES, KEEL_RELEASES } from '../releases';
-import { STORE, KEEL_INSTALLER } from '../consts';
+import { STORE } from '../consts';
 const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 // Public releases first; trial and r-builds go under "Earlier test builds" once a public release exists.
 const split = <T extends { earlier?: boolean }>(all: T[]) => {
@@ -12,9 +12,9 @@ const split = <T extends { earlier?: boolean }>(all: T[]) => {
 };
 const pk = split(RELEASES);
 const keel = split(KEEL_RELEASES);
-// PassKeel comes from the Microsoft Store: no setup files or checksums here. RELEASES[0] is the latest release;
+// PassKeel and Keel Browser come from the Microsoft Store: no setup files or checksums here. RELEASES[0] is the latest release;
 // STORE.passkeel.version is what the Store serves now (it can lag while an update is in certification).
-const lead = `PassKeel ${RELEASES[0].version} and Keel ${KEEL_INSTALLER.short} are the latest releases. PassKeel comes from the Microsoft Store, which installs updates for you once they are live there (version ${STORE.passkeel.version} today). Keel browser builds list the SHA-256 of their installer.`;
+const lead = `PassKeel ${RELEASES[0].version} and Keel ${STORE.keel.version} are the latest releases. Both come from the Microsoft Store, which installs updates for you once they are live there (PassKeel ${STORE.passkeel.version} and Keel ${STORE.keel.version} today).`;
 ---
 <BaseLayout title="Release notes" description="What changed in each PassKeel and Keel browser build.">
   <PageHero eyebrow="Learn" title={'Release <span class="grad">notes</span>'} lead={lead} crumbs={[{ label: 'Release notes', href: '/release-notes' }]}>
@@ -64,7 +64,8 @@ const lead = `PassKeel ${RELEASES[0].version} and Keel ${KEEL_INSTALLER.short} a
       </div>
 
       <div role="tabpanel" id="panel-keel" aria-labelledby="tab-keel" class="mt-10" hidden>
-        <p id="keel" class="mb-6 text-center text-[15px] text-muted">Browser builds have a standalone Keel installer. Engine builds ship inside PassKeel only. All are Chromium 160.0.8180.0.</p>
+        <p id="keel" class="text-center text-[15px] text-muted">Browser builds are releases of Keel Browser, which comes from the Microsoft Store. Engine builds ship inside PassKeel only. All are Chromium 160.0.8180.0.</p>
+        <div class="mb-6 mt-4 flex justify-center"><DownloadButton source="release-notes-keel" product="keel" size="sm" /></div>
         <ol class="relative space-y-6 border-l-2 border-line pl-7">
           {keel.cur.map((r) => (
             <li id={r.tag} class="card relative p-6">
@@ -75,7 +76,6 @@ const lead = `PassKeel ${RELEASES[0].version} and Keel ${KEEL_INSTALLER.short} a
                 <span class:list={['chip chip-sm', r.kind === 'browser' ? '!border-[#c9dbff] !bg-primary-soft !font-semibold !text-primary' : '']}>{r.kind === 'browser' ? 'Browser' : 'Engine (in PassKeel)'}</span>
               </div>
               <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[15.5px] text-body">{r.notes.map((n) => <li>{n}</li>)}</ul>
-              {r.sha256 && <p class="mt-3 break-all text-[12.5px] text-muted">Installer SHA-256: <code>{r.sha256}</code></p>}
             </li>
           ))}
         </ol>
@@ -92,7 +92,6 @@ const lead = `PassKeel ${RELEASES[0].version} and Keel ${KEEL_INSTALLER.short} a
                 <span class:list={['chip chip-sm', r.kind === 'browser' ? '!border-[#c9dbff] !bg-primary-soft !font-semibold !text-primary' : '']}>{r.kind === 'browser' ? 'Browser' : 'Engine (in PassKeel)'}</span>
               </div>
               <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[15.5px] text-body">{r.notes.map((n) => <li>{n}</li>)}</ul>
-              {r.sha256 && <p class="mt-3 break-all text-[12.5px] text-muted">Installer SHA-256: <code>{r.sha256}</code></p>}
             </li>
           ))}
             </ol>

@@ -43,11 +43,23 @@ const ogImage = new URL(image, Astro.site).toString();
     <meta name="twitter:image" content={ogImage} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'PassKeel', operatingSystem: 'Windows 10, Windows 11',
-      applicationCategory: 'BrowserApplication', url: SITE.url, softwareVersion: STORE.passkeel.version,
-      downloadUrl: STORE.passkeel.url, installUrl: STORE.passkeel.url,
-      publisher: { '@type': 'Organization', name: SITE.legalName, url: SITE.url },
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'SoftwareApplication', name: STORE.passkeel.name, operatingSystem: 'Windows 10, Windows 11',
+          applicationCategory: 'BrowserApplication', url: SITE.url, softwareVersion: STORE.passkeel.version,
+          downloadUrl: STORE.passkeel.url, installUrl: STORE.passkeel.url,
+          publisher: { '@type': 'Organization', name: SITE.legalName, url: SITE.url },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        },
+        {
+          '@type': 'SoftwareApplication', name: STORE.keel.name, operatingSystem: 'Windows 10, Windows 11',
+          applicationCategory: 'BrowserApplication', url: `${SITE.url}/products/keel-browser`, softwareVersion: STORE.keel.version,
+          downloadUrl: STORE.keel.url, installUrl: STORE.keel.url,
+          publisher: { '@type': 'Organization', name: SITE.legalName, url: SITE.url },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        },
+      ],
     })} />
 
     <!-- Visitor id (d1_vid): a first-party, first-visit id scoped to this

@@ -1,11 +1,11 @@
 ---
-// The winget command that installs PassKeel from the Microsoft Store, with a Copy button. The button is a
+// The winget command that installs PassKeel (default) or Keel Browser (product="keel") from the Microsoft Store, with a Copy button. The button is a
 // [data-dl-source="winget"] element, so a copy is logged like a badge click (DownloadScript.astro).
 import { STORE, wingetCommand } from '../consts';
 import Icon from './Icon.astro';
-interface Props { source: string; dark?: boolean; caption?: boolean }
-const { source, dark = false, caption = true } = Astro.props;
-const app = STORE.passkeel;
+interface Props { source: string; dark?: boolean; caption?: boolean; product?: 'passkeel' | 'keel' }
+const { source, dark = false, caption = true, product = 'passkeel' } = Astro.props;
+const app = STORE[product];
 const cmd = wingetCommand(app);
 ---
 <div class:list={['winget', dark && 'winget--dark']}>

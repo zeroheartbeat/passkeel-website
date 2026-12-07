@@ -8,31 +8,30 @@ import Logo from '../components/Logo.astro';
 import KeelMark from '../components/KeelMark.astro';
 import Shot from '../components/Shot.astro';
 import WingetCommand from '../components/WingetCommand.astro';
-import { STORE, KEEL_INSTALLER } from '../consts';
+import { STORE } from '../consts';
 import { RELEASES, KEEL_RELEASES } from '../releases';
 import { SHOTS } from '../shots';
-const keelFile = KEEL_INSTALLER.url.split('/').pop();
 const pkStoreNotes = RELEASES.find((r) => r.version === STORE.passkeel.version) ?? RELEASES[0];
-const keelLatest = KEEL_RELEASES.find((r) => r.kind === 'browser')!;
+const keelStoreNotes = KEEL_RELEASES.find((r) => r.kind === 'browser' && r.version === STORE.keel.version) ?? KEEL_RELEASES.find((r) => r.kind === 'browser')!;
 const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const products = [
   {
-    id: 'passkeel', name: 'PassKeel', tone: 'violet', inst: { version: STORE.passkeel.version, sizeMb: 0, sha256: '' }, file: '', source: 'download-page',
+    id: 'passkeel', name: 'PassKeel', tone: 'violet', version: STORE.passkeel.version, source: 'download-page',
     blurb: 'The browser profile manager. One install from the Microsoft Store gives you the app, its background service and the Keel engine.',
     facts: ['Free for 5 profiles, every feature; account created in the app', 'From the Microsoft Store: signed by Microsoft, updates arrive automatically', 'Includes its own copy of the Keel engine'],
     // The notes of the version the Store serves now (STORE.passkeel.version), not a newer release still in certification.
     notes: pkStoreNotes, notesDate: pkStoreNotes.date,
   },
   {
-    id: 'keel', name: 'Keel Browser', tone: 'blue', inst: KEEL_INSTALLER, file: keelFile, source: 'download-page',
+    id: 'keel', name: 'Keel Browser', tone: 'blue', version: STORE.keel.version, source: 'download-page',
     blurb: 'Our Chromium 160-based browser on its own: Memory Saver on by default, Gemini, Lens, Shopping and Topics off.',
-    facts: [KEEL_INSTALLER.preview ? 'Free preview, no account needed' : 'Free, no account needed', 'Installs to your user folder; no default-browser change, services or updater', 'Uninstalling keeps your browsing data'],
-    notes: keelLatest, notesDate: keelLatest.date,
+    facts: ['Free, no account needed', 'From the Microsoft Store: signed by Microsoft, updates arrive automatically', 'No default-browser change, services or scheduled tasks'],
+    notes: keelStoreNotes, notesDate: keelStoreNotes.date,
   },
 ] as const;
 ---
-<BaseLayout title="Download" description={`Get PassKeel for Windows 10 and 11 (64-bit) from the Microsoft Store or with winget, and download the Keel browser ${KEEL_INSTALLER.version}.`}>
-  <PageHero eyebrow="Downloads" title={'Download <span class="grad">PassKeel and Keel</span>'} lead="Two Windows products from Vanguard Systems Group LLC: the PassKeel profile manager, and Keel, the Chromium-based browser it runs on. Both are free. PassKeel comes from the Microsoft Store, which installs it and keeps it up to date." crumbs={[{ label: 'Download', href: '/download' }]} />
+<BaseLayout title="Download" description={`Get PassKeel for Windows 10 and 11 (64-bit) from the Microsoft Store or with winget, and Keel Browser ${STORE.keel.version} the same way.`}>
+  <PageHero eyebrow="Downloads" title={'Download <span class="grad">PassKeel and Keel</span>'} lead="Two Windows products from Vanguard Systems Group LLC: the PassKeel profile manager, and Keel, the Chromium-based browser it runs on. Both are free, and both come from the Microsoft Store, which installs them and keeps them up to date." crumbs={[{ label: 'Download', href: '/download' }]} />
 
   <section class="section !pt-14">
     <div class="container-x grid gap-6 lg:grid-cols-2">
@@ -40,30 +39,21 @@ const products = [
         <article id={p.id} class:list={['dl-card card', p.id === 'passkeel' && 'dl-card--main']}>
           <div class:list={['flex items-center justify-between gap-3 px-7 py-4', p.tone === 'violet' ? 'bg-violet-50' : 'bg-blue-50']}>
             {p.id === 'passkeel' ? <Logo size={28} /> : <KeelMark size={28} word />}
-            <span class="chip chip-sm !bg-white">{p.id === 'passkeel' ? 'Profile manager' : (KEEL_INSTALLER.preview ? 'Browser preview' : 'Browser')}</span>
+            <span class="chip chip-sm !bg-white">{p.id === 'passkeel' ? 'Profile manager' : 'Browser'}</span>
           </div>
           <div class="flex flex-1 flex-col p-7">
             <h2 class="font-display text-[26px] font-extrabold tracking-[-0.6px] text-ink">{p.name} for Windows</h2>
-            <p class="mt-1 text-[14px] text-muted">{p.id === 'passkeel' ? `Version ${p.inst.version} in the Microsoft Store · Windows 10 and 11, 64-bit` : `Version ${p.inst.version} · about ${p.inst.sizeMb} MB · Windows 10 and 11, 64-bit`}</p>
+            <p class="mt-1 text-[14px] text-muted">{`Version ${p.version} in the Microsoft Store · Windows 10 and 11, 64-bit`}</p>
             <p class="mt-4 text-[16px] leading-[1.6] text-body">{p.blurb}</p>
             <ul class="mt-5 space-y-2.5 text-[15px]">
               {p.facts.map((f) => <li class="flex gap-2.5"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>{f}</span></li>)}
             </ul>
             <div class="mt-7 flex flex-wrap items-center gap-3">
-              {p.id === 'passkeel'
-                ? <DownloadButton source={p.source} product={p.id} size="lg" />
-                : <DownloadButton source={p.source} product={p.id} size="lg" label="Download Keel" variant="dark" />}
+              <DownloadButton source={p.source} product={p.id} size="lg" />
               <a href={p.id === 'passkeel' ? '/release-notes' : '/release-notes#keel'} class="btn btn-outline">Release notes</a>
             </div>
-            {p.id === 'passkeel' ? (
-              <div class="mt-6"><WingetCommand source={p.source} /></div>
-            ) : (
-              <div class="mt-7 rounded-xl border border-line bg-surface-2 p-4 text-[13.5px]">
-                <p class="break-all text-muted">File: <code class="text-ink">{p.file}</code></p>
-                <p class="mt-1.5 text-muted">SHA-256: <code class="break-all text-ink">{p.inst.sha256}</code></p>
-              </div>
-            )}
-            <p class="mt-5 text-[14px] text-muted">{p.id === 'passkeel' ? 'In the Store: ' : 'Latest: '}<b class="font-semibold text-ink">{p.id === 'passkeel' ? `PassKeel ${p.notes.version}` : `Keel ${p.notes.version}`}</b> · {fmt(p.notesDate)} — {p.notes.notes[0]}</p>
+            <div class="mt-6"><WingetCommand source={p.source} product={p.id} /></div>
+            <p class="mt-5 text-[14px] text-muted">In the Store: <b class="font-semibold text-ink">{p.id === 'passkeel' ? `PassKeel ${p.notes.version}` : `Keel ${p.notes.version}`}</b> · {fmt(p.notesDate)} — {p.notes.notes[0]}</p>
           </div>
         </article>
       ))}
@@ -85,7 +75,7 @@ const products = [
             <li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-display text-[15px] font-bold text-white">{i + 1}</span><div><p class="font-display text-[18px] font-bold text-ink">{t}</p><p class="mt-1 text-[15.5px] text-body">{d}</p></div></li>
           ))}
         </ol>
-        <p class="mt-7 text-[15px] text-body">Installed PassKeel with the earlier setup program? See <a href="/docs/getting-started/install#moving-from-the-setup-version" class="link">moving to the Microsoft Store version</a>.</p>
+        <p class="mt-7 text-[15px] text-body">Installed PassKeel or Keel with an earlier setup program? See moving to the Microsoft Store version for <a href="/docs/getting-started/install#moving-from-the-setup-version" class="link">PassKeel</a> or <a href="/docs/keel-browser#moving-from-the-setup-version" class="link">Keel Browser</a>.</p>
         <a href="/docs/getting-started" class="btn btn-primary mt-8">Getting started guide <Icon name="arrow" class="btn-arrow h-4 w-4" /></a>
       </div>
       <div class="min-w-0"><Shot src={SHOTS.newProfileDetail.src} alt={SHOTS.newProfileDetail.alt} title="PassKeel · New profile" /></div>
@@ -105,10 +95,10 @@ const products = [
           </tr></thead>
           <tbody>
             {[
-              ['Operating system', 'Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64)', 'Windows 10 or 11, 64-bit (x64)'],
-              ['Install from', 'Microsoft Store, or winget', 'Setup program from this page'],
+              ['Operating system', 'Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64)', 'Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64)'],
+              ['Install from', 'Microsoft Store, or winget', 'Microsoft Store, or winget'],
               ['Memory', 'Plan for about 600 MB per open profile; 16 GB lets you keep many open', 'As for Chrome; Memory Saver puts idle tabs to sleep'],
-              ['Disk', 'About 1 GB for the app and engine, plus your profiles', `About ${KEEL_INSTALLER.sizeMb} MB download; more once installed`],
+              ['Disk', 'About 1 GB for the app and engine, plus your profiles', 'Download size as shown in the Microsoft Store; more once installed'],
               ['Network', 'Internet for sign-in, licence checks and sync', 'Internet for browsing'],
               ['Graphics', 'A graphics driver is recommended; virtual machines and remote desktops work with software rendering', 'A graphics driver is recommended'],
               ['Account', 'Free PassKeel account, created in the app', 'None'],

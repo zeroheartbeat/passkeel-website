@@ -8,7 +8,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import KeelMark from '../components/KeelMark.astro';
 import Logo from '../components/Logo.astro';
-import { PLANS, KEEL_INSTALLER, TEAM_EXTRA_SEAT, PRICES_COMPARED_ON } from '../consts';
+import { PLANS, STORE, TEAM_EXTRA_SEAT, PRICES_COMPARED_ON } from '../consts';
 import { cells } from '../lib/plans';
 
 const C = Object.fromEntries(PLANS.map((p) => [p.id, cells(p)]));
@@ -228,7 +228,7 @@ const faq = [
         <div class="card flex flex-col p-7">
           <KeelMark size={28} word />
           <p class="mt-5 text-[15px] leading-[1.6] text-body">Our Chromium 160-based browser for Windows, with Memory Saver on by default and Gemini, Lens, Shopping and Privacy Sandbox Topics switched off.</p>
-          <p class="mt-5"><span class="font-display text-[26px] font-extrabold text-ink">Free</span> <span class="text-[14px] text-muted">{KEEL_INSTALLER.preview ? 'preview · ' : ''}{KEEL_INSTALLER.version}</span></p>
+          <p class="mt-5"><span class="font-display text-[26px] font-extrabold text-ink">Free</span> <span class="text-[14px] text-muted">{STORE.keel.version} in the Microsoft Store</span></p>
           <div class="mt-auto flex flex-wrap gap-3 border-t border-line pt-6"><DownloadButton source="pricing-products" product="keel" icon={false} /><a href="/products/keel-browser" class="btn btn-outline">Learn more</a></div>
         </div>
         <div class="card flex flex-col p-7">

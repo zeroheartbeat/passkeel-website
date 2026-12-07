@@ -10,7 +10,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-export const SITE = 'http://localhost:4329';
+export const SITE = `http://localhost:${process.env.PK_E2E_PORT || 4329}`; // same port as playwright.config.mjs
 export const BIN = process.env.PK_SERVER_BIN || join(here, '..', '..', 'passkeel-dev', 'target', 'debug', process.platform === 'win32' ? 'pk-server.exe' : 'pk-server');
 export const HAVE_SERVER = existsSync(BIN);
 export const PORTAL = 'https://polar.test/acme/portal';

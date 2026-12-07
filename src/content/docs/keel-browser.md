@@ -2,7 +2,7 @@
 title: 'Keel Browser'
 slug: keel-browser
 description: 'Keel is our Chromium-based browser: install it on its own, what it changes from Chromium, Memory Saver, and how Keel Engine runs every PassKeel profile.'
-keywords: 'keel browser chromium 160 install uninstall memory saver sleeping tabs widevine smartscreen engine keel engine managed mode'
+keywords: 'keel browser chromium 160 install microsoft store winget 9NKLMVT3PPZK update uninstall memory saver sleeping tabs widevine engine keel engine managed mode'
 ---
 
 Keel is our own browser, built from Chromium 160. It comes in two builds from the same code:
@@ -14,17 +14,33 @@ Keel is our own browser, built from Chromium 160. It comes in two builds from th
 
 ## Install Keel Browser
 
-1. Download the installer from the [download page](/download#keel) (about 146 MB, Windows 10 and 11, 64-bit).
-2. Compare its SHA-256 with the one on the page (PowerShell: `Get-FileHash .\file.exe`).
-3. Run it. It installs for your Windows user, to `%LOCALAPPDATA%\Programs\Keel`, without administrator rights, and adds a Start menu shortcut (a desktop shortcut is optional).
+Keel Browser is in the Microsoft Store (Windows 10 version 2004 or later, or Windows 11, 64-bit). Choose the **Download from the Microsoft Store** badge on the [download page](/download#keel), then **Get** (or **Install**) in the Store, or search the Store app for **Keel Browser**. From a terminal (PowerShell or Command Prompt), use winget:
 
-<div class="pk-note pk-info">
+```powershell
+winget install --id 9NKLMVT3PPZK --source msstore
+```
 
-A new installer has no download reputation with Windows yet, so SmartScreen may warn. Choose **More info** and **Run anyway** only after the SHA-256 matches.
+It installs for your Windows user without administrator rights and adds Keel to the Start menu. Microsoft signs it, so Windows installs it without warnings.
 
-</div>
+Keel doesn't make itself the default browser and adds no services or scheduled tasks. To make it your default, choose it in Windows **Settings > Apps > Default apps**.
 
-Keel doesn't make itself the default browser and adds no services, scheduled tasks or updater. To update, download the new build. Uninstall it from Windows Settings > Apps; your browsing data in `%LOCALAPPDATA%\Keel\User Data` is kept unless you delete it.
+### Updates
+
+The Microsoft Store updates Keel automatically. To update right away, open the Store, go to **Library** (or **Downloads**) and choose **Get updates**, or run `winget upgrade --id 9NKLMVT3PPZK`.
+
+### Uninstall
+
+Use **Settings > Apps > Installed apps > Keel Browser > Uninstall**, or `winget uninstall --id 9NKLMVT3PPZK`. As with other Store apps, uninstalling also removes Keel's browsing data from this computer (bookmarks, history, saved passwords, settings). To keep your bookmarks, export them first: **Bookmarks > Bookmark manager > Export bookmarks**.
+
+### Moving from the setup version
+
+Before Keel Browser was in the Microsoft Store, it came as a setup program. That version doesn't update itself to the Store version. To move over:
+
+1. Close every Keel window.
+2. Uninstall the setup version in **Settings > Apps > Installed apps > Keel**. This keeps your browsing data in `%LOCALAPPDATA%\Keel\User Data`.
+3. Install Keel Browser from the Microsoft Store (see above). It opens with the browsing data the setup version left behind.
+
+Don't keep both installed: the two don't share changes you make after the move.
 
 ## What Keel changes
 

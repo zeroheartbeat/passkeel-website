@@ -4,7 +4,7 @@ import KeelMark from './KeelMark.astro';
 import Icon from './Icon.astro';
 import DownloadButton from './DownloadButton.astro';
 import { FOOTER, LEGAL } from '../nav';
-import { SITE, STORE, KEEL_INSTALLER } from '../consts';
+import { SITE, STORE } from '../consts';
 const year = new Date().getFullYear();
 ---
 <footer class="ftr" aria-labelledby="footer-heading">
@@ -40,7 +40,7 @@ const year = new Date().getFullYear();
     <div class="ftr-box mt-6">
       <div>
         <p class="font-display text-[22px] font-extrabold tracking-[-0.5px] text-white">Get PassKeel for Windows</p>
-        <p class="mt-1 text-[15px] text-[#c7cfdc]">Version {STORE.passkeel.version} in the Microsoft Store · free for 5 profiles · Keel browser {KEEL_INSTALLER.short}{KEEL_INSTALLER.preview ? ' preview' : ''} also available.</p>
+        <p class="mt-1 text-[15px] text-[#c7cfdc]">Version {STORE.passkeel.version} in the Microsoft Store · free for 5 profiles · Keel Browser {STORE.keel.version} also in the Store.</p>
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <DownloadButton source="footer" icon={false} />

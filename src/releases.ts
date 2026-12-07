@@ -1,5 +1,5 @@
-// Release notes, newest first. PassKeel is distributed through the Microsoft Store (updates arrive through the
-// Store); the site no longer offers PassKeel setup files or their SHA-256. Add an entry for each release; bump
+// Release notes, newest first. PassKeel and Keel Browser are distributed through the Microsoft Store (updates arrive
+// through the Store); the site no longer offers setup files or their SHA-256. Add an entry for each release; bump
 // STORE.passkeel.version in consts.ts only when that version is live in the Store.
 // earlier: a trial/test build from before the first public release; listed under "Earlier test builds".
 export type Release = { version: string; tag: string; date: string; notes: string[]; earlier?: boolean };
@@ -99,8 +99,9 @@ export const RELEASES: Release[] = [
 ];
 
 // Keel browser builds (Chromium 160.0.8180.0), newest first. Text from keel-dev docs/keel-log.md. "engine" builds
-// ship inside PassKeel only; "browser" builds have a standalone Keel installer. Add an entry when KEEL_INSTALLER changes.
-export type KeelRelease = { version: string; tag: string; date: string; kind: 'browser' | 'engine'; notes: string[]; sha256?: string; earlier?: boolean };
+// ship inside PassKeel only; "browser" builds are Keel Browser releases (now from the Microsoft Store; no setup files or
+// checksums on the site). Add an entry when STORE.keel changes in consts.ts.
+export type KeelRelease = { version: string; tag: string; date: string; kind: 'browser' | 'engine'; notes: string[]; earlier?: boolean };
 
 export const KEEL_RELEASES: KeelRelease[] = [
   {
@@ -112,10 +113,8 @@ export const KEEL_RELEASES: KeelRelease[] = [
       'Fewer AI extras: the “AI innovations” section in Settings and the “AI Mode” button in the address bar are gone, and Keel no longer checks with Google whether AI Mode is available.',
       'Help in the menu, F1 and “Get help” in Settings open the Keel page on passkeel.com.',
       'Menus and pop-ups open on the same monitor as the window; no “unsupported command-line flag” bar at start-up; no false “Action required” next to the profile picture.',
-      'Signed with a test certificate for now, so Windows SmartScreen may warn: check the SHA-256, then More info › Run anyway.',
-      'Setup updated 4 Dec 2026: it sends one anonymous install count (a random install ID, the Keel version and the Windows version). Turn it off with /NOTELEMETRY or KEEL_NO_TELEMETRY=1. The browser itself is unchanged.',
+      'Now in the Microsoft Store as Keel Browser: the Store installs it and keeps it up to date.',
     ],
-    sha256: 'e33322fff9c5e8237fa5900cb9f6a055c2c4b28557f5de1828487ff3912ff5a8',
   },
   {
     version: 'r4', tag: 'keel-r4', date: '2026-12-01', earlier: true, kind: 'engine',
@@ -130,7 +129,6 @@ export const KEEL_RELEASES: KeelRelease[] = [
       'The app menu’s profile row shows the profile’s name instead of “Your Chromium”.',
       'Windows installer for the Keel browser (per-user, no administrator rights).',
     ],
-    sha256: '024b6a1f25c42c58097a8fbd84239b9216558820bee96e694faef90986075b60',
   },
   {
     version: 'r3', tag: 'keel-r3', date: '2026-11-29', earlier: true, kind: 'engine',

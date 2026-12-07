@@ -4,7 +4,7 @@ import KeelMark from './KeelMark.astro';
 import Icon from './Icon.astro';
 import DownloadButton from './DownloadButton.astro';
 import { PASSKEEL_MENU, KEEL_MENU, DOCS_MENU, LEARN_MENU } from '../nav';
-import { STORE, KEEL_INSTALLER } from '../consts';
+import { STORE } from '../consts';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const active = (prefixes: string[]) => prefixes.some((p) => path === p || path.startsWith(p + '/'));
@@ -66,12 +66,12 @@ const active = (prefixes: string[]) => prefixes.some((p) => path === p || path.s
         <p class="mm-promo-title">One engine, <span class="grad-cyan">two ways to use it</span></p>
         <p class="mm-promo-text">PassKeel runs every profile in Keel. Keel is also a browser of its own.</p>
         <a href="/download" class="mm-promo-card"><b>PassKeel {STORE.passkeel.version}</b><span>Profile manager · Microsoft Store</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
-        <a href="/download#keel" class="mm-promo-card"><b>Keel {KEEL_INSTALLER.short}</b><span>{KEEL_INSTALLER.preview ? 'Browser preview · Windows' : 'Free browser · Windows'}</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
+        <a href="/download#keel" class="mm-promo-card"><b>Keel {STORE.keel.version}</b><span>Free browser · Microsoft Store</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
         <a href="/pricing" class="mm-promo-card"><b>Plans</b><span>Five plans, every feature on each</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
       </div>
     </div>
     <div class="mm-foot">
-      <span>Windows 10 and 11, 64-bit · PassKeel from the Microsoft Store</span>
+      <span>Windows 10 and 11, 64-bit · both from the Microsoft Store</span>
       <span class="flex items-center gap-5"><a href="/contact" class="link-arrow">Contact us <Icon name="arrow" class="h-4 w-4" /></a><DownloadButton source="mega-menu" size="sm" icon={false} /></span>
     </div>
   </div>
@@ -112,7 +112,7 @@ const active = (prefixes: string[]) => prefixes.some((p) => path === p || path.s
       <a href="/release-notes" class="mm-promo mm-promo--link col-span-4">
         <span class="mm-promo-badge">Latest builds</span>
         <span class="mm-promo-title">What changed <span class="grad-cyan">recently</span></span>
-        <span class="mm-promo-text">PassKeel {STORE.passkeel.version} and Keel {KEEL_INSTALLER.short}: what changed in each version.</span>
+        <span class="mm-promo-text">PassKeel {STORE.passkeel.version} and Keel {STORE.keel.version}: what changed in each version.</span>
         <span class="mm-promo-cta">Release notes <Icon name="arrow" class="h-4 w-4" /></span>
       </a>
     </div>

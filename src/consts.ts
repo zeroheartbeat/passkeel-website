@@ -21,41 +21,29 @@ export const SITE = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// STORE: PassKeel is distributed only through the Microsoft Store (signed and updated by the Store). Every
-// PassKeel download button on the site is Microsoft's official Store badge (public/badges, unaltered artwork
-// from get.microsoft.com/images) linking to the Store page, plus a winget command. Keel Browser is not in the
-// Store yet and keeps its own setup download (KEEL_INSTALLER below).
+// STORE: PassKeel and Keel Browser are distributed only through the Microsoft Store (signed and updated by the
+// Store). Every download button on the site is Microsoft's official Store badge (public/badges, unaltered artwork
+// from get.microsoft.com/images) linking to the product's Store page, plus a winget command. The site offers no
+// setup files or checksums.
 // version = what the Store serves now. Bump it only when a new version is live in the Store, and add its
 // notes in src/releases.ts.
 // ---------------------------------------------------------------------------------------------
-export type StoreApp = { slug: 'passkeel'; name: string; productId: string; url: string; version: string };
-export const STORE: { passkeel: StoreApp } = {
+export type StoreSlug = 'passkeel' | 'keel';
+export type StoreApp = { slug: StoreSlug; name: string; productId: string; url: string; version: string };
+export const STORE: Record<StoreSlug, StoreApp> = {
   // 2.1.1 is live in the Store; 2.1.3 is in certification. Change this to '2.1.3' when the Store update is live.
   passkeel: { slug: 'passkeel', name: 'PassKeel', productId: '9NVJFL3XC41F', url: 'https://apps.microsoft.com/detail/9NVJFL3XC41F', version: '2.1.1' },
+  // The Store serves the package Delta-1Labs.KeelBrowser_160.8180.0.0, i.e. Keel 160.0.8180.0.
+  keel: { slug: 'keel', name: 'Keel Browser', productId: '9NKLMVT3PPZK', url: 'https://apps.microsoft.com/detail/9NKLMVT3PPZK', version: '160.0.8180.0' },
 };
 /** The winget command that installs a product from the Microsoft Store source. */
 export const wingetCommand = (app: StoreApp) => `winget install --id ${app.productId} --source msstore`;
 
-// ---------------------------------------------------------------------------------------------
-// KEEL_INSTALLER: the standalone Keel browser (setup download; not in the Microsoft Store yet). Product slug 'keel'.
-// ---------------------------------------------------------------------------------------------
-export const KEEL_INSTALLER = {
-  version: '160.0.8180.0',
-  short: '160.0.8180.0',
-  preview: false,
-  url: 'https://github.com/zeroheartbeat/passkeel-downloads/releases/download/keel-160.0.8180.0/Keel-160.0.8180.0-setup.exe',
-  sha256: 'e33322fff9c5e8237fa5900cb9f6a055c2c4b28557f5de1828487ff3912ff5a8',
-  sizeMb: 146,
-  releasesUrl: 'https://github.com/zeroheartbeat/passkeel-downloads/releases',
-  platform: 'win-x64',
-};
-
 // Download logging. A GET beacon to DOWNLOAD_ENDPOINT (redirect: 'manual'; the URL is never shown as page text)
-// records each download: a PassKeel Store badge click (source=store) or winget copy (source=winget), and a Keel
-// setup download (the Keel button links DIRECTLY to the installer file; source = where on the site it was).
-// Each element carries its product slug (data-dl-product): 'passkeel' or 'keel'. See components/DownloadScript.astro.
+// records each download intent: a Store badge click (source=store) or a winget copy (source=winget), for PassKeel
+// and Keel Browser alike. Each element carries its product slug (data-dl-product): 'passkeel' or 'keel'; where on
+// the site it was goes to the GTM dataLayer only (data-dl-placement). See components/DownloadScript.astro.
 export const PRODUCT_SLUG = 'passkeel';
-export const KEEL_PRODUCT_SLUG = 'keel';
 export const DOWNLOAD_ENDPOINT = 'https://telemetry.delta1labs.com/download';
 export const DOWNLOAD_PLATFORM = 'win-x64';
 

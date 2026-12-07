@@ -13,7 +13,7 @@ import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
 import KeelMark from '../components/KeelMark.astro';
 import { Image } from 'astro:assets';
-import { STORE, KEEL_INSTALLER } from '../consts';
+import { STORE } from '../consts';
 import { SHOTS } from '../shots';
 
 const useCases = [
@@ -94,7 +94,7 @@ const faq = [
       <div class="mt-8 grid gap-6 lg:grid-cols-2">
         {[
           { mark: 'pk', title: 'PassKeel', sub: `Profile manager · ${STORE.passkeel.version}`, text: 'Isolated browser profiles with consistent fingerprints, a proxy library, encrypted sync, teams and automation.', href: '/products', shot: SHOTS.fingerprintDetail, product: 'passkeel' },
-          { mark: 'keel', title: 'Keel Browser', sub: `Browser · ${KEEL_INSTALLER.version}`, text: 'Our Chromium 160-based browser on its own: Memory Saver on by default, Gemini, Lens, Shopping and Privacy Sandbox Topics switched off.', href: '/products/keel-browser', shot: SHOTS.keelMenu, product: 'keel' },
+          { mark: 'keel', title: 'Keel Browser', sub: `Browser · ${STORE.keel.version}`, text: 'Our Chromium 160-based browser on its own: Memory Saver on by default, Gemini, Lens, Shopping and Privacy Sandbox Topics switched off.', href: '/products/keel-browser', shot: SHOTS.keelMenu, product: 'keel' },
         ].map((p) => (
           <article class="card card-hover grid overflow-hidden sm:grid-cols-[1fr_1.05fr]">
             <div class="flex flex-col p-7">

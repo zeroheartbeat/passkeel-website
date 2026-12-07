@@ -54,7 +54,7 @@ The differences are about what runs by default:
 
 Everything else is Chromium: extensions from the Chrome Web Store, DevTools, the PDF viewer, printing, spellcheck and Safe Browsing all work, and H.264, AAC and MP3 playback are included. Widevine for protected video downloads by itself a few minutes after the first start.
 
-Keel Browser installs per user, without administrator rights, doesn't make itself the default browser, and adds no services, scheduled tasks or updater. Windows may warn about a new installer; the download page lists the SHA-256 to check first.
+Keel Browser comes from the Microsoft Store, installs per user without administrator rights, doesn't make itself the default browser, and adds no services or scheduled tasks; the Store keeps it up to date.
 
 ## Two builds, one codebase
 

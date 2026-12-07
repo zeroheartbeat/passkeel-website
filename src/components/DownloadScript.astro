@@ -2,14 +2,12 @@
 // Download logging. On a click on a [data-dl-source] element we fire a GET beacon to the telemetry gateway with
 // redirect:'manual' (we only want the log row). The product slug comes from data-dl-product ('passkeel' or
 // 'keel'; default 'passkeel').
-//  * PassKeel is downloaded in the Microsoft Store, so the site logs the intent: a Store badge click
-//    (data-dl-source="store", DownloadButton.astro) or a winget Copy button (data-dl-source="winget",
+//  * PassKeel and Keel Browser are downloaded in the Microsoft Store, so the site logs the intent: a Store badge
+//    click (data-dl-source="store", DownloadButton.astro) or a winget Copy button (data-dl-source="winget",
 //    WingetCommand.astro). data-dl-placement (where on the site) goes to the GTM dataLayer only.
-//  * Keel Browser's button links straight at its setup file (the gateway's file map can be stale);
-//    data-dl-source is where on the site the click came from.
 //  * GET, not navigator.sendBeacon: sendBeacon always POSTs and the gateway's /download route only logs GET.
 //  * keepalive must NOT be combined with redirect:'manual' (Chrome throws synchronously). A download click
-//    does not unload the page (the Store badge opens a new tab), so the plain fetch completes.
+//    does not unload the page (a Store badge opens a new tab), so the plain fetch completes.
 // The Copy buttons of [data-copy] blocks are handled here too.
 import { DOWNLOAD_ENDPOINT, PRODUCT_SLUG, DOWNLOAD_PLATFORM } from '../consts';
 ---
