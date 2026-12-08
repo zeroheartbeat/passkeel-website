@@ -1,6 +1,6 @@
 ---
 title: 'Warum wir unseren eigenen Browser gebaut haben'
-description: 'Warum PassKeel auf Keel läuft, unserem eigenen Chromium-Build, statt auf einem Standardbrowser mit Erweiterung oder Patches – und was Keel auch beim Surfen im Alltag ändert.'
+description: 'Warum PassKeel auf Keel läuft, unserem eigenen Chromium-Build, statt auf einem Standardbrowser mit Erweiterung – und was Keel auch beim Surfen im Alltag ändert.'
 date: 2026-11-28
 tags: ['Keel', 'Technik']
 ---

@@ -1,6 +1,6 @@
 ---
 title: 'Sperren, ausblenden, abmelden: Profile an gemeinsam genutzten Computern schützen'
-description: 'Ihre Profile liegen im Büro und zu Hause – wer kann sie noch öffnen? Wie PIN-Sperre, Ausblenden, Schließen bei Inaktivität und Abmelden in PassKeel schützen, und wo die Grenzen liegen.'
+description: 'Profile im Büro und zu Hause: Wie PIN-Sperre, Ausblenden, Schließen bei Inaktivität und Abmelden in PassKeel schützen – und was sie nicht leisten können.'
 date: 2026-12-06
 tags: ['Sicherheit', 'Anleitungen', 'mehrere Computer']
 ---

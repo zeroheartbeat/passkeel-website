@@ -1,6 +1,6 @@
 ---
 title: 'Profil-Sync schlank halten: Offlinedaten, Größenlimits und „Don''t sync“'
-description: 'Warum manche Browserprofile über das Sync-Limit wachsen, was PassKeel ohnehin auslässt und wie Sie die Offlinedaten einzelner Websites auf nur einem Computer belassen.'
+description: 'Warum Browserprofile über das Sync-Limit wachsen, was PassKeel ohnehin auslässt und wie Sie Offlinedaten einzelner Websites auf nur einem Computer belassen.'
 date: 2026-12-06
 tags: ['Sync', 'Anleitungen']
 ---

@@ -1,6 +1,6 @@
 ---
 title: 'PassKeel vs. AdsPower: ein ehrlicher Vergleich'
-description: 'Sie suchen eine AdsPower-Alternative? Preise, Profillimits, Teamplätze und Funktionen von PassKeel und AdsPower im Vergleich – plus Anleitung zum Umzug von AdsPower.'
+description: 'Sie suchen eine AdsPower-Alternative? Preise, Profillimits, Teamplätze und Funktionen von PassKeel und AdsPower im Vergleich – plus Anleitung zum Umzug.'
 date: 2026-12-05
 tags: ['Vergleich', 'Umstieg']
 ---

@@ -1,6 +1,6 @@
 ---
 title: 'Teams in PassKeel: Rollen, Freigabe und Übertragungen'
-description: 'Wie Team-Workspaces, die fünf Rollen, Rechte pro Profil, Gruppenfreigaben und Übertragungen zusammenspielen – und was die Freigabe eines Browserprofils schützen kann.'
+description: 'Wie Team-Workspaces, fünf Rollen, Rechte pro Profil, Gruppenfreigaben und Übertragungen zusammenspielen – und was die Freigabe eines Profils schützen kann.'
 date: 2026-11-25
 tags: ['Teams', 'Freigabe', 'Anleitungen']
 ---

@@ -1,6 +1,6 @@
 ---
 title: 'Checkliste: PassKeel auf einem neuen Arbeitscomputer einrichten'
-description: 'Neuer Büro-PC, zusätzlicher Heimcomputer oder alter Laptop, der gehen soll? Was von selbst mitkommt, was Sie pro Computer neu einrichten und wie Sie den alten sauber hinterlassen.'
+description: 'Neuer Büro-PC, Heimcomputer oder Laptop, der geht? Was von selbst mitkommt, was Sie pro Computer neu einrichten und wie Sie den alten sauber hinterlassen.'
 date: 2026-12-06
 tags: ['Anleitungen', 'Sync', 'mehrere Computer']
 ---

@@ -1,6 +1,6 @@
 ---
 title: 'Papierkorb, Delete forever und Delete from the cloud: ein Profil überall entfernen'
-description: 'Mit Profilen auf mehreren Computern kann „löschen“ Verschiedenes bedeuten. Was Papierkorb, Delete forever, Delete from the cloud und Only on this computer jeweils bewirken.'
+description: 'Profile auf mehreren Computern: Was Papierkorb, Delete forever, Delete from the cloud und Only on this computer bewirken – und was auf anderen PCs passiert.'
 date: 2026-12-06
 tags: ['Sync', 'Sicherheit', 'Anleitungen']
 ---

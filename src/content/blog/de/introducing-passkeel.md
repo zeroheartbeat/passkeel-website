@@ -1,6 +1,6 @@
 ---
 title: 'PassKeel stellt sich vor: viele Browserprofile, jedes ein eigenes Gerät'
-description: 'PassKeel führt viele isolierte Browserprofile unter Windows aus – auf Keel, unserem eigenen Chromium-Browser. Was die App heute kann und was wir nicht versprechen.'
+description: 'PassKeel führt viele isolierte Browserprofile unter Windows aus, auf Keel, unserem Chromium-Browser. Was die App heute kann und was wir nicht versprechen.'
 date: 2026-11-05
 tags: ['Ankündigungen', 'Produkt']
 ---

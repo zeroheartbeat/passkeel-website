@@ -1,6 +1,6 @@
 ---
 title: 'Büro und Zuhause: dieselben Profile auf jedem Computer'
-description: 'Sie arbeiten am Büro-PC und am Heim-PC? So nehmen Sie Ihre PassKeel-Profile mit: Anmeldung am zweiten Computer, automatischer Sync, sicheres Abmelden und Versionskonflikte.'
+description: 'Büro-PC und Heim-PC? So nehmen Sie Ihre PassKeel-Profile mit: Anmeldung am zweiten Computer, automatischer Sync, sicheres Abmelden und Versionskonflikte.'
 date: 2026-12-06
 tags: ['Sync', 'Anleitungen', 'mehrere Computer']
 ---

@@ -1,6 +1,6 @@
 ---
 title: 'So funktionieren verschlüsselter Sync und Übergabe'
-description: 'Wie PassKeel Profile auf allen Ihren Computern gleich hält: was wie verschlüsselt wird, unser Kompromiss bei der Wiederherstellung, ein Computer zur Zeit und Versionskonflikte.'
+description: 'Wie PassKeel Profile auf all Ihren Computern gleich hält: was verschlüsselt wird, unser Kompromiss bei der Wiederherstellung, Übergabe und Versionskonflikte.'
 date: 2026-11-18
 tags: ['Sync', 'Sicherheit', 'Hintergrund']
 ---
