@@ -1,6 +1,6 @@
 ---
 title: "Voici PassKeel : de nombreux profils de navigateur, chacun son propre appareil"
-description: "PassKeel fait fonctionner de nombreux profils de navigateur isolés sous Windows, sur Keel, notre propre moteur Chromium. Ce qu’il fait aujourd’hui, et ce qu’il ne promet pas."
+description: "PassKeel exécute de nombreux profils de navigateur isolés sous Windows, sur Keel, notre moteur Chromium. Ce qu’il fait aujourd’hui et ce qu’il ne promet pas."
 date: 2026-11-05
 tags: ['annonces', 'produit']
 ---

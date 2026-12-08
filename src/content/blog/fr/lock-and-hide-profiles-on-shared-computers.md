@@ -1,6 +1,6 @@
 ---
 title: "Verrouiller, masquer, se déconnecter : protéger ses profils sur un ordinateur partagé"
-description: "Vos profils sont au bureau comme à la maison : qui d’autre peut les ouvrir ? Ce que protègent le PIN, le masquage, la fermeture après inactivité et la déconnexion de PassKeel."
+description: "Vos profils sont au bureau et à la maison : qui peut les ouvrir ? Ce que protègent le PIN, le masquage, la fermeture après inactivité et la déconnexion."
 date: 2026-12-06
 tags: ['sécurité', 'guides', 'plusieurs ordinateurs']
 ---

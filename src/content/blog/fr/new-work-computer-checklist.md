@@ -1,6 +1,6 @@
 ---
 title: "Check-list : installer PassKeel sur un nouvel ordinateur de travail"
-description: "Nouveau PC au bureau, ordinateur en plus à la maison ou vieux portable à retirer ? Ce qui suit tout seul, ce qu’il faut refaire sur chaque poste et comment laisser l’ancien propre."
+description: "Nouveau PC au bureau, ordinateur à la maison ou vieux portable à retirer ? Ce qui suit tout seul, ce qu’il faut refaire et comment laisser l’ancien propre."
 date: 2026-12-06
 tags: ['guides', 'synchronisation', 'plusieurs ordinateurs']
 ---

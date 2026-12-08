@@ -1,6 +1,6 @@
 ---
 title: "PassKeel ou GoLogin : prix, limites et fonctionnalités comparés"
-description: "Vous cherchez une alternative à GoLogin ? PassKeel et GoLogin face à face : formules gratuites, prix par profil, membres d’équipe, cloud, mobile et migration de vos profils."
+description: "Une alternative à GoLogin ? PassKeel et GoLogin comparés : formules gratuites, prix par profil, membres d’équipe, cloud, mobile et migration de vos profils."
 date: 2026-12-05
 tags: ['comparatif', 'migration']
 ---

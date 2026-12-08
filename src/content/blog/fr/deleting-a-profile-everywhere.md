@@ -1,6 +1,6 @@
 ---
 title: "Corbeille, Delete forever et Delete from the cloud : supprimer un profil partout"
-description: "Avec des profils sur plusieurs ordinateurs, « supprimer » peut vouloir dire plusieurs choses. Ce que font la corbeille, Delete forever, Delete from the cloud et Only on this computer."
+description: "Corbeille, Delete forever, Delete from the cloud, Only on this computer : ce que fait chaque option, et ce qui se passe alors sur vos autres ordinateurs."
 date: 2026-12-06
 tags: ['synchronisation', 'sécurité', 'guides']
 ---

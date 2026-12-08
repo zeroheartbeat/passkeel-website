@@ -1,6 +1,6 @@
 ---
 title: "Les équipes dans PassKeel : rôles, partage et transferts"
-description: "Comment s’articulent espaces d’équipe, cinq rôles, droits par profil, partages par groupe et transferts, et ce que le partage d’un profil de navigateur peut ou non protéger."
+description: "Espaces d’équipe, cinq rôles, droits par profil, partages par groupe et transferts : comment tout s’articule, et ce que le partage d’un profil peut protéger."
 date: 2026-11-25
 tags: ['équipes', 'partage', 'guides']
 ---

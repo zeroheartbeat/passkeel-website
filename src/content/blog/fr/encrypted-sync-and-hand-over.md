@@ -1,6 +1,6 @@
 ---
 title: "Comment fonctionnent la synchronisation chiffrée et le passage de relais"
-description: "Comment PassKeel garde vos profils identiques sur tous vos ordinateurs : ce qui est chiffré, notre compromis sur la récupération, un ordinateur à la fois et les conflits de versions."
+description: "Comment PassKeel garde vos profils identiques sur vos ordinateurs : ce qui est chiffré, notre compromis sur la récupération, le relais et les conflits."
 date: 2026-11-18
 tags: ['synchronisation', 'sécurité', 'explications']
 ---

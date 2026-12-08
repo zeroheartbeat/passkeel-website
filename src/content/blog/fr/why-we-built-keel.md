@@ -1,6 +1,6 @@
 ---
 title: "Pourquoi nous avons créé notre propre navigateur"
-description: "Pourquoi PassKeel tourne sur Keel, notre propre build de Chromium, plutôt que sur un navigateur standard doté d’une extension ou de correctifs, et ce que Keel change au quotidien."
+description: "Pourquoi PassKeel tourne sur Keel, notre propre build de Chromium, plutôt que sur un navigateur standard avec extension, et ce que Keel change au quotidien."
 date: 2026-11-28
 tags: ['keel', 'ingénierie']
 ---

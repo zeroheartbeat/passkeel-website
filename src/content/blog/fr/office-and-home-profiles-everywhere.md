@@ -1,6 +1,6 @@
 ---
 title: "Bureau et maison : les mêmes profils sur chaque ordinateur"
-description: "Vous travaillez sur un PC au bureau et un autre à la maison ? Emportez vos profils PassKeel : second ordinateur, synchro automatique, déconnexion sûre et conflits de versions."
+description: "Un PC au bureau, un autre à la maison ? Emportez vos profils PassKeel : second ordinateur, synchro automatique, déconnexion sûre et conflits de versions."
 date: 2026-12-06
 tags: ['synchronisation', 'guides', 'plusieurs ordinateurs']
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Alléger la synchronisation des profils : données hors ligne, limites de taille et « Don’t sync »"
-description: "Pourquoi certains profils de navigateur dépassent la limite de synchronisation, ce que PassKeel exclut déjà, et comment garder les données hors ligne d’un site sur un seul ordinateur."
+description: "Pourquoi un profil dépasse la limite de synchronisation, ce que PassKeel exclut déjà, et comment garder les données hors ligne d’un site sur un seul ordinateur."
 date: 2026-12-06
 tags: ['synchronisation', 'guides']
 ---
