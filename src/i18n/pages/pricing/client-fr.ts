@@ -1,1 +1,47 @@
-export { default } from './client-en';
+// /fr/pricing strings that the browser needs, French. Same shape as client-en.ts.
+import type { PricingClientStrings } from './client-en';
+
+const client: PricingClientStrings = {
+  plan: {
+    intl: 'fr-FR',
+    decimal: ',',
+    money: '{n $',
+    gb: 'Go',
+    mb: 'Mo',
+    unlimited: 'Illimités',
+    seatsIncluded: '{n} inclus',
+    unlimitedSeats: 'sièges illimités',
+    seatOne: '{n} siège',
+    seatMany: '{n} sièges',
+    seatOneIncluded: '{n} siège inclus',
+    seatManyIncluded: '{n} sièges inclus',
+    extraSeats: 'Sièges supplémentaires à {price} par mois chacun',
+    noLaunchLimits: 'Aucune limite quotidienne de lancement',
+    lastVersions: 'Les {n} dernières versions de chaque profil',
+    hProfiles: '{n} profils, {seats}',
+    hStorage: '{size} de stockage de synchronisation chiffré',
+    everyFeature: 'Toutes les fonctionnalités incluses',
+    freeNote: 'Sans carte bancaire · gratuit pour toujours',
+    monthlyNote: 'Facturation mensuelle · {price} / mois en annuel',
+    annualNote: '{price} facturés une fois par an',
+    monthlyOnly: 'Facturation mensuelle uniquement',
+    extraSeatCell: '{price} / mois chacun',
+    notNeeded: 'Inutile',
+  },
+  showCompare: 'Afficher la comparaison détaillée',
+  hideCompare: 'Masquer la comparaison détaillée',
+  seatsBetween: 'Choisissez entre {min} et {max} sièges.',
+  seatsAtLeast: 'Choisissez au moins {min} sièges.',
+  opening: 'Ouverture du paiement…',
+  httpError: 'Le paiement n’a pas pu démarrer (HTTP {status}). Réessayez dans une minute.',
+  retryAfter: 'Réessayez dans {s} secondes.',
+  unreachable: 'Le service PassKeel est injoignable pour le moment. Réessayez dans une minute.',
+  choose: 'Choisir {plan}',
+  noteTeam: 'À partir de 10 sièges. Paiement sécurisé par Polar ; résiliable à tout moment.',
+  note: 'Paiement sécurisé par Polar ; résiliable à tout moment.',
+  footOpen: 'Prix en dollars américains, hors taxes. Polar, notre prestataire de paiement et vendeur officiel (merchant of record), envoie les reçus et les factures ; changez ou résiliez votre formule dans l’espace client de Polar. Les premiers clients conservent les prix de lancement tant qu’ils restent abonnés.',
+  faqQ: 'Puis-je acheter une formule payante dès aujourd’hui ?',
+  faqA: 'Oui. Choisissez une formule ci-dessus et payez en toute sécurité via Polar, notre vendeur officiel (merchant of record), avec l’e-mail de votre compte PassKeel. La formule suit cet e-mail : si vous avez déjà un compte, elle change en quelques secondes ; sinon, créez votre compte dans l’application PassKeel avec le même e-mail, et la formule s’applique dès que vous le confirmez. Les prix de lancement sont garantis tant que vous restez abonné.',
+};
+
+export default client;

@@ -31,7 +31,7 @@ for (const [path, lang, title] of [['/de/', 'de', 'PassKeel: viele Browserprofil
     expect(ld['@graph'].every((n) => n.inLanguage === lang)).toBe(true);
     // Untranslated targets fall back to the English page; translated ones stay in the language.
     await expect(page.locator('#site-header a[aria-label]').first()).toHaveAttribute('href', path);
-    await expect(page.locator('#site-header a.nv-trigger', { hasText: lang === 'de' ? 'Preise' : 'Tarifs' })).toHaveAttribute('href', '/pricing');
+    await expect(page.locator('#site-header a.nv-trigger', { hasText: lang === 'de' ? 'Preise' : 'Tarifs' })).toHaveAttribute('href', `/${lang}/pricing`);
   });
 }
 
@@ -52,7 +52,7 @@ test('English pages keep their titles, lang and plain addresses', async ({ page 
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US');
   }
   // A page that exists only in English has no hreflang alternates.
-  await page.goto('/pricing/');
+  await page.goto('/docs/');
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
   // The home page lists its translations.
   await page.goto('/');
@@ -81,7 +81,7 @@ test('header switcher: English -> Deutsch -> Français -> English', async ({ pag
 
 test('switcher on an English-only page offers the other languages’ home pages', async ({ page }) => {
   await quiet(page);
-  await page.goto('/pricing/');
+  await page.goto('/docs/');
   const sw = page.locator('#site-header details[data-lang-switcher]');
   await sw.locator('summary').click();
   const de = sw.getByRole('link', { name: /Deutsch/ });
@@ -162,8 +162,8 @@ test('suggestion bar: once, in the browser language, only where a translation ex
   await expect(bar).toContainText('Diese Seite gibt es auch auf Deutsch.');
   await expect(bar.locator('a')).toHaveAttribute('href', '/de/');
   await expect(page).toHaveURL(/localhost:\d+\/$/); // no automatic redirect
-  await page.goto('/pricing/');
-  await expect(page.locator('#lang-suggest')).toHaveCount(0); // no German pricing page yet
+  await page.goto('/docs/');
+  await expect(page.locator('#lang-suggest')).toHaveCount(0); // no German docs page
   await page.goto('/');
   await bar.locator('[data-lsg-close]').click();
   await expect(bar).toBeHidden();

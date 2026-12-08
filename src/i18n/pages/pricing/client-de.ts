@@ -1,1 +1,47 @@
-export { default } from './client-en';
+// /de/pricing strings that the browser needs, German. Same shape as client-en.ts.
+import type { PricingClientStrings } from './client-en';
+
+const client: PricingClientStrings = {
+  plan: {
+    intl: 'de-DE',
+    decimal: ',',
+    money: '{n $',
+    gb: 'GB',
+    mb: 'MB',
+    unlimited: 'Unbegrenzt',
+    seatsIncluded: '{n} enthalten',
+    unlimitedSeats: 'unbegrenzt viele Plätze',
+    seatOne: '{n} Platz',
+    seatMany: '{n} Plätze',
+    seatOneIncluded: '{n} Platz enthalten',
+    seatManyIncluded: '{n} Plätze enthalten',
+    extraSeats: 'Zusätzliche Plätze je {price} im Monat',
+    noLaunchLimits: 'Keine täglichen Startlimits',
+    lastVersions: 'Die letzten {n} Versionen jedes Profils',
+    hProfiles: '{n} Profile, {seats}',
+    hStorage: '{size} verschlüsselter Sync-Speicher',
+    everyFeature: 'Alle Funktionen enthalten',
+    freeNote: 'Keine Kreditkarte nötig · dauerhaft kostenlos',
+    monthlyNote: 'Monatliche Abrechnung · jährlich {price} / Monat',
+    annualNote: '{price} einmal im Jahr abgerechnet',
+    monthlyOnly: 'Nur monatliche Abrechnung',
+    extraSeatCell: 'je {price} / Monat',
+    notNeeded: 'Nicht nötig',
+  },
+  showCompare: 'Detaillierten Vergleich anzeigen',
+  hideCompare: 'Detaillierten Vergleich ausblenden',
+  seatsBetween: 'Wählen Sie zwischen {min} und {max} Plätzen.',
+  seatsAtLeast: 'Wählen Sie mindestens {min} Plätze.',
+  opening: 'Bezahlung wird geöffnet …',
+  httpError: 'Die Bezahlung konnte nicht gestartet werden (HTTP {status}). Versuchen Sie es in einer Minute erneut.',
+  retryAfter: 'Versuchen Sie es in {s} Sekunden erneut.',
+  unreachable: 'Der PassKeel-Dienst ist gerade nicht erreichbar. Versuchen Sie es in einer Minute erneut.',
+  choose: '{plan} wählen',
+  noteTeam: 'Ab 10 Plätzen. Sichere Bezahlung über Polar; jederzeit kündbar.',
+  note: 'Sichere Bezahlung über Polar; jederzeit kündbar.',
+  footOpen: 'Preise in US-Dollar, zuzüglich etwaiger Steuern. Polar, unser Zahlungsanbieter und Verkäufer (Merchant of Record), versendet Belege und Rechnungen; Tarife ändern oder kündigen Sie im Kundenportal von Polar. Frühe Kunden behalten die Einführungspreise, solange ihr Abonnement besteht.',
+  faqQ: 'Kann ich heute schon einen kostenpflichtigen Tarif kaufen?',
+  faqA: 'Ja. Wählen Sie oben einen Tarif und bezahlen Sie sicher über Polar, unseren Verkäufer (Merchant of Record), mit der E-Mail-Adresse Ihres PassKeel-Kontos. Der Tarif folgt dieser Adresse: Haben Sie bereits ein Konto, ändert er sich innerhalb von Sekunden; andernfalls legen Sie Ihr Konto in der PassKeel-App mit derselben Adresse an, und der Tarif wird angewendet, sobald Sie sie bestätigen. Die Einführungspreise bleiben, solange Ihr Abonnement besteht.',
+};
+
+export default client;

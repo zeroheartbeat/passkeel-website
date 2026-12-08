@@ -20,7 +20,7 @@ import { useI18n, pageStrings } from '../i18n';
 import { shotsFor } from '../i18n/shots';
 import type { KeelBrowserStrings } from '../i18n/pages/keel-browser/en';
 import type { ProductsStrings } from '../i18n/pages/products/en';
-import type { ReleaseNotesStrings } from '../i18n/pages/release-notes/en';
+import { noteKey, type ReleaseNotesStrings } from '../i18n/pages/release-notes/en';
 
 const { locale, lp, date } = useI18n(Astro);
 const s = pageStrings<KeelBrowserStrings>(import.meta.glob('../i18n/pages/keel-browser/*.ts', { eager: true }), locale);
@@ -141,7 +141,7 @@ const W = s.why;
         </div>
         <ul class="relative space-y-3">
           {KEEL_RELEASES.filter((r) => r.kind === 'browser' && !r.earlier).slice(0, 3).map((r) => (
-            <li class="rounded-xl border border-white/10 bg-white/[.04] p-4"><p class="font-display text-[16px] font-bold text-white">Keel {r.version} <span class="ml-1 font-sans text-[13px] font-normal text-[#aab4c4]">{locale === 'en' ? r.date : date(r.date)}</span></p><p class="mt-1 text-[14px] text-[#c7cfdc]">{(rn.notes[r.tag] ?? r.notes)[0]}</p></li>
+            <li class="rounded-xl border border-white/10 bg-white/[.04] p-4"><p class="font-display text-[16px] font-bold text-white">Keel {r.version} <span class="ml-1 font-sans text-[13px] font-normal text-[#aab4c4]">{locale === 'en' ? r.date : date(r.date)}</span></p><p class="mt-1 text-[14px] text-[#c7cfdc]">{(rn.notes[noteKey(r.tag)] ?? r.notes)[0]}</p></li>
           ))}
         </ul>
       </div>

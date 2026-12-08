@@ -7,15 +7,15 @@ import DownloadButton from '../components/DownloadButton.astro';
 import { RELEASES, KEEL_RELEASES } from '../releases';
 import { STORE } from '../consts';
 import { useI18n, pageStrings } from '../i18n';
-import type { ReleaseNotesStrings } from '../i18n/pages/release-notes/en';
+import { noteKey, type ReleaseNotesStrings } from '../i18n/pages/release-notes/en';
 
 const { locale, lp, date } = useI18n(Astro);
 const s = pageStrings<ReleaseNotesStrings>(import.meta.glob('../i18n/pages/release-notes/*.ts', { eager: true }), locale);
 const fmt = (d: string) => date(d);
 /** A release's notes in this language, and whether they had to stay in English. */
-const notesOf = (r: { tag: string; notes: string[] }) => ({ list: s.notes[r.tag] ?? r.notes, en: !s.notes[r.tag] && !!s.untranslated });
+const notesOf = (r: { tag: string; notes: string[] }) => ({ list: s.notes[noteKey(r.tag)] ?? r.notes, en: !s.notes[noteKey(r.tag)] && !!s.untranslated });
 /** Version as shown: test builds ("0.2.0 trial 18") get the page language's word for a test build. */
-const ver = (v: string) => v.replace(/ trial /, ` ${s.trialLabel} `);
+const ver = (v: string) => v.replace(/ trial /, ` ${s.buildLabel} `);
 // Public releases first; trial and r-builds go under "Earlier test builds" once a public release exists.
 const split = <T extends { earlier?: boolean }>(all: T[]) => {
   const cur = all.filter((r) => !r.earlier);

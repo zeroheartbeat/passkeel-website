@@ -14,7 +14,7 @@ import { RELEASES, KEEL_RELEASES } from '../releases';
 import { useI18n, pageStrings } from '../i18n';
 import { shotsFor } from '../i18n/shots';
 import type { DownloadStrings } from '../i18n/pages/download/en';
-import type { ReleaseNotesStrings } from '../i18n/pages/release-notes/en';
+import { noteKey, type ReleaseNotesStrings } from '../i18n/pages/release-notes/en';
 
 const { locale, lp, date } = useI18n(Astro);
 const s = pageStrings<DownloadStrings>(import.meta.glob('../i18n/pages/download/*.ts', { eager: true }), locale);
@@ -22,7 +22,7 @@ const rn = pageStrings<ReleaseNotesStrings>(import.meta.glob('../i18n/pages/rele
 const SHOTS = shotsFor(locale);
 const fill = (str: string, links: Record<string, string>) => Object.entries(links).reduce((acc, [k, v]) => acc.split(`{${k}}`).join(lp(v)), str);
 /** A release's first note in this language (English when it isn't translated). */
-const firstNote = (r: { tag: string; notes: string[] }) => (rn.notes[r.tag] ?? r.notes)[0];
+const firstNote = (r: { tag: string; notes: string[] }) => (rn.notes[noteKey(r.tag)] ?? r.notes)[0];
 
 const pkStoreNotes = RELEASES.find((r) => r.version === STORE.passkeel.version) ?? RELEASES[0];
 const keelStoreNotes = KEEL_RELEASES.find((r) => r.kind === 'browser' && r.version === STORE.keel.version) ?? KEEL_RELEASES.find((r) => r.kind === 'browser')!;

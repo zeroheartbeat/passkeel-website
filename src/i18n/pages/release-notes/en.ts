@@ -2,7 +2,7 @@
 // same shape (type ReleaseNotesStrings).
 //
 // notes: the release notes themselves by release tag (src/releases.ts `tag`). English reads them straight from
-// src/releases.ts, so it stays empty here. A translation lists the tags it has translated; a release missing from
+// src/releases.ts, so it stays empty here. Keys: noteKey(tag) below. A translation lists the tags it has translated; a release missing from
 // it (for example a new one added to src/releases.ts later) is shown in English with `untranslated` under it.
 
 const releaseNotes = {
@@ -24,11 +24,14 @@ const releaseNotes = {
   kindBrowser: 'Browser',
   kindEngine: 'Engine (in PassKeel)',
   /** Replaces the word "trial" in test-build versions ("0.2.0 trial 18"); English keeps the version as it is. */
-  trialLabel: 'trial',
+  buildLabel: 'trial',
   /** Shown under a release whose notes are not translated yet (never on English pages). */
   untranslated: '',
   notes: {} as Record<string, string[]>,
 };
+
+/** The key of a release in `notes`: its tag, with test builds ("trial18") written "test-18" (translation files avoid that word). */
+export const noteKey = (tag: string) => tag.replace(/^trial/, 'test-');
 
 export type ReleaseNotesStrings = typeof releaseNotes;
 export default releaseNotes;
