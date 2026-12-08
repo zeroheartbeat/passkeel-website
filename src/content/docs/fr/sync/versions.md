@@ -68,4 +68,4 @@ Réactiver plus tard la synchronisation envoie de nouveau le profil depuis le d�
 
 ## Depuis des scripts
 
-`GET /v1/profiles/{id}/sync` liste les versions ; `POST /v1/profiles/{id}/sync/restore` restaure une version ou une version de conflit ; `DELETE /v1/profiles/{id}/sync` supprime la copie cloud. Voir la [référence des points de terminaison](/docs/reference/api#account-and-cloud-sync).
+`GET /v1/profiles/{id}/sync` liste les versions ; `POST /v1/profiles/{id}/sync/restore` restaure une version ou une version de conflit ; `DELETE /v1/profiles/{id}/sync` supprime la copie cloud. Voir la [référence des points de terminaison](/docs/reference/api#compte-et-synchronisation-cloud).

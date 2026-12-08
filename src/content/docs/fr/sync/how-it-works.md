@@ -112,4 +112,4 @@ Chaque profil appartient à un seul compte. Si quelqu’un d’autre se connecte
 
 ## Depuis des scripts
 
-`GET /v1/sync/profiles` liste l’état de synchronisation de chaque profil, `POST /v1/profiles/{id}/sync/now` en synchronise un, `PUT /v1/profiles/{id}/sync` active ou désactive la synchronisation, et `POST /v1/sync/all` exécute **Sync all**. Voir la [référence des points de terminaison](/docs/reference/api#account-and-cloud-sync).
+`GET /v1/sync/profiles` liste l’état de synchronisation de chaque profil, `POST /v1/profiles/{id}/sync/now` en synchronise un, `PUT /v1/profiles/{id}/sync` active ou désactive la synchronisation, et `POST /v1/sync/all` exécute **Sync all**. Voir la [référence des points de terminaison](/docs/reference/api#compte-et-synchronisation-cloud).

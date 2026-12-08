@@ -107,4 +107,4 @@ Vous pouvez sortir des profils de votre espace de travail personnel, ou d’une 
 
 ## Depuis des scripts
 
-`POST /v1/profiles/{id}/shares` partage un profil (`accountId` pour un coéquipier ou `email` pour n’importe quel compte), `POST /v1/groups/{id}/share` partage un groupe, `POST /v1/profiles/{id}/transfer` propose un transfert et `PUT /v1/profiles/{id}/workspace` déplace un profil. Voir la [référence des points de terminaison](/docs/reference/api#teams-and-sharing).
+`POST /v1/profiles/{id}/shares` partage un profil (`accountId` pour un coéquipier ou `email` pour n’importe quel compte), `POST /v1/groups/{id}/share` partage un groupe, `POST /v1/profiles/{id}/transfer` propose un transfert et `PUT /v1/profiles/{id}/workspace` déplace un profil. Voir la [référence des points de terminaison](/docs/reference/api#équipes-et-partage).

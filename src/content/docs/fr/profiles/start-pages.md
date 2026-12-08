@@ -35,4 +35,4 @@ Avec **Continue where I left off**, les pages de démarrage que vous avez saisie
 
 - Les profils importés conservent les pages de démarrage du fichier d’import.
 - Les modèles conservent les pages de démarrage : chaque profil créé à partir d’un modèle démarre donc sur les mêmes pages.
-- Depuis des scripts : le champ `onOpen` du profil vaut `restore` ou `startPages`, et `startUrls` contient la liste. Voir la [référence des points de terminaison](/docs/reference/api#profiles).
+- Depuis des scripts : le champ `onOpen` du profil vaut `restore` ou `startPages`, et `startUrls` contient la liste. Voir la [référence des points de terminaison](/docs/reference/api#profils).

@@ -47,4 +47,4 @@ L’onglet **Extensions** comporte aussi **Advanced: browser policies** (avancé
 
 - Le code des extensions n’est pas synchronisé ; leurs données, si. Voir [Ce qui est synchronisé](/docs/sync/how-it-works#ce-qui-est-synchronisé).
 - Les extensions font partie de ce qu’un site peut remarquer. Installez dans chaque profil ce dont vous avez besoin, pas tout partout.
-- Depuis des scripts : `/v1/extensions`, `/v1/extensions/assign` et `/v1/{kind}/{id}/extensions`. Voir la [référence des points de terminaison](/docs/reference/api#extensions-and-policies).
+- Depuis des scripts : `/v1/extensions`, `/v1/extensions/assign` et `/v1/{kind}/{id}/extensions`. Voir la [référence des points de terminaison](/docs/reference/api#extensions-et-stratégies).

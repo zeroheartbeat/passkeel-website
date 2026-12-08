@@ -43,7 +43,7 @@ Des cookies exportés valent une connexion : toute personne qui possède le fi
 - Les cookies d’un profil synchronisé **fermé** sont modifiés dans sa copie locale ; si le profil est encore en cours de synchronisation, PassKeel attend d’abord la fin de celle-ci (jusqu’à deux minutes).
 - Un profil [verrouillé par votre PIN](/docs/profiles/protection) a des cookies chiffrés ; ouvrez-le pour les manipuler.
 - Pour importer des cookies pour **de nombreux profils à la fois**, utilisez l’[assistant d’import](/docs/profiles/create#importer-des-profils) : un tableur avec une colonne de cookies, ou un fichier de cookies par profil.
-- Depuis des scripts : `GET` et `POST /v1/profiles/{id}/cookies` (JSON ou Netscape). Voir la [référence des points de terminaison](/docs/reference/api#profiles).
+- Depuis des scripts : `GET` et `POST /v1/profiles/{id}/cookies` (JSON ou Netscape). Voir la [référence des points de terminaison](/docs/reference/api#profils).
 - Dans une équipe, l’export des cookies d’un profil partagé nécessite le droit **Export data and automate** (exporter les données et automatiser).
 
 ## Autorisation de localisation

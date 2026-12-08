@@ -89,4 +89,4 @@ Si un ordinateur a été perdu ou volé, [modifiez aussi votre mot de passe](/do
 
 ## Depuis des scripts
 
-L’ouverture d’un profil ouvert ailleurs répond `409 sync_locked`, avec le nom de l’ordinateur détenteur, son e-mail et sa dernière vérification. `POST /v1/profiles/{id}/sync/takeover` demande un passage de relais (ou le force lorsque le détenteur ne répond plus), et `PUT /v1/sync/settings` définit le délai d’inactivité de passage de relais de cet ordinateur. Voir la [référence des points de terminaison](/docs/reference/api#account-and-cloud-sync).
+L’ouverture d’un profil ouvert ailleurs répond `409 sync_locked`, avec le nom de l’ordinateur détenteur, son e-mail et sa dernière vérification. `POST /v1/profiles/{id}/sync/takeover` demande un passage de relais (ou le force lorsque le détenteur ne répond plus), et `PUT /v1/sync/settings` définit le délai d’inactivité de passage de relais de cet ordinateur. Voir la [référence des points de terminaison](/docs/reference/api#compte-et-synchronisation-cloud).

@@ -74,4 +74,4 @@ PassKeel vous avertit lorsqu’une fenêtre se trouverait en dehors de l’écra
 
 Le synchroniseur est inclus dans chaque formule, Free comprise, avec jusqu’à 50 fenêtres suiveuses.
 
-Depuis des scripts : `/v1/synchronizer/start`, `/pause`, `/resume`, `/text` et `/stop`, ainsi que `POST /v1/windows/arrange`. Voir la [référence des points de terminaison](/docs/reference/api#window-synchronizer).
+Depuis des scripts : `/v1/synchronizer/start`, `/pause`, `/resume`, `/text` et `/stop`, ainsi que `POST /v1/windows/arrange`. Voir la [référence des points de terminaison](/docs/reference/api#synchroniseur-de-fenêtres).
