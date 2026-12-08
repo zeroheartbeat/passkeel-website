@@ -106,3 +106,17 @@ Stay in US dollars, written as in English but with the local number format: Germ
 Translations of privacy, terms, cookies, aup and telemetry are for convenience; the English version is binding.
 `LegalLayout` shows that notice automatically on `/de` and `/fr`. Do not soften or add obligations; when a legal term
 has no exact equivalent, keep the English term in brackets once.
+
+## UI labels (docs-de)
+
+The PassKeel app is English-only, so the docs quote its labels in English, exactly as on screen and in bold:
+**Settings → Sync**, **New profile**. In German docs the first mention of a label on a page gets a German gloss in
+parentheses when it helps the reader, in normal type: **Settings → Sync** (Einstellungen → Sync),
+**Proxies from the library, in turn** (Proxys aus der Bibliothek, der Reihe nach). Later mentions on the same page
+use the English label alone. Self-explanatory labels (**OK**, **Import**, **Export**, **Sync**) get no gloss.
+Messages the app shows are quoted in English in „…“, with a German gloss in parentheses when it helps. Code, API
+fields, error codes and endpoint paths are never glossed or translated.
+
+Known clash with the banned-word list: the import dialog's button is labelled **Preview** and the endpoint is
+`/v1/import/preview`. Both are kept verbatim (readers must find them on screen or call them); `npm run check:i18n`
+reports these lines until the check allows these two exact spellings.
