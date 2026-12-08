@@ -27,8 +27,15 @@ const translated = [
   ...LOCALES.flatMap((l) => [`src/pages/${l}`, `src/content/blog/${l}`, `src/content/docs/${l}`].flatMap((d) => walk(join(ROOT, d)).map((f) => relative(ROOT, f)))),
 ].filter((f) => /\.(ts|astro|md|mdx)$/.test(f) && existsSync(join(ROOT, f)));
 for (const f of translated) {
+  const md = /\.mdx?$/.test(f);
+  let fence = false;
   readFileSync(join(ROOT, f), 'utf8').split('\n').forEach((line, i) => {
     if (/^\s*(\/\/|\*|import )/.test(line)) return; // code comments and imports
+    // Markdown code (fenced blocks and `inline spans`) holds API identifiers such as /v1/import/preview or the beta channel.
+    if (md && /^\s*```/.test(line)) { fence = !fence; return; }
+    if (md && fence) return;
+    if (md && /^#+ [A-Z]+ \/\S*$/.test(line)) return; // endpoint headings in the API reference, e.g. "### POST /v1/import/preview"
+    if (md) line = line.replace(/`[^`]*`/g, '');
     for (const m of line.matchAll(BANNED)) { console.log(`BANNED  ${f.replace(/\\/g, '/')}:${i + 1}: "${m[0]}"`); problems++; }
   });
 }

@@ -82,7 +82,7 @@ Lorsque l’ordinateur manque de mémoire, PassKeel affiche un bandeau qui sugg�
 
 Un profil au statut **Sync problem** (problème de synchronisation) : ouvrez sa boîte de dialogue **Sync…** pour en connaître la raison. Causes courantes :
 
-- Pas de connexion : il réessaie de lui-même (après 1, 2, 4, 8, puis toutes les 15 minutes), ou choisissez **Sync now** (synchroniser maintenant).
+- Pas de connexion : il retente la connexion de lui-même (après 1, 2, 4, 8, puis toutes les 15 minutes), ou choisissez **Sync now** (synchroniser maintenant).
 - **Not synced: plan full** (non synchronisé : formule pleine) ou stockage plein : voir [Limites des formules](/docs/sync/how-it-works#limites-des-formules).
 - **Two versions** (deux versions) : voir [Conflits](/docs/sync/versions#conflits-two-versions).
 
