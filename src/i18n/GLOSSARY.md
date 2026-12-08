@@ -120,3 +120,75 @@ fields, error codes and endpoint paths are never glossed or translated.
 Known clash with the banned-word list: the import dialog's button is labelled **Preview** and the endpoint is
 `/v1/import/preview`. Both are kept verbatim (readers must find them on screen or call them); `npm run check:i18n`
 reports these lines until the check allows these two exact spellings.
+
+## Terms added by the German docs (docs-de)
+
+German column only; French may add its own. These are the choices used across `src/content/docs/de/`.
+
+| English | German |
+|---|---|
+| endpoint reference | Endpunkt-Referenz |
+| request body / response shape | Anfragetext / Form der Antwort |
+| required (field) | erforderlich |
+| base URL | Basis-URL |
+| event / event stream | Ereignis / Ereignisstrom |
+| rate limit | Ratenbegrenzung |
+| background service | Hintergrunddienst |
+| tray icon | Tray-Symbol |
+| data folder | Datenordner |
+| two-step sign-in | Anmeldung in zwei Schritten |
+| authentication code | Bestätigungscode |
+| recovery codes | Wiederherstellungscodes |
+| account PIN / account password | Konto-PIN / Kontopasswort |
+| account key | Kontoschlüssel |
+| security key (team) | Sicherheitsschlüssel |
+| session | Sitzung |
+| sign out (a computer) | abmelden |
+| check-in (computer to service) | Rückmeldung |
+| offline grace | Offline-Kulanzzeit |
+| checkout | Bezahlvorgang |
+| merchant of record | Verkäufer im eigenen Namen (Merchant of Record) |
+| customer portal | Kundenportal |
+| launch prices | Einführungspreise |
+| conflict version | Konfliktversion |
+| "Two versions" (status) | „Two versions“ (Zwei Versionen) |
+| take over | übernehmen |
+| idle / idle time | Inaktivität / Leerlaufzeit |
+| hidden profiles shown | angezeigt |
+| exit IP | Ausgangs-IP |
+| location warning | Standortwarnung |
+| location matching | Standortabgleich |
+| location database | Standortdatenbank |
+| locale (browser) | Gebietsschema |
+| screen scale / device pixel ratio | Skalierung / Gerätepixelverhältnis |
+| work area (monitor) | Arbeitsbereich |
+| graphics card | Grafikkarte |
+| noise (canvas, audio) | noise (Rauschen) |
+| seed (fingerprint) | Seed |
+| major version | Hauptversion |
+| user agent | User-Agent |
+| datacenter / residential / mobile proxy | Datacenter- (Rechenzentrums-) / Residential- / Mobilfunk-Proxy |
+| sticky / rotating session | feste / rotierende Sitzung |
+| proxy library | Proxy-Bibliothek |
+| paste a list (preview of the lines) | Liste einfügen (Vorabanzeige) |
+| import wizard | Import-Assistent |
+| import "preview" step (the screen) | Prüfansicht (the button stays **Preview**, see UI labels) |
+| extension library | Erweiterungsbibliothek |
+| browser policies | Browser-Richtlinien |
+| start pages | Startseiten |
+| "continue where I left off" | dort weitermachen, wo Sie aufgehört haben |
+| main window / follower (synchronizer) | Hauptfenster / Folgefenster |
+| tile / cascade | kacheln / überlappend |
+| recording / steps | Aufzeichnung / Schritte |
+| no-code recorder | No-Code-Recorder |
+| crash report / crash dump | Absturzbericht / Absturzabbild |
+| banner (in-app notice) | Hinweisbanner |
+| bulk bar | Leiste für Massenaktionen |
+| row menu | Zeilenmenü |
+| command palette | Befehlspalette |
+| badge (store / status) | Abzeichen |
+
+Anchors: German docs keep the English heading ids so links from any page keep working. A translated heading that
+is the target of a `#fragment` link anywhere on the site ends with an empty span carrying the English id, e.g.
+`## Konto löschen <span id="delete-your-account"></span>`. Headings that are code (`### GET /v1/profiles`) stay
+untranslated and need no span.
