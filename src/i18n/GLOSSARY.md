@@ -192,3 +192,44 @@ Anchors: German docs keep the English heading ids so links from any page keep wo
 is the target of a `#fragment` link anywhere on the site ends with an empty span carrying the English id, e.g.
 `## Konto löschen <span id="delete-your-account"></span>`. Headings that are code (`### GET /v1/profiles`) stay
 untranslated and need no span.
+
+<!-- docs-fr -->
+## French docs: UI labels and added terms (docs-fr)
+
+**UI labels.** App labels stay in English and in bold, as the app shows them (**Settings**, **New profile**, **Sync now**).
+The first time a label appears on a page, add a French gloss in parentheses: **Sync now** (synchroniser maintenant).
+Later mentions on the same page carry no gloss. Quoted app messages stay in English, followed by a French gloss in
+parentheses. Team role names (owner, admin, member, viewer) stay in English. Windows and Microsoft Store labels use
+the French Windows wording: **Paramètres > Applications > Démarrage**, **Obtenir**, **Bibliothèque**,
+**Obtenir les mises à jour**, **Désinstaller**. The import button "Preview" is described in French
+(« lancez la prévisualisation ») because "preview" and « aperçu » are banned words.
+
+**Typography.** Narrow no-break space (U+202F) before `: ; ! ?` and inside « », and as the thousands separator
+(3 000). Prices as `5 $ / mois`. Code, commands, paths, URLs and API identifiers are never translated.
+
+| English | Français |
+|---|---|
+| preview (of an import, a bundle, settings) | prévisualisation / prévisualiser |
+| support bundle | paquet de diagnostic |
+| hand-over | passage de relais |
+| sticky / rotating (proxy session) | synchronisation persistante / rotative |
+| leader / followers (synchronizer) | fenêtre principale / fenêtres suiveuses |
+| window synchronizer | synchroniseur de fenêtres |
+| fingerprint settings | réglages de l’empreinte |
+| location match | accord avec la localisation |
+| seed | graine |
+| exit IP | IP de sortie |
+| lease (sync) | bail |
+| heartbeat | signal de présence |
+| key rotation | renouvellement de clé |
+| key holder | détenteur de la clé |
+| recording / run / schedule | enregistrement / exécution / planification |
+| policies (Chrome) | stratégies |
+| trash | corbeille |
+| hidden profiles | profils masqués |
+| entitlement | droit d’utilisation |
+| offline grace | délai de grâce hors ligne |
+| engine (Keel Engine) | moteur |
+| pin (an engine) | épingler |
+| retry (on its own) | retenter (never « réessayer », which contains a banned string) |
+<!-- /docs-fr -->

@@ -1,0 +1,97 @@
+---
+title: 'Formules et limites'
+slug: account/plans
+description: 'Les formules Free, Solo, Pro, Team et Scale : toutes les fonctions dans chaque formule, toutes les limites dans un seul tableau, ce qui se passe à une limite, et comment acheter, changer ou résilier une formule.'
+keywords: 'formules tarifs limites gratuit annuel mensuel prix de lancement profils sièges stockage synchronisation versions automatisation planifications synchroniseur mise à niveau facturation paiement plans pricing limits free solo pro team scale yearly annual launch pricing profiles seats storage sync versions automation schedules synchronizer upgrade billing payment plan limit'
+---
+
+## Les formules
+
+Chaque formule comprend toutes les fonctions. Les formules ne diffèrent que par leurs limites : profils, sièges et stockage de synchronisation.
+
+| | Free | Solo | Pro | Team | Scale |
+|---|---|---|---|---|---|
+| **Prix, facturation mensuelle** | 0 $ | 5 $ / mois | 15 $ / mois | 39 $ / mois | 99 $ / mois |
+| **Prix, facturation annuelle** | 0 $ | 3,50 $ / mois | 10 $ / mois | 29 $ / mois | 79 $ / mois |
+| **Profils** (par compte, synchronisés et locaux confondus) | 5 | 50 | 200 | 1 000 | 5 000 |
+| **Sièges** (personnes dans vos espaces de travail d’équipe) | 1 | 1 | 3 | 10 inclus, sièges supplémentaires à 2 $ / mois chacun | Illimités |
+| **Stockage de synchronisation chiffrée** | 200 Mo | 2 Go | 10 Go | 50 Go | 200 Go |
+| **Taille maximale par profil synchronisé** | 200 Mo | 200 Mo | 500 Mo | 500 Mo | 500 Mo |
+| **Versions antérieures conservées par profil** | 1 | 5 | 5 | 5 | 5 |
+| **Versions de conflit conservées** | 5 | 5 | 5 | 5 | 5 |
+| **Limites quotidiennes de lancement** | Aucune | Aucune | Aucune | Aucune | Aucune |
+
+Inclus dans chaque formule, Free compris :
+
+- La synchronisation cloud et le passage de relais automatique
+- L’API locale, les SDK, Puppeteer, Playwright et Selenium
+- Le synchroniseur de fenêtres (jusqu’à 50 fenêtres suiveuses)
+- L’enregistreur sans code, des exécutions sur jusqu’à 50 profils à la fois, et jusqu’à 200 planifications
+- Les espaces de travail d’équipe avec rôles et droits par profil (invitez autant de personnes que vos sièges le permettent)
+- Le partage avec n’importe quel compte PassKeel, et les transferts vers un autre compte
+
+Les prix sont en dollars américains, hors taxes. La facturation annuelle est moins chère parce qu’elle représente un paiement par an au lieu de douze. Il n’y a aucune limite au nombre d’ordinateurs que vous utilisez ni au nombre de profils ouverts en même temps ; la mémoire de votre ordinateur est la limite pratique (prévoyez environ 600 Mo par profil ouvert).
+
+<div class="pk-note pk-planned">
+
+**Le paiement en ligne ouvre bientôt.** D’ici là, les formules payantes ne sont pas en vente et tout le monde commence avec Free. Ce sont des prix de lancement : les premiers clients les conservent aussi longtemps qu’ils restent abonnés. Si Free ne vous suffit pas dès aujourd’hui, [contactez-nous](/contact). Consultez la page [Tarifs](/pricing) : elle l’indique dès que le paiement est ouvert.
+
+</div>
+
+## Acheter, changer et résilier une formule
+
+Une fois le paiement ouvert, les formules payantes s’achètent sur la [page des tarifs](/pricing), pas dans l’application, et il n’y a pas de connexion sur le site web : **votre formule suit l’adresse e-mail avec laquelle vous payez**. **Change plan** (changer de formule), dans l’application (Account), ouvre la page des tarifs.
+
+### Acheter une formule
+
+1. Sur la page [Tarifs](/pricing), choisissez la facturation mensuelle ou annuelle, puis une formule. Pour Team, indiquez d’abord le nombre de sièges (10 ou plus ; chaque siège au-delà de 10 est facturé comme siège supplémentaire ; le paiement Polar permet aussi de le modifier).
+2. Le paiement sécurisé de Polar s’ouvre. **Polar** est notre prestataire de paiement et le vendeur officiel (merchant of record) : il encaisse le paiement, calcule la taxe de vente ou la TVA éventuelle, et vous envoie par e-mail votre reçu et vos factures.
+3. Lors du paiement, saisissez l’**adresse e-mail de votre compte PassKeel** (ou celle avec laquelle vous le créerez).
+4. Après le paiement, vous voyez **Payment received** (paiement reçu) et nous vous envoyons par e-mail la suite des opérations :
+   - **Vous avez déjà un compte avec cette adresse e-mail :** il passe à la nouvelle formule en quelques secondes. Vos ordinateurs reçoivent les nouvelles limites lors de leur prochaine vérification ; **Check now** (vérifier maintenant), sur la page Account de l’application, les récupère immédiatement.
+   - **Pas encore de compte avec cette adresse e-mail :** [téléchargez PassKeel](/download) et [créez votre compte dans l’application](/docs/getting-started/account#créer-un-compte-dans-lapplication) avec cette même adresse. La formule s’applique dès que vous confirmez l’adresse.
+
+### Changer ou résilier une formule
+
+Les abonnements se gèrent dans le **portail client de Polar** : ouvrez-le avec **Manage subscription** (gérer l’abonnement) sur la page [Gérer l’abonnement](/account) et connectez-vous-y avec l’adresse e-mail utilisée pour payer (Polar vous envoie un code à usage unique par e-mail). Vous pouvez y :
+
+- Passer à une autre formule ou à l’autre période de facturation, ou modifier le nombre de sièges Team.
+- Mettre à jour votre moyen de paiement, et consulter vos factures et reçus.
+- **Résilier.** Une formule résiliée reste active jusqu’à la fin de la période payée ; le compte passe ensuite à Free. Rien n’est supprimé (voir plus bas).
+
+Si un paiement échoue, la formule reste active pendant que Polar le retente ; mettez à jour votre moyen de paiement dans le portail client.
+
+Vous avez acheté une formule deux fois, ou payé avec la mauvaise adresse e-mail ? Écrivez à [support@passkeel.com](mailto:support@passkeel.com) : nous remboursons les achats en double et pouvons rattacher une formule au bon compte.
+
+Questions sur un paiement ou un remboursement : [support@passkeel.com](mailto:support@passkeel.com).
+
+## Où voir votre formule
+
+**Account > Plan and billing** (formule et facturation) affiche votre formule avec des jauges pour les profils, le stockage cloud et les versions conservées, et indique si l’API d’automatisation est incluse. La carte **Plan and licence** (formule et licence) affiche l’état de la licence et « Works offline until … » (fonctionne hors ligne jusqu’au …). **Check now** récupère votre formule depuis le serveur, par exemple juste après un changement.
+
+## Ce qui se passe à une limite
+
+PassKeel refuse l’action et indique de quelle limite il s’agit et que faire. Les cas les plus courants :
+
+| Situation | Message |
+|---|---|
+| Créer un profil au-delà de la limite | « Your plan allows 5 profiles per account and your account has 5 (synced ones plus those kept only on your computers). Delete profiles, sign out computers you no longer use (Account page, Computers), or upgrade the plan. » (votre formule permet 5 profils par compte et votre compte en a 5 ; supprimez des profils, déconnectez les ordinateurs inutilisés ou passez à une formule supérieure) |
+| Importer plus de profils que la place disponible | « Your plan has room for 2 of these 40 profiles (3 of 5 used)… » (votre formule a de la place pour 2 de ces 40 profils), avec **Import the first 2 only** (n’importer que les 2 premiers) |
+| Plus de place dans le cloud | Statut **Not synced: plan full** (non synchronisé : formule pleine) ; le profil reste sur cet ordinateur et s’envoie dès qu’il y a de la place |
+| Un profil trop volumineux pour être synchronisé | Les données facultatives sont d’abord exclues ; si cela ne suffit pas, il n’est pas envoyé (« The Free plan syncs up to 200 MB per profile », la formule Free synchronise jusqu’à 200 Mo par profil) |
+| Stockage cloud plein | « The workspace's storage is full » (le stockage de l’espace de travail est plein) |
+| Inviter au-delà de la limite de sièges | « The Pro plan has 3 seats and 3 are in use (members and pending invitations); upgrade for more » (la formule Pro a 3 sièges, tous utilisés ; passez à une formule supérieure pour en avoir plus) |
+
+<div class="pk-note pk-tip">
+
+Les profils dans la corbeille et ceux conservés uniquement sur un ordinateur que vous n’utilisez plus comptent toujours. Videz la corbeille et déconnectez les anciens ordinateurs sous **Account > Computers** pour libérer de la place.
+
+</div>
+
+## Passer à une formule inférieure
+
+Les profils existants continuent de se synchroniser après le passage à une formule inférieure ; les nouveaux profils au-delà de la nouvelle limite sont refusés, et les nouveaux envois au-delà des nouvelles limites attendent qu’il y ait de la place.
+
+## Délai de grâce hors ligne
+
+Votre formule est confirmée auprès du service de PassKeel toutes les quelques heures. Si PassKeel ne parvient pas à le joindre pendant **72 heures**, il cesse d’ouvrir et de créer des profils jusqu’à ce que vous soyez de nouveau en ligne ; rien n’est supprimé. Voir [Utilisation hors ligne](/docs/sync/how-it-works#utilisation-hors-ligne).
