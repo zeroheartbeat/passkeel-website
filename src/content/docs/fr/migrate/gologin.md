@@ -43,7 +43,7 @@ Les proxys intégrés de GoLogin ne peuvent pas être transférés : leur adre
 3. Choisissez vos options **Groups** et **Proxies**, et ajoutez éventuellement une étiquette avec **Add a tag to every profile** (par exemple `from-gologin`).
 4. Choisissez **Import**.
 
-Une liste de proxys crée un profil par proxy ; vous pouvez les renommer ensuite, ou attribuer les proxys à des profils importés depuis la [bibliothèque de proxys](/docs/proxies/add#assign-proxies-to-profiles).
+Une liste de proxys crée un profil par proxy ; vous pouvez les renommer ensuite, ou attribuer les proxys à des profils importés depuis la [bibliothèque de proxys](/docs/proxies/add#attribuer-des-proxys-aux-profils).
 
 ## Ce qui est repris
 

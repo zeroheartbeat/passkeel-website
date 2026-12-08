@@ -130,7 +130,7 @@ PassKeel vérifie chaque modification des réglages :
 - Les **erreurs** empêchent l’enregistrement, et le navigateur refuse de démarrer avec un ensemble non valide. Exemples : un user agent dont la version ne correspond pas au navigateur, une plateforme qui ne correspond pas au système, un facteur d’échelle que Windows ne propose pas, une police qui n’est pas installée.
 - Les **avertissements** peuvent être conservés délibérément : un fuseau horaire ou une langue qui ne correspond pas au proxy, une position éloignée de celui-ci, un écran plus grand que votre moniteur.
 
-Les avertissements de localisation apparaissent en haut de l’éditeur avec **Match the proxy** (s’aligner sur le proxy) et **Keep *value*** (conserver la valeur). Voir [Accord avec la localisation](/docs/proxies/location#location-warnings).
+Les avertissements de localisation apparaissent en haut de l’éditeur avec **Match the proxy** (s’aligner sur le proxy) et **Keep *value*** (conserver la valeur). Voir [Accord avec la localisation](/docs/proxies/location#avertissements-de-localisation).
 
 ## New fingerprint et Fix it for me
 

@@ -43,7 +43,7 @@ Les profils comptent comme d’habitude dans la limite de profils de votre formu
 
 <div class="pk-note pk-tip">
 
-Si le modèle a un proxy, tous les profils créés à partir de lui partagent ce proxy. Pour donner à chaque profil le sien, sélectionnez ensuite les nouveaux profils et utilisez **Proxy > One each from a list** (un chacun depuis une liste ; voir [Attribuer des proxys](/docs/proxies/add#assign-proxies-to-profiles)).
+Si le modèle a un proxy, tous les profils créés à partir de lui partagent ce proxy. Pour donner à chaque profil le sien, sélectionnez ensuite les nouveaux profils et utilisez **Proxy > One each from a list** (un chacun depuis une liste ; voir [Attribuer des proxys](/docs/proxies/add#attribuer-des-proxys-aux-profils)).
 
 </div>
 

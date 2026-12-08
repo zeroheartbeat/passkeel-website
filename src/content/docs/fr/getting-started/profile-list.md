@@ -66,7 +66,7 @@ Lorsque des profils sont sélectionnés, la barre de filtres devient la barre d�
 - **Open** (ouvrir) et **Close** (fermer),
 - **Move to group** (déplacer vers un groupe), ou **New group…** (nouveau groupe),
 - **Tags** : ajouter ou retirer des étiquettes sur tous les profils,
-- **Proxy** : un même proxy pour tous, un proxy chacun pris dans une liste, ou retirer le proxy (voir [Attribuer des proxys](/docs/proxies/add#assign-proxies-to-profiles)),
+- **Proxy** : un même proxy pour tous, un proxy chacun pris dans une liste, ou retirer le proxy (voir [Attribuer des proxys](/docs/proxies/add#attribuer-des-proxys-aux-profils)),
 - **Extensions** : ajouter ou retirer des extensions de la bibliothèque,
 - **⋯ More bulk actions** (plus d’actions groupées) : **Mirror actions across windows…** (reproduire les actions dans les fenêtres ; le [synchroniseur de fenêtres](/docs/automation/synchronizer)), **Arrange windows…** (disposer les fenêtres), **Clone** (cloner) et **Save as template** (enregistrer comme modèle), avec un seul profil sélectionné, **Share…** (partager) et **Transfer…** (transférer), si votre rôle le permet, **Select all** (tout sélectionner),
 - **Move to trash** (placer dans la corbeille),
