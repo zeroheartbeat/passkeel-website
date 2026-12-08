@@ -1,0 +1,62 @@
+---
+// "Manage plan": how plans work (buy first, the plan follows the e-mail; passkeel-dev server,
+// billing). No sign-in or sign-up on the site: accounts are made in the app, subscriptions are
+// managed in Polar's customer portal (its URL comes from the API at runtime).
+// Every language: /account, /de/account, /fr/account; the words are in src/i18n/pages/account/<locale>.ts.
+// The text the script sets is passed through data-with-portal (see README "Adding a UI string").
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import { useI18n, pageStrings } from '../i18n';
+import type { AccountStrings } from '../i18n/pages/account/en';
+const { locale, lp } = useI18n(Astro);
+const s = pageStrings<AccountStrings>(import.meta.glob('../i18n/pages/account/*.ts', { eager: true }), locale);
+/** Fill {name} link placeholders in a string with localised paths. */
+const fill = (str: string, links: Record<string, string>) => Object.entries(links).reduce((acc, [k, v]) => acc.split(`{${k}}`).join(lp(v)), str);
+---
+<BaseLayout title={s.meta.title} description={s.meta.description}>
+  <PageHero eyebrow={s.hero.eyebrow} title={s.hero.title} lead={s.hero.lead} crumbs={[{ label: s.hero.crumb, href: lp('/account') }]}>
+    <DownloadButton source="account" icon={false} />
+  </PageHero>
+
+  <section class="section pb-4" id="billing" aria-labelledby="billing-h">
+    <div class="container-x">
+      <div class="card mx-auto max-w-[880px] p-7 sm:p-9">
+        <h2 id="billing-h" class="h-card">{s.billing.title}</h2>
+        <ol class="mt-4 grid gap-3 text-[15.5px] leading-[1.6] text-body">
+          {s.billing.steps.map((step) => <li set:html={fill(step, { pricing: '/pricing' })} />)}
+        </ol>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="mailto:support@passkeel.com" class="btn btn-primary" id="portal-btn" hidden>{s.billing.portalButton}</a>
+          <DownloadButton source="account-manage" label={s.billing.download} variant="outline" />
+        </div>
+        <p class="mt-4 text-[14.5px] leading-[1.6] text-muted" id="portal-note" data-with-portal={s.billing.noteWithPortal} set:html={s.billing.note} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-x grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {s.cards.map((c) => <div class="card p-7"><h2 class="h-card !text-[20px]">{c.title}</h2><p class="mt-2 text-[15.5px] leading-[1.6] text-body" set:html={c.text} /></div>)}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { apiBase, meta, portalUrl } from '../lib/apiBase';
+  // A confirmation link from an older sign-up on this site (/account/?verify=<token>): the
+  // server's own confirmation page takes it now.
+  const verify = new URLSearchParams(location.search).get('verify');
+  if (verify && /^[A-Za-z0-9_-]{8,200}$/.test(verify)) {
+    location.replace(`${apiBase()}/v1/auth/verify-email?token=${encodeURIComponent(verify)}`);
+  }
+  // Polar's customer portal from the API (GET /v1/meta portalUrl); without it, the support text stays.
+  (async () => {
+    const url = portalUrl(await meta());
+    if (!url) return;
+    const btn = document.getElementById('portal-btn') as HTMLAnchorElement | null;
+    const note = document.getElementById('portal-note');
+    if (btn) { btn.href = url; btn.rel = 'noopener'; btn.hidden = false; }
+    if (note && note.dataset.withPortal) note.textContent = note.dataset.withPortal;
+  })();
+</script>

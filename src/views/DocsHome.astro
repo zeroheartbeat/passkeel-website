@@ -1,0 +1,101 @@
+---
+// The documentation home, in every language: /docs, /de/docs, /fr/docs. Words in src/i18n/pages/docs/<locale>.ts;
+// section headings from docsNav.* (src/i18n/<locale>.ts). On /de and /fr, a docs page that is translated is linked
+// in that language with its translated title; the others link to the English page, marked EN (as in the sidebar).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import Icon from '../components/Icon.astro';
+import Shot from '../components/Shot.astro';
+import { shotsFor } from '../i18n/shots';
+import { DOCS_NAV } from '../lib/docs-nav';
+import { getDocs } from '../i18n/content';
+import { useI18n, pageStrings, prefixPath, DEFAULT_LOCALE, type UiKey } from '../i18n';
+import type { DocsHomeStrings } from '../i18n/pages/docs/en';
+const { locale, t, lp } = useI18n(Astro);
+const s = pageStrings<DocsHomeStrings>(import.meta.glob('../i18n/pages/docs/*.ts', { eager: true }), locale);
+const SHOTS = shotsFor(locale);
+const docs = new Map((await getDocs(DEFAULT_LOCALE)).map((d) => [d.id, d]));
+const local = locale === DEFAULT_LOCALE ? docs : new Map((await getDocs(locale)).map((d) => [d.id, d]));
+const guides = DOCS_NAV.find((s) => s.heading === 'Guides')!;
+const STYLE: Record<string, { icon: string; tone: 'blue' | 'sky' | 'violet' | 'teal' | 'pink' | 'amber' | 'cyan' | 'ink' }> = {
+  Profiles: { icon: 'layers', tone: 'blue' }, Proxies: { icon: 'globe', tone: 'teal' }, 'Cloud sync': { icon: 'cloud', tone: 'sky' },
+  'Teams & sharing': { icon: 'users', tone: 'violet' }, Automation: { icon: 'refresh', tone: 'amber' }, 'Account & plans': { icon: 'key', tone: 'pink' },
+  'Keel Browser': { icon: 'monitor', tone: 'ink' }, 'Moving to PassKeel': { icon: 'download', tone: 'cyan' },
+};
+/** A sidebar heading in the page's language (docsNav.* keys); unknown headings stay as written. */
+const heading = (h: string) => { const k = `docsNav.${h}`; const v = t(k as UiKey); return v === k ? h : v; };
+const pageLink = (slug: string) => {
+  const d = local.get(slug) ?? docs.get(slug);
+  const en = locale !== DEFAULT_LOCALE && !local.has(slug);
+  return { href: en ? `/docs/${slug}` : prefixPath(`/docs/${slug}`, locale), title: d?.data.nav ?? d?.data.title ?? slug, desc: d?.data.description ?? '', en };
+};
+const start = DOCS_NAV[0].groups[0].items.filter((i): i is { slug: string } => 'slug' in i).map((i) => pageLink(i.slug));
+---
+<BaseLayout title={s.meta.title} description={s.meta.description}>
+  <PageHero eyebrow={s.hero.eyebrow} title={s.hero.title} lead={s.hero.lead} crumbs={[{ label: s.hero.crumb, href: lp('/docs') }]}>
+    <form data-search-form role="search" class="flex w-full max-w-xl items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-5 pr-1.5 shadow-[var(--shadow-card)]">
+      <Icon name="search" class="h-5 w-5 text-muted" />
+      <label for="docs-q" class="sr-only">{s.search.label}</label>
+      <input id="docs-q" type="search" placeholder={s.search.placeholder} class="h-11 w-full bg-transparent outline-none" />
+      <button class="btn btn-primary btn-sm" type="submit">{s.search.button}</button>
+    </form>
+  </PageHero>
+
+  <section class="section">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+      <div>
+        <p class="eyebrow mb-3">{s.start.eyebrow}</p>
+        <h2 class="h-section" set:html={s.start.title} />
+        <ol class="mt-6 space-y-3">
+          {start.map((l, n) => (
+            <li class="flex gap-3"><span class="icon-tile sm tile-blue text-sm font-bold">{n + 1}</span><span><a href={l.href} class="link" hreflang={l.en ? 'en' : undefined}>{l.title}</a>{l.en && <span class="ml-[.4rem] text-[.68rem] font-bold tracking-[.04em] text-muted" title={t('docs.inEnglishTitle')}>{t('docs.inEnglish')}</span>}<span class="block text-[15px] text-body">{l.desc}</span></span></li>
+          ))}
+        </ol>
+      </div>
+      <div class="min-w-0"><Shot src={SHOTS.newProfile.src} alt={SHOTS.newProfile.alt} title={s.start.shotTitle} /></div>
+    </div>
+  </section>
+
+  <section class="section bg-band">
+    <div class="container-x">
+      <p class="eyebrow mb-3">{s.guides.eyebrow}</p>
+      <h2 class="h-section" set:html={s.guides.title} />
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {guides.groups.map((g) => {
+          const st = STYLE[g.heading ?? ''] ?? { icon: 'book', tone: 'blue' as const };
+          return (
+            <div class="card p-7">
+              <span class:list={['icon-tile', `tile-${st.tone}`]}><Icon name={st.icon} class="h-5 w-5" /></span>
+              <h3 class="h-card mt-5">{g.heading ? heading(g.heading) : g.heading}</h3>
+              <ul class="mt-3 space-y-2 text-[15.5px]">
+                {g.items.filter((i): i is { slug: string } => 'slug' in i).map((i) => { const l = pageLink(i.slug); return <li><a href={l.href} class="link" hreflang={l.en ? 'en' : undefined}>{l.title}</a>{l.en && <span class="ml-[.4rem] text-[.68rem] font-bold tracking-[.04em] text-muted" title={t('docs.inEnglishTitle')}>{t('docs.inEnglish')}</span>}</li>; })}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+      <div class="min-w-0"><Shot src={SHOTS.apiPanel.src} alt={SHOTS.apiPanel.alt} title={s.dev.shotTitle} /></div>
+      <div>
+        <p class="eyebrow mb-3">{s.dev.eyebrow}</p>
+        <h2 class="h-section" set:html={s.dev.title} />
+        <p class="text-body-lg mt-5">{s.dev.text}</p>
+        <div class="mt-8 flex flex-wrap gap-3"><a href={lp('/docs/local-api')} class="btn btn-primary">{s.dev.guide}</a><a href={lp('/docs/reference/api')} class="btn btn-outline">{s.dev.reference}</a><a href={lp('/docs/sdks')} class="btn btn-outline">{s.dev.sdks}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-band">
+    <div class="container-x grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <FeatureCard icon="life-buoy" tone="pink" title={s.help.troubleshooting.title} href={lp('/docs/troubleshooting')}>{s.help.troubleshooting.text}</FeatureCard>
+      <FeatureCard icon="help" tone="sky" title={s.help.faq.title} href={lp('/docs/faq')}>{s.help.faq.text}</FeatureCard>
+      <FeatureCard icon="activity" tone="teal" title={s.help.releaseNotes.title} href={lp('/release-notes')}>{s.help.releaseNotes.text}</FeatureCard>
+    </div>
+  </section>
+</BaseLayout>
+

@@ -17,6 +17,8 @@ const de: ShotAlts = {
   importDialog: 'Der Dialog „Profile importieren“ mit einer eingelesenen Tabelle: Spalten, die Name, Gruppe, Proxy und Notizen zugeordnet sind, und die Zeilen, die angelegt werden.',
   bulk: 'Vier ausgewählte Profile in der Liste von PassKeel mit einer Leiste, die Öffnen, Schließen, Gruppe, Tags, Proxy und weitere Aktionen für alle gleichzeitig anbietet.',
   keelMenu: 'Das App-Menü von Keel mit Neuer Tab, Ihr Keel, Verlauf, Downloads, Einstellungen, Über Keel und Beenden.',
+  // ---- i18n-pages-b (docs home)
+  newProfile: 'Der Dialog „Neues Profil“ in PassKeel mit den Feldern für Name, Gruppe, Gerät und Proxy.',
 };
 
 export default de;

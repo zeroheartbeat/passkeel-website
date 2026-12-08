@@ -1,0 +1,50 @@
+---
+// Where Polar's checkout returns after payment (?checkout_id=...): buy first, the plan follows
+// the e-mail entered at checkout (passkeel-dev server, billing). No sign-in on the site.
+// Every language: /thanks, /de/thanks, /fr/thanks; the words are in src/i18n/pages/thanks/<locale>.ts.
+// The server's checkout success_url is the English /thanks. If the page that opened the checkout left
+// { l: 'de' | 'fr', t: <ms> } in localStorage under pk_checkout_locale (less than a day old), the English
+// page switches to that language once, keeping ?checkout_id. Nothing is stored, nothing happens otherwise.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import WingetCommand from '../components/WingetCommand.astro';
+import Icon from '../components/Icon.astro';
+import { useI18n, pageStrings, alternates, BASE, DEFAULT_LOCALE } from '../i18n';
+import type { ThanksStrings } from '../i18n/pages/thanks/en';
+const { locale } = useI18n(Astro);
+const s = pageStrings<ThanksStrings>(import.meta.glob('../i18n/pages/thanks/*.ts', { eager: true }), locale);
+const localized = Object.fromEntries(alternates('/thanks').filter((a) => a.locale !== DEFAULT_LOCALE).map((a) => [a.locale, BASE + a.path]));
+---
+<BaseLayout title={s.meta.title} description={s.meta.description} noindex>
+  <PageHero eyebrow={s.hero.eyebrow} title={s.hero.title} lead={s.hero.lead} />
+
+  <section class="section pt-10" aria-label={s.nextAria}>
+    <div class="container-x grid gap-6 md:grid-cols-2">
+      <div class="card p-7" id="thanks-existing">
+        <span class="icon-tile tile-blue"><Icon name="check" class="h-5 w-5" /></span>
+        <h2 class="h-card mt-5 !text-[20px]">{s.existing.title}</h2>
+        <p class="mt-2 text-[15.5px] leading-[1.6] text-body">{s.existing.text}</p>
+      </div>
+      <div class="card p-7" id="thanks-new">
+        <span class="icon-tile tile-violet"><Icon name="download" class="h-5 w-5" /></span>
+        <h2 class="h-card mt-5 !text-[20px]">{s.newUser.title}</h2>
+        <p class="mt-2 text-[15.5px] leading-[1.6] text-body">{s.newUser.text}</p>
+        <div class="mt-5"><DownloadButton source="thanks" /></div>
+        <div class="mt-5"><WingetCommand source="thanks" /></div>
+      </div>
+    </div>
+    <div class="container-x">
+      <p class="mx-auto mt-10 max-w-[720px] text-center text-[14.5px] leading-[1.6] text-muted" set:html={s.footer} />
+    </div>
+  </section>
+  {locale === DEFAULT_LOCALE && Object.keys(localized).length > 0 && (
+    <script is:inline define:vars={{ localized }}>
+      try {
+        var pick = JSON.parse(localStorage.getItem('pk_checkout_locale') || 'null');
+        if (pick) localStorage.removeItem('pk_checkout_locale');
+        if (pick && localized[pick.l] && Date.now() - Number(pick.t) < 864e5) location.replace(localized[pick.l] + location.search + location.hash);
+      } catch (e) { /* storage blocked or bad value: stay in English */ }
+    </script>
+  )}
+</BaseLayout>

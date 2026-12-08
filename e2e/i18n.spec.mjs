@@ -122,7 +122,8 @@ test('analytics consent notice is translated; consent logic unchanged', async ({
     expect(await page.evaluate(() => localStorage.getItem('pk_consent'))).toBe('no');
   }
   await page.goto('/de/');
-  await expect(page.locator('#cookie-notice a')).toHaveAttribute('href', '/cookies');
+  // The cookie policy is translated (src/pages/de/cookies.md), so the notice links the German page.
+  await expect(page.locator('#cookie-notice a')).toHaveAttribute('href', '/de/cookies');
 });
 
 test('German and French Store badges: localised artwork, alt text and ?hl=', async ({ page }) => {
