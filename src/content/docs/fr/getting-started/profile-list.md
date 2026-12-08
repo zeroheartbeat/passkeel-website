@@ -10,8 +10,8 @@ L’écran **Profiles** est celui où vous passez le plus de temps. Il reste rap
 ## L’en-tête
 
 - **Profiles** avec le nombre de profils.
-- **Import** ouvre l’[assistant d’import](/docs/profiles/create#import-profiles).
-- **New profile** (nouveau profil), avec **▾ From template…** (à partir d’un modèle) pour créer de nombreux profils à partir d’un [modèle](/docs/profiles/create#templates).
+- **Import** ouvre l’[assistant d’import](/docs/profiles/create#importer-des-profils).
+- **New profile** (nouveau profil), avec **▾ From template…** (à partir d’un modèle) pour créer de nombreux profils à partir d’un [modèle](/docs/profiles/create#modèles).
 - **⋯ More actions** (plus d’actions) : **Groups…** (groupes), **Templates…** (modèles), **Export the list as CSV** (exporter la liste en CSV), **Check for new profiles** (rechercher de nouveaux profils) et **Sync all** (tout synchroniser), lorsque vous êtes connecté, ainsi que **Show hidden profiles…** (afficher les profils masqués).
 - Les totaux des profils ouverts, par exemple « 3 open · 6% CPU · 1.8 GB », et « Computer: 9.1 GB of 16 GB in use » (mémoire de l’ordinateur utilisée). Quand la mémoire vient à manquer, un bandeau suggère de fermer les profils dont vous n’avez pas besoin.
 

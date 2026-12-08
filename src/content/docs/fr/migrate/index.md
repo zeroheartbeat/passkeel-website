@@ -28,7 +28,7 @@ Sur l’écran **Profiles**, choisissez **Import**. L’assistant **Import profi
 
 Lancez la prévisualisation. Rien ne change encore : la prévisualisation indique le format détecté, chaque colonne et la façon dont elle est importée (**Imported as**), ainsi que chaque ligne avec ses problèmes. Si une colonne n’a pas été reconnue, choisissez son champ dans la liste **Imported as** et la prévisualisation se met à jour. Choisissez ensuite comment traiter les **Groups** (groupes) et les **Proxies** (proxys), ajoutez éventuellement une étiquette avec **Add a tag to every profile** (ajouter une étiquette à chaque profil), par exemple `from-adspower`, puis choisissez **Import**.
 
-La référence complète se trouve dans [Créer, cloner, modèles et import](/docs/profiles/create#import-profiles).
+La référence complète se trouve dans [Créer, cloner, modèles et import](/docs/profiles/create#importer-des-profils).
 
 ## Ce qui suit vos profils, et ce qui reste
 
