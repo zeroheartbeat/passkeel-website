@@ -44,6 +44,8 @@ Eine Sperre hilft nur, wenn ein Profil geschlossen ist. Lassen Sie ein gesperrte
 
 Zusammen mit **Lock with PIN** heißt das: Ein Profil, das Sie im Büro vergessen haben, sperrt sich nach einer Weile von selbst wieder.
 
+<a id="signing-out-of-a-shared-or-office-pc"></a>
+
 ## Abmelden an einem gemeinsam genutzten PC oder Büro-PC
 
 Wählen Sie **Sign out** unten im Menü. Ihre Profile bleiben auf dem Computer, sind aber laut App ausgeblendet, bis Sie sich wieder anmelden, und für niemanden sichtbar, der sich hier mit einem anderen Konto anmeldet. Jedes Profil gehört zu einem Konto, und wer sich am selben PC bei PassKeel anmeldet, sieht nur seine eigenen Profile.

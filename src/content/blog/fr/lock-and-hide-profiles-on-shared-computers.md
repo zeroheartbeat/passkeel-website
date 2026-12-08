@@ -44,6 +44,8 @@ Un verrou ne protège qu’un profil fermé. Si vous laissez un profil verrouill
 
 Combiné à **Lock with PIN**, cela signifie qu’un profil oublié au bureau se reverrouille de lui-même au bout d’un moment.
 
+<a id="signing-out-of-a-shared-or-office-pc"></a>
+
 ## Se déconnecter d’un PC partagé ou de bureau
 
 Choisissez **Sign out** en bas du menu. Vos profils restent sur l’ordinateur mais, comme l’indique l’application, ils sont masqués jusqu’à votre prochaine connexion, et une personne qui se connecte ici avec un autre compte ne peut pas les voir. Chaque profil appartient à un seul compte : une autre personne qui se connecte à PassKeel sur le même PC ne voit que ses propres profils.

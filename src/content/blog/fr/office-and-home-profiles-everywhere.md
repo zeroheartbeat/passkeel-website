@@ -57,7 +57,7 @@ Imaginons que vous fermiez quelques profils en fin de journée et que vous vous 
 
 La déconnexion s’en charge pour vous. Les profils ouverts sont d’abord fermés et enregistrés (le bouton indique **Close and sign out**), puis PassKeel termine l’envoi des profils fermés en attente avant de mettre fin à la session, en patientant jusqu’à deux minutes au total. Les modifications faites au bureau sont dans le cloud quand vous rentrez.
 
-Si vous vous déconnectez d’un ordinateur qui ne vous appartient pas, consultez [se déconnecter d’un PC partagé ou de bureau](/blog/lock-and-hide-profiles-on-shared-computers#se-déconnecter-dun-pc-partagé-ou-de-bureau) pour l’option qui en retire vos profils.
+Si vous vous déconnectez d’un ordinateur qui ne vous appartient pas, consultez [se déconnecter d’un PC partagé ou de bureau](/blog/lock-and-hide-profiles-on-shared-computers#signing-out-of-a-shared-or-office-pc) pour l’option qui en retire vos profils.
 
 ## Quand un profil a été utilisé aux deux endroits
 

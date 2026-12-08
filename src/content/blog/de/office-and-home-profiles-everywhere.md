@@ -57,7 +57,7 @@ Angenommen, Sie schließen am Ende des Tages ein paar Profile und melden sich so
 
 Das Abmelden kümmert sich darum. Offene Profile werden zuerst geschlossen und gespeichert (die Schaltfläche heißt **Close and sign out**), dann schließt PassKeel die anstehenden Uploads der geschlossenen Profile ab, bevor es die Sitzung beendet – insgesamt wartet es bis zu zwei Minuten. Die Änderungen aus dem Büro sind in der Cloud, wenn Sie nach Hause kommen.
 
-Wenn Sie sich an einem Computer abmelden, der Ihnen nicht gehört, lesen Sie unter [Abmelden an einem gemeinsam genutzten PC oder Büro-PC](/blog/lock-and-hide-profiles-on-shared-computers#abmelden-an-einem-gemeinsam-genutzten-pc-oder-büro-pc), mit welcher Option Sie Ihre Profile davon entfernen.
+Wenn Sie sich an einem Computer abmelden, der Ihnen nicht gehört, lesen Sie unter [Abmelden an einem gemeinsam genutzten PC oder Büro-PC](/blog/lock-and-hide-profiles-on-shared-computers#signing-out-of-a-shared-or-office-pc), mit welcher Option Sie Ihre Profile davon entfernen.
 
 ## Wenn ein Profil an beiden Orten genutzt wurde
 
