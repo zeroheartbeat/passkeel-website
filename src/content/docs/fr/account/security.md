@@ -53,7 +53,7 @@ Choisissez **Turn off** (désactiver) et saisissez un code de votre application 
 
 Après une réinitialisation, vos profils synchronisés et vos données d’équipe sont conservés, chaque ordinateur est déconnecté et demande le nouveau mot de passe, et nous vous informons par e-mail du changement de mot de passe. La connexion en deux étapes reste activée. Vous pouvez demander au maximum 3 e-mails de réinitialisation par heure.
 
-Les réinitialisations conservent vos profils parce que PassKeel détient une copie de récupération scellée de votre clé de compte ; voir [Comment c’est chiffré](/docs/sync/how-it-works#how-its-encrypted) pour ce que cela implique.
+Les réinitialisations conservent vos profils parce que PassKeel détient une copie de récupération scellée de votre clé de compte ; voir [Comment c’est chiffré](/docs/sync/how-it-works#comment-cest-chiffré) pour ce que cela implique.
 
 ## Ordinateurs et sessions
 

@@ -94,4 +94,4 @@ Les profils existants continuent de se synchroniser après le passage à une for
 
 ## Délai de grâce hors ligne
 
-Votre formule est confirmée auprès du service de PassKeel toutes les quelques heures. Si PassKeel ne parvient pas à le joindre pendant **72 heures**, il cesse d’ouvrir et de créer des profils jusqu’à ce que vous soyez de nouveau en ligne ; rien n’est supprimé. Voir [Utilisation hors ligne](/docs/sync/how-it-works#offline-use).
+Votre formule est confirmée auprès du service de PassKeel toutes les quelques heures. Si PassKeel ne parvient pas à le joindre pendant **72 heures**, il cesse d’ouvrir et de créer des profils jusqu’à ce que vous soyez de nouveau en ligne ; rien n’est supprimé. Voir [Utilisation hors ligne](/docs/sync/how-it-works#utilisation-hors-ligne).

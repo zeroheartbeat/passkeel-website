@@ -63,7 +63,7 @@ Les sessions durent 30 jours, après quoi vous vous reconnectez. Vous pouvez con
 
 <div class="pk-note pk-info">
 
-PassKeel doit joindre son service toutes les quelques journées pour confirmer votre formule. S’il n’y parvient pas pendant 72 heures, il cesse d’ouvrir et de créer des profils jusqu’à ce que vous soyez de nouveau en ligne. Tout le reste, y compris vos données, reste en l’état. Voir [Utilisation hors ligne](/docs/sync/how-it-works#offline-use).
+PassKeel doit joindre son service toutes les quelques journées pour confirmer votre formule. S’il n’y parvient pas pendant 72 heures, il cesse d’ouvrir et de créer des profils jusqu’à ce que vous soyez de nouveau en ligne. Tout le reste, y compris vos données, reste en l’état. Voir [Utilisation hors ligne](/docs/sync/how-it-works#utilisation-hors-ligne).
 
 </div>
 
