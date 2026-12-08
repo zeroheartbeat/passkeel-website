@@ -17,6 +17,8 @@ const fr: ShotAlts = {
   importDialog: 'La fenêtre Importer des profils affichant le contenu d’un tableur : colonnes associées au nom, au groupe, au proxy et aux notes, et lignes qui seront créées.',
   bulk: 'Quatre profils sélectionnés dans la liste de PassKeel, avec une barre proposant d’ouvrir, fermer, grouper, étiqueter, attribuer un proxy et d’autres actions pour tous à la fois.',
   keelMenu: 'Le menu de Keel avec Nouvel onglet, Votre Keel, Historique, Téléchargements, Paramètres, À propos de Keel et Quitter.',
+  // ---- i18n-pages-b (docs home)
+  newProfile: 'La boîte de dialogue « Nouveau profil » de PassKeel, avec les champs nom, groupe, appareil et proxy.',
 };
 
 export default fr;
