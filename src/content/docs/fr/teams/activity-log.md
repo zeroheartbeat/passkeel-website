@@ -37,7 +37,7 @@ Nos serveurs enregistrent aussi, pour l’équipe, quel ordinateur et quelle adr
 
 <div class="pk-note pk-tip">
 
-Le journal d’activité indique si une action provient de l’application ou d’un script. Si plusieurs scripts utilisent l’API locale, donnez à chacun sa propre [clé d’API](/docs/local-api#api-keys) avec un libellé clair : vous pourrez ainsi révoquer un outil sans arrêter les autres.
+Le journal d’activité indique si une action provient de l’application ou d’un script. Si plusieurs scripts utilisent l’API locale, donnez à chacun sa propre [clé d’API](/docs/local-api#clés-dapi) avec un libellé clair : vous pourrez ainsi révoquer un outil sans arrêter les autres.
 
 </div>
 

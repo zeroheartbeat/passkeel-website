@@ -67,7 +67,7 @@ Le Microsoft Store met PassKeel à jour automatiquement, en arrière-plan. Pour 
 
 Une mise à jour conserve vos profils, vos réglages et votre connexion. Si PassKeel est en cours d’exécution quand une mise à jour arrive, Windows la termine une fois PassKeel arrêté, par exemple après que vous avez choisi **Quit PassKeel** dans le menu de la zone de notification, ou à votre prochaine ouverture de session Windows.
 
-Le navigateur a ses propres mises à jour sous **Settings > Browser**. Voir [Keel Browser et le moteur](/docs/keel-browser#the-engine-inside-passkeel).
+Le navigateur a ses propres mises à jour sous **Settings > Browser**. Voir [Keel Browser et le moteur](/docs/keel-browser#le-moteur-de-passkeel).
 
 ## Emplacement de vos données
 

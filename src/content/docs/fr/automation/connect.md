@@ -16,7 +16,7 @@ Le profil conserve son empreinte, son proxy, ses cookies et ses extensions penda
 2. Trouvez l’identifiant d’un profil : **⋯ > Copy profile ID** (copier l’identifiant du profil) dans l’éditeur, ou `GET /v1/profiles`.
 3. Installez votre outil **sans son navigateur intégré** : PassKeel fournit Keel. Utilisez `puppeteer-core` et `playwright-core` en Node.js. En Python, `pip install playwright` suffit ; vous n’avez pas besoin de `playwright install`.
 
-Les exemples utilisent les [SDK](/docs/sdks) lorsqu’ils économisent du code, et du HTTP simple lorsque vous ne les avez peut-être pas. Les SDK ne sont pas encore sur npm ni sur PyPI ; la [page des SDK](/docs/sdks#installing) explique comment les obtenir.
+Les exemples utilisent les [SDK](/docs/sdks) lorsqu’ils économisent du code, et du HTTP simple lorsque vous ne les avez peut-être pas. Les SDK ne sont pas encore sur npm ni sur PyPI ; la [page des SDK](/docs/sdks#installation) explique comment les obtenir.
 
 ## Playwright
 

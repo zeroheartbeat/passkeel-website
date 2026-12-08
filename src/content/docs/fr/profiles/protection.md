@@ -22,7 +22,7 @@ Activez **Lock with PIN** dans l’onglet **Security** du profil : « Its co
 
 - PassKeel demande le PIN **à chaque fois** que le profil s’ouvre, même juste après sa fermeture. Il n’y a pas de « déverrouillé pour un moment ».
 - Ouvrir plusieurs profils verrouillés à la fois demande le PIN une fois par profil ; **Cancel** (annuler) en ignore un.
-- Les scripts doivent envoyer le PIN à chaque ouverture (`"pin": "123456"` dans la [requête d’ouverture](/docs/local-api#open-options)).
+- Les scripts doivent envoyer le PIN à chaque ouverture (`"pin": "123456"` dans la [requête d’ouverture](/docs/local-api#options-douverture)).
 - Retirer le verrou nécessite le PIN.
 - Les profils verrouillés affichent une icône de cadenas dans la liste.
 
