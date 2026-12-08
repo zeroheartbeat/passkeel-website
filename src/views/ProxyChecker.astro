@@ -1,0 +1,127 @@
+---
+// SEO landing page for proxy checking (passkeel-dev DESIGN.md D610), in every language. Information only: our
+// server never connects to a proxy a visitor names. Every claim about the app's checker is from passkeel-dev
+// (pk-net parse.rs/check.rs, pk-api proxies.rs, the Proxies screen): HTTP/HTTPS/SOCKS5, the paste formats, 16 checks
+// at a time, what a check reports. It reports no anonymity level, so the page doesn't claim one.
+// Words: src/i18n/pages/proxy-checker/.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Faq from '../components/Faq.astro';
+import Shot from '../components/Shot.astro';
+import Icon from '../components/Icon.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import { useI18n, pageStrings } from '../i18n';
+import { shotsFor } from '../i18n/shots';
+import type { ProxyCheckerStrings } from '../i18n/pages/proxy-checker/en';
+
+const { locale, lp } = useI18n(Astro);
+const s = pageStrings<ProxyCheckerStrings>(import.meta.glob('../i18n/pages/proxy-checker/*.ts', { eager: true }), locale);
+const SHOTS = shotsFor(locale);
+
+const FORMATS = [
+  ['host:port', '203.0.113.24:8080'],
+  ['host:port:user:pass', '203.0.113.24:8080:alice:s3cret'],
+  ['user:pass@host:port', 'alice:s3cret@203.0.113.24:8080'],
+  ['host:port@user:pass', '203.0.113.24:8080@alice:s3cret'],
+  ['type://user:pass@host:port', 'socks5://alice:s3cret@203.0.113.24:1080'],
+].map(([f, ex], i) => [f, ex, s.formats.notes[i]]);
+
+const TERM_ICONS = [['activity', 'tile-teal'], ['clock', 'tile-amber'], ['globe', 'tile-blue'], ['shield', 'tile-violet']];
+const TERMS = s.terms.items.map(([t, d], i) => [TERM_ICONS[i][0], TERM_ICONS[i][1], t, d]);
+
+const FAQ = s.faq.items.map((f) => ({ q: f.q, a: f.a.replace('{fingerprints}', lp('/products/fingerprints')) }));
+
+const faqLd = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
+};
+---
+<BaseLayout
+  title={s.meta.title}
+  description={s.meta.description}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <PageHero
+    eyebrow={s.hero.eyebrow}
+    title={s.hero.title}
+    lead={s.hero.lead}
+  >
+    <DownloadButton source="proxy-checker-hero" size="lg" icon={false} label={s.hero.download} />
+    <a href="#how" class="btn btn-outline btn-lg">{s.hero.how}</a>
+  </PageHero>
+
+  <section class="section" aria-labelledby="risk">
+    <div class="container-narrow grid items-start gap-10 lg:grid-cols-[1.1fr_1fr]">
+      <div>
+        <SectionHead eyebrow={s.risk.eyebrow} id="risk" title={s.risk.title} />
+        <div class="mt-6 space-y-4 text-[16.5px] leading-[1.7] text-body">
+          {s.risk.paras.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+      <div class="card p-6 sm:p-7">
+        <p class="font-display text-[18px] font-bold text-ink">{s.risk.safeTitle}</p>
+        <ul class="mt-4 space-y-3">
+          {s.risk.safe.map((t) => <li class="flex gap-3 text-[15.5px] leading-[1.55] text-body"><span class="mt-0.5 inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#155dfc] text-white"><Icon name="check" class="h-3.5 w-3.5" /></span><span>{t}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-band" aria-labelledby="formats">
+    <div class="container-narrow">
+      <SectionHead center eyebrow={s.formats.eyebrow} id="formats" title={s.formats.title} lead={s.formats.lead} />
+      <div class="mt-10 overflow-x-auto rounded-[16px] border border-line bg-white">
+        <table class="w-full min-w-[640px] text-left text-[15px]">
+          <thead class="bg-surface-2 text-[13px] uppercase tracking-[.08em] text-muted"><tr><th class="px-5 py-3">{s.formats.head[0]}</th><th class="px-5 py-3">{s.formats.head[1]}</th><th class="px-5 py-3">{s.formats.head[2]}</th></tr></thead>
+          <tbody>
+            {FORMATS.map(([f, ex, n]) => (
+              <tr class="border-t border-line"><td class="px-5 py-3 font-mono text-[13.5px] text-ink">{f}</td><td class="px-5 py-3 font-mono text-[13.5px] text-body">{ex}</td><td class="px-5 py-3 text-body">{n}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-5 text-center text-[15px] text-body" set:html={s.formats.types} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="terms">
+    <div class="container-narrow">
+      <SectionHead center eyebrow={s.terms.eyebrow} id="terms" title={s.terms.title} />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2">
+        {TERMS.map(([i, tone, t, d]) => (
+          <div class="card p-6"><span class:list={['icon-tile', tone]}><Icon name={i} class="h-5 w-5" /></span><p class="mt-5 font-display text-[18px] font-bold text-ink">{t}</p><p class="mt-1.5 text-[15px] leading-[1.6] text-body">{d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-muted-grad" id="how" aria-labelledby="how-title">
+    <div class="container-narrow">
+      <SectionHead center eyebrow={s.how.eyebrow} id="how-title" title={s.how.title} lead={s.how.lead} />
+      <ol class="mx-auto mt-12 grid max-w-[1000px] gap-5 md:grid-cols-4">
+        {s.how.steps.map(([t, d], n) => (
+          <li class="card p-6"><span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#155dfc] font-display text-[16px] font-bold text-white">{n + 1}</span><p class="mt-4 font-display text-[18px] font-bold text-ink">{t}</p><p class="mt-1.5 text-[15px] leading-[1.55] text-body">{d}</p></li>
+        ))}
+      </ol>
+      <div class="mx-auto mt-12 max-w-[1000px]"><Shot src={SHOTS.proxies.src} alt={SHOTS.proxies.alt} title={s.how.shotTitle} size="lg" /></div>
+      <div class="mx-auto mt-10 grid max-w-[1000px] gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {s.how.results.map(([t, d]) => (
+          <div class="card p-5"><p class="font-display text-[16.5px] font-bold text-ink">{t}</p><p class="mt-1 text-[15px] leading-[1.55] text-body">{d}</p></div>
+        ))}
+      </div>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <DownloadButton source="proxy-checker-how" size="lg" icon={false} label={s.hero.download} />
+        <a href={lp('/products/proxies')} class="btn btn-outline btn-lg">{s.how.more}</a>
+      </div>
+      <p class="mt-5 text-center text-[14.5px] text-muted">{s.how.free}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pc-faq">
+    <div class="container-prose">
+      <SectionHead eyebrow={s.faq.eyebrow} title={s.faq.title} id="pc-faq" />
+      <div class="mt-8"><Faq items={FAQ} /></div>
+    </div>
+  </section>
+</BaseLayout>

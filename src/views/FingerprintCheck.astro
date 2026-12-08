@@ -1,0 +1,297 @@
+---
+// Browser fingerprint & leak check (passkeel-dev DESIGN.md D610), in every language: /fingerprint-check, /de/..., /fr/....
+// All checks run in the browser (src/lib/fpcheck.ts); the one server call is GET /v1/tools/ip, which keeps nothing.
+// Launch gating: noindex and no nav/footer/sitemap links until the owner has checked a PassKeel profile against it
+// (the follow-up commit removes noindex and adds the links). `quiet`: no analytics on this page, in every language.
+// Words: src/i18n/pages/fingerprint-check/ (en/de/fr.ts for the page, client-<locale>.ts for the live results).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Faq from '../components/Faq.astro';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import { useI18n, pageStrings } from '../i18n';
+import type { FingerprintCheckStrings } from '../i18n/pages/fingerprint-check/en';
+import type { FpClientStrings } from '../i18n/pages/fingerprint-check/client-en';
+
+const { locale, lp } = useI18n(Astro);
+const s = pageStrings<FingerprintCheckStrings>(import.meta.glob('../i18n/pages/fingerprint-check/*.ts', { eager: true }), locale);
+const CLIENT = import.meta.glob<{ default: FpClientStrings }>('../i18n/pages/fingerprint-check/client-*.ts', { eager: true });
+const clientFor = (l: string) => Object.entries(CLIENT).find(([path]) => path.endsWith(`/client-${l}.ts`))?.[1].default;
+const TITLES = (clientFor(locale) ?? clientFor('en'))!.check.titles;
+
+const IDS = ['ip', 'timezone', 'language', 'webrtc', 'canvas', 'webgl', 'automation', 'useragent', 'hardware'] as const;
+const CHECKS = IDS.map((id) => [id, TITLES[id]]);
+const EXPLAIN = IDS.map((id) => ({ id, title: TITLES[id], ...s.explain.items[id] }));
+const FAQ = s.faq.items;
+
+const faqLd = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<BaseLayout
+  title={s.meta.title}
+  description={s.meta.description}
+  image="/og-fingerprint-check.png"
+  noindex
+  quiet
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <PageHero
+    compact
+    eyebrow={s.hero.eyebrow}
+    title={s.hero.title}
+    lead={s.hero.lead}
+  />
+
+  <section class="fpc-wrap section" aria-labelledby="fp-results-title">
+    <div class="container-narrow">
+      <div id="fp-card" class="fpc" data-state="running">
+        <div class="fpc-head">
+          <div class="flex items-center gap-3">
+            <span class="fpc-logo"><Logo size={28} /></span>
+          </div>
+          <div class="fpc-headtext">
+            <h2 id="fp-results-title" class="fpc-title" set:html={s.card.title} />
+            <p class="fpc-sub"><span id="fp-when">{s.card.running}</span></p>
+          </div>
+        </div>
+
+        <div class="fpc-summary" id="fp-summary" aria-live="polite">
+          <span class="fpc-pill fpc-pill-running" id="fp-pill">{s.card.pill}</span>
+          <p class="fpc-sumtext" id="fp-sumtext">{s.card.wait}</p>
+        </div>
+
+        <ul class="fpc-list" id="fp-list">
+          {CHECKS.map(([id, title]) => (
+            <li class="fpc-row" data-check={id} data-status="running">
+              <span class="fpc-badge" data-badge>{s.card.badge}</span>
+              <div class="fpc-body">
+                <p class="fpc-name">{title}</p>
+                <p class="fpc-text" data-summary>…</p>
+                <dl class="fpc-details" data-details></dl>
+                <p class="fpc-fix" data-fix hidden></p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div class="fpc-foot">
+          <span>passkeel.com/fingerprint-check</span>
+          <span id="fp-attr"></span>
+        </div>
+      </div>
+
+      <div class="fpc-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="fp-copy"><Icon name="copy" class="h-4 w-4" /> {s.copy}</button>
+        <button type="button" class="btn btn-outline btn-sm" id="fp-rerun">{s.rerun}</button>
+        <span class="fpc-copied" id="fp-copied" role="status" hidden>{s.copied}</span>
+      </div>
+
+      <p class="fpc-privacy" id="privacy">
+        <Icon name="shield" class="h-4 w-4 shrink-0" />
+        <span set:html={s.privacy} />
+      </p>
+
+      <aside class="fpc-cta" id="fp-cta" hidden aria-label="PassKeel">
+        <div>
+          <p class="fpc-cta-title">{s.cta.title}</p>
+          <p class="fpc-cta-text">{s.cta.text}</p>
+        </div>
+        <a href={lp('/download')} class="btn btn-primary btn-sm shrink-0">{s.cta.button}</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-muted-grad" aria-labelledby="explain">
+    <div class="container-prose">
+      <SectionHead eyebrow={s.explain.eyebrow} title={s.explain.title} id="explain" lead={s.explain.lead} />
+      <div class="mt-10 grid gap-5">
+        {EXPLAIN.map((e) => (
+          <article class="card p-6 sm:p-7" id={`about-${e.id}`}>
+            <h3 class="font-display text-[20px] font-bold text-ink">{e.title}</h3>
+            <p class="mt-2 text-[15.5px] leading-[1.65] text-body">{e.what}</p>
+            <p class="mt-3 text-[15.5px] leading-[1.65] text-body"><b class="font-semibold text-ink">{s.explain.fixLabel}</b> {e.fix}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="fp-faq">
+    <div class="container-prose">
+      <SectionHead eyebrow={s.faq.eyebrow} title={s.faq.title} id="fp-faq" />
+      <div class="mt-8"><Faq items={FAQ} /></div>
+      <p class="mt-10 text-[14px] text-muted" set:html={s.faq.credits} />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { lookupIp, checkIp, checkTimezone, checkLanguage, checkWebRtc, checkCanvas, checkWebGl, checkAutomation, checkUserAgent, checkHardware, setFpText, type Check } from '../lib/fpcheck';
+  // Words for this page's language (<html lang>): src/i18n/pages/fingerprint-check/client-<locale>.ts.
+  import EN from '../i18n/pages/fingerprint-check/client-en';
+  import DE from '../i18n/pages/fingerprint-check/client-de';
+  import FR from '../i18n/pages/fingerprint-check/client-fr';
+  const lang = document.documentElement.lang.slice(0, 2);
+  const T = ({ de: DE, fr: FR } as Record<string, typeof EN>)[lang] ?? EN;
+  setFpText(T.check);
+
+  const LABEL = T.page.label;
+  const FIX = T.page.fix;
+
+  let results: Check[] = [];
+
+  function render(c: Check) {
+    const row = document.querySelector<HTMLElement>(`[data-check="${c.id}"]`);
+    if (!row) return;
+    row.dataset.status = c.status;
+    row.querySelector<HTMLElement>('[data-badge]')!.textContent = LABEL[c.status];
+    row.querySelector<HTMLElement>('[data-summary]')!.textContent = c.summary;
+    const dl = row.querySelector<HTMLElement>('[data-details]')!;
+    dl.replaceChildren();
+    for (const [k, v] of c.details) {
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = v;
+      dl.append(dt, dd);
+    }
+    const fix = row.querySelector<HTMLElement>('[data-fix]')!;
+    const show = (c.status === 'problem' || c.status === 'warn') && FIX[c.id];
+    fix.hidden = !show;
+    if (show) {
+      fix.replaceChildren();
+      const a = document.createElement('a'); a.href = `#about-${c.id}`; a.textContent = T.page.howToFix;
+      fix.append(document.createTextNode(FIX[c.id] + ' '), a);
+    }
+  }
+
+  function summarize() {
+    const n = (s: string) => results.filter((r) => r.status === s).length;
+    const p = n('problem'), w = n('warn'), ok = n('pass') + n('info');
+    const pill = document.getElementById('fp-pill')!;
+    const text = document.getElementById('fp-sumtext')!;
+    const card = document.getElementById('fp-card')!;
+    const parts = [];
+    if (p) parts.push(T.page.problems(p));
+    if (w) parts.push(T.page.warnings(w));
+    parts.push(T.page.passed(ok));
+    pill.textContent = p || w ? parts.join(' · ') : T.page.allClear;
+    pill.className = `fpc-pill ${p ? 'fpc-pill-problem' : w ? 'fpc-pill-warn' : 'fpc-pill-pass'}`;
+    text.textContent = p
+      ? T.page.sumProblem
+      : w
+        ? T.page.sumWarn
+        : T.page.sumPass;
+    card.dataset.state = p ? 'problem' : w ? 'warn' : 'pass';
+    document.getElementById('fp-cta')!.hidden = !(p || w);
+    const d = new Date();
+    document.getElementById('fp-when')!.textContent = T.page.checked(d.toLocaleString(lang === 'en' ? undefined : lang, { dateStyle: 'medium', timeStyle: 'short' }));
+  }
+
+  async function run() {
+    results = [];
+    document.querySelectorAll<HTMLElement>('[data-check]').forEach((r) => { r.dataset.status = 'running'; r.querySelector<HTMLElement>('[data-badge]')!.textContent = LABEL.running; });
+    const pill = document.getElementById('fp-pill')!;
+    pill.className = 'fpc-pill fpc-pill-running'; pill.textContent = T.page.checking;
+    document.getElementById('fp-cta')!.hidden = true;
+    const add = (c: Check) => { results.push(c); render(c); return c; };
+
+    // Local checks first (instant), the network ones as they arrive.
+    add(checkAutomation());
+    add(checkHardware());
+    const ua = checkUserAgent().then(add);
+    const canvas = checkCanvas().then(add);
+    const webgl = checkWebGl().then(add);
+    const ip = await lookupIp();
+    add(checkIp(ip));
+    add(checkTimezone(ip));
+    add(checkLanguage(ip));
+    document.getElementById('fp-attr')!.textContent = ip?.attribution ? T.page.attribution : '';
+    await Promise.all([ua, canvas, webgl, checkWebRtc(ip).then(add)]);
+    summarize();
+  }
+
+  document.getElementById('fp-rerun')!.addEventListener('click', () => { run(); });
+  document.getElementById('fp-copy')!.addEventListener('click', async () => {
+    const order = Array.from(document.querySelectorAll<HTMLElement>('[data-check]')).map((r) => r.dataset.check);
+    const lines = [T.page.copyTitle(document.getElementById('fp-pill')!.textContent || ''), T.page.url, ''];
+    for (const id of order) {
+      const c = results.find((r) => r.id === id);
+      if (!c) continue;
+      lines.push(`[${LABEL[c.status]}] ${c.title}: ${c.summary}`);
+      for (const [k, v] of c.details) lines.push(`    ${k}: ${v}`);
+    }
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      const s = document.getElementById('fp-copied')!; s.hidden = false; setTimeout(() => { s.hidden = true; }, 2000);
+    } catch { /* clipboard refused */ }
+  });
+  run();
+</script>
+
+<style>
+  /* The tool section follows the system's light or dark mode (the rest of the site is light). */
+  .fpc-wrap {
+    --fp-bg: linear-gradient(#fff, #f7f9fd); --fp-card: #fff; --fp-line: var(--color-line); --fp-ink: var(--color-ink); --fp-body: var(--color-body);
+    --fp-muted: var(--color-muted); --fp-sunken: #f7f8fa; --fp-pass: #0d7f74; --fp-pass-bg: #e6f6f4; --fp-info: #155dfc; --fp-info-bg: #eef4ff;
+    --fp-warn: #a15c00; --fp-warn-bg: #fff4e0; --fp-bad: #c0262d; --fp-bad-bg: #fdecec; --fp-na: #6b7280; --fp-na-bg: #f1f3f5;
+    background: var(--fp-bg); padding-top: 40px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .fpc-wrap {
+      --fp-bg: linear-gradient(#0b1120, #0f172a); --fp-card: #111a2e; --fp-line: #24324a; --fp-ink: #f1f5f9; --fp-body: #c7cfdc;
+      --fp-muted: #9aa4b8; --fp-sunken: #0d1526; --fp-pass: #34d399; --fp-pass-bg: rgba(52,211,153,.12); --fp-info: #7cc4ff; --fp-info-bg: rgba(124,196,255,.12);
+      --fp-warn: #fbbf24; --fp-warn-bg: rgba(251,191,36,.12); --fp-bad: #f87171; --fp-bad-bg: rgba(248,113,113,.13); --fp-na: #9aa4b8; --fp-na-bg: rgba(154,164,184,.12);
+    }
+    .fpc-wrap :global(.btn-outline) { background: transparent; color: #cfe0ff; border-color: #33415c; }
+    .fpc-logo :global(.text-ink) { color: #fff !important; }
+  }
+  .fpc { min-width: 0; background: var(--fp-card); border: 1px solid var(--fp-line); border-radius: 20px; box-shadow: var(--shadow-frame-sm); overflow: hidden; max-width: 880px; margin-inline: auto; }
+  .fpc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--fp-line); }
+  .fpc-headtext { text-align: right; }
+  .fpc-title { font: 800 18px/1.3 var(--font-display); color: var(--fp-ink); letter-spacing: -0.3px; }
+  .fpc-sub { font-size: 13px; color: var(--fp-muted); }
+  .fpc-summary { padding: 20px 24px; border-bottom: 1px solid var(--fp-line); background: var(--fp-sunken); }
+  .fpc-pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 6px 14px; font: 700 16px/1.4 var(--font-display); }
+  .fpc-pill-running { background: var(--fp-na-bg); color: var(--fp-na); }
+  .fpc-pill-pass { background: var(--fp-pass-bg); color: var(--fp-pass); }
+  .fpc-pill-warn { background: var(--fp-warn-bg); color: var(--fp-warn); }
+  .fpc-pill-problem { background: var(--fp-bad-bg); color: var(--fp-bad); }
+  .fpc-sumtext { margin-top: 8px; font-size: 15px; color: var(--fp-body); }
+  .fpc-list { list-style: none; margin: 0; padding: 0; }
+  .fpc-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 16px 24px; border-bottom: 1px solid var(--fp-line); }
+  .fpc-badge { align-self: start; text-align: center; border-radius: 8px; padding: 3px 8px; font: 700 12.5px/1.5 var(--font-sans); letter-spacing: .02em; background: var(--fp-na-bg); color: var(--fp-na); }
+  .fpc-row[data-status='pass'] .fpc-badge { background: var(--fp-pass-bg); color: var(--fp-pass); }
+  .fpc-row[data-status='info'] .fpc-badge { background: var(--fp-info-bg); color: var(--fp-info); }
+  .fpc-row[data-status='warn'] .fpc-badge { background: var(--fp-warn-bg); color: var(--fp-warn); }
+  .fpc-row[data-status='problem'] .fpc-badge { background: var(--fp-bad-bg); color: var(--fp-bad); }
+  .fpc-name { font: 700 16px/1.4 var(--font-display); color: var(--fp-ink); }
+  .fpc-text { margin-top: 2px; font-size: 15px; line-height: 1.55; color: var(--fp-body); }
+  .fpc-details { margin-top: 8px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 12px; font-size: 13px; line-height: 1.5; }
+  .fpc-details:empty { display: none; }
+  .fpc-details :global(dt) { color: var(--fp-muted); }
+  .fpc-details :global(dd) { color: var(--fp-ink); font-family: var(--font-mono); font-size: 12.5px; overflow-wrap: anywhere; min-width: 0; }
+  .fpc-fix { margin-top: 8px; font-size: 13.5px; color: var(--fp-body); border-left: 3px solid var(--color-primary); padding-left: 10px; }
+  .fpc-fix :global(a) { color: var(--fp-info); font-weight: 600; }
+  .fpc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 12px 24px; font-size: 12.5px; color: var(--fp-muted); }
+  .fpc-actions { max-width: 880px; margin: 18px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .fpc-actions :global(.btn) { gap: 6px; }
+  .fpc-copied { font-size: 14px; color: var(--fp-pass); font-weight: 600; }
+  .fpc-privacy { max-width: 880px; margin: 16px auto 0; display: flex; gap: 10px; font-size: 14px; line-height: 1.6; color: var(--fp-body); background: var(--fp-card); border: 1px solid var(--fp-line); border-radius: 14px; padding: 14px 16px; }
+  .fpc-privacy :global(b) { color: var(--fp-ink); }
+  .fpc-privacy :global(svg) { margin-top: 3px; color: var(--fp-pass); }
+  .fpc-cta { max-width: 880px; margin: 16px auto 0; display: flex; flex-direction: column; gap: 14px; border-radius: 16px; padding: 18px 20px; background: var(--fp-info-bg); border: 1px solid var(--fp-line); }
+  .fpc-cta[hidden] { display: none; }
+  @media (min-width: 720px) { .fpc-cta { flex-direction: row; align-items: center; justify-content: space-between; } }
+  .fpc-cta-title { font: 800 17px/1.35 var(--font-display); color: var(--fp-ink); }
+  .fpc-cta-text { margin-top: 4px; font-size: 14.5px; line-height: 1.55; color: var(--fp-body); }
+  @media (max-width: 560px) {
+    .fpc-head, .fpc-summary, .fpc-row, .fpc-foot { padding-inline: 16px; }
+    .fpc-headtext { text-align: left; }
+    .fpc-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .fpc-badge { justify-self: start; }
+    .fpc-details { grid-template-columns: minmax(0, 1fr); }
+    .fpc-details :global(dt) { margin-top: 4px; }
+  }
+</style>

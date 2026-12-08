@@ -1,0 +1,37 @@
+---
+// The contact page, in every language: /contact, /de/contact, /fr/contact. Words: src/i18n/pages/contact/.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../consts';
+import { useI18n, pageStrings } from '../i18n';
+import type { ContactStrings } from '../i18n/pages/contact/en';
+
+const { locale, lp } = useI18n(Astro);
+const s = pageStrings<ContactStrings>(import.meta.glob('../i18n/pages/contact/*.ts', { eager: true }), locale);
+const C = s.cards;
+const cards = [
+  ['life-buoy', C.support[0], C.support[1], SITE.support, C.support[2]],
+  ['users', C.sales[0], C.sales[1], SITE.sales, C.sales[2]],
+  ['shield', C.privacy[0], C.privacy[1], SITE.privacy, C.privacy[2]],
+  ['activity', C.abuse[0], C.abuse[1], SITE.abuse, C.abuse[2]],
+];
+---
+<BaseLayout title={s.meta.title} description={s.meta.description}>
+  <PageHero eyebrow={s.hero.eyebrow} title={s.hero.title} lead={s.hero.lead} crumbs={[{ label: s.hero.crumb, href: lp('/contact') }]} />
+  <section class="section">
+    <div class="container-narrow grid gap-6 sm:grid-cols-2">
+      {cards.map(([i, t, d, e, s], k) => (
+        <div class="card p-7">
+          <span class:list={['icon-tile', ['tile-blue', 'tile-violet', 'tile-teal', 'tile-amber'][k]]}><Icon name={i} class="h-5 w-5" /></span>
+          <h2 class="h-card mt-5">{t}</h2>
+          <p class="mt-2 text-[15.5px] leading-[1.6] text-body">{d}</p>
+          <a href={`mailto:${e}?subject=${encodeURIComponent(s)}`} class="link mt-4 inline-flex items-center gap-2 break-all"><Icon name="mail" class="h-4 w-4" />{e}</a>
+        </div>
+      ))}
+    </div>
+    <div class="container-narrow mt-10">
+      <p class="text-center text-[15px] text-body" set:html={s.security.replace('{security}', lp('/security') + '#report')} />
+    </div>
+  </section>
+</BaseLayout>

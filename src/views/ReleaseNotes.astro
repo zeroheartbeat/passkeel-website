@@ -1,0 +1,136 @@
+---
+// The release notes page, in every language: /release-notes, /de/release-notes, /fr/release-notes.
+// Words: src/i18n/pages/release-notes/ (the notes of each release by tag; untranslated ones show in English).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import { RELEASES, KEEL_RELEASES } from '../releases';
+import { STORE } from '../consts';
+import { useI18n, pageStrings } from '../i18n';
+import type { ReleaseNotesStrings } from '../i18n/pages/release-notes/en';
+
+const { locale, lp, date } = useI18n(Astro);
+const s = pageStrings<ReleaseNotesStrings>(import.meta.glob('../i18n/pages/release-notes/*.ts', { eager: true }), locale);
+const fmt = (d: string) => date(d);
+/** A release's notes in this language, and whether they had to stay in English. */
+const notesOf = (r: { tag: string; notes: string[] }) => ({ list: s.notes[r.tag] ?? r.notes, en: !s.notes[r.tag] && !!s.untranslated });
+/** Version as shown: test builds ("0.2.0 trial 18") get the page language's word for a test build. */
+const ver = (v: string) => v.replace(/ trial /, ` ${s.trialLabel} `);
+// Public releases first; trial and r-builds go under "Earlier test builds" once a public release exists.
+const split = <T extends { earlier?: boolean }>(all: T[]) => {
+  const cur = all.filter((r) => !r.earlier);
+  return cur.length ? { cur, old: all.filter((r) => r.earlier) } : { cur: all, old: [] as T[] };
+};
+const pk = split(RELEASES);
+const keel = split(KEEL_RELEASES);
+// PassKeel and Keel Browser come from the Microsoft Store: no setup files or checksums here. RELEASES[0] is the latest release;
+// STORE.passkeel.version is what the Store serves now (it can lag while an update is in certification).
+const lead = s.hero.lead.split('{latest}').join(RELEASES[0].version).split('{keel}').join(STORE.keel.version).split('{store}').join(STORE.passkeel.version);
+---
+<BaseLayout title={s.meta.title} description={s.meta.description}>
+  <PageHero eyebrow={s.hero.eyebrow} title={s.hero.title} lead={lead} crumbs={[{ label: s.hero.crumb, href: lp('/release-notes') }]}>
+    <DownloadButton source="release-notes" icon={false} />
+  </PageHero>
+
+  <section class="section !pt-12">
+    <div class="container-x max-w-[920px]" data-tabs>
+      <div class="flex justify-center">
+        <div role="tablist" aria-label={s.tablist} class="seg">
+          <button role="tab" id="tab-passkeel" aria-controls="panel-passkeel" aria-selected="true" tabindex="0" class="seg-btn" data-hash="passkeel">PassKeel</button>
+          <button role="tab" id="tab-keel" aria-controls="panel-keel" aria-selected="false" tabindex="-1" class="seg-btn" data-hash="keel">Keel Browser</button>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-passkeel" aria-labelledby="tab-passkeel" class="mt-10">
+        <ol class="relative space-y-6 border-l-2 border-line pl-7">
+          {pk.cur.map((r, i) => (
+            <li id={r.tag} class="card relative p-6">
+              <span class:list={['absolute -left-[38px] top-7 h-4 w-4 rounded-full border-[3px] border-white', i === 0 ? 'bg-primary' : 'bg-[#98a2b3]']} aria-hidden="true"></span>
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h2 class="font-display text-[20px] font-bold tracking-[-0.4px] text-ink">PassKeel {ver(r.version)}</h2>
+                <time datetime={r.date} class="text-[14px] text-muted">{fmt(r.date)}</time>
+                {i === 0 && <span class="chip chip-sm !border-[#c9dbff] !bg-primary-soft !font-semibold !text-primary">{s.latest}</span>}
+              </div>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[15.5px] text-body" lang={notesOf(r).en ? 'en' : undefined}>{notesOf(r).list.map((n) => <li>{n}</li>)}</ul>
+              {notesOf(r).en && <p class="mt-3 text-[13.5px] text-muted">{s.untranslated}</p>}
+            </li>
+          ))}
+        </ol>
+        {pk.old.length > 0 && (
+          <details class="earlier mt-10">
+            <summary class="cursor-pointer font-display text-[17px] font-bold text-ink">{s.earlier} <span class="font-sans text-[14px] font-normal text-muted">{s.earlierCount.replace('{n}', String(pk.old.length))}</span></summary>
+            <ol class="relative mt-6 space-y-6 border-l-2 border-line pl-7">
+          {pk.old.map((r) => (
+            <li id={r.tag} class="card relative p-6">
+              <span class:list={['absolute -left-[38px] top-7 h-4 w-4 rounded-full border-[3px] border-white', 'bg-[#98a2b3]']} aria-hidden="true"></span>
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h2 class="font-display text-[20px] font-bold tracking-[-0.4px] text-ink">PassKeel {ver(r.version)}</h2>
+                <time datetime={r.date} class="text-[14px] text-muted">{fmt(r.date)}</time>
+              </div>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[15.5px] text-body" lang={notesOf(r).en ? 'en' : undefined}>{notesOf(r).list.map((n) => <li>{n}</li>)}</ul>
+              {notesOf(r).en && <p class="mt-3 text-[13.5px] text-muted">{s.untranslated}</p>}
+            </li>
+          ))}
+            </ol>
+          </details>
+        )}
+      </div>
+
+      <div role="tabpanel" id="panel-keel" aria-labelledby="tab-keel" class="mt-10" hidden>
+        <p id="keel" class="text-center text-[15px] text-muted">{s.keelIntro}</p>
+        <div class="mb-6 mt-4 flex justify-center"><DownloadButton source="release-notes-keel" product="keel" size="sm" /></div>
+        <ol class="relative space-y-6 border-l-2 border-line pl-7">
+          {keel.cur.map((r) => (
+            <li id={r.tag} class="card relative p-6">
+              <span class:list={['absolute -left-[38px] top-7 h-4 w-4 rounded-full border-[3px] border-white', r.kind === 'browser' ? 'bg-primary' : 'bg-[#98a2b3]']} aria-hidden="true"></span>
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h2 class="font-display text-[20px] font-bold tracking-[-0.4px] text-ink">Keel {r.version}</h2>
+                <time datetime={r.date} class="text-[14px] text-muted">{fmt(r.date)}</time>
+                <span class:list={['chip chip-sm', r.kind === 'browser' ? '!border-[#c9dbff] !bg-primary-soft !font-semibold !text-primary' : '']}>{r.kind === 'browser' ? s.kindBrowser : s.kindEngine}</span>
+              </div>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[15.5px] text-body" lang={notesOf(r).en ? 'en' : undefined}>{notesOf(r).list.map((n) => <li>{n}</li>)}</ul>
+              {notesOf(r).en && <p class="mt-3 text-[13.5px] text-muted">{s.untranslated}</p>}
+            </li>
+          ))}
+        </ol>
+        {keel.old.length > 0 && (
+          <details class="earlier mt-10">
+            <summary class="cursor-pointer font-display text-[17px] font-bold text-ink">{s.earlier} <span class="font-sans text-[14px] font-normal text-muted">{s.earlierCount.replace('{n}', String(keel.old.length))}</span></summary>
+            <ol class="relative mt-6 space-y-6 border-l-2 border-line pl-7">
+          {keel.old.map((r) => (
+            <li id={r.tag} class="card relative p-6">
+              <span class:list={['absolute -left-[38px] top-7 h-4 w-4 rounded-full border-[3px] border-white', r.kind === 'browser' ? 'bg-primary' : 'bg-[#98a2b3]']} aria-hidden="true"></span>
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h2 class="font-display text-[20px] font-bold tracking-[-0.4px] text-ink">Keel {r.version}</h2>
+                <time datetime={r.date} class="text-[14px] text-muted">{fmt(r.date)}</time>
+                <span class:list={['chip chip-sm', r.kind === 'browser' ? '!border-[#c9dbff] !bg-primary-soft !font-semibold !text-primary' : '']}>{r.kind === 'browser' ? s.kindBrowser : s.kindEngine}</span>
+              </div>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[15.5px] text-body" lang={notesOf(r).en ? 'en' : undefined}>{notesOf(r).list.map((n) => <li>{n}</li>)}</ul>
+              {notesOf(r).en && <p class="mt-3 text-[13.5px] text-muted">{s.untranslated}</p>}
+            </li>
+          ))}
+            </ol>
+          </details>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .earlier > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 16px 22px; border: 1px solid var(--color-line); border-radius: 14px; background: #fff; }
+  .earlier > summary::-webkit-details-marker { display: none; }
+  .earlier > summary::before { content: '▸'; color: var(--color-primary); }
+  .earlier[open] > summary::before { content: '▾'; }
+</style>
+
+<script>
+  // A link to an earlier build (#trial18) opens its "Earlier test builds" section.
+  const openFor = () => {
+    const el = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    const d = el?.closest('details');
+    if (d && !d.open) { d.open = true; el!.scrollIntoView(); }
+  };
+  openFor();
+  window.addEventListener('hashchange', openFor);
+</script>

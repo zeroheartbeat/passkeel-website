@@ -1,0 +1,97 @@
+---
+// The Automation & API product page, in every language. Words: src/i18n/pages/automation/.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductHero from '../components/ProductHero.astro';
+import Split from '../components/Split.astro';
+import Shot from '../components/Shot.astro';
+import CodeFrame from '../components/CodeFrame.astro';
+import SectionHead from '../components/SectionHead.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { useI18n, pageStrings } from '../i18n';
+import { shotsFor } from '../i18n/shots';
+import type { AutomationStrings } from '../i18n/pages/automation/en';
+import type { ProductsStrings } from '../i18n/pages/products/en';
+
+const { locale, lp } = useI18n(Astro);
+const s = pageStrings<AutomationStrings>(import.meta.glob('../i18n/pages/automation/*.ts', { eager: true }), locale);
+const P = pageStrings<ProductsStrings>(import.meta.glob('../i18n/pages/products/*.ts', { eager: true }), locale);
+const SHOTS = shotsFor(locale);
+const [c1, c2] = s.api.codeComments;
+
+const nodeCode = `import { PassKeel } from 'passkeel';
+import { chromium } from 'playwright';
+
+const pk = new PassKeel();             ${c1}
+await pk.withProfile(profileId, { headless: true }, async (s) => {
+  const browser = await chromium.connectOverCDP(s.playwright.endpointURL);
+  const page = await browser.contexts()[0].newPage();
+  await page.goto('https://example.com');
+  console.log(await page.title());
+});                                    ${c2}`;
+
+const TONES = ['tile-teal', 'tile-violet', 'tile-amber', 'tile-blue'];
+const tools = s.tools.items.map(([t, d], i) => [t, TONES[i], d]);
+const T = s.hero.tabs;
+const W = s.ways;
+---
+<BaseLayout title={s.meta.title} description={s.meta.description}>
+  <ProductHero
+    id="auto-hero" area={s.hero.area} tabsLabel={P.tabsLabel}
+    crumbs={[{ label: P.crumbProducts, href: lp('/products') }, { label: s.hero.area, href: lp('/products/automation') }]}
+    title={s.hero.title}
+    lead={s.hero.lead}
+    checks={s.hero.checks}
+    tabs={[
+      { ...T[0], src: SHOTS.synchronizer.src, alt: SHOTS.synchronizer.alt },
+      { ...T[1], src: SHOTS.recorder.src, alt: SHOTS.recorder.alt },
+      { ...T[2], src: SHOTS.schedules.src, alt: SHOTS.schedules.alt },
+      { ...T[3], src: SHOTS.apiPanel.src, alt: SHOTS.apiPanel.alt },
+    ]}
+    stats={s.hero.stats}
+  >
+    <DownloadButton source="automation-hero" size="lg" icon={false} />
+    <a href={lp('/docs/local-api')} class="btn btn-outline btn-lg">{s.hero.apiRef}</a>
+  </ProductHero>
+
+  <section class="section bg-muted-grad">
+    <div class="container-x">
+      <SectionHead center eyebrow={W.eyebrow} title={W.title} />
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <FeatureCard icon="mouse" tone="teal" title={W.synchronizer[0]} href="#synchronizer">{W.synchronizer[1]}</FeatureCard>
+        <FeatureCard icon="refresh" tone="violet" title={W.recorder[0]} href="#recorder">{W.recorder[1]}</FeatureCard>
+        <FeatureCard icon="code" tone="amber" title={W.api[0]} href="#api">{W.api[1]}</FeatureCard>
+      </div>
+    </div>
+  </section>
+
+  <Split id="synchronizer" eyebrow={s.sync.eyebrow} title={s.sync.title} lead={s.sync.lead} bullets={s.sync.bullets}>
+    <Fragment slot="visual">
+      <Shot src={SHOTS.synchronizerDetail.src} alt={SHOTS.synchronizerDetail.alt} title={s.sync.shotTitle} />
+      <div class="callout -bottom-6 -right-4"><b class="grad-cyan">{s.sync.callout[0]}</b><span>{s.sync.callout[1]}</span></div>
+    </Fragment>
+  </Split>
+
+  <Split id="recorder" reverse tint eyebrow={s.recorder.eyebrow} title={s.recorder.title} lead={s.recorder.lead} bullets={s.recorder.bullets}>
+    <Shot slot="visual" src={SHOTS.schedules.src} alt={SHOTS.schedules.alt} title={s.recorder.shotTitle} />
+  </Split>
+
+  <Split id="api" eyebrow={s.api.eyebrow} title={s.api.title} lead={s.api.lead} bullets={s.api.bullets} href={lp('/docs/local-api')} linkLabel={s.api.link}>
+    <CodeFrame slot="visual" code={nodeCode} file="open-profile.mjs" lang="Node.js" />
+  </Split>
+
+  <section id="tools" class="section bg-band">
+    <div class="container-x">
+      <SectionHead center title={s.tools.title} lead={s.tools.lead} />
+      <div class="mt-12 grid gap-5 md:grid-cols-2">
+        {tools.map(([t, tone, d]) => <div class="card flex gap-4 p-6"><span class:list={['icon-tile', tone]}><Icon name="code" class="h-5 w-5" /></span><div class="min-w-0 [overflow-wrap:anywhere]"><p class="font-display text-[18px] font-bold text-ink">{t}</p><p class="mt-1 text-[15px] leading-[1.55] text-body" set:html={d} /></div></div>)}
+      </div>
+      <div class="mx-auto mt-12 max-w-[1000px]"><Shot src={SHOTS.apiPanel.src} alt={SHOTS.apiPanel.alt} title={s.tools.shotTitle} size="lg" /></div>
+      <p class="mx-auto mt-8 max-w-3xl text-center text-[15px] text-body">{s.tools.note}</p>
+    </div>
+  </section>
+
+  <CtaBand source="automation-cta" />
+</BaseLayout>

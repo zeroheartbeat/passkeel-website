@@ -1,0 +1,130 @@
+// Pricing page strings, English (the original). Markup: src/views/Pricing.astro. de.ts / fr.ts have the same
+// shape (type PricingStrings). Plan numbers and their texts come from src/lib/plans.ts with the words in
+// client-<locale>.ts; {save}, {seat}, {date}, {version} and {contact} are filled in by the view.
+
+const pricing = {
+  meta: {
+    title: 'Pricing',
+    description: 'PassKeel pricing: Free for 5 profiles; Solo $5 for 50 profiles; Pro $15 for 200; Team $39 for 1,000 profiles and 10 seats; Scale $99 for 5,000. Every feature on every plan. Keel browser is free.',
+  },
+  hero: {
+    eyebrow: 'Product pricing',
+    title: '50 profiles for $5.<br class="hidden sm:block" /> <span class="grad">Teams of 10 from $39.</span>',
+    lead: 'Every plan has every feature: the local API, the window synchronizer, the recorder and schedules, and encrypted sync. Plans differ only in profiles, seats and storage, and everyone starts free.',
+    nav: 'Pricing sections',
+    navPlans: 'PassKeel plans',
+    navCompare: 'How we compare',
+    navProducts: 'Free products',
+    subscribed: 'Already subscribed?',
+    manage: 'Manage or change your plan',
+  },
+  /** Plan blurbs by plan id. */
+  blurbs: {
+    free: 'Every feature, for a handful of profiles.',
+    solo: 'For one person running many accounts.',
+    pro: 'For power users and small crews.',
+    team: 'For agencies and teams sharing profiles.',
+    scale: 'For large operations.',
+  } as Record<string, string>,
+  plans: {
+    launch: 'Launch pricing: early customers keep these prices for life',
+    billing: 'Billing period',
+    monthly: 'Monthly',
+    yearly: 'Yearly',
+    save: 'Save up to {save}%',
+    popular: 'Most popular',
+    /** true: "$5"; false: "5 $" (the dollar sign after the number). */
+    currencyFirst: true,
+    perMonth: '/ month',
+    rows: { profiles: 'Profiles', seats: 'Seats', storage: 'Sync storage' },
+    startFree: 'Download and start free',
+    seats: 'Seats',
+    seatsHelp: 'You can change seats later',
+    choose: 'Choose {plan}',
+    freeNote: 'Every feature, no time limit.',
+    paidNote: 'Checkout opens soon. Launch prices are locked for early customers.',
+    buyNote: 'You’ll enter your e-mail at checkout. Use the e-mail you use (or will use) for PassKeel.',
+    foot: 'Prices in US dollars, before any taxes. Checkout isn’t open yet: start on Free today, then upgrade in the app when paid plans go on sale. Early customers keep these launch prices for life.',
+  },
+  compare: {
+    hide: 'Hide detailed comparison',
+    intro: 'Every limit and feature, plan by plan. Questions? <a href="{contact}" class="link">Ask us</a>.',
+    caption: 'Plan comparison',
+    plans: 'Plans',
+    popular: 'Popular',
+    included: 'Included',
+    notIncluded: 'Not included',
+    groups: {
+      price: 'Price (US dollars)',
+      limits: 'Limits',
+      profiles: 'Profiles',
+      sync: 'Sync and teams',
+      automation: 'Automation',
+    },
+    rows: {
+      monthly: 'Billed monthly, per month',
+      annual: 'Billed yearly, per month',
+      extraSeats: 'Extra seats',
+      profiles: 'Profiles',
+      seats: 'Team seats (people)',
+      storage: 'Encrypted sync storage',
+      profileCap: 'Size limit per synced profile',
+      versions: 'Earlier versions kept per profile',
+      launchLimits: 'Daily launch limits',
+      none: 'None',
+    },
+    features: {
+      profiles: ['Consistent fingerprints, proxies, cookies and extensions', 'Templates, groups, tags and bulk actions', 'Import profiles, cookies and extensions', 'PIN-locked and hidden profiles'],
+      sync: ['Encrypted sync between your computers', 'Automatic hand-over', 'Team workspaces, roles and per-profile permissions', 'Share with any PassKeel account', 'Transfer a profile to another account'],
+      automation: ['Local API, SDKs, Puppeteer, Playwright, Selenium', 'Window synchronizer', 'No-code recorder', 'Schedules'],
+    },
+  },
+  others: {
+    eyebrow: 'Side by side',
+    title: 'How PassKeel compares',
+    lead: 'What a similar number of profiles costs per month, from public price pages.',
+    items: [
+      { band: '10–50 profiles', us: '$5', usNote: 'for 50 profiles (Solo)', them: 'About $9 for 10 profiles at AdsPower, GoLogin and Multilogin.' },
+      { band: '100–200 profiles', us: '$15', usNote: 'for 200 profiles (Pro)', them: '$36 for 100 profiles at AdsPower; €79 for 200 profiles at Octo Browser.' },
+      { band: 'Teams', us: '$39', usNote: 'for 1,000 profiles and 10 seats (Team)', them: '$159 for 300 profiles at Dolphin Anty; €169 for 600 profiles at Octo Browser.' },
+      { band: 'Free plan', us: '5', usNote: 'profiles, no daily launch limits', them: '2–3 profiles on most other free plans.' },
+    ],
+    note: 'Compared on {date} from public price pages, monthly billing; prices change. Product names belong to their owners.',
+    /** PRICES_COMPARED_ON in consts.ts is English ("4 December 2026"); translations show this date instead. */
+    date: '',
+  },
+  products: {
+    eyebrow: 'Free products',
+    title: 'Free to get, today',
+    heading: 'PassKeel and Keel',
+    count: '2 products',
+    passkeel: 'The browser profile manager: isolated profiles, consistent fingerprints, proxies, encrypted sync and automation.',
+    free: 'Free',
+    passkeelPrice: 'for 5 profiles, every feature',
+    keel: 'Our Chromium 160-based browser for Windows, with Memory Saver on by default and Gemini, Lens, Shopping and Privacy Sandbox Topics switched off.',
+    keelPrice: '{version} in the Microsoft Store',
+    learnMore: 'Learn more',
+    bigTitle: 'Bigger operations',
+    bigText: 'Need more than 5,000 profiles or 200 GB of sync storage, or a paid plan before checkout opens? Tell us what you run and we’ll set it up.',
+    contact: 'Contact us',
+  },
+  faq: {
+    title: 'Pricing questions',
+    lead: 'Plans, billing, seats, limits and the free Keel browser.',
+    items: [
+      { q: 'Can I buy a paid plan today?', a: 'Not yet. Checkout opens soon. Until then everyone starts on Free, with every feature. When checkout opens, early customers get the launch prices shown here, locked for life. If you need more room before then, <a class="link" href="{contact}">contact us</a>.' },
+      { q: 'What does “launch pricing” mean?', a: 'Customers who subscribe at launch keep the price they signed up at for as long as they stay subscribed, even if our prices go up later.' },
+      { q: 'Do paid plans unlock more features?', a: 'No. Every plan, Free included, has every feature: the local API, the window synchronizer, the recorder and schedules, encrypted sync, teams and sharing. Plans differ only in how many profiles and seats, and how much sync storage, you get.' },
+      { q: 'Why is yearly billing cheaper?', a: 'One payment a year instead of twelve. Yearly works out at up to {save}% less than paying monthly.' },
+      { q: 'Does the Free plan limit how often I can open profiles?', a: 'No. Free has no daily launch limits. Open your 5 profiles as often as you like.' },
+      { q: 'Do I need an account for the Free plan?', a: 'Yes. Every user, Free included, has an account: create it inside the PassKeel app. It is what makes sync, sharing and plan limits work. No card is needed.' },
+      { q: 'What counts as a profile?', a: 'Every profile you keep, synced or kept only on one computer, counts toward your plan. Profiles in the trash are restorable for 30 days and still count.' },
+      { q: 'What is a seat?', a: 'A person in your team workspaces, the owner included. Free and Solo are for one person, Pro includes 3 seats, Team includes 10 (extra seats ${seat} a month each) and Scale has unlimited seats. Computers aren’t counted.' },
+      { q: 'What happens if I go over a limit?', a: 'Limits are checked by our server. Creating more profiles than your plan allows is refused, and PassKeel tells you which limit you reached and what you are using. Nothing is deleted.' },
+      { q: 'Is the Keel browser free?', a: 'Yes. The standalone Keel browser is free for Windows. It needs no account and has no plan. PassKeel includes its own copy of Keel, so you don’t need to install it separately.' },
+    ],
+  },
+};
+
+export type PricingStrings = typeof pricing;
+export default pricing;

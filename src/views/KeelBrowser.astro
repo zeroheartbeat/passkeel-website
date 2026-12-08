@@ -1,0 +1,164 @@
+---
+// Keel Browser product page, in every language. Every claim comes from keel-dev (README, docs/keel-log.md,
+// KNOWN_DIFFERENCES.md, KEEL_REQUIREMENTS_FOR_PASSKEEL.md); measured numbers name their test.
+// Words: src/i18n/pages/keel-browser/.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductHero from '../components/ProductHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import Split from '../components/Split.astro';
+import Shot from '../components/Shot.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import KeelMark from '../components/KeelMark.astro';
+import Icon from '../components/Icon.astro';
+import WingetCommand from '../components/WingetCommand.astro';
+import { STORE, wingetCommand } from '../consts';
+import { KEEL_RELEASES } from '../releases';
+import { useI18n, pageStrings } from '../i18n';
+import { shotsFor } from '../i18n/shots';
+import type { KeelBrowserStrings } from '../i18n/pages/keel-browser/en';
+import type { ProductsStrings } from '../i18n/pages/products/en';
+import type { ReleaseNotesStrings } from '../i18n/pages/release-notes/en';
+
+const { locale, lp, date } = useI18n(Astro);
+const s = pageStrings<KeelBrowserStrings>(import.meta.glob('../i18n/pages/keel-browser/*.ts', { eager: true }), locale);
+const P = pageStrings<ProductsStrings>(import.meta.glob('../i18n/pages/products/*.ts', { eager: true }), locale);
+const rn = pageStrings<ReleaseNotesStrings>(import.meta.glob('../i18n/pages/release-notes/*.ts', { eager: true }), locale);
+const SHOTS = shotsFor(locale);
+const V = (str: string) => str.split('{version}').join(STORE.keel.version);
+
+const ICONS = ['zap', 'key', 'shield', 'globe', 'check', 'mouse'];
+const engine = s.engine.cards.map(([t, d], k) => [ICONS[k], t, d]);
+const faq = s.faq.items.map((f) => ({ q: f.q, a: V(f.a).replace('{winget}', wingetCommand(STORE.keel)) }));
+const T = s.hero.tabs;
+const W = s.why;
+---
+<BaseLayout title={s.meta.title} description={V(s.meta.description)}>
+  <ProductHero
+    id="keel-hero" mark="keel" area={s.hero.area} tabsLabel={P.tabsLabel}
+    crumbs={[{ label: P.crumbProducts, href: lp('/products') }, { label: s.hero.crumb, href: lp('/products/keel-browser') }]}
+    title={s.hero.title}
+    lead={s.hero.lead}
+    checks={s.hero.checks}
+    tabs={[
+      { ...T[0], tag: STORE.keel.version, src: SHOTS.keelNewTab.src, alt: SHOTS.keelNewTab.alt },
+      { ...T[1], tag: 'Chromium 160.0.8180.0', src: SHOTS.keelTabs.src, alt: SHOTS.keelTabs.alt },
+      { ...T[2], src: SHOTS.keelMemorySaver.src, alt: SHOTS.keelMemorySaver.alt },
+      { ...T[3], src: SHOTS.keelAbout.src, alt: SHOTS.keelAbout.alt },
+    ]}
+    stats={s.hero.stats}
+  >
+    <DownloadButton source="keel-hero" product="keel" size="lg" />
+    <a href="#requirements" class="btn btn-outline btn-lg">{s.hero.requirements}</a>
+  </ProductHero>
+
+  <section class="section">
+    <div class="container-x">
+      <SectionHead center eyebrow={W.eyebrow} title={W.title} lead={W.lead} />
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <FeatureCard icon="layers" tone="teal" title={W.sleep[0]} href="#memory">{W.sleep[1]}</FeatureCard>
+        <FeatureCard icon="shield" tone="violet" title={W.quiet[0]} href="#privacy">{W.quiet[1]}</FeatureCard>
+        <FeatureCard icon="monitor" tone="sky" title={W.fixes[0]} href="#monitors">{W.fixes[1]}</FeatureCard>
+      </div>
+    </div>
+  </section>
+
+  <Split id="memory" tint eyebrow={s.memory.eyebrow} title={s.memory.title} lead={s.memory.lead} bullets={s.memory.bullets}>
+    <Fragment slot="visual">
+      <Shot src={SHOTS.keelSleeping.src} alt={SHOTS.keelSleeping.alt} title={s.memory.shotTitle} note={s.memory.shotNote} />
+      <div class="callout -bottom-6 -left-4"><b class="grad-cyan">{s.memory.callout[0]}</b><span>{s.memory.callout[1]}</span></div>
+    </Fragment>
+    <p slot="after" class="mt-6 text-[13.5px] leading-[1.55] text-muted">{s.memory.footnote}</p>
+  </Split>
+
+  <Split id="privacy" reverse eyebrow={s.privacy.eyebrow} title={s.privacy.title} lead={s.privacy.lead} bullets={s.privacy.bullets}>
+    <div slot="visual" class="mx-auto max-w-[340px]"><Shot src={SHOTS.keelMenu.src} alt={SHOTS.keelMenu.alt} title={s.privacy.shotTitle} size="sm" /></div>
+  </Split>
+
+  <Split id="monitors" tint="band" eyebrow={s.monitors.eyebrow} title={s.monitors.title} lead={s.monitors.lead} bullets={s.monitors.bullets} href={lp('/release-notes#keel')} linkLabel={s.monitors.link}>
+    <Shot slot="visual" src={SHOTS.keelTabs.src} alt={SHOTS.keelTabs.alt} title={s.monitors.shotTitle} />
+  </Split>
+
+  <section id="engine" class="section">
+    <div class="container-x">
+      <SectionHead center eyebrow={s.engine.eyebrow} title={s.engine.title} lead={s.engine.lead} />
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {engine.map(([i, t, d], k) => (
+          <div class="card p-7">
+            <span class:list={['icon-tile', ['tile-blue', 'tile-violet', 'tile-teal', 'tile-sky', 'tile-amber', 'tile-pink'][k]]}><Icon name={i} class="h-5 w-5" /></span>
+            <h3 class="h-card mt-5 !text-[20px]">{t}</h3>
+            <p class="mt-2 text-[15.5px] leading-[1.6] text-body">{d}</p>
+          </div>
+        ))}
+      </div>
+      <div class="card mt-6 grid gap-6 p-7 md:grid-cols-[1.2fr_1fr] md:items-center md:p-9">
+        <div>
+          <h3 class="font-display text-[24px] font-extrabold tracking-[-0.6px] text-ink">{s.engine.anyTitle}</h3>
+          <p class="mt-3 text-[16px] leading-[1.6] text-body">{s.engine.anyText}</p>
+        </div>
+        <ul class="grid grid-cols-2 gap-3">
+          {s.engine.stats.map(([n, l]) => (
+            <li class="rounded-xl border border-line bg-surface-2 p-4"><span class="block font-display text-[26px] font-extrabold tracking-[-0.5px] text-ink">{n}</span><span class="text-[14px] text-body">{l}</span></li>
+          ))}
+        </ul>
+      </div>
+      <p class="mt-6 text-center"><a href={lp('/products/fingerprints')} class="link-arrow">{s.engine.link} <Icon name="arrow" class="h-4 w-4" /></a></p>
+    </div>
+  </section>
+
+  <section id="requirements" class="section bg-band">
+    <div class="container-narrow grid gap-10 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow">{s.req.eyebrow}</p>
+        <h2 class="h-section mt-3" set:html={s.req.title} />
+        <ul class="checks mt-7">
+          {s.req.items.map((t) => <li><span class="ck"><Icon name="check" class="h-3.5 w-3.5" /></span><span>{t}</span></li>)}
+        </ul>
+      </div>
+      <div class="card p-7">
+        <h3 class="font-display text-[20px] font-bold text-ink">{s.req.goodTitle}</h3>
+        <ul class="mt-4 space-y-3 text-[15.5px] leading-[1.55] text-body">
+          {s.req.good.map((t) => <li class="flex gap-2.5"><Icon name="help" class="mt-0.5 h-5 w-5 shrink-0 text-amber" /><span>{t}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="section">
+    <div class="container-narrow">
+      <div class="keel-dl">
+        <div class="relative">
+          <KeelMark size={44} />
+          <h2 class="mt-5 font-display text-[clamp(28px,4vw,38px)] font-extrabold leading-[1.1] tracking-[-0.9px] text-white" set:html={V(s.get.title)} />
+          <p class="mt-3 text-[16px] text-[#c7cfdc]">{V(s.get.sub)}</p>
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <DownloadButton source="keel-page" product="keel" size="lg" theme="light" />
+            <a href={lp('/release-notes#keel')} class="btn btn-ghost-dark btn-lg">{s.get.releaseNotes}</a>
+          </div>
+          <div class="mt-6"><WingetCommand product="keel" source="keel-page" dark /></div>
+        </div>
+        <ul class="relative space-y-3">
+          {KEEL_RELEASES.filter((r) => r.kind === 'browser' && !r.earlier).slice(0, 3).map((r) => (
+            <li class="rounded-xl border border-white/10 bg-white/[.04] p-4"><p class="font-display text-[16px] font-bold text-white">Keel {r.version} <span class="ml-1 font-sans text-[13px] font-normal text-[#aab4c4]">{locale === 'en' ? r.date : date(r.date)}</span></p><p class="mt-1 text-[14px] text-[#c7cfdc]">{(rn.notes[r.tag] ?? r.notes)[0]}</p></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-muted-grad">
+    <div class="container-prose">
+      <SectionHead center title={s.faq.title} lead={s.faq.lead} />
+      <div class="mt-10"><Faq items={faq} /></div>
+    </div>
+  </section>
+
+  <CtaBand source="keel-cta" product="keel" title={s.cta.title} lead={s.cta.lead} />
+</BaseLayout>
+
+<style>
+  .keel-dl { position: relative; overflow: hidden; display: grid; gap: 32px; border-radius: 24px; padding: clamp(24px, 4vw, 44px); background: radial-gradient(60% 70% at 100% 0%, rgba(152,16,250,.35), transparent 65%), radial-gradient(50% 60% at 0% 100%, rgba(0,153,255,.25), transparent 65%), #0f172a; box-shadow: var(--shadow-panel); }
+  @media (min-width: 1024px) { .keel-dl { grid-template-columns: 1.3fr 1fr; align-items: center; } }
+</style>

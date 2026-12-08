@@ -1,0 +1,85 @@
+---
+// The features overview (/products), in every language. Words: src/i18n/pages/products/.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductHero from '../components/ProductHero.astro';
+import Shot from '../components/Shot.astro';
+import SectionHead from '../components/SectionHead.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { useI18n, pageStrings } from '../i18n';
+import { shotsFor } from '../i18n/shots';
+import type { ProductsStrings } from '../i18n/pages/products/en';
+
+const { locale, lp } = useI18n(Astro);
+const s = pageStrings<ProductsStrings>(import.meta.glob('../i18n/pages/products/*.ts', { eager: true }), locale);
+const SHOTS = shotsFor(locale);
+const G = s.groups;
+const groups = [
+  { id: 'organise', title: G.organise.title, icon: 'layers', shot: 'bulk', items: G.organise.items },
+  { id: 'cookies', title: G.cookies.title, icon: 'cookie', shot: 'editorCookies', items: G.cookies.items },
+  { id: 'privacy', title: G.privacy.title, icon: 'lock', shot: 'editorSecurity', items: G.privacy.items },
+  { id: 'diagnostics', title: G.diagnostics.title, icon: 'activity', shot: 'supportBundle', items: G.diagnostics.items },
+];
+const T = s.hero.tabs;
+const E = s.explore.cards;
+---
+<BaseLayout title={s.meta.title} description={s.meta.description}>
+  <ProductHero
+    id="feat-hero" area={s.hero.area} tabsLabel={s.tabsLabel}
+    crumbs={[{ label: s.crumbProducts, href: lp('/products') }]}
+    title={s.hero.title}
+    lead={s.hero.lead}
+    checks={s.hero.checks}
+    tabs={[
+      { ...T[0], src: SHOTS.profilesLight.src, alt: SHOTS.profilesLight.alt },
+      { ...T[1], src: SHOTS.newProfile.src, alt: SHOTS.newProfile.alt },
+      { ...T[2], src: SHOTS.editorExtensions.src, alt: SHOTS.editorExtensions.alt },
+      { ...T[3], src: SHOTS.profilesDark.src, alt: SHOTS.profilesDark.alt, dark: true },
+    ]}
+  >
+    <DownloadButton source="features-hero" size="lg" icon={false} />
+    <a href={lp('/pricing')} class="btn btn-outline btn-lg">{s.hero.pricing}</a>
+  </ProductHero>
+
+  <section class="section bg-muted-grad">
+    <div class="container-x">
+      <SectionHead center title={s.explore.title} />
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <FeatureCard icon="fingerprint" tone="teal" title={E.fingerprints[0]} href={lp('/products/fingerprints')}>{E.fingerprints[1]}</FeatureCard>
+        <FeatureCard icon="globe" tone="blue" title={E.proxies[0]} href={lp('/products/proxies')}>{E.proxies[1]}</FeatureCard>
+        <FeatureCard icon="cloud" tone="sky" title={E.sync[0]} href={lp('/products/sync-teams')}>{E.sync[1]}</FeatureCard>
+        <FeatureCard icon="code" tone="amber" title={E.automation[0]} href={lp('/products/automation')}>{E.automation[1]}</FeatureCard>
+        <FeatureCard icon="shield" tone="violet" title={E.keel[0]} href={lp('/products/keel-browser')}>{E.keel[1]}</FeatureCard>
+        <FeatureCard icon="lock" tone="ink" title={E.security[0]} href={lp('/security')}>{E.security[1]}</FeatureCard>
+      </div>
+    </div>
+  </section>
+
+  {groups.map((g, i) => (
+    <section id={g.id} class:list={['section', i % 2 === 1 && 'bg-band']}>
+      <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div class:list={['min-w-0', i % 2 === 1 && 'lg:order-2']}>
+          <span class="icon-tile tile-blue"><Icon name={g.icon} class="h-5 w-5" /></span>
+          <h2 class="h-section mt-5">{g.title}</h2>
+          <ul class="checks mt-7">
+            {g.items.map((t) => <li><span class="ck"><Icon name="check" class="h-3.5 w-3.5" /></span><span>{t}</span></li>)}
+          </ul>
+        </div>
+        <div class:list={['relative min-w-0', i % 2 === 1 && 'lg:order-1']}><Shot src={SHOTS[g.shot as keyof typeof SHOTS].src} alt={SHOTS[g.shot as keyof typeof SHOTS].alt} title={`PassKeel · ${g.title}`} /></div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="container-x">
+      <SectionHead center title={s.platforms.title} />
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {s.platforms.items.map(([t, d]) => <div class="card p-6"><p class="font-display text-[18px] font-bold text-ink">{t}</p><p class="mt-1.5 text-[15px] text-body">{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand source="features-cta" />
+</BaseLayout>

@@ -1,0 +1,95 @@
+---
+// The Fingerprints product page, in every language. Words: src/i18n/pages/fingerprints/.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductHero from '../components/ProductHero.astro';
+import Split from '../components/Split.astro';
+import Shot from '../components/Shot.astro';
+import SectionHead from '../components/SectionHead.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { useI18n, pageStrings } from '../i18n';
+import { shotsFor } from '../i18n/shots';
+import type { FingerprintsStrings } from '../i18n/pages/fingerprints/en';
+import type { ProductsStrings } from '../i18n/pages/products/en';
+
+const { locale, lp } = useI18n(Astro);
+const s = pageStrings<FingerprintsStrings>(import.meta.glob('../i18n/pages/fingerprints/*.ts', { eager: true }), locale);
+const P = pageStrings<ProductsStrings>(import.meta.glob('../i18n/pages/products/*.ts', { eager: true }), locale);
+const SHOTS = shotsFor(locale);
+const surfaces = s.coverage.surfaces;
+const T = s.hero.tabs;
+const R = s.rules.cards;
+---
+<BaseLayout title={s.meta.title} description={s.meta.description}>
+  <ProductHero
+    id="fp-hero" area={s.hero.area} tabsLabel={P.tabsLabel}
+    crumbs={[{ label: P.crumbProducts, href: lp('/products') }, { label: s.hero.area, href: lp('/products/fingerprints') }]}
+    title={s.hero.title}
+    lead={s.hero.lead}
+    checks={s.hero.checks}
+    tabs={[
+      { ...T[0], src: SHOTS.editorFingerprint.src, alt: SHOTS.editorFingerprint.alt },
+      { ...T[1], src: SHOTS.editorGeneral.src, alt: SHOTS.editorGeneral.alt },
+      { ...T[2], src: SHOTS.editorProxy.src, alt: SHOTS.editorProxy.alt },
+      { ...T[3], src: SHOTS.editorJson.src, alt: SHOTS.editorJson.alt },
+    ]}
+    stats={s.hero.stats}
+  >
+    <DownloadButton source="fingerprints-hero" size="lg" icon={false} />
+    <a href={lp('/docs/getting-started')} class="btn btn-outline btn-lg">{s.hero.start}</a>
+  </ProductHero>
+
+  <section class="section bg-muted-grad">
+    <div class="container-x">
+      <SectionHead center eyebrow={s.rules.eyebrow} title={s.rules.title} lead={s.rules.lead} />
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <FeatureCard icon="cpu" tone="teal" title={R[0][0]}>{R[0][1]}</FeatureCard>
+        <FeatureCard icon="map" tone="violet" title={R[1][0]}>{R[1][1]}</FeatureCard>
+        <FeatureCard icon="monitor" tone="sky" title={R[2][0]}>{R[2][1]}</FeatureCard>
+      </div>
+    </div>
+  </section>
+
+  <Split eyebrow={s.generated.eyebrow} title={s.generated.title} lead={s.generated.lead} bullets={s.generated.bullets}>
+    <Fragment slot="visual">
+      <Shot src={SHOTS.fingerprintDetail.src} alt={SHOTS.fingerprintDetail.alt} title={s.generated.shotTitle} />
+      <div class="callout -bottom-6 -right-4"><b class="grad-cyan">{s.generated.callout[0]}</b><span>{s.generated.callout[1]}</span></div>
+    </Fragment>
+  </Split>
+
+  <section class="section bg-band">
+    <div class="container-x">
+      <SectionHead center eyebrow={s.coverage.eyebrow} title={s.coverage.title} lead={s.coverage.lead} />
+      <dl class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {surfaces.map(([t, d], i) => (
+          <div class="card flex gap-4 p-5">
+            <span class:list={['icon-tile sm', ['tile-blue', 'tile-violet', 'tile-teal', 'tile-sky', 'tile-pink'][i % 5]]}><Icon name="check" class="h-4 w-4" /></span>
+            <div><dt class="font-display text-[16.5px] font-bold text-ink">{t}</dt><dd class="mt-1 text-[14.5px] leading-[1.55] text-body">{d}</dd></div>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <Split id="location" reverse eyebrow={s.location.eyebrow} title={s.location.title} lead={s.location.lead} bullets={s.location.bullets} href={lp('/products/proxies')} linkLabel={s.location.link}>
+    <Shot slot="visual" src={SHOTS.editorProxy.src} alt={SHOTS.editorProxy.alt} title={s.location.shotTitle} />
+  </Split>
+
+  <Split id="any-hardware" tint eyebrow={s.anyHardware.eyebrow} title={s.anyHardware.title} lead={s.anyHardware.lead} bullets={s.anyHardware.bullets} href={lp('/products/keel-browser#engine')} linkLabel={s.anyHardware.link}>
+    <Shot slot="visual" src={SHOTS.editorJson.src} alt={SHOTS.editorJson.alt} title={s.anyHardware.shotTitle} />
+  </Split>
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="relative overflow-hidden rounded-[24px] bg-navy p-8 text-white shadow-[var(--shadow-panel)] md:p-12">
+        <div class="blob blob-violet" style="width:520px;height:520px;right:-180px;top:-200px" aria-hidden="true"></div>
+        <p class="relative font-display text-[clamp(22px,2.6vw,28px)] font-bold leading-[1.3] tracking-[-0.5px]">{s.honest.quote}</p>
+        <p class="relative mt-5 max-w-3xl text-[16px] leading-[1.65] text-[#c7cfdc]">{s.honest.text}</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand source="fingerprints-cta" />
+</BaseLayout>

@@ -8,17 +8,19 @@ import Shot from './Shot.astro';
 import Logo from './Logo.astro';
 import KeelMark from './KeelMark.astro';
 import Icon from './Icon.astro';
+import { useI18n } from '../i18n';
 type Tab = { label: string; title: string; desc: string; tag?: string; src: ImageMetadata; alt: string; dark?: boolean };
-interface Props { id: string; mark?: 'passkeel' | 'keel'; area?: string; title: string; lead: string; checks?: string[]; tabs: Tab[]; stats?: string[]; crumbs?: { label: string; href: string }[] }
-const { id, mark = 'passkeel', area, title, lead, checks = [], tabs, stats = [], crumbs = [] } = Astro.props;
+interface Props { id: string; mark?: 'passkeel' | 'keel'; area?: string; title: string; lead: string; checks?: string[]; tabs: Tab[]; stats?: string[]; crumbs?: { label: string; href: string }[]; tabsLabel?: string }
+const { id, mark = 'passkeel', area, title, lead, checks = [], tabs, stats = [], crumbs = [], tabsLabel = 'Screens' } = Astro.props;
+const { t, lp } = useI18n(Astro);
 ---
 <section class="bg-hero relative overflow-hidden">
   <HeroBg wavePos="bottom" />
   <div class="container-x relative pb-14 pt-12 text-center sm:pt-16">
     {crumbs.length > 0 && (
-      <nav aria-label="Breadcrumb" class="mb-6 flex justify-center text-[13px]">
+      <nav aria-label={t('common.breadcrumb')} class="mb-6 flex justify-center text-[13px]">
         <ol class="flex flex-wrap items-center gap-1.5 text-muted">
-          <li><a href="/" class="no-underline hover:text-primary hover:underline">Home</a></li>
+          <li><a href={lp('/')} class="no-underline hover:text-primary hover:underline">{t('common.home')}</a></li>
           {crumbs.map((c, i) => (<li class="flex items-center gap-1.5"><span aria-hidden="true">/</span><a href={c.href} aria-current={i === crumbs.length - 1 ? 'page' : undefined} class="no-underline hover:text-primary hover:underline">{c.label}</a></li>))}
         </ol>
       </nav>
@@ -38,7 +40,7 @@ const { id, mark = 'passkeel', area, title, lead, checks = [], tabs, stats = [],
 
     <div class="mx-auto mt-12 max-w-[1160px] text-left" data-tabs>
       {tabs.length > 1 && (
-        <div role="tablist" aria-label="Screens" class="pills">
+        <div role="tablist" aria-label={tabsLabel} class="pills">
           {tabs.map((t, i) => (
             <button role="tab" id={`${id}-tab-${i}`} aria-controls={`${id}-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="pill-tab">{t.label}</button>
           ))}

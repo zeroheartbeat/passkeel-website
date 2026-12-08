@@ -1,0 +1,118 @@
+---
+// The download page, in every language: /download, /de/download, /fr/download. Words: src/i18n/pages/download/.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import KeelMark from '../components/KeelMark.astro';
+import Shot from '../components/Shot.astro';
+import WingetCommand from '../components/WingetCommand.astro';
+import { STORE } from '../consts';
+import { RELEASES, KEEL_RELEASES } from '../releases';
+import { useI18n, pageStrings } from '../i18n';
+import { shotsFor } from '../i18n/shots';
+import type { DownloadStrings } from '../i18n/pages/download/en';
+import type { ReleaseNotesStrings } from '../i18n/pages/release-notes/en';
+
+const { locale, lp, date } = useI18n(Astro);
+const s = pageStrings<DownloadStrings>(import.meta.glob('../i18n/pages/download/*.ts', { eager: true }), locale);
+const rn = pageStrings<ReleaseNotesStrings>(import.meta.glob('../i18n/pages/release-notes/*.ts', { eager: true }), locale);
+const SHOTS = shotsFor(locale);
+const fill = (str: string, links: Record<string, string>) => Object.entries(links).reduce((acc, [k, v]) => acc.split(`{${k}}`).join(lp(v)), str);
+/** A release's first note in this language (English when it isn't translated). */
+const firstNote = (r: { tag: string; notes: string[] }) => (rn.notes[r.tag] ?? r.notes)[0];
+
+const pkStoreNotes = RELEASES.find((r) => r.version === STORE.passkeel.version) ?? RELEASES[0];
+const keelStoreNotes = KEEL_RELEASES.find((r) => r.kind === 'browser' && r.version === STORE.keel.version) ?? KEEL_RELEASES.find((r) => r.kind === 'browser')!;
+const fmt = (d: string) => date(d, 'short');
+const products = [
+  {
+    id: 'passkeel', name: 'PassKeel', tone: 'violet', version: STORE.passkeel.version, source: 'download-page',
+    chip: s.passkeel.chip, blurb: s.passkeel.blurb, facts: s.passkeel.facts,
+    // The notes of the version the Store serves now (STORE.passkeel.version), not a newer release still in certification.
+    notes: pkStoreNotes, notesDate: pkStoreNotes.date,
+  },
+  {
+    id: 'keel', name: 'Keel Browser', tone: 'blue', version: STORE.keel.version, source: 'download-page',
+    chip: s.keel.chip, blurb: s.keel.blurb, facts: s.keel.facts,
+    notes: keelStoreNotes, notesDate: keelStoreNotes.date,
+  },
+] as const;
+---
+<BaseLayout title={s.meta.title} description={s.meta.description.replace('{keel}', STORE.keel.version)}>
+  <PageHero eyebrow={s.hero.eyebrow} title={s.hero.title} lead={s.hero.lead} crumbs={[{ label: s.hero.crumb, href: lp('/download') }]} />
+
+  <section class="section !pt-14">
+    <div class="container-x grid gap-6 lg:grid-cols-2">
+      {products.map((p) => (
+        <article id={p.id} class:list={['dl-card card', p.id === 'passkeel' && 'dl-card--main']}>
+          <div class:list={['flex items-center justify-between gap-3 px-7 py-4', p.tone === 'violet' ? 'bg-violet-50' : 'bg-blue-50']}>
+            {p.id === 'passkeel' ? <Logo size={28} /> : <KeelMark size={28} word />}
+            <span class="chip chip-sm !bg-white">{p.chip}</span>
+          </div>
+          <div class="flex flex-1 flex-col p-7">
+            <h2 class="font-display text-[26px] font-extrabold tracking-[-0.6px] text-ink">{s.card.title.replace('{app}', p.name)}</h2>
+            <p class="mt-1 text-[14px] text-muted">{s.card.version.replace('{version}', p.version)}</p>
+            <p class="mt-4 text-[16px] leading-[1.6] text-body">{p.blurb}</p>
+            <ul class="mt-5 space-y-2.5 text-[15px]">
+              {p.facts.map((f) => <li class="flex gap-2.5"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>{f}</span></li>)}
+            </ul>
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <DownloadButton source={p.source} product={p.id} size="lg" />
+              <a href={lp(p.id === 'passkeel' ? '/release-notes' : '/release-notes#keel')} class="btn btn-outline">{s.card.releaseNotes}</a>
+            </div>
+            <div class="mt-6"><WingetCommand source={p.source} product={p.id} /></div>
+            <p class="mt-5 text-[14px] text-muted">{s.card.inStore} <b class="font-semibold text-ink">{p.id === 'passkeel' ? `PassKeel ${p.notes.version}` : `Keel ${p.notes.version}`}</b> · {fmt(p.notesDate)} — {firstNote(p.notes)}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="container-x mt-6 text-center text-[14px] text-muted">{s.notSure}</p>
+  </section>
+
+  <section class="section bg-band">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+      <div class="min-w-0">
+        <p class="eyebrow">{s.install.eyebrow}</p>
+        <h2 class="h-section mt-3" set:html={s.install.title} />
+        <ol class="mt-8 space-y-5">
+          {s.install.steps.map(([t, d], i) => (
+            <li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-display text-[15px] font-bold text-white">{i + 1}</span><div><p class="font-display text-[18px] font-bold text-ink">{t}</p><p class="mt-1 text-[15.5px] text-body">{d}</p></div></li>
+          ))}
+        </ol>
+        <p class="mt-7 text-[15px] text-body" set:html={fill(s.install.moving, { pkMove: '/docs/getting-started/install#moving-from-the-setup-version', keelMove: '/docs/keel-browser#moving-from-the-setup-version' })} />
+        <a href={lp('/docs/getting-started')} class="btn btn-primary mt-8">{s.install.guide} <Icon name="arrow" class="btn-arrow h-4 w-4" /></a>
+      </div>
+      <div class="min-w-0"><Shot src={SHOTS.newProfileDetail.src} alt={SHOTS.newProfileDetail.alt} title={s.install.shotTitle} /></div>
+    </div>
+  </section>
+
+  <section id="requirements" class="section">
+    <div class="container-narrow">
+      <SectionHead center eyebrow={s.req.eyebrow} title={s.req.title} />
+      <div class="mt-10 overflow-x-auto rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">
+        <table class="w-full min-w-[560px] border-separate border-spacing-0 text-left text-[15px]">
+          <caption class="sr-only">{s.req.caption}</caption>
+          <thead><tr>
+            <th scope="col" class="p-5"><span class="text-[12px] font-semibold tracking-[.16em] text-muted uppercase">{s.req.requirement}</span></th>
+            <th scope="col" class="bg-violet-50 p-5 font-display text-[16px] font-bold text-ink">PassKeel</th>
+            <th scope="col" class="bg-blue-50 p-5 font-display text-[16px] font-bold text-ink">Keel Browser</th>
+          </tr></thead>
+          <tbody>
+            {s.req.rows.map(([k, a, b]) => (
+              <tr><th scope="row" class="border-t border-line px-5 py-4 font-semibold text-ink">{k}</th><td class="border-t border-line px-5 py-4 text-body">{a}</td><td class="border-t border-line px-5 py-4 text-body">{b}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-center text-[15px] text-muted" set:html={fill(s.req.planned, { contact: '/contact' })} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dl-card { display: flex; flex-direction: column; overflow: hidden; scroll-margin-top: 90px; }
+  .dl-card--main { border-color: #c9dbff; box-shadow: 0 24px 48px -28px rgba(21,93,252,.4); }
+</style>

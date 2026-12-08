@@ -1,0 +1,94 @@
+// Fingerprint & leak check page strings, English (the original). Markup: src/views/FingerprintCheck.astro.
+// de.ts / fr.ts have the same shape (type FingerprintCheckStrings). The check titles and the live results are in
+// client-<locale>.ts (they run in the browser). {download} is a link filled in by the view.
+
+const fingerprintCheck = {
+  meta: {
+    title: 'Browser fingerprint & leak test — free',
+    description: 'Free browser fingerprint and leak test: checks your IP, time zone and language against your location, WebRTC leaks, canvas and WebGL, automation signs and user agent consistency. Runs in your browser; nothing is stored.',
+  },
+  hero: {
+    eyebrow: 'Free tool',
+    title: 'Browser fingerprint <span class="grad">&amp; leak test</span>',
+    lead: 'See what websites see: your IP and its location, time zone and language mismatches, WebRTC leaks, canvas and WebGL, automation signs and user agent consistency. The checks run in your browser.',
+  },
+  card: {
+    title: 'Fingerprint &amp; leak check',
+    running: 'Running…',
+    pill: 'Checking your browser…',
+    wait: 'This takes a few seconds (WebRTC waits for the STUN server).',
+    badge: 'Checking',
+  },
+  copy: 'Copy results',
+  rerun: 'Run again',
+  copied: 'Copied',
+  privacy: '<b>Your privacy:</b> every browser check runs locally, in your browser. Nothing this page learns about your fingerprint is sent to us or stored, and this page loads no analytics. The only request to our server is the IP lookup: it sees your IP address (as every website you visit does), and the address is not stored or logged. The WebRTC check also asks a public STUN server (Google’s) for your address, the same request video-call sites make.',
+  cta: {
+    title: 'Running several accounts?',
+    text: 'PassKeel gives every profile its own proxy-matched time zone and languages, keeps WebRTC to the proxy, gives each profile its own canvas and GPU identity, and keeps navigator.webdriver off even with automation attached. Free for 5 profiles, every feature included.',
+    button: 'Get PassKeel free',
+  },
+  explain: {
+    eyebrow: 'What the checks mean',
+    title: 'Each check, and <span class="grad">how to fix it</span>',
+    lead: 'Pass means it looks like an ordinary browser. Info is worth knowing but not a problem. Warning is unusual and some sites may notice. Problem is a clear leak or an inconsistency real devices don’t have.',
+    fixLabel: 'How to fix it:',
+    /** By check id, in the order of the page: what it measures and how to fix it. Titles come from client-<locale>.ts. */
+    items: {
+      ip: {
+        what: 'The address every website sees, where it is, and which network it belongs to. The “hosting network” label is a hint from a list of cloud, hosting and CDN networks: sites treat traffic from those as likely VPN or proxy traffic.',
+        fix: 'For accounts that should look like a home user, use a residential or mobile proxy rather than a datacenter one, and keep one proxy per account.',
+      },
+      timezone: {
+        what: 'Your browser reports its time zone to every page through JavaScript. If your IP is in Germany but your clock runs on New York time, that’s one of the easiest proxy and VPN tells to spot.',
+        fix: 'Set the browser profile’s time zone to the proxy’s location. Change both together, and change the time zone completely: a time-zone name that disagrees with the clock offset is a tell of its own.',
+      },
+      language: {
+        what: 'navigator.languages and the Accept-Language header list your preferred languages. People browse in English everywhere, so English alone isn’t a warning; a language nobody in the IP’s country uses is a weak signal.',
+        fix: 'Give each profile languages that fit its proxy country, usually the local language followed by English.',
+      },
+      webrtc: {
+        what: 'WebRTC (used for video calls) can find your public address by asking a STUN server directly, outside the proxy. If it finds a different public address than the one websites see, your real IP has leaked.',
+        fix: 'Limit WebRTC to the proxy (Chromium’s “disable non-proxied UDP” policy) or turn it off in the profile. Seeing only hidden local names or no addresses at all is the safe result.',
+      },
+      canvas: {
+        what: 'A page draws text and shapes on a hidden canvas and hashes the pixels. Graphics drivers, fonts and settings make the result differ from device to device. A unique hash is normal and not a problem on its own.',
+        fix: 'It matters when several accounts that should look unrelated share one hash. Give each profile its own, stable canvas identity. Noise that changes on every read is detectable, so stability matters too.',
+      },
+      webgl: {
+        what: 'WebGL reveals your GPU’s vendor and model (the “unmasked renderer”) along with its limits and drawing output. An Apple GPU on a Windows user agent, or a Direct3D renderer on a Mac, can’t happen on a real device.',
+        fix: 'Keep the GPU claim consistent with the operating system the browser says it runs on, and keep it the same for a profile every time it opens.',
+      },
+      automation: {
+        what: 'navigator.webdriver is true when a browser is controlled by Selenium, Puppeteer or Playwright with default settings. Driver variables (such as chromedriver’s cdc_ keys) and a “HeadlessChrome” user agent give automation away too.',
+        fix: 'Use a browser that hides navigator.webdriver and doesn’t inject driver variables, and don’t run headless with a headless user agent. Note: this check also flags our own test tools, which run a headless browser.',
+      },
+      useragent: {
+        what: 'Chromium browsers describe themselves three ways: the User-Agent string, navigator.platform, and User-Agent Client Hints (navigator.userAgentData). A user agent switcher usually changes only the first one.',
+        fix: 'Change the whole identity together, so the operating system, version and mobile flag agree everywhere.',
+      },
+      hardware: {
+        what: 'Screen size, pixel ratio, colour depth, CPU threads and device memory. Browsers report memory only as 0.25 to 32 GB in powers of two, so a value like 6 GB can’t come from a real browser.',
+        fix: 'Use real-world combinations: a common screen size for the claimed device, a matching pixel ratio, and plausible CPU and memory values.',
+      },
+    },
+  },
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Questions about the test',
+    items: [
+      { q: 'Is this test free? Do I need an account?', a: 'Yes, it’s free and there is nothing to sign up for. Open the page and the checks run by themselves.' },
+      { q: 'What data does this page send or store?', a: 'Every browser check runs locally, in your browser, and nothing it measures is sent to us or stored. This page loads no analytics. The only request to our server is the IP lookup: it sees your IP address, as every website you visit does, and the address is not stored or logged. The WebRTC check also asks a public STUN server (Google’s) for your address, the same request video-call sites make.' },
+      { q: 'My canvas hash is unique. Am I being tracked?', a: 'Not because of that alone. Almost every device produces a slightly different canvas image, so a unique hash is normal. It becomes a problem when several accounts that should look unrelated share the same hash, which is how sites link them.' },
+      { q: 'Why does a datacenter IP get a warning and not a problem?', a: 'Plenty of honest people use VPNs and cloud services. But many sites score hosting networks as riskier, so for accounts that should look like a home user it’s worth knowing. The label is a hint from a list of hosting networks, not proof either way.' },
+      { q: 'The test says WebRTC shows no addresses at all. Is that bad?', a: 'No. It means WebRTC can’t make direct connections around your connection, so it can’t leak your address. That’s what a browser looks like when WebRTC is limited to the proxy.' },
+      { q: 'Why is navigator.webdriver a problem?', a: 'Browsers set it to true when automation software controls them, and sites read it first. Normal browsers report false. If you automate a browser on purpose, use one that keeps it false.' },
+      { q: 'How do I fix a time zone or language mismatch?', a: 'Match them to the proxy: the time zone of the proxy’s location and the languages people there use. Anti-detect browsers such as PassKeel set both from the proxy’s exit location for each profile.' },
+      { q: 'Does passing every check mean I can’t be detected?', a: 'No test can promise that. Sites also look at behaviour, cookies, account history and many signals a single page can’t see. This test catches the common, easy-to-spot leaks and inconsistencies.' },
+    ],
+    credits: 'IP location: <a class="link" href="https://db-ip.com">IP Geolocation by DB-IP</a>, licensed under <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The hosting-network label is our hint from a list of hosting, cloud and CDN networks.',
+  },
+};
+
+export type FingerprintCheckStrings = typeof fingerprintCheck;
+export default fingerprintCheck;

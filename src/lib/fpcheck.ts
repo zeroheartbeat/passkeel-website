@@ -4,6 +4,11 @@
 // address, as video-call sites do. Nothing this page measures is sent anywhere.
 
 import { apiBase } from './apiBase';
+import EN, { type FpClientStrings } from '../i18n/pages/fingerprint-check/client-en';
+
+/** The words of the results, in the page's language (src/i18n/pages/fingerprint-check/client-<locale>.ts). */
+let X: FpClientStrings['check'] = EN.check;
+export function setFpText(text: FpClientStrings['check']) { X = text; }
 
 export type Status = 'pass' | 'info' | 'warn' | 'problem' | 'na';
 
@@ -125,31 +130,31 @@ export async function lookupIp(): Promise<IpInfo | null> {
 }
 
 export function checkIp(ip: IpInfo | null): Check {
-  const c: Check = { id: 'ip', title: 'IP address and network', status: 'na', summary: '', details: [] };
+  const c: Check = { id: 'ip', title: X.titles.ip, status: 'na', summary: '', details: [] };
   if (!ip) {
-    c.summary = 'We couldn’t reach the IP lookup, so the checks that need your IP’s location are skipped.';
+    c.summary = X.ipLookupFailed;
     return c;
   }
   const place = [ip.city, ip.region, ip.countryName || ip.country].filter(Boolean).join(', ');
-  c.details.push(['IP address', ip.ip]);
-  if (place) c.details.push(['Location', place]);
-  if (ip.asn || ip.org) c.details.push(['Network', [ip.asn ? `AS${ip.asn}` : '', ip.org || ''].filter(Boolean).join(' ')]);
+  c.details.push([X.ipAddress, ip.ip]);
+  if (place) c.details.push([X.location, place]);
+  if (ip.asn || ip.org) c.details.push([X.network, [ip.asn ? `AS${ip.asn}` : '', ip.org || ''].filter(Boolean).join(' ')]);
   if (!ip.full || !ip.country) {
     c.status = 'info';
-    c.summary = 'This is the address websites see. Its location isn’t available right now, so the location comparisons are skipped.';
+    c.summary = X.ipNoLocation;
     return c;
   }
   if (ip.datacenter === true) {
     c.status = 'warn';
-    c.details.push(['Network type (hint)', 'Hosting, cloud or VPN provider']);
-    c.summary = 'Your IP belongs to a hosting or cloud network. Many sites treat that as VPN or proxy traffic and look closer.';
+    c.details.push([X.networkType, X.hostingNetwork]);
+    c.summary = X.ipHosting;
   } else if (ip.datacenter === false) {
     c.status = 'pass';
-    c.details.push(['Network type (hint)', 'Not a known hosting network']);
-    c.summary = 'Your IP doesn’t belong to a known hosting network. That’s a hint, not proof of a home connection.';
+    c.details.push([X.networkType, X.notHostingNetwork]);
+    c.summary = X.ipNotHosting;
   } else {
     c.status = 'info';
-    c.summary = 'This is the address and location websites see.';
+    c.summary = X.ipPlain;
   }
   return c;
 }
@@ -158,72 +163,72 @@ export function checkIp(ip: IpInfo | null): Check {
 // 2. Time zone and language vs the IP
 
 export function checkTimezone(ip: IpInfo | null): Check {
-  const c: Check = { id: 'timezone', title: 'Time zone vs IP location', status: 'na', summary: '', details: [] };
+  const c: Check = { id: 'timezone', title: X.titles.timezone, status: 'na', summary: '', details: [] };
   let tz = '';
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* none */ }
   const now = new Date();
   const own = tz ? offsetOf(tz, now) : null;
   const clock = -now.getTimezoneOffset();
-  c.details.push(['Browser time zone', tz ? `${tz} (${fmtOffset(own)})` : 'not reported']);
+  c.details.push([X.browserTz, tz ? `${tz} (${fmtOffset(own)})` : X.notReported]);
   if (own !== null && own !== clock) {
     c.status = 'problem';
-    c.details.push(['Clock offset', fmtOffset(clock)]);
-    c.summary = 'Your browser’s time zone name and its clock disagree. Sites read both, and a half-changed time zone stands out.';
+    c.details.push([X.clockOffset, fmtOffset(clock)]);
+    c.summary = X.tzHalfChanged;
     return c;
   }
   if (!ip || !ip.timezone) {
-    c.summary = 'The IP’s time zone isn’t known, so there is nothing to compare with.';
+    c.summary = X.tzUnknown;
     return c;
   }
   const ipOff = offsetOf(ip.timezone, now);
-  c.details.push(['Time zone of your IP', `${ip.timezone} (${fmtOffset(ipOff)})`]);
+  c.details.push([X.ipTz, `${ip.timezone} (${fmtOffset(ipOff)})`]);
   const where = ip.countryName || ip.country;
   if (tz === ip.timezone || (own !== null && own === ipOff)) {
     c.status = 'pass';
-    c.summary = `Your clock fits your IP’s location (${where}).`;
+    c.summary = X.tzPass(String(where));
   } else if ((ip.timezones || []).includes(tz)) {
     c.status = 'warn';
-    c.summary = `Your time zone is in ${where}, but not the one for your IP’s area. Fine if the location data is off; a hint for sites otherwise.`;
+    c.summary = X.tzWarn(String(where));
   } else {
     c.status = 'problem';
-    c.summary = `Your clock says ${fmtOffset(own)}, but your IP is in ${where} (${fmtOffset(ipOff)}). Sites compare these to spot proxies and VPNs.`;
+    c.summary = X.tzProblem(fmtOffset(own), String(where), fmtOffset(ipOff));
   }
   return c;
 }
 
 export function checkLanguage(ip: IpInfo | null): Check {
-  const c: Check = { id: 'language', title: 'Language vs IP country', status: 'na', summary: '', details: [] };
+  const c: Check = { id: 'language', title: X.titles.language, status: 'na', summary: '', details: [] };
   const langs = (navigator.languages && navigator.languages.length ? [...navigator.languages] : [navigator.language]).filter(Boolean);
   const prim = (l: string) => l.toLowerCase().split('-')[0];
-  c.details.push(['Browser languages', langs.join(', ') || 'none']);
+  c.details.push([X.browserLangs, langs.join(', ') || X.none]);
   let intl = '';
   try { intl = Intl.DateTimeFormat().resolvedOptions().locale; } catch { /* none */ }
-  if (intl) c.details.push(['Formatting locale', intl]);
+  if (intl) c.details.push([X.formattingLocale, intl]);
   if (langs[0] && navigator.language && langs[0].toLowerCase() !== navigator.language.toLowerCase()) {
     c.status = 'warn';
-    c.summary = 'navigator.language and the first of navigator.languages differ. A real browser keeps them the same.';
+    c.summary = X.langMismatch;
     return c;
   }
   const common = ip?.languages || [];
   if (!ip || !ip.country || !common.length) {
-    c.summary = 'The IP’s country isn’t known, so there is nothing to compare with.';
+    c.summary = X.countryUnknown;
     return c;
   }
   const where = ip.countryName || ip.country;
-  c.details.push([`Common in ${where}`, common.join(', ')]);
+  c.details.push([X.commonIn(String(where)), common.join(', ')]);
   const first = prim(langs[0] || '');
   if (common.includes(first)) {
     c.status = 'pass';
-    c.summary = `Your browser language is common in ${where}.`;
+    c.summary = X.langPass(String(where));
   } else if (langs.some((l) => common.includes(prim(l)))) {
     c.status = 'pass';
-    c.summary = `Your first language isn’t the local one, but a language of ${where} is in your list. That’s normal.`;
+    c.summary = X.langPassListed(String(where));
   } else if (first === 'en') {
     c.status = 'info';
-    c.summary = `English isn’t a main language of ${where}, but people browse in English everywhere, so this says little on its own.`;
+    c.summary = X.langEnglish(String(where));
   } else {
     c.status = 'warn';
-    c.summary = `None of your browser languages is common in ${where}. Not proof of anything, but sites can use it as a signal.`;
+    c.summary = X.langWarn(String(where));
   }
   return c;
 }
@@ -232,11 +237,11 @@ export function checkLanguage(ip: IpInfo | null): Check {
 // 3. WebRTC
 
 export async function checkWebRtc(ip: IpInfo | null): Promise<Check> {
-  const c: Check = { id: 'webrtc', title: 'WebRTC leak', status: 'na', summary: '', details: [] };
+  const c: Check = { id: 'webrtc', title: X.titles.webrtc, status: 'na', summary: '', details: [] };
   const PC: typeof RTCPeerConnection | undefined = (window as any).RTCPeerConnection;
   if (!PC) {
     c.status = 'info';
-    c.summary = 'WebRTC is turned off in this browser, so it can’t leak anything. (A few sites notice that it’s missing.)';
+    c.summary = X.rtcOff;
     return c;
   }
   const cands: { type: string; addr: string }[] = [];
@@ -258,15 +263,15 @@ export async function checkWebRtc(ip: IpInfo | null): Promise<Check> {
     pc.close();
   } catch {
     c.status = 'info';
-    c.summary = 'WebRTC is present but refused to start here, so nothing leaked.';
+    c.summary = X.rtcRefused;
     return c;
   }
   const uniq = [...new Map(cands.map((x) => [`${x.type} ${x.addr}`, x])).values()];
   const mdns = uniq.filter((x) => x.addr.endsWith('.local'));
   const publicIps = [...new Set(uniq.filter((x) => !x.addr.endsWith('.local') && !isPrivateIp(x.addr)).map((x) => x.addr))];
   const privateIps = [...new Set(uniq.filter((x) => !x.addr.endsWith('.local') && isPrivateIp(x.addr)).map((x) => x.addr))];
-  c.details.push(['Public addresses seen', publicIps.join(', ') || 'none']);
-  c.details.push(['Local addresses', privateIps.length ? privateIps.join(', ') : mdns.length ? `hidden (${mdns.length} mDNS name${mdns.length > 1 ? 's' : ''})` : 'none']);
+  c.details.push([X.publicSeen, publicIps.join(', ') || X.none]);
+  c.details.push([X.localAddresses, privateIps.length ? privateIps.join(', ') : mdns.length ? X.hiddenMdns(mdns.length) : X.none]);
   const httpIp = ip?.ip || '';
   const v6 = (a: string) => a.includes(':');
   const other = publicIps.filter((a) => a !== httpIp);
@@ -274,26 +279,26 @@ export async function checkWebRtc(ip: IpInfo | null): Promise<Check> {
     const sameFamily = other.filter((a) => v6(a) === v6(httpIp));
     if (sameFamily.length) {
       c.status = 'problem';
-      c.summary = `WebRTC revealed ${sameFamily[0]}, not the ${httpIp} websites see. If you use a proxy or VPN, that is a leak of your real address.`;
+      c.summary = X.rtcLeak(sameFamily[0], httpIp);
     } else {
       c.status = 'warn';
-      c.summary = `WebRTC shows another public address (${other[0]}, ${v6(other[0]) ? 'IPv6' : 'IPv4'}). Behind a proxy or VPN, that may be your real connection.`;
+      c.summary = X.rtcOther(other[0], v6(other[0]) ? 'IPv6' : 'IPv4');
     }
   } else if (other.length) {
     c.status = 'warn';
-    c.summary = `WebRTC shows the public address ${other[0]}; we couldn’t compare it with your connection’s address.`;
+    c.summary = X.rtcNoCompare(other[0]);
   } else if (privateIps.length) {
     c.status = 'warn';
-    c.summary = 'No public address leaked, but WebRTC shows your local network address. Modern browsers hide it behind an mDNS name.';
+    c.summary = X.rtcLocal;
   } else if (publicIps.length) {
     c.status = 'pass';
-    c.summary = 'WebRTC shows the same public address as your connection. No leak.';
+    c.summary = X.rtcSame;
   } else if (mdns.length) {
     c.status = 'pass';
-    c.summary = 'WebRTC shows only hidden local names, no public address. No leak.';
+    c.summary = X.rtcMdns;
   } else {
     c.status = 'pass';
-    c.summary = 'WebRTC can’t make direct connections here (blocked or kept to the proxy), so no address leaks.';
+    c.summary = X.rtcBlocked;
   }
   return c;
 }
@@ -324,35 +329,35 @@ function drawCanvas(): string | null {
 }
 
 export async function checkCanvas(): Promise<Check> {
-  const c: Check = { id: 'canvas', title: 'Canvas fingerprint', status: 'info', summary: '', details: [] };
+  const c: Check = { id: 'canvas', title: X.titles.canvas, status: 'info', summary: '', details: [] };
   const a = drawCanvas();
   const b = drawCanvas();
   if (!a || a.length < 200) {
-    c.summary = 'Reading a canvas is blocked here. That protects you, though a blocked canvas is unusual in itself.';
+    c.summary = X.canvasBlocked;
     return c;
   }
   const ha = short(await sha256(a));
-  c.details.push(['Canvas hash', ha]);
+  c.details.push([X.canvasHash, ha]);
   if (b && b !== a) {
     const hb = short(await sha256(b));
-    c.details.push(['Second reading', hb]);
+    c.details.push([X.secondReading, hb]);
     c.status = 'warn';
-    c.summary = 'Two readings of the same drawing came out different: random noise on every read, which some sites detect.';
+    c.summary = X.canvasNoise;
     return c;
   }
-  c.summary = 'Every device draws slightly differently, so this hash is often unique. That’s normal and not a problem by itself; it matters when it’s the same across accounts that should look unrelated.';
+  c.summary = X.canvasInfo;
   return c;
 }
 
 export async function checkWebGl(): Promise<Check> {
-  const c: Check = { id: 'webgl', title: 'WebGL and GPU', status: 'info', summary: '', details: [] };
+  const c: Check = { id: 'webgl', title: X.titles.webgl, status: 'info', summary: '', details: [] };
   let gl: WebGLRenderingContext | null = null;
   try {
     const cv = document.createElement('canvas');
     gl = (cv.getContext('webgl') || cv.getContext('experimental-webgl')) as WebGLRenderingContext | null;
   } catch { /* none */ }
   if (!gl) {
-    c.summary = 'WebGL isn’t available here. Most real browsers have it, so its absence can stand out.';
+    c.summary = X.webglNone;
     return c;
   }
   const ext = gl.getExtension('WEBGL_debug_renderer_info');
@@ -371,9 +376,9 @@ export async function checkWebGl(): Promise<Check> {
     pixels = Array.from(px).join(',');
   } catch { /* none */ }
   const hash = short(await sha256([vendor, renderer, params.join(','), exts, pixels].join('|')));
-  c.details.push(['GPU vendor', vendor || 'not reported']);
-  c.details.push(['GPU renderer', renderer || 'not reported']);
-  c.details.push(['WebGL hash', hash]);
+  c.details.push([X.gpuVendor, vendor || X.notReported]);
+  c.details.push([X.gpuRenderer, renderer || X.notReported]);
+  c.details.push([X.webglHash, hash]);
 
   const os = osFromUa(navigator.userAgent);
   const r = renderer.toLowerCase();
@@ -383,23 +388,23 @@ export async function checkWebGl(): Promise<Check> {
   const desktopGpu = /geforce|quadro|rtx|radeon|intel\(r\)|intel, |iris|uhd graphics|hd graphics/.test(r);
   const software = /swiftshader|llvmpipe|softpipe|microsoft basic render|warp/.test(r);
   let mismatch = '';
-  if (apple && (os === 'Windows' || os === 'Android' || os === 'Linux' || os === 'ChromeOS')) mismatch = `an Apple GPU with a ${os} user agent`;
-  else if (d3d && os !== 'Windows' && os !== 'unknown') mismatch = `a Direct3D (Windows) renderer with a ${os} user agent`;
-  else if (os === 'iOS' && renderer && !/apple/.test(r)) mismatch = 'a non-Apple GPU with an iPhone or iPad user agent';
-  else if (os === 'Android' && desktopGpu) mismatch = 'a desktop GPU with an Android user agent';
-  else if ((os === 'Windows' || os === 'macOS') && mobileGpu) mismatch = `a phone GPU with a ${os} user agent`;
+  if (apple && (os === 'Windows' || os === 'Android' || os === 'Linux' || os === 'ChromeOS')) mismatch = X.gpuApple(os);
+  else if (d3d && os !== 'Windows' && os !== 'unknown') mismatch = X.gpuD3d(os);
+  else if (os === 'iOS' && renderer && !/apple/.test(r)) mismatch = X.gpuNotApple;
+  else if (os === 'Android' && desktopGpu) mismatch = X.gpuDesktopAndroid;
+  else if ((os === 'Windows' || os === 'macOS') && mobileGpu) mismatch = X.gpuPhone(os);
   if (mismatch) {
     c.status = 'problem';
-    c.summary = `The GPU doesn’t fit the system your browser claims: ${mismatch}. Real devices don’t look like this.`;
+    c.summary = X.webglMismatch(mismatch);
   } else if (software) {
     c.status = 'warn';
-    c.summary = 'This is software rendering, common on servers and virtual machines and rare on real desktops and phones.';
+    c.summary = X.webglSoftware;
   } else if (!ext || !renderer) {
     c.status = 'info';
-    c.summary = 'Your browser hides the GPU name (some browsers do for privacy). Nothing to compare.';
+    c.summary = X.webglHidden;
   } else {
     c.status = 'pass';
-    c.summary = `The GPU fits the system your browser claims (${os}). The hash itself is normal and often unique.`;
+    c.summary = X.webglPass(os);
   }
   return c;
 }
@@ -408,36 +413,36 @@ export async function checkWebGl(): Promise<Check> {
 // 5. Automation
 
 export function checkAutomation(): Check {
-  const c: Check = { id: 'automation', title: 'Automation signs', status: 'pass', summary: '', details: [] };
+  const c: Check = { id: 'automation', title: X.titles.automation, status: 'pass', summary: '', details: [] };
   const found: string[] = [];
   const w = window as any;
   const wd = navigator.webdriver;
   c.details.push(['navigator.webdriver', String(wd)]);
-  if (wd === true) found.push('navigator.webdriver is true');
-  if (/HeadlessChrome/.test(navigator.userAgent)) found.push('the user agent says HeadlessChrome');
+  if (wd === true) found.push(X.autoWebdriver);
+  if (/HeadlessChrome/.test(navigator.userAgent)) found.push(X.autoHeadlessUa);
   const brands: { brand: string }[] = (navigator as any).userAgentData?.brands || [];
-  if (brands.some((b) => /headless/i.test(b.brand))) found.push('a Headless brand in Client Hints');
+  if (brands.some((b) => /headless/i.test(b.brand))) found.push(X.autoHeadlessBrand);
   const globals = ['__playwright__binding__', '__pwInitScripts', '_phantom', 'callPhantom', '__nightmare', 'domAutomation', 'domAutomationController', '__selenium_unwrapped', '__webdriver_evaluate', '__driver_evaluate', '_Selenium_IDE_Recorder'];
   for (const g of globals) if (g in w) found.push(`window.${g}`);
   try {
     for (const k of Object.keys(w)) if (/^cdc_|^\$cdc_/.test(k)) found.push(`window.${k} (chromedriver)`);
     for (const k of Object.keys(document)) if (/^\$?cdc_|^\$wdc_/.test(k)) found.push(`document.${k} (chromedriver)`);
   } catch { /* ignore */ }
-  for (const a of ['webdriver', 'selenium', 'driver']) if (document.documentElement.getAttribute(a) !== null) found.push(`<html ${a}> attribute`);
+  for (const a of ['webdriver', 'selenium', 'driver']) if (document.documentElement.getAttribute(a) !== null) found.push(X.autoHtmlAttr(a));
   if (found.length) {
     c.status = 'problem';
-    c.details.push(['Found', found.join('; ')]);
-    c.summary = 'This browser announces that it’s controlled by automation. Sites check this first.';
+    c.details.push([X.found, found.join('; ')]);
+    c.summary = X.autoProblem;
     return c;
   }
   // Chrome's user agent without window.chrome: old headless builds look like that.
   if (/Chrome\//.test(navigator.userAgent) && !/Edg\/|OPR\//.test(navigator.userAgent) && !w.chrome && osFromUa(navigator.userAgent) !== 'iOS') {
     c.status = 'warn';
-    c.details.push(['window.chrome', 'missing']);
-    c.summary = 'A Chrome user agent without the window.chrome object, which older headless browsers show.';
+    c.details.push(['window.chrome', X.missing]);
+    c.summary = X.autoNoChrome;
     return c;
   }
-  c.summary = 'No signs of automation: navigator.webdriver is off and no driver traces were found.';
+  c.summary = X.autoPass;
   return c;
 }
 
@@ -445,46 +450,46 @@ export function checkAutomation(): Check {
 // 6. User agent, platform, Client Hints
 
 export async function checkUserAgent(): Promise<Check> {
-  const c: Check = { id: 'useragent', title: 'User agent and Client Hints', status: 'pass', summary: '', details: [] };
+  const c: Check = { id: 'useragent', title: X.titles.useragent, status: 'pass', summary: '', details: [] };
   const ua = navigator.userAgent;
   const os = osFromUa(ua);
   const plat = navigator.platform || '';
-  c.details.push(['User agent', ua]);
-  c.details.push(['navigator.platform', plat || 'empty']);
+  c.details.push([X.userAgent, ua]);
+  c.details.push(['navigator.platform', plat || X.empty]);
   const issues: string[] = [];
   const platOk: Record<Os, RegExp> = {
     Windows: /^Win/, macOS: /^Mac/, Linux: /^Linux/, Android: /^Linux|^Android|^$/, iOS: /^iP(hone|ad|od)|^MacIntel/, ChromeOS: /^Linux/, unknown: /.*/,
   };
-  if (plat && !platOk[os].test(plat)) issues.push(`the user agent says ${os}, navigator.platform says ${plat}`);
+  if (plat && !platOk[os].test(plat)) issues.push(X.uaPlatform(os, plat));
   const uad = (navigator as any).userAgentData;
   if (uad) {
     const map: Record<string, Os> = { Windows: 'Windows', macOS: 'macOS', Linux: 'Linux', Android: 'Android', 'Chrome OS': 'ChromeOS', ChromeOS: 'ChromeOS' };
     const hintOs = map[uad.platform] || 'unknown';
-    c.details.push(['Client Hints platform', `${uad.platform || 'empty'}${uad.mobile ? ' (mobile)' : ''}`]);
-    if (uad.platform && hintOs !== 'unknown' && os !== 'unknown' && hintOs !== os) issues.push(`Client Hints say ${uad.platform}, the user agent says ${os}`);
-    if (uad.mobile === true && (os === 'Windows' || os === 'macOS' || os === 'Linux' || os === 'ChromeOS')) issues.push(`Client Hints say mobile, the user agent says ${os}`);
-    if (uad.mobile === false && os === 'Android' && /Mobile/.test(ua)) issues.push('the user agent says Android phone, Client Hints say not mobile');
+    c.details.push([X.hintsPlatform, `${uad.platform || X.empty}${uad.mobile ? X.mobile : ''}`]);
+    if (uad.platform && hintOs !== 'unknown' && os !== 'unknown' && hintOs !== os) issues.push(X.uaHintsOs(uad.platform, os));
+    if (uad.mobile === true && (os === 'Windows' || os === 'macOS' || os === 'Linux' || os === 'ChromeOS')) issues.push(X.uaHintsMobile(os));
+    if (uad.mobile === false && os === 'Android' && /Mobile/.test(ua)) issues.push(X.uaAndroidNotMobile);
     const major = chromeMajor(ua);
     const bm = (uad.brands || []).map((b: any) => Number(b.version)).filter((n: number) => n > 50);
-    if (major && bm.length && !bm.includes(major)) issues.push(`the user agent says version ${major}, Client Hints say ${bm.join('/')}`);
+    if (major && bm.length && !bm.includes(major)) issues.push(X.uaVersion(major, bm.join('/')));
     try {
       const hi = await uad.getHighEntropyValues(['platformVersion', 'architecture', 'bitness', 'fullVersionList']);
-      if (hi.platformVersion) c.details.push(['Platform version', hi.platformVersion]);
+      if (hi.platformVersion) c.details.push([X.platformVersion, hi.platformVersion]);
       const full = (hi.fullVersionList || []).find((b: any) => /Chrom/.test(b.brand));
-      if (full) c.details.push(['Full version', `${full.brand} ${full.version}`]);
-      if (full && major && Number(String(full.version).split('.')[0]) !== major) issues.push(`the full version (${full.version}) doesn’t match the user agent (${major})`);
-      if (os === 'Windows' && hi.architecture && !/x86|arm/.test(hi.architecture)) issues.push(`architecture ${hi.architecture} on Windows`);
+      if (full) c.details.push([X.fullVersion, `${full.brand} ${full.version}`]);
+      if (full && major && Number(String(full.version).split('.')[0]) !== major) issues.push(X.uaFullVersion(String(full.version), major));
+      if (os === 'Windows' && hi.architecture && !/x86|arm/.test(hi.architecture)) issues.push(X.uaArch(hi.architecture));
     } catch { /* not allowed here */ }
-    if (!/Chrome\/|Chromium\/|Edg\/|OPR\//.test(ua)) issues.push('Client Hints exist, but the user agent isn’t a Chromium browser');
+    if (!/Chrome\/|Chromium\/|Edg\/|OPR\//.test(ua)) issues.push(X.uaNotChromium);
   } else if (/Chrome\//.test(ua) && !/Edg\/|OPR\//.test(ua) && os !== 'iOS' && window.isSecureContext && chromeMajor(ua) >= 90) {
-    issues.push('a Chrome user agent without Client Hints (navigator.userAgentData)');
+    issues.push(X.uaNoHints);
   }
   if (issues.length) {
     c.status = 'problem';
-    c.details.push(['Mismatch', issues.join('; ')]);
-    c.summary = 'Your browser describes itself in two ways that don’t match. Real browsers are consistent.';
+    c.details.push([X.mismatch, issues.join('; ')]);
+    c.summary = X.uaProblem;
   } else {
-    c.summary = `Your user agent, platform${uad ? ' and Client Hints' : ''} agree (${os}).`;
+    c.summary = X.uaPass(!!uad, os);
   }
   return c;
 }
@@ -493,36 +498,36 @@ export async function checkUserAgent(): Promise<Check> {
 // 7. Screen and hardware
 
 export function checkHardware(): Check {
-  const c: Check = { id: 'hardware', title: 'Screen and hardware', status: 'pass', summary: '', details: [] };
+  const c: Check = { id: 'hardware', title: X.titles.hardware, status: 'pass', summary: '', details: [] };
   const s = window.screen;
   const dpr = window.devicePixelRatio || 1;
   const cores = navigator.hardwareConcurrency;
   const mem = (navigator as any).deviceMemory as number | undefined;
-  c.details.push(['Screen', `${s.width}×${s.height} at ${Math.round(dpr * 100) / 100}×, ${s.colorDepth}-bit`]);
-  c.details.push(['Window', `${window.outerWidth}×${window.outerHeight}`]);
-  c.details.push(['CPU threads', cores ? String(cores) : 'not reported']);
-  if (mem !== undefined) c.details.push(['Device memory', `${mem} GB`]);
+  c.details.push([X.screen, X.screenValue(s.width, s.height, Math.round(dpr * 100) / 100, s.colorDepth)]);
+  c.details.push([X.window, `${window.outerWidth}×${window.outerHeight}`]);
+  c.details.push([X.cpuThreads, cores ? String(cores) : X.notReported]);
+  if (mem !== undefined) c.details.push([X.deviceMemory, `${mem} GB`]);
   const problems: string[] = [];
   const warns: string[] = [];
-  if (!s.width || !s.height) problems.push('the screen has no size (headless browsers look like this)');
-  if (s.availWidth > s.width || s.availHeight > s.height) problems.push('the usable screen area is larger than the screen');
+  if (!s.width || !s.height) problems.push(X.hwNoSize);
+  if (s.availWidth > s.width || s.availHeight > s.height) problems.push(X.hwAvailLarger);
   // (No window-vs-screen check: a window spanning two monitors is legitimately larger than screen.)
-  if (mem !== undefined && ![0.25, 0.5, 1, 2, 4, 8, 16, 32].includes(mem)) problems.push(`device memory ${mem} GB isn’t a value browsers report`);
-  if (cores !== undefined && (cores < 1 || cores > 128)) warns.push(`${cores} CPU threads is unusual`);
+  if (mem !== undefined && ![0.25, 0.5, 1, 2, 4, 8, 16, 32].includes(mem)) problems.push(X.hwMemory(mem));
+  if (cores !== undefined && (cores < 1 || cores > 128)) warns.push(X.hwCpu(cores));
   const os = osFromUa(navigator.userAgent);
-  if ((os === 'Android' || os === 'iOS') && Math.min(s.width, s.height) > 1100) warns.push('a phone user agent with a desktop-sized screen');
-  if ((os === 'Windows' || os === 'macOS') && Math.max(s.width, s.height) < 640) warns.push('a desktop user agent with a phone-sized screen');
-  if (s.colorDepth && ![24, 30, 32, 48].includes(s.colorDepth)) warns.push(`a ${s.colorDepth}-bit screen is unusual`);
+  if ((os === 'Android' || os === 'iOS') && Math.min(s.width, s.height) > 1100) warns.push(X.hwPhoneBig);
+  if ((os === 'Windows' || os === 'macOS') && Math.max(s.width, s.height) < 640) warns.push(X.hwDesktopSmall);
+  if (s.colorDepth && ![24, 30, 32, 48].includes(s.colorDepth)) warns.push(X.hwDepth(s.colorDepth));
   if (problems.length) {
     c.status = 'problem';
-    c.details.push(['Found', problems.concat(warns).join('; ')]);
-    c.summary = 'Some screen or hardware values are impossible on a real device.';
+    c.details.push([X.found, problems.concat(warns).join('; ')]);
+    c.summary = X.hwProblem;
   } else if (warns.length) {
     c.status = 'warn';
-    c.details.push(['Found', warns.join('; ')]);
-    c.summary = 'Some screen or hardware values are unusual for the device your browser claims.';
+    c.details.push([X.found, warns.join('; ')]);
+    c.summary = X.hwWarn;
   } else {
-    c.summary = 'Screen size, pixel ratio, CPU threads and memory form a normal combination.';
+    c.summary = X.hwPass;
   }
   return c;
 }
