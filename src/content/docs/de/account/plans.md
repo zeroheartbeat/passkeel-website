@@ -1,0 +1,97 @@
+---
+title: 'Tarife und Grenzen'
+slug: account/plans
+description: 'Die Tarife Free, Solo, Pro, Team und Scale: jede Funktion in jedem Tarif, alle Grenzen in einer Tabelle, was an einer Grenze passiert und wie Sie einen Tarif kaufen, wechseln oder kündigen.'
+keywords: 'plans pricing limits free solo pro team scale yearly annual launch pricing profiles seats storage sync versions automation schedules synchronizer upgrade billing payment plan limit tarife preise grenzen jährlich plätze speicher abrechnung zahlung kündigen wechseln'
+---
+
+## Die Tarife
+
+Jeder Tarif bietet jede Funktion. Die Tarife unterscheiden sich nur in den Grenzen: Profile, Plätze und Sync-Speicher.
+
+| | Free | Solo | Pro | Team | Scale |
+|---|---|---|---|---|---|
+| **Preis bei monatlicher Abrechnung** | 0 $ | 5 $ / Monat | 15 $ / Monat | 39 $ / Monat | 99 $ / Monat |
+| **Preis bei jährlicher Abrechnung** | 0 $ | 3,50 $ / Monat | 10 $ / Monat | 29 $ / Monat | 79 $ / Monat |
+| **Profile** (pro Konto, synchronisierte und lokale zusammen) | 5 | 50 | 200 | 1.000 | 5.000 |
+| **Plätze** (Personen in Ihren Team-Workspaces) | 1 | 1 | 3 | 10 inklusive, weitere Plätze je 2 $ / Monat | Unbegrenzt |
+| **Verschlüsselter Sync-Speicher** | 200 MB | 2 GB | 10 GB | 50 GB | 200 GB |
+| **Größengrenze pro synchronisiertem Profil** | 200 MB | 200 MB | 500 MB | 500 MB | 500 MB |
+| **Aufbewahrte frühere Versionen pro Profil** | 1 | 5 | 5 | 5 | 5 |
+| **Aufbewahrte Konfliktversionen** | 5 | 5 | 5 | 5 | 5 |
+| **Tägliche Startgrenzen** | Keine | Keine | Keine | Keine | Keine |
+
+In jedem Tarif enthalten, auch in Free:
+
+- Cloud-Sync und automatische Übergabe
+- Lokale API, SDKs, Puppeteer, Playwright und Selenium
+- Fenster-Synchronizer (bis zu 50 Folgefenster)
+- No-Code-Recorder, Ausführungen mit bis zu 50 Profilen gleichzeitig und bis zu 200 Zeitpläne
+- Team-Workspaces mit Rollen und Rechten pro Profil (laden Sie so viele Personen ein, wie Ihre Plätze erlauben)
+- Teilen mit jedem PassKeel-Konto und Übertragungen an ein anderes Konto
+
+Die Preise sind in US-Dollar angegeben, zuzüglich Steuern. Die jährliche Abrechnung ist günstiger, weil es eine Zahlung im Jahr statt zwölf ist. Es gibt keine Grenze dafür, wie viele Computer Sie nutzen oder wie viele Profile gleichzeitig geöffnet sind; die praktische Grenze ist der Arbeitsspeicher Ihres Computers (rechnen Sie mit etwa 600 MB pro geöffnetem Profil).
+
+<div class="pk-note pk-planned">
+
+**Der Bezahlvorgang startet in Kürze.** Bis dahin sind kostenpflichtige Tarife nicht erhältlich, und alle beginnen mit Free. Dies sind Einführungspreise: Frühe Kunden behalten sie, solange ihr Abonnement läuft. Brauchen Sie schon heute mehr als Free, [kontaktieren Sie uns](/contact). Siehe [Preise](/pricing): Dort steht es, sobald der Bezahlvorgang geöffnet ist.
+
+</div>
+
+## Tarif kaufen, wechseln und kündigen
+
+Sobald der Bezahlvorgang geöffnet ist, kaufen Sie kostenpflichtige Tarife auf der [Preisseite](/pricing), nicht in der App, und auf der Website gibt es keine Anmeldung: **Ihr Tarif folgt der E-Mail-Adresse, mit der Sie bezahlen**. **Change plan** (Tarif wechseln) in der App (Account) öffnet die Preisseite.
+
+### Tarif kaufen <span id="buy-a-plan"></span>
+
+1. Wählen Sie unter [Preise](/pricing) monatliche oder jährliche Abrechnung und einen Tarif. Legen Sie bei Team zuerst die Anzahl der Plätze fest (10 oder mehr; jeder Platz über 10 wird als zusätzlicher Platz abgerechnet; auch im Bezahlvorgang von Polar lässt sich die Zahl ändern).
+2. Der sichere Bezahlvorgang von Polar öffnet sich. **Polar** ist unser Zahlungsanbieter und Verkäufer im eigenen Namen (Merchant of Record): Polar nimmt die Zahlung entgegen, berechnet etwaige Umsatz- oder Mehrwertsteuer und sendet Ihnen Quittung und Rechnungen per E-Mail.
+3. Geben Sie beim Bezahlen die **E-Mail-Adresse Ihres PassKeel-Kontos** ein (oder die Adresse, mit der Sie es anlegen werden).
+4. Nach der Zahlung sehen Sie **Payment received** (Zahlung erhalten), und wir schreiben Ihnen per E-Mail, wie es weitergeht:
+   - **Sie haben bereits ein Konto mit dieser E-Mail-Adresse:** Es wechselt innerhalb von Sekunden in den neuen Tarif. Ihre Computer erhalten die neuen Grenzen bei ihrer nächsten Rückmeldung; **Check now** (Jetzt prüfen) auf der Account-Seite der App ruft sie sofort ab.
+   - **Es gibt noch kein Konto mit dieser E-Mail-Adresse:** [Laden Sie PassKeel herunter](/download) und [legen Sie Ihr Konto in der App an](/docs/getting-started/account#create-an-account-in-the-app), mit derselben E-Mail-Adresse. Der Tarif wird angewendet, sobald Sie die Adresse bestätigen.
+
+### Tarif wechseln oder kündigen
+
+Abonnements verwalten Sie im **Kundenportal von Polar**: Öffnen Sie es mit **Manage subscription** (Abonnement verwalten) unter [Tarif verwalten](/account) und melden Sie sich dort mit der E-Mail-Adresse an, mit der Sie bezahlt haben (Polar sendet Ihnen einen Einmalcode per E-Mail). Dort können Sie:
+
+- in einen anderen Tarif oder zum anderen Abrechnungszeitraum wechseln oder die Anzahl der Team-Plätze ändern,
+- Ihre Zahlungsmethode aktualisieren und Rechnungen und Quittungen einsehen,
+- **kündigen.** Ein gekündigter Tarif bleibt bis zum Ende des bezahlten Zeitraums bestehen; danach wechselt das Konto zu Free. Nichts wird gelöscht (siehe unten).
+
+Schlägt eine Zahlung fehl, bleibt der Tarif bestehen, während Polar es erneut versucht; aktualisieren Sie Ihre Zahlungsmethode im Kundenportal.
+
+Einen Tarif zweimal gekauft oder mit der falschen E-Mail-Adresse bezahlt? Schreiben Sie an [support@passkeel.com](mailto:support@passkeel.com): Wir erstatten doppelte Käufe und können einen Tarif auf das richtige Konto übertragen.
+
+Fragen zu einer Zahlung oder Erstattung: [support@passkeel.com](mailto:support@passkeel.com).
+
+## Wo Sie Ihren Tarif sehen
+
+**Account > Plan and billing** (Konto > Tarif und Abrechnung) zeigt Ihren Tarif mit Anzeigen für Profile, Cloud-Speicher und aufbewahrte Versionen und ob die Automatisierungs-API enthalten ist. Die Karte **Plan and licence** (Tarif und Lizenz) zeigt den Lizenzstatus und „Works offline until …“ (Funktioniert offline bis …). **Check now** ruft Ihren Tarif vom Server ab, zum Beispiel direkt nach einem Wechsel.
+
+## Was an einer Grenze passiert <span id="what-happens-at-a-limit"></span>
+
+PassKeel lehnt die Aktion ab und sagt, welche Grenze erreicht ist und was zu tun ist. Die häufigsten Fälle:
+
+| Situation | Meldung |
+|---|---|
+| Ein Profil über die Grenze hinaus anlegen | „Your plan allows 5 profiles per account and your account has 5 (synced ones plus those kept only on your computers). Delete profiles, sign out computers you no longer use (Account page, Computers), or upgrade the plan.“ (Ihr Tarif erlaubt 5 Profile pro Konto, und Ihr Konto hat 5. Löschen Sie Profile, melden Sie nicht mehr genutzte Computer ab oder wechseln Sie in einen größeren Tarif.) |
+| Mehr Profile importieren, als Platz haben | „Your plan has room for 2 of these 40 profiles (3 of 5 used)…“ (Ihr Tarif hat Platz für 2 dieser 40 Profile), mit **Import the first 2 only** (Nur die ersten 2 importieren) |
+| Kein Platz in der Cloud | Status **Not synced: plan full** (Nicht synchronisiert: Tarif voll); das Profil bleibt auf diesem Computer und wird hochgeladen, sobald Platz ist |
+| Ein Profil ist zu groß für den Sync | Zuerst werden optionale Daten weggelassen; reicht das nicht, wird es nicht hochgeladen („The Free plan syncs up to 200 MB per profile“, Der Tarif Free synchronisiert bis zu 200 MB pro Profil) |
+| Cloud-Speicher voll | „The workspace's storage is full“ (Der Speicher des Workspaces ist voll) |
+| Über die Platzgrenze hinaus einladen | „The Pro plan has 3 seats and 3 are in use (members and pending invitations); upgrade for more“ (Der Tarif Pro hat 3 Plätze, und 3 sind belegt; für mehr wechseln Sie in einen größeren Tarif) |
+
+<div class="pk-note pk-tip">
+
+Profile im Papierkorb und Profile, die nur auf einem nicht mehr genutzten Computer liegen, zählen weiterhin mit. Leeren Sie den Papierkorb und melden Sie alte Computer unter **Account > Computers** ab, um Platz zu schaffen.
+
+</div>
+
+## Wechsel in einen kleineren Tarif
+
+Bestehende Profile werden nach dem Wechsel in einen kleineren Tarif weiter synchronisiert; neue Profile über der neuen Grenze werden abgelehnt, und neue Uploads über den neuen Grenzen warten, bis Platz ist.
+
+## Offline-Kulanzzeit
+
+Ihr Tarif wird alle paar Stunden beim Dienst von PassKeel bestätigt. Kann PassKeel ihn **72 Stunden** lang nicht erreichen, öffnet und erstellt es keine Profile mehr, bis Sie wieder online sind; nichts wird gelöscht. Siehe [Offline-Nutzung](/docs/sync/how-it-works#offline-use).
