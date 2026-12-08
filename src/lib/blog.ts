@@ -1,5 +1,4 @@
 // Small helpers shared by the blog pages, the RSS feed and the Open Graph images.
-import type { CollectionEntry } from 'astro:content';
 
 /** Minutes to read at about 220 words a minute (code blocks count too; at least 1). */
 export function readingMinutes(body = ''): number {
@@ -9,4 +8,6 @@ export function readingMinutes(body = ''): number {
 
 export const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-export const byNewest = (a: CollectionEntry<'blog'>, b: CollectionEntry<'blog'>) => b.data.date.getTime() - a.data.date.getTime();
+// Any language's posts (blog, blogDe, blogFr).
+type Dated = { data: { date: Date } };
+export const byNewest = (a: Dated, b: Dated) => b.data.date.getTime() - a.data.date.getTime();

@@ -1,0 +1,23 @@
+---
+// Translated documentation: src/content/docs/<locale>/<path>.md -> /<locale>/docs/<slug>. The file path and the
+// front-matter `slug` must be the English page's (that is how the languages are linked); the build stops if not.
+import DocsPage from '../../../views/DocsPage.astro';
+import { getDocs } from '../../../i18n/content';
+import { slugFromFile } from '../../../i18n/routes';
+import { PREFIXED_LOCALES } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const english = new Set((await getDocs('en')).map((p) => p.id));
+  const out = [];
+  for (const locale of PREFIXED_LOCALES) {
+    for (const page of await getDocs(locale)) {
+      const file = (page.filePath || '').replace(/\\/g, '/').replace(new RegExp(`^.*src/content/docs/${locale}/`), '');
+      if (!english.has(page.id)) throw new Error(`Docs translation ${page.filePath}: slug "${page.id}" has no English page (keep the English file path and slug).`);
+      if (file && slugFromFile(file) !== page.id) throw new Error(`Docs translation ${page.filePath}: slug "${page.id}" does not match its path (expected "${slugFromFile(file)}").`);
+      out.push({ params: { locale, slug: page.id }, props: { page } });
+    }
+  }
+  return out;
+}
+---
+<DocsPage page={Astro.props.page} />

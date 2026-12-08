@@ -1,8 +1,9 @@
 ---
 // Feature card: coloured icon tile, title, text, optional link.
+import { t, localeFromPath } from '../i18n';
 import Icon from './Icon.astro';
 interface Props { icon: string; title: string; href?: string; tone?: 'blue' | 'sky' | 'violet' | 'teal' | 'pink' | 'amber' | 'cyan' | 'ink'; linkLabel?: string; compact?: boolean }
-const { icon, title, href, tone = 'blue', linkLabel = 'Learn more', compact = false } = Astro.props;
+const { icon, title, href, tone = 'blue', linkLabel = t(localeFromPath(Astro.url.pathname), 'common.learnMore'), compact = false } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 <Tag href={href} class:list={['card flex flex-col no-underline', compact ? 'p-6' : 'p-7', href && 'card-hover']}>

@@ -6,11 +6,19 @@ name: Cross-post blogs
 # Each platform no-ops harmlessly if its secret is missing (DEVTO_API_KEY / HASHNODE_TOKEN in
 # Settings → Secrets and variables → Actions). Uses the SAME accounts as delta1labs; Hashnode posts
 # land in the delta1labs publication (resolved by host inside the script).
+# Languages: only the English posts are mirrored. Translated posts in src/content/blog/<locale>/ never are.
+# Dry check: `node scripts/crosspost.mjs --all --list` prints the slugs a run would send (no network).
 
 on:
   push:
     branches: [main]
-    paths: ['src/content/blog/**']
+    # English posts only. Translations (src/content/blog/de/, src/content/blog/fr/, any other locale folder) are
+    # NEVER cross-posted: excluded here, and scripts/crosspost.mjs only ever reads *.md files directly in
+    # src/content/blog (never a subfolder) and refuses a slug with a folder in it.
+    paths:
+      - 'src/content/blog/*.md'
+      - '!src/content/blog/de/**'
+      - '!src/content/blog/fr/**'
   workflow_dispatch:
     inputs:
       publish:

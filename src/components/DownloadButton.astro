@@ -7,20 +7,25 @@
 // data-dl-placement names where on the site the click came from (GTM dataLayer only). The old props (label,
 // variant, icon) are accepted so call sites need no change; variant 'ghost-dark' (dark backgrounds) or
 // theme="light" picks the light badge.
+// Languages: on /de and /fr pages the badge is Microsoft's own German / French artwork (LOCALE_INFO in
+// src/i18n/config.ts), the alt text repeats its words, and the Store link opens in that language (?hl=de-de).
 import { STORE } from '../consts';
+import { useI18n, storeUrl } from '../i18n';
 interface Props {
   source: string; size?: 'sm' | 'md' | 'lg'; label?: string; block?: boolean;
   variant?: 'primary' | 'outline' | 'dark' | 'ghost-dark'; product?: 'passkeel' | 'keel'; icon?: boolean; theme?: 'dark' | 'light';
 }
 const { source, size = 'md', block = false, variant = 'primary', product = 'passkeel', theme } = Astro.props;
 const app = STORE[product];
+const { locale, info, t } = useI18n(Astro);
+const badge = info.badge;
 const light = theme ? theme === 'light' : variant === 'ghost-dark';
-// The badge artwork is 161 x 44.
+// The badge artwork is 161 x 44 (English, French) or 183 x 44 (German).
 const h = size === 'sm' ? 40 : size === 'lg' ? 56 : 48;
-const w = Math.round((161 / 44) * h);
+const w = Math.round((badge.width / 44) * h);
 ---
 <a
-  href={app.url}
+  href={storeUrl(app.url, locale)}
   target="_blank"
   rel="noopener"
   data-dl-source="store"
@@ -29,12 +34,12 @@ const w = Math.round((161 / 44) * h);
   class:list={['store-badge', block && 'store-badge--block']}
 >
   <img
-    src={light ? '/badges/microsoft-store-badge-light.svg' : '/badges/microsoft-store-badge-dark.svg'}
-    alt="Download from the Microsoft Store"
+    src={light ? badge.light : badge.dark}
+    alt={badge.alt}
     width={w}
     height={h}
     decoding="async"
-  /><span class="sr-only"> ({app.name} in the Microsoft Store, opens in a new tab)</span>
+  /><span class="sr-only">{t('badge.sr', { app: app.name })}</span>
 </a>
 
 <style>

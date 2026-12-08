@@ -1,34 +1,37 @@
 ---
 // Docs pages (Markdown in src/pages/docs/*.md use this via `layout:`), with a sidebar.
 import BaseLayout from './BaseLayout.astro';
-import { DOCS_MENU } from '../nav';
+import { getNav } from '../nav';
 import HeroBg from '../components/HeroBg.astro';
+import { useI18n, BASE } from '../i18n';
+const { locale, t, lp } = useI18n(Astro);
+const { DOCS_MENU } = getNav(locale);
 const { frontmatter = {} } = Astro.props as { frontmatter?: { title?: string; description?: string } };
-const title = frontmatter.title ?? 'Documentation';
-const path = Astro.url.pathname.replace(/\/$/, '');
-const nav = [{ label: 'Overview', href: '/docs' }, ...DOCS_MENU];
+const title = frontmatter.title ?? t('docs.documentation');
+const path = Astro.url.pathname.replace(/\/$/, '').replace(BASE, '') || '/';
+const nav = [{ label: t('mob.overview'), href: lp('/docs') }, ...DOCS_MENU];
 ---
 <BaseLayout title={title} description={frontmatter.description}>
   <div class="bg-hero relative overflow-hidden border-b border-line-subtle">
     <HeroBg blobs="soft" />
     <div class="container-x relative py-12 sm:py-14">
-      <nav aria-label="Breadcrumb" class="text-[13px] text-muted"><a href="/" class="hover:text-primary hover:underline">Home</a> / <a href="/docs" class="hover:text-primary hover:underline">Docs</a></nav>
-      <p class="eyebrow mt-5">Documentation</p>
+      <nav aria-label={t('common.breadcrumb')} class="text-[13px] text-muted"><a href={lp('/')} class="hover:text-primary hover:underline">{t('common.home')}</a> / <a href={lp('/docs')} class="hover:text-primary hover:underline">{t('docs.docs')}</a></nav>
+      <p class="eyebrow mt-5">{t('docs.documentation')}</p>
       <h1 class="h-hero mt-2">{title}</h1>
       {frontmatter.description && <p class="lead mt-4 max-w-3xl">{frontmatter.description}</p>}
     </div>
   </div>
   <div class="container-x grid gap-12 py-12 lg:grid-cols-[240px_1fr]">
     <aside>
-      <nav aria-label="Documentation" class="lg:sticky lg:top-24">
-        <p class="eyebrow !text-muted">Docs</p>
+      <nav aria-label={t('docs.documentation')} class="lg:sticky lg:top-24">
+        <p class="eyebrow !text-muted">{t('docs.docs')}</p>
         <ul class="mt-3 flex flex-wrap gap-2 lg:block lg:space-y-1">
           {nav.map((n) => {
             const on = path === n.href;
             return <li><a href={n.href} aria-current={on ? 'page' : undefined} class:list={['block rounded-full px-4 py-2 text-[15px] no-underline', on ? 'bg-primary-soft font-semibold text-primary' : 'text-text hover:bg-surface-3 hover:text-primary']}>{n.label}</a></li>;
           })}
         </ul>
-        <div class="card mt-6 hidden p-5 text-[15px] lg:block"><p class="font-display font-bold text-ink">Stuck?</p><p class="mt-1 text-body">Send us a support bundle.</p><a href="/support" class="link-arrow mt-3">Contact support</a></div>
+        <div class="card mt-6 hidden p-5 text-[15px] lg:block"><p class="font-display font-bold text-ink">{t('docs.stuck')}</p><p class="mt-1 text-body">{t('docs.stuckText')}</p><a href={lp('/support')} class="link-arrow mt-3">{t('common.contactSupport')}</a></div>
       </nav>
     </aside>
     <article class="prose-pk min-w-0"><slot /></article>

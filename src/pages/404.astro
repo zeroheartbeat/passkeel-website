@@ -1,20 +1,46 @@
 ---
+// GitHub Pages serves this one 404.html for every missing address, in every language. It is built in English;
+// a small script switches the message (and <html lang>) to German or French when the missing address is under
+// /de/ or /fr/. The strings are 404.* in src/i18n/<locale>.ts.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroBg from '../components/HeroBg.astro';
+import { t, localizePath, PREFIXED_LOCALES, LOCALE_INFO, BASE, type UiKey } from '../i18n';
+const KEYS: UiKey[] = ['404.title', '404.heading', '404.lead', '404.search', '404.home', '404.docs', '404.support'];
+const others = Object.fromEntries(PREFIXED_LOCALES.map((l) => [l, {
+  lang: LOCALE_INFO[l].lang,
+  s: Object.fromEntries(KEYS.map((k) => [k, t(l, k)])),
+  href: { home: BASE + localizePath('/', l), docs: BASE + localizePath('/docs', l), support: BASE + localizePath('/support', l) },
+}]));
 ---
-<BaseLayout title="Page not found" noindex>
+<BaseLayout title={t('en', '404.title')} noindex>
   <section class="bg-hero relative overflow-hidden py-24 sm:py-32">
     <HeroBg />
-    <div class="container-x relative max-w-2xl text-center">
+    <div class="container-x relative max-w-2xl text-center" data-404>
       <p class="eyebrow">404</p>
-      <h1 class="h-hero mt-3">This page <span class="grad">isn’t here</span></h1>
-      <p class="lead mt-5">The link may be old or mistyped. Try search, or one of these:</p>
+      <h1 class="h-hero mt-3" data-k="404.heading" set:html={t('en', '404.heading')} />
+      <p class="lead mt-5" data-k="404.lead">{t('en', '404.lead')}</p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <button type="button" class="btn btn-primary" data-search-open>Search the site</button>
-        <a href="/" class="btn btn-outline">Home</a>
-        <a href="/docs" class="btn btn-outline">Docs</a>
-        <a href="/support" class="btn btn-outline">Support</a>
+        <button type="button" class="btn btn-primary" data-search-open data-k="404.search">{t('en', '404.search')}</button>
+        <a href="/" class="btn btn-outline" data-k="404.home" data-h="home">{t('en', '404.home')}</a>
+        <a href="/docs" class="btn btn-outline" data-k="404.docs" data-h="docs">{t('en', '404.docs')}</a>
+        <a href="/support" class="btn btn-outline" data-k="404.support" data-h="support">{t('en', '404.support')}</a>
       </div>
     </div>
   </section>
+  <script is:inline type="application/json" id="i18n-404" set:html={JSON.stringify({ base: BASE, others })}></script>
+  <script is:inline>
+    (function () {
+      try {
+        var d = JSON.parse(document.getElementById('i18n-404').textContent);
+        var p = location.pathname; if (d.base && p.indexOf(d.base) === 0) p = p.slice(d.base.length);
+        var o = d.others[p.split('/')[1]]; if (!o) return;
+        document.documentElement.lang = o.lang;
+        document.title = document.title.replace(/^[^|]+/, o.s['404.title'] + ' ');
+        document.querySelectorAll('[data-404] [data-k]').forEach(function (el) {
+          var k = el.getAttribute('data-k'); if (k === '404.heading') el.innerHTML = o.s[k]; else el.textContent = o.s[k];
+          var h = el.getAttribute('data-h'); if (h) el.setAttribute('href', o.href[h]);
+        });
+      } catch (e) {}
+    })();
+  </script>
 </BaseLayout>

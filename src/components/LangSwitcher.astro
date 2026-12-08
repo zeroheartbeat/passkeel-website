@@ -1,0 +1,68 @@
+---
+// Language switcher (header, mobile menu, footer). Lists every language; a language in which THIS page exists
+// links to that translation, any other links to that language's home page (marked "home page" in its own
+// language). Which pages exist comes from src/i18n/routes.ts. Choosing a language also stops the one-time
+// suggestion bar (LangSuggest.astro).
+import Icon from './Icon.astro';
+import { useI18n, LOCALES, LOCALE_INFO, hasTranslation, prefixPath, t } from '../i18n';
+interface Props { variant?: 'header' | 'mobile' | 'footer' }
+const { variant = 'header' } = Astro.props;
+const { locale, enPath, t: tl } = useI18n(Astro);
+const items = LOCALES.map((l) => {
+  const exists = hasTranslation(enPath, l);
+  return { l, name: LOCALE_INFO[l].name, href: exists ? prefixPath(enPath, l) : prefixPath('/', l), exists, current: l === locale };
+});
+---
+{variant === 'header' ? (
+  <details class="ls" data-lang-switcher>
+    <summary class="ls-btn" aria-label={tl('lang.choose')}><Icon name="globe" class="h-[18px] w-[18px]" /><span class="ls-code">{locale.toUpperCase()}</span></summary>
+    <ul class="ls-menu" aria-label={tl('lang.label')}>
+      {items.map((i) => (
+        <li><a href={i.href} hreflang={LOCALE_INFO[i.l].lang} lang={LOCALE_INFO[i.l].lang} data-lang-choice={i.l} aria-current={i.current ? 'true' : undefined} class:list={['ls-item', i.current && 'is-current']}>
+          <span>{i.name}</span>{!i.exists && <span class="ls-note">{t(i.l, 'lang.homeOnly')}</span>}
+        </a></li>
+      ))}
+    </ul>
+  </details>
+) : (
+  <nav aria-label={tl('lang.label')} class:list={['ls-row', variant === 'footer' && 'ls-row--dark']}>
+    <Icon name="globe" class="h-4 w-4 shrink-0" />
+    <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+      {items.map((i) => (
+        <li><a href={i.href} hreflang={LOCALE_INFO[i.l].lang} lang={LOCALE_INFO[i.l].lang} data-lang-choice={i.l} aria-current={i.current ? 'true' : undefined} title={!i.exists ? `${i.name}: ${t(i.l, 'lang.homeOnly')}` : undefined} class:list={['ls-link', i.current && 'is-current']}>{i.name}</a></li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .ls { position: relative; }
+  .ls-btn { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 10px; border-radius: 9999px; color: var(--color-nav); cursor: pointer; list-style: none; font: 600 13px/1 var(--font-sans); }
+  .ls-btn::-webkit-details-marker { display: none; }
+  .ls-btn:hover, .ls[open] .ls-btn { background: #f5f9ff; color: var(--color-primary); }
+  .ls-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; min-width: 190px; padding: 6px; background: #fff; border: 1px solid var(--color-line); border-radius: 14px; box-shadow: var(--shadow-menu, 0 10px 30px rgba(15,23,42,.12)); }
+  .ls-item { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 10px; font-size: 15px; color: var(--color-text); text-decoration: none; }
+  .ls-item:hover { background: var(--color-primary-soft); color: var(--color-primary); }
+  .ls-item.is-current { font-weight: 600; color: var(--color-primary); }
+  .ls-note { font-size: 12px; color: var(--color-muted); }
+  .ls-row { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--color-body); }
+  .ls-link { color: var(--color-nav); text-decoration: none; font-weight: 600; }
+  .ls-link:hover { color: var(--color-primary); text-decoration: underline; }
+  .ls-link.is-current { color: var(--color-primary); }
+  .ls-row--dark { color: #9aa4b8; font-size: 14px; }
+  .ls-row--dark .ls-link { color: #d5dbe5; font-weight: 500; }
+  .ls-row--dark .ls-link:hover, .ls-row--dark .ls-link.is-current { color: #fff; }
+</style>
+
+<script>
+  // A visitor who picks a language has answered the suggestion bar's question: never show it again.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement | null)?.closest?.('[data-lang-choice]');
+    if (a) { try { localStorage.setItem('pk_lang_suggest', 'chosen'); } catch { /* storage blocked */ } }
+    // Close an open header switcher when clicking elsewhere.
+    document.querySelectorAll<HTMLDetailsElement>('details[data-lang-switcher][open]').forEach((d) => { if (!d.contains(e.target as Node)) d.open = false; });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.querySelectorAll<HTMLDetailsElement>('details[data-lang-switcher][open]').forEach((d) => { d.open = false; d.querySelector('summary')?.focus(); });
+  });
+</script>

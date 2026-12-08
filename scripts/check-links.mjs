@@ -42,12 +42,32 @@ for (const file of files) {
     if (frag && target.endsWith('.html') && !ids(target).has(frag)) { console.log(`BAD FRAGMENT ${pagePath} -> ${url}`); broken++; }
   }
 }
-// The site-search index must point at real pages too.
-for (const e of JSON.parse(readFileSync(join(DIST, 'search-index.json'), 'utf8'))) {
-  checked++;
-  const [path, frag] = e.href.split('#');
-  const t = resolve(path || '/');
-  if (!t || (frag && !ids(t).has(frag))) { console.log(`BROKEN search-index -> ${e.href}`); broken++; }
+// The site-search indexes (English, and one per other language) must point at real pages too.
+const LOCALE_DIRS = ['de', 'fr']; // src/i18n/config.ts PREFIXED_LOCALES
+for (const idx of ['search-index.json', ...LOCALE_DIRS.map((l) => `${l}/search-index.json`)]) {
+  if (!existsSync(join(DIST, idx))) { console.log(`MISSING ${idx}`); broken++; continue; }
+  for (const e of JSON.parse(readFileSync(join(DIST, idx), 'utf8'))) {
+    checked++;
+    const [path, frag] = e.href.split('#');
+    const t = resolve(path || '/');
+    if (!t || (frag && !ids(t).has(frag))) { console.log(`BROKEN ${idx} -> ${e.href}`); broken++; }
+  }
+}
+// Languages: every hreflang alternate and canonical must be a built page, and every /de or /fr page must have
+// an English original at the same path (that is how the languages are linked; see src/i18n/README.md).
+for (const file of files) {
+  const html = readFileSync(file, 'utf8');
+  const pagePath = '/' + relative(DIST, file).replace(/\\/g, '/').replace(/index\.html$/, '').replace(/\.html$/, '');
+  for (const m of html.matchAll(/<link rel="(?:alternate|canonical)"(?: hreflang="([^"]+)")? href="https:\/\/passkeel\.com([^"]*)"/g)) {
+    checked++;
+    if (!resolve(m[2] || '/')) { console.log(`BROKEN ${m[1] ? `hreflang=${m[1]}` : 'canonical'} ${pagePath} -> ${m[2]}`); broken++; }
+  }
+  const loc = LOCALE_DIRS.find((l) => pagePath === `/${l}/` || pagePath.startsWith(`/${l}/`));
+  if (loc) {
+    checked++;
+    const en = pagePath.slice(loc.length + 1) || '/';
+    if (!resolve(en)) { console.log(`NO ENGLISH ORIGINAL ${pagePath} (expected ${en})`); broken++; }
+  }
 }
 console.log(`${files.length} pages, ${checked} internal links checked, ${broken} broken`);
 process.exit(broken ? 1 : 0);

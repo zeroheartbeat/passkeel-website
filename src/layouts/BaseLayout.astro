@@ -6,23 +6,34 @@ import SearchOverlay from '../components/SearchOverlay.astro';
 import Analytics from '../components/Analytics.astro';
 import DownloadScript from '../components/DownloadScript.astro';
 import TabsScript from '../components/TabsScript.astro';
+import LangSuggest from '../components/LangSuggest.astro';
 import { SITE, STORE } from '../consts';
+import { useI18n, alternates, LOCALE_INFO, DEFAULT_LOCALE, BASE } from '../i18n';
 
 // quiet: no analytics and no device label on this page (the fingerprint check promises that nothing it learns leaves the browser).
 interface Props { title: string; description?: string; image?: string; noindex?: boolean; type?: 'website' | 'article'; quiet?: boolean }
-const { title, description = SITE.description, image = '/og.png', noindex = false, type = 'website', quiet = false } = Astro.props;
-const fullTitle = title === SITE.name ? `${SITE.name}: many browser profiles, one workspace` : `${title} | ${SITE.name}`;
+// Language: from the URL (/de/... German, /fr/... French, else English); see src/i18n/README.md.
+const { locale, info, enPath, t } = useI18n(Astro);
+const { title, description = locale === DEFAULT_LOCALE ? SITE.description : t('meta.description'), image = '/og.png', noindex = false, type = 'website', quiet = false } = Astro.props;
+const fullTitle = title === SITE.name ? t('meta.homeTitle') : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+// hreflang: this page in every language it exists in (src/i18n/routes.ts), plus x-default = English.
+// Same form as the canonical URL (pages are built as folders, so it ends in a slash).
+const abs = (p: string) => new URL(BASE + (p.endsWith('/') ? p : `${p}/`), Astro.site).toString();
+const alts = alternates(enPath);
+const hreflang = alts.length > 1 ? [...alts.map((a) => ({ lang: LOCALE_INFO[a.locale].lang, href: abs(a.path) })), { lang: 'x-default', href: abs(alts[0].path) }] : [];
+const ogAlternates = alts.filter((a) => a.locale !== locale).map((a) => LOCALE_INFO[a.locale].ogLocale);
 const ogImage = new URL(image, Astro.site).toString();
 ---
 <!doctype html>
-<html lang="en">
+<html lang={info.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {hreflang.map((h) => <link rel="alternate" hreflang={h.lang} href={h.href} />)}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -31,6 +42,8 @@ const ogImage = new URL(image, Astro.site).toString();
     <meta name="color-scheme" content="light" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={info.ogLocale} />
+    {ogAlternates.map((l) => <meta property="og:locale:alternate" content={l} />)}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -45,15 +58,16 @@ const ogImage = new URL(image, Astro.site).toString();
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': [
+        { '@type': 'WebPage', url: canonical, name: fullTitle, description, inLanguage: info.lang },
         {
-          '@type': 'SoftwareApplication', name: STORE.passkeel.name, operatingSystem: 'Windows 10, Windows 11',
+          '@type': 'SoftwareApplication', name: STORE.passkeel.name, inLanguage: info.lang, operatingSystem: 'Windows 10, Windows 11',
           applicationCategory: 'BrowserApplication', url: SITE.url, softwareVersion: STORE.passkeel.version,
           downloadUrl: STORE.passkeel.url, installUrl: STORE.passkeel.url,
           publisher: { '@type': 'Organization', name: SITE.legalName, url: SITE.url },
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         },
         {
-          '@type': 'SoftwareApplication', name: STORE.keel.name, operatingSystem: 'Windows 10, Windows 11',
+          '@type': 'SoftwareApplication', name: STORE.keel.name, inLanguage: info.lang, operatingSystem: 'Windows 10, Windows 11',
           applicationCategory: 'BrowserApplication', url: `${SITE.url}/products/keel-browser`, softwareVersion: STORE.keel.version,
           downloadUrl: STORE.keel.url, installUrl: STORE.keel.url,
           publisher: { '@type': 'Organization', name: SITE.legalName, url: SITE.url },
@@ -84,6 +98,7 @@ const ogImage = new URL(image, Astro.site).toString();
     {!quiet && <Analytics />}
   </head>
   <body class="flex min-h-screen flex-col">
+    <LangSuggest />
     <Header />
     <main id="main" class="flex-1" tabindex="-1">
       <slot />

@@ -44,8 +44,8 @@ import { DOWNLOAD_ENDPOINT, PRODUCT_SLUG, DOWNLOAD_PLATFORM } from '../consts';
         var label = copy.querySelector('[data-copy-label]') || copy;
         var was = copy.getAttribute('data-label') || 'Copy';
         copyText(copy.getAttribute('data-copy') || '').then(function () {
-          label.textContent = 'Copied';
-          copy.setAttribute('aria-label', 'Copied to the clipboard');
+          label.textContent = copy.getAttribute('data-copied') || 'Copied';
+          copy.setAttribute('aria-label', copy.getAttribute('data-copied-aria') || 'Copied to the clipboard');
         }, function () {
           label.textContent = 'Select and copy';
         });

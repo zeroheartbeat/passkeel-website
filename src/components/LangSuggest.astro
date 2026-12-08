@@ -1,0 +1,65 @@
+---
+// One-time language suggestion. No automatic redirect: when the browser's language is one we translate into
+// (de, fr), differs from this page's language, and THIS page exists in it, a small bar offers the translation
+// in that language ("Diese Seite gibt es auch auf Deutsch."). Dismissing it, or choosing a language in the
+// switcher, is remembered in localStorage (pk_lang_suggest) and the bar never comes back.
+import { useI18n, alternates, LOCALE_INFO, t, DEFAULT_LOCALE, BASE } from '../i18n';
+const { locale, enPath } = useI18n(Astro);
+const offers = Object.fromEntries(
+  alternates(enPath)
+    .filter((a) => a.locale !== locale && a.locale !== DEFAULT_LOCALE)
+    .map((a) => [a.locale, { href: BASE + a.path, lang: LOCALE_INFO[a.locale].lang, text: t(a.locale, 'lang.suggest'), cta: t(a.locale, 'lang.suggestCta'), close: t(a.locale, 'lang.suggestDismiss') }]),
+);
+const any = Object.keys(offers).length > 0;
+---
+{any && (
+  <Fragment>
+    <div id="lang-suggest" class="lsg" role="region" hidden>
+      <div class="container-x flex flex-wrap items-center justify-center gap-x-4 gap-y-2 py-2.5 text-[15px]">
+        <span data-lsg-text></span>
+        <a data-lsg-link data-lang-choice class="lsg-cta" href="/"></a>
+        <button type="button" data-lsg-close class="lsg-close"><span aria-hidden="true">×</span><span class="sr-only" data-lsg-close-label></span></button>
+      </div>
+    </div>
+    <script is:inline type="application/json" id="lang-suggest-data" set:html={JSON.stringify(offers)}></script>
+  </Fragment>
+)}
+
+<style>
+  .lsg { background: #0f172a; color: #e6e9ef; }
+  .lsg-cta { font-weight: 600; color: #7cc4ff; text-decoration: underline; text-underline-offset: 3px; }
+  .lsg-cta:hover { color: #fff; }
+  .lsg-close { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9999px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #e6e9ef; font-size: 18px; line-height: 1; cursor: pointer; }
+  .lsg-close:hover { border-color: #fff; color: #fff; }
+</style>
+
+<script>
+  (() => {
+    const box = document.getElementById('lang-suggest');
+    const data = document.getElementById('lang-suggest-data');
+    if (!box || !data) return;
+    let seen = '';
+    try { seen = localStorage.getItem('pk_lang_suggest') || ''; } catch { /* storage blocked: still offer */ }
+    if (seen) return;
+    const offers = JSON.parse(data.textContent || '{}') as Record<string, { href: string; lang: string; text: string; cta: string; close: string }>;
+    const wanted = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
+      .map((l) => String(l).toLowerCase().split('-')[0]);
+    // Only the visitor's first-choice language, so an English-first browser that also lists German sees nothing.
+    const o = offers[wanted[0]];
+    if (!o) return;
+    box.setAttribute('lang', o.lang);
+    box.setAttribute('aria-label', o.text);
+    box.querySelector('[data-lsg-text]')!.textContent = o.text;
+    const a = box.querySelector<HTMLAnchorElement>('[data-lsg-link]')!;
+    a.textContent = o.cta;
+    a.href = o.href + location.hash; // o.href already carries the site base
+    a.hreflang = o.lang;
+    box.querySelector('[data-lsg-close-label]')!.textContent = o.close;
+    box.querySelector('[data-lsg-close]')!.setAttribute('title', o.close);
+    box.hidden = false;
+    box.querySelector('[data-lsg-close]')!.addEventListener('click', () => {
+      box.hidden = true;
+      try { localStorage.setItem('pk_lang_suggest', 'dismissed'); } catch { /* storage blocked */ }
+    });
+  })();
+</script>

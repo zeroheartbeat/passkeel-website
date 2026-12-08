@@ -1,0 +1,265 @@
+---
+// The home page, in every language: /, /de/, /fr/. Markup lives only here; the words are in
+// src/i18n/pages/home/<locale>.ts and the shared chrome in src/i18n/<locale>.ts. Links go through lp(), so on
+// /de/ they open German pages where those exist and English pages otherwise.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import SectionHead from '../components/SectionHead.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import Split from '../components/Split.astro';
+import Shot from '../components/Shot.astro';
+import ShotCard from '../components/ShotCard.astro';
+import HeroBg from '../components/HeroBg.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import KeelMark from '../components/KeelMark.astro';
+import { Image } from 'astro:assets';
+import { STORE } from '../consts';
+import { useI18n, pageStrings } from '../i18n';
+import { shotsFor } from '../i18n/shots';
+import type { HomeStrings } from '../i18n/pages/home/en';
+
+const { locale, lp } = useI18n(Astro);
+// Every <locale>.ts in the page's strings folder; a missing language falls back to English.
+const s = pageStrings<HomeStrings>(import.meta.glob('../i18n/pages/home/*.ts', { eager: true }), locale);
+const SHOTS = shotsFor(locale);
+/** Fill {name} link placeholders in a string with localised paths. */
+const fill = (str: string, links: Record<string, string>) => Object.entries(links).reduce((acc, [k, v]) => acc.split(`{${k}}`).join(lp(v)), str);
+
+const U = s.useCases.items;
+const useCases = [
+  { id: 'ecommerce', shot: SHOTS.profilesGroupDark, ...U.ecommerce },
+  { id: 'social', shot: SHOTS.synchronizer, ...U.social },
+  { id: 'ads', shot: SHOTS.proxies, ...U.ads },
+  { id: 'qa', shot: SHOTS.apiPanel, ...U.qa },
+];
+
+const faq = s.faq.items.map((it) => ({ q: it.q, a: fill(it.a, { keel: '/products/keel-browser', pricing: '/pricing', security: '/security' }) }));
+const W = s.workspace.cards;
+const SEC = s.security.cards;
+const WHY = s.why.cards;
+---
+<BaseLayout title="PassKeel" description={s.meta.description}>
+  <!-- Hero -->
+  <section class="bg-hero relative overflow-hidden">
+    <HeroBg />
+    <div class="container-x relative pb-16 pt-12 text-center sm:pt-[42px]">
+      <p class="badge-pill">{s.hero.badge}</p>
+      <h1 class="h-hero mx-auto mt-6 max-w-[900px]" set:html={s.hero.title} />
+      <p class="lead mx-auto mt-5 max-w-[880px]" set:html={s.hero.lead} />
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <DownloadButton source="home-hero" size="lg" icon={false} label="Download free" />
+      </div>
+      <ul class="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px] text-body">
+        {s.hero.facts.map((f) => <li set:html={f} />)}
+      </ul>
+      <div class="relative mx-auto mt-12 max-w-[1160px] text-left">
+        <Shot src={SHOTS.profilesLight.src} alt={SHOTS.profilesLight.alt} size="lg" eager title={s.hero.shotTitle} note={s.hero.shotNote} />
+        <div class="callout -left-4 top-14 xl:-left-14"><b class="grad-cyan">{s.hero.callout1[0]}</b><span>{s.hero.callout1[1]}</span></div>
+        <div class="callout -bottom-6 -right-4 xl:-right-12"><b class="grad-cyan">{s.hero.callout2[0]}</b><span>{s.hero.callout2[1]}</span></div>
+      </div>
+      <p class="mt-14 text-[18px] text-body" set:html={s.hero.select} />
+      <div class="pills mt-4">
+        <a href={lp('/products/fingerprints')} class="chip no-underline hover:border-primary"><Icon name="fingerprint" class="h-4 w-4 text-teal" />{s.hero.chips.fingerprints}</a>
+        <a href={lp('/products/proxies')} class="chip no-underline hover:border-primary"><Icon name="globe" class="h-4 w-4 text-primary" />{s.hero.chips.proxies}</a>
+        <a href={lp('/products/sync-teams')} class="chip no-underline hover:border-primary"><Icon name="cloud" class="h-4 w-4 text-pink" />{s.hero.chips.sync}</a>
+        <a href={lp('/products/automation')} class="chip no-underline hover:border-primary"><Icon name="code" class="h-4 w-4 text-amber" />{s.hero.chips.automation}</a>
+        <a href={lp('/products/keel-browser')} class="chip no-underline hover:border-primary"><KeelMark size={16} />Keel Browser</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two products -->
+  <section class="bg-muted-grad border-y border-line-subtle py-16 sm:py-20">
+    <div class="container-x">
+      <p class="kicker text-center">{s.products.kicker}</p>
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        {[
+          { mark: 'pk', title: 'PassKeel', sub: s.products.passkeelSub.replace('{version}', STORE.passkeel.version), text: s.products.passkeelText, href: lp('/products'), shot: SHOTS.fingerprintDetail, product: 'passkeel' },
+          { mark: 'keel', title: 'Keel Browser', sub: s.products.keelSub.replace('{version}', STORE.keel.version), text: s.products.keelText, href: lp('/products/keel-browser'), shot: SHOTS.keelMenu, product: 'keel' },
+        ].map((p) => (
+          <article class="card card-hover grid overflow-hidden sm:grid-cols-[1fr_1.05fr]">
+            <div class="flex flex-col p-7">
+              {p.mark === 'pk' ? <Logo size={30} /> : <KeelMark size={30} word />}
+              <p class="mt-2 text-[14px] text-muted">{p.sub}</p>
+              <p class="mt-4 text-[16px] leading-[1.6] text-body">{p.text}</p>
+              <div class="mt-auto flex flex-wrap items-center gap-4 pt-6">
+                <DownloadButton source="home-products" product={p.product as 'passkeel' | 'keel'} size="sm" icon={false} label={p.product === 'keel' ? 'Download Keel' : 'Download free'} variant={p.product === 'keel' ? 'dark' : 'primary'} />
+                <a href={p.href} class="link-arrow">{s.products.explore} <Icon name="arrow" class="h-4 w-4" /></a>
+              </div>
+            </div>
+            <div class="relative min-h-[220px] overflow-hidden border-t border-line bg-band sm:border-l sm:border-t-0">
+              <Image src={p.shot.src} alt={p.shot.alt} widths={[480, 720, 960]} sizes="(min-width: 1024px) 320px, 100vw" class="absolute left-6 top-6 h-[calc(100%-1.5rem)] w-auto max-w-none rounded-tl-xl border border-line object-cover object-left-top shadow-[var(--shadow-frame-sm)]" loading="lazy" format="webp" quality={84} />
+            </div>
+          </article>
+        ))}
+      </div>
+      <ul class="mt-12 grid grid-cols-2 border-t border-line pt-10 sm:grid-cols-3 lg:grid-cols-6">
+        {s.products.stats.map(([n, l], i) => (
+          <li class:list={['px-3 py-3 text-center', i > 0 && 'lg:border-l lg:border-line']}>
+            <span class="block font-display text-[26px] font-extrabold tracking-[-0.5px] text-ink">{n}</span>
+            <span class="mt-1 block text-[11px] tracking-[.13em] text-muted uppercase">{l}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="section">
+    <div class="container-x">
+      <SectionHead center eyebrow={s.why.eyebrow} title={s.why.title} lead={s.why.lead} />
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <FeatureCard icon="layers" tone="teal" title={WHY[0][0]} href={lp('/products')}>{WHY[0][1]}</FeatureCard>
+        <FeatureCard icon="fingerprint" tone="violet" title={WHY[1][0]} href={lp('/products/fingerprints')}>{WHY[1][1]}</FeatureCard>
+        <FeatureCard icon="cloud" tone="sky" title={WHY[2][0]} href={lp('/products/sync-teams')}>{WHY[2][1]}</FeatureCard>
+      </div>
+    </div>
+  </section>
+
+  <Split tint eyebrow={s.fingerprints.eyebrow} title={s.fingerprints.title} lead={s.fingerprints.lead} bullets={s.fingerprints.bullets} href={lp('/products/fingerprints')} linkLabel={s.fingerprints.link} button>
+    <Fragment slot="visual">
+      <Shot src={SHOTS.editorFingerprint.src} alt={SHOTS.editorFingerprint.alt} title={s.fingerprints.shotTitle} note={s.fingerprints.shotNote} />
+      <div class="callout -top-6 -left-4"><b class="grad-cyan">{s.fingerprints.callout[0]}</b><span>{s.fingerprints.callout[1]}</span></div>
+    </Fragment>
+  </Split>
+
+  <!-- 2x2 grid -->
+  <section class="section relative overflow-hidden">
+    <HeroBg waves={false} blobs="soft" />
+    <div class="container-x relative">
+      <SectionHead center eyebrow={s.workspace.eyebrow} title={s.workspace.title} lead={s.workspace.lead} />
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <ShotCard src={SHOTS.proxies.src} alt={SHOTS.proxies.alt} file={W[0].file} eyebrow={W[0].eyebrow} title={W[0].title} href={lp('/products/proxies')}>{W[0].text}</ShotCard>
+        <ShotCard src={SHOTS.syncStatus.src} alt={SHOTS.syncStatus.alt} file={W[1].file} eyebrow={W[1].eyebrow} title={W[1].title} href={lp('/products/sync-teams')}>{W[1].text}</ShotCard>
+        <ShotCard src={SHOTS.team.src} alt={SHOTS.team.alt} file={W[2].file} eyebrow={W[2].eyebrow} title={W[2].title} href={lp('/products/sync-teams#teams')}>{W[2].text}</ShotCard>
+        <ShotCard src={SHOTS.recorder.src} alt={SHOTS.recorder.alt} file={W[3].file} eyebrow={W[3].eyebrow} title={W[3].title} href={lp('/products/automation#recorder')}>{W[3].text}</ShotCard>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use cases (tabs) -->
+  <section class="section relative overflow-hidden bg-[linear-gradient(#fff,#f7f9ff)]">
+    <div class="container-x relative">
+      <SectionHead center title={s.useCases.title} lead={fill(s.useCases.lead, { aup: '/aup' })} />
+      <div class="mt-10" data-tabs>
+        <div class="flex justify-center">
+          <div role="tablist" aria-label={s.useCases.tablist} class="seg">
+            {useCases.map((u, i) => (
+              <button role="tab" id={`tab-${u.id}`} aria-controls={`panel-${u.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="seg-btn">{u.label}</button>
+            ))}
+          </div>
+        </div>
+        {useCases.map((u, i) => (
+          <div role="tabpanel" id={`panel-${u.id}`} aria-labelledby={`tab-${u.id}`} hidden={i !== 0} class="mt-10 grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+            <div class="min-w-0"><Shot src={u.shot.src} alt={u.shot.alt} title={`PassKeel · ${u.file}`} /></div>
+            <div>
+              <h3 class="font-display text-[clamp(24px,3vw,32px)] font-bold leading-[1.15] tracking-[-0.6px] text-ink">{u.title}</h3>
+              <p class="mt-3 text-body-lg">{u.text}</p>
+              <p class="mt-6 text-[12px] font-semibold tracking-[.16em] text-muted uppercase">{s.useCases.featuresUsed}</p>
+              <div class="mt-3 flex flex-wrap gap-2">{u.used.map((x) => <span class="chip chip-sm">{x}</span>)}</div>
+              <div class="mt-8"><DownloadButton source={`home-usecase-${u.id}`} icon={false} label={s.useCases.tryFree} /></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento -->
+  <section class="section bg-band">
+    <div class="container-x">
+      <SectionHead center title={s.bento.title} lead={s.bento.lead} />
+      <div class="mt-12 grid gap-5 lg:grid-cols-2">
+        <div class="card flex flex-col p-6 lg:row-span-2">
+          <h3 class="font-display text-[20px] font-bold text-ink">{s.bento.bulkTitle}</h3>
+          <p class="mt-1 text-[15px] text-body">{s.bento.bulkText}</p>
+          <div class="mt-5 flex-1"><Shot src={SHOTS.bulk.src} alt={SHOTS.bulk.alt} title={s.bento.bulkShot} plain /></div>
+          <a href={lp('/products#organise')} class="link-arrow mt-5">{s.bento.bulkLink} <Icon name="arrow" class="h-4 w-4" /></a>
+        </div>
+        <div class="card p-6">
+          <h3 class="font-display text-[20px] font-bold text-ink">{s.bento.templatesTitle}</h3>
+          <p class="mt-1 text-[15px] text-body">{s.bento.templatesText}</p>
+          <div class="mt-5"><Shot src={SHOTS.templates.src} alt={SHOTS.templates.alt} title={s.bento.templatesShot} size="sm" plain /></div>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div class="card p-6">
+            <h3 class="font-display text-[18px] font-bold text-ink">{s.bento.importTitle}</h3>
+            <p class="mt-1 text-[14.5px] text-body">{s.bento.importText}</p>
+            <div class="mt-4"><Shot src={SHOTS.importDialog.src} alt={SHOTS.importDialog.alt} title={s.bento.importShot} size="sm" plain bar={false} /></div>
+          </div>
+          <div class="card p-6">
+            <h3 class="font-display text-[18px] font-bold text-ink">{s.bento.activityTitle}</h3>
+            <p class="mt-1 text-[14.5px] text-body">{s.bento.activityText}</p>
+            <div class="mt-4"><Shot src={SHOTS.activity.src} alt={SHOTS.activity.alt} title={s.bento.activityShot} size="sm" plain bar={false} /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Split reverse eyebrow={s.sync.eyebrow} title={s.sync.title} lead={s.sync.lead} bullets={s.sync.bullets} href={lp('/products/sync-teams')} linkLabel={s.sync.link} button>
+    <Shot slot="visual" src={SHOTS.syncStatus.src} alt={SHOTS.syncStatus.alt} title={s.sync.shotTitle} />
+  </Split>
+
+  <!-- Security standards -->
+  <section class="section bg-muted-grad">
+    <div class="container-x">
+      <SectionHead center eyebrow={s.security.eyebrow} title={s.security.title} lead={s.security.lead} />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <FeatureCard compact icon="lock" tone="blue" title={SEC[0][0]}>{SEC[0][1]}</FeatureCard>
+        <FeatureCard compact icon="key" tone="teal" title={SEC[1][0]}>{SEC[1][1]}</FeatureCard>
+        <FeatureCard compact icon="activity" tone="violet" title={SEC[2][0]}>{SEC[2][1]}</FeatureCard>
+        <FeatureCard compact icon="life-buoy" tone="amber" title={SEC[3][0]}>{SEC[3][1]}</FeatureCard>
+      </div>
+      <div class="card mt-5 grid gap-8 p-7 md:p-9 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+        <div>
+          <h3 class="font-display text-[clamp(24px,3vw,30px)] font-extrabold tracking-[-0.7px] text-ink">{s.security.engineTitle}</h3>
+          <p class="mt-3 text-[16px] leading-[1.62] text-body">{s.security.engineText}</p>
+          <a href={lp('/products/keel-browser#engine')} class="link-arrow mt-5">{s.security.engineLink} <Icon name="arrow" class="h-4 w-4" /></a>
+        </div>
+        <ul class="grid grid-cols-2 gap-3">
+          {s.security.stats.map(([n, l]) => (
+            <li class="rounded-xl border border-line bg-surface-2 p-5"><span class="block font-display text-[26px] font-extrabold tracking-[-0.5px] text-ink">{n}</span><span class="text-[14px] text-body">{l}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keel promo -->
+  <section class="section relative overflow-hidden">
+    <div class="blob blob-violet pointer-events-none" style="width:620px;height:620px;right:-160px;top:-160px" aria-hidden="true"></div>
+    <div class="blob blob-blue pointer-events-none" style="width:520px;height:520px;left:-200px;bottom:-240px" aria-hidden="true"></div>
+    <div class="container-x relative grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <span class="badge-pill !py-1 !text-[12px] !font-semibold !tracking-[.14em] uppercase"><KeelMark size={14} /> Keel Browser</span>
+        <h2 class="h-section mt-5" set:html={s.keel.title} />
+        <p class="text-body-lg mt-5">{s.keel.text}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <DownloadButton source="home-keel" product="keel" variant="dark" icon={false} label="Download Keel" />
+          <a href={lp('/products/keel-browser')} class="link-arrow">{s.keel.link} <Icon name="arrow" class="h-4 w-4" /></a>
+        </div>
+      </div>
+      <div class="grid gap-4">
+        {s.keel.stats.map(([n, t, d]) => (
+          <div class="card flex items-center gap-5 p-6"><span class="grad shrink-0 font-display text-[34px] font-extrabold tracking-[-1px]">{n}</span><div><p class="font-display text-[17px] font-bold text-ink">{t}</p><p class="mt-0.5 text-[14px] text-body">{d}</p></div></div>
+        ))}
+        <div class="card flex items-center gap-5 p-6"><span class="icon-tile tile-violet"><Icon name="shield" class="h-5 w-5" /></span><div><p class="font-display text-[17px] font-bold text-ink">{s.keel.quietTitle}</p><p class="mt-0.5 text-[14px] text-body">{s.keel.quietText}</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section bg-muted-grad">
+    <div class="container-prose">
+      <SectionHead center title={s.faq.title} lead={s.faq.lead} />
+      <div class="mt-10"><Faq items={faq} /></div>
+      <p class="mt-8 text-center text-[15px] text-body" set:html={fill(s.faq.more, { faq: '/docs/faq', contact: '/contact' })} />
+    </div>
+  </section>
+
+  <CtaBand source="home-cta" />
+</BaseLayout>

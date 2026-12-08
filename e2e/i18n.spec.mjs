@@ -1,0 +1,191 @@
+// Languages (src/i18n): English at the plain addresses, German under /de/, French under /fr/. Static pages only;
+// no pk-server needed. Analytics scripts are blocked so the tests never call Google or Microsoft.
+import { test, expect } from '@playwright/test';
+
+const PK_STORE = 'https://apps.microsoft.com/detail/9NVJFL3XC41F';
+const KEEL_STORE = 'https://apps.microsoft.com/detail/9NKLMVT3PPZK';
+
+test.beforeEach(async ({ page }) => {
+  await page.route(/googletagmanager\.com|clarity\.ms|telemetry\./, (r) => r.abort());
+});
+
+/** Skip the cookie notice and the language suggestion (tests that need them clear storage themselves). */
+const quiet = (page) => page.addInitScript(() => { try { localStorage.setItem('pk_consent', 'no'); localStorage.setItem('pk_lang_suggest', 'chosen'); } catch { /* none */ } });
+
+for (const [path, lang, title] of [['/de/', 'de', 'PassKeel: viele Browserprofile, ein Arbeitsplatz'], ['/fr/', 'fr', 'PassKeel : de nombreux profils de navigateur, un seul espace de travail']]) {
+  test(`${path} renders in ${lang} with hreflang, canonical and og:locale`, async ({ page }) => {
+    await quiet(page);
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://passkeel.com${path}`);
+    const alts = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((ls) => ls.map((l) => [l.getAttribute('hreflang'), l.getAttribute('href')]));
+    expect(alts).toEqual([
+      ['en', 'https://passkeel.com/'],
+      ['de', 'https://passkeel.com/de/'],
+      ['fr', 'https://passkeel.com/fr/'],
+      ['x-default', 'https://passkeel.com/'],
+    ]);
+    await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', lang === 'de' ? 'de_DE' : 'fr_FR');
+    const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    expect(ld['@graph'].every((n) => n.inLanguage === lang)).toBe(true);
+    // Untranslated targets fall back to the English page; translated ones stay in the language.
+    await expect(page.locator('#site-header a[aria-label]').first()).toHaveAttribute('href', path);
+    await expect(page.locator('#site-header a.nv-trigger', { hasText: lang === 'de' ? 'Preise' : 'Tarifs' })).toHaveAttribute('href', '/pricing');
+  });
+}
+
+test('English pages keep their titles, lang and plain addresses', async ({ page }) => {
+  await quiet(page);
+  for (const [path, title] of [
+    ['/', 'PassKeel: many browser profiles, one workspace'],
+    ['/pricing/', 'Pricing | PassKeel'],
+    ['/download/', 'Download | PassKeel'],
+    ['/products/keel-browser/', 'Keel Browser | PassKeel'],
+    ['/docs/getting-started/', 'Quick start | PassKeel'],
+    ['/blog/', 'Blog | PassKeel'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://passkeel.com${path}`);
+    await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US');
+  }
+  // A page that exists only in English has no hreflang alternates.
+  await page.goto('/pricing/');
+  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+  // The home page lists its translations.
+  await page.goto('/');
+  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(4);
+  await expect(page.locator('#cookie-notice')).toBeHidden();
+});
+
+test('header switcher: English -> Deutsch -> Français -> English', async ({ page }) => {
+  await quiet(page);
+  await page.goto('/');
+  const sw = page.locator('#site-header details[data-lang-switcher]');
+  await sw.locator('summary').click();
+  await sw.getByRole('link', { name: 'Deutsch' }).click();
+  await expect(page).toHaveURL(/\/de\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('jedes ein eigenes Gerät');
+  await sw.locator('summary').click();
+  await sw.getByRole('link', { name: 'Français' }).click();
+  await expect(page).toHaveURL(/\/fr\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('chacun son propre appareil');
+  await sw.locator('summary').click();
+  await sw.getByRole('link', { name: 'English' }).click();
+  await expect(page).toHaveURL(/localhost:\d+\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('switcher on an English-only page offers the other languages’ home pages', async ({ page }) => {
+  await quiet(page);
+  await page.goto('/pricing/');
+  const sw = page.locator('#site-header details[data-lang-switcher]');
+  await sw.locator('summary').click();
+  const de = sw.getByRole('link', { name: /Deutsch/ });
+  await expect(de).toHaveAttribute('href', '/de/');
+  await expect(de).toContainText('Startseite');
+  // Footer switcher too.
+  await expect(page.locator('footer nav[aria-label="Language"] a', { hasText: 'Français' })).toHaveAttribute('href', '/fr/');
+});
+
+test('mobile menu has the switcher', async ({ page }) => {
+  await quiet(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/de/');
+  await page.locator('#mobile-open').click();
+  await expect(page.locator('#mobile-open')).toHaveAttribute('aria-label', 'Menü schließen');
+  const fr = page.locator('#mobile-nav nav[aria-label="Sprache"] a', { hasText: 'Français' });
+  await expect(fr).toBeVisible();
+  await fr.click();
+  await expect(page).toHaveURL(/\/fr\/$/);
+});
+
+test('analytics consent notice is translated; consent logic unchanged', async ({ page }) => {
+  for (const [path, text, accept, decline] of [
+    ['/de/', 'Analyse-Cookies', 'Akzeptieren', 'Ablehnen'],
+    ['/fr/', 'cookies de mesure d’audience', 'Accepter', 'Refuser'],
+    ['/', 'analytics cookies', 'Accept', 'Decline'],
+  ]) {
+    await page.goto(path);
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    const box = page.locator('#cookie-notice');
+    await expect(box).toBeVisible();
+    await expect(box).toContainText(text);
+    await expect(box.locator('[data-consent="yes"]')).toHaveText(accept);
+    await expect(box.locator('[data-consent="no"]')).toHaveText(decline);
+    await box.locator('[data-consent="no"]').click();
+    await expect(box).toBeHidden();
+    expect(await page.evaluate(() => localStorage.getItem('pk_consent'))).toBe('no');
+  }
+  await page.goto('/de/');
+  await expect(page.locator('#cookie-notice a')).toHaveAttribute('href', '/cookies');
+});
+
+test('German and French Store badges: localised artwork, alt text and ?hl=', async ({ page }) => {
+  await quiet(page);
+  for (const [path, hl, alt, img] of [
+    ['/de/', 'de-de', 'Vom Microsoft Store herunterladen', '-de.svg'],
+    ['/fr/', 'fr-fr', 'Télécharger à partir de Microsoft Store', '-fr.svg'],
+  ]) {
+    await page.goto(path);
+    const pk = page.locator('a[data-dl-source="store"][data-dl-product="passkeel"]');
+    expect(await pk.count()).toBeGreaterThan(0);
+    for (const b of await pk.all()) {
+      await expect(b).toHaveAttribute('href', `${PK_STORE}?hl=${hl}`);
+      await expect(b.locator('img')).toHaveAttribute('alt', alt);
+      expect(await b.locator('img').getAttribute('src')).toMatch(new RegExp(`microsoft-store-badge-(dark|light)${img.replace('.', '\\.')}$`));
+    }
+    for (const b of await page.locator('a[data-dl-source="store"][data-dl-product="keel"]').all()) {
+      await expect(b).toHaveAttribute('href', `${KEEL_STORE}?hl=${hl}`);
+    }
+    // The badge file itself is served.
+    const src = await pk.first().locator('img').getAttribute('src');
+    expect((await page.request.get(src)).status()).toBe(200);
+  }
+  // English keeps the plain Store URL and the English badge.
+  await page.goto('/');
+  await expect(page.locator('a[data-dl-source="store"][data-dl-product="passkeel"]').first()).toHaveAttribute('href', PK_STORE);
+});
+
+test('suggestion bar: once, in the browser language, only where a translation exists', async ({ browser }) => {
+  const ctx = await browser.newContext({ locale: 'de-DE' });
+  const page = await ctx.newPage();
+  await page.route(/googletagmanager\.com|clarity\.ms|telemetry\./, (r) => r.abort());
+  await page.addInitScript(() => { try { localStorage.setItem('pk_consent', 'no'); } catch { /* none */ } });
+  await page.goto('/');
+  const bar = page.locator('#lang-suggest');
+  await expect(bar).toBeVisible();
+  await expect(bar).toContainText('Diese Seite gibt es auch auf Deutsch.');
+  await expect(bar.locator('a')).toHaveAttribute('href', '/de/');
+  await expect(page).toHaveURL(/localhost:\d+\/$/); // no automatic redirect
+  await page.goto('/pricing/');
+  await expect(page.locator('#lang-suggest')).toHaveCount(0); // no German pricing page yet
+  await page.goto('/');
+  await bar.locator('[data-lsg-close]').click();
+  await expect(bar).toBeHidden();
+  await page.reload();
+  await expect(page.locator('#lang-suggest')).toBeHidden();
+  await ctx.close();
+});
+
+test('search on /de/ uses the German index', async ({ page }) => {
+  await quiet(page);
+  const fetched = [];
+  page.on('request', (r) => { if (r.url().includes('search-index.json')) fetched.push(new URL(r.url()).pathname); });
+  await page.goto('/de/');
+  await page.locator('#site-header [data-search-open]').click();
+  await page.locator('#search-input').fill('Preise');
+  await expect(page.locator('#search-results a').first()).toContainText('Preise');
+  expect(fetched).toEqual(['/de/search-index.json']);
+});
+
+test('a missing /fr/ address shows the 404 in French', async ({ page }) => {
+  await quiet(page);
+  await page.goto('/fr/nope-not-here');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('n’existe pas');
+});

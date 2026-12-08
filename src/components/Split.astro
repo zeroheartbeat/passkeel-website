@@ -1,12 +1,13 @@
 ---
 // Split showcase: eyebrow, gradient title, lead, blue check bullets and a CTA on one side; a visual (slot
 // "visual") on the other. Backgrounds: white, muted gradient, or tinted band.
+import { t, localeFromPath } from '../i18n';
 import Icon from './Icon.astro';
 interface Props {
   eyebrow?: string; title: string; lead?: string; bullets?: string[]; href?: string; linkLabel?: string;
   reverse?: boolean; id?: string; tint?: boolean | 'band' | 'muted'; button?: boolean; wide?: boolean;
 }
-const { eyebrow, title, lead, bullets = [], href, linkLabel = 'Learn more', reverse = false, id, tint = false, button = false, wide = true } = Astro.props;
+const { eyebrow, title, lead, bullets = [], href, linkLabel = t(localeFromPath(Astro.url.pathname), 'common.learnMore'), reverse = false, id, tint = false, button = false, wide = true } = Astro.props;
 const bg = tint === 'band' ? 'bg-band' : tint ? 'bg-muted-grad' : '';
 ---
 <section class:list={['section relative overflow-hidden', bg]} id={id}>

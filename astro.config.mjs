@@ -6,6 +6,8 @@ import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PRIVACY_EMAIL, PRIVACY_MAILTO } from './src/contacts.mjs';
+import { LOCALES, DEFAULT_LOCALE } from './src/i18n/config';
+import { remarkLocaleLinks } from './src/i18n/routes';
 
 /** Markdown: %PRIVACY_EMAIL% / %PRIVACY_MAILTO% in text and link targets become the address in src/contacts.mjs. */
 const remarkContacts = () => (/** @type {any} */ tree) => {
@@ -33,7 +35,7 @@ const previewBase = () => ({
     'astro:build:done': ({ dir }) => {
       if (!BASE) return;
       const notYet = `(?!\\/|${SEG}\\/)`; // a root-relative path not already under BASE
-      const attr = new RegExp(`(\\s(?:href|src|action|content)=")\\/${notYet}`, 'g');
+      const attr = new RegExp(`(\\s(?:href|src|action|content|data-search-index)=")\\/${notYet}`, 'g');
       const srcsetItem = new RegExp(`(^|,\\s*)\\/${notYet}`, 'g');
       const refresh = new RegExp(`(content="\\d+;\\s*url=)\\/${notYet}`, 'g');
       const walk = (/** @type {string} */ d) => readdirSync(d).forEach((f) => {
@@ -46,7 +48,7 @@ const previewBase = () => ({
             .replace(/fetch\((['"])\/search-index\.json\1\)/g, `fetch('${BASE}/search-index.json')`)
             .replace(refresh, `$1${BASE}/`);
           writeFileSync(p, s);
-        } else if (p.endsWith('search-index.json')) {
+        } else if (p.endsWith('search-index.json')) { // also de/search-index.json, fr/search-index.json
           const items = JSON.parse(readFileSync(p, 'utf8')).map((/** @type {any} */ e) => ({ ...e, href: BASE + e.href }));
           writeFileSync(p, JSON.stringify(items));
         }
@@ -73,7 +75,15 @@ export default defineConfig({
     '/products/keel-engine': '/products/keel-browser',
     '/keel': '/products/keel-browser',
   },
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404') && !/\/admin(\/|$)/.test(page) && !/\/thanks\/?$/.test(page) && !/\/fingerprint-check\/?$/.test(page) /* launch gating (D610): back in when the page goes public */ }), previewBase()],
-  markdown: { remarkPlugins: [remarkContacts] },
+  // Languages (src/i18n/config.ts): English at the plain addresses, the others under /<locale>/. Which pages exist
+  // in which language is decided by the files (src/i18n/routes.ts); there is no English fallback under /de or /fr.
+  i18n: {
+    locales: [...LOCALES],
+    defaultLocale: DEFAULT_LOCALE,
+    routing: { prefixDefaultLocale: false },
+  },
+  integrations: [sitemap({ i18n: { defaultLocale: DEFAULT_LOCALE, locales: Object.fromEntries(LOCALES.map((l) => [l, l])) }, filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404') && !/\/admin(\/|$)/.test(page) && !/\/thanks\/?$/.test(page) && !/\/fingerprint-check\/?$/.test(page) /* launch gating (D610): back in when the page goes public */ }), previewBase()],
+  // remarkLocaleLinks: in translated docs and posts, links to translated pages stay in that language.
+  markdown: { remarkPlugins: [remarkContacts, remarkLocaleLinks] },
   vite: { plugins: [tailwindcss()] },
 });

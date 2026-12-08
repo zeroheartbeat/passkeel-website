@@ -3,39 +3,43 @@
 // [data-dl-source="winget"] element, so a copy is logged like a badge click (DownloadScript.astro).
 import { STORE, wingetCommand } from '../consts';
 import Icon from './Icon.astro';
+import { useI18n } from '../i18n';
+const { t } = useI18n(Astro);
 interface Props { source: string; dark?: boolean; caption?: boolean; product?: 'passkeel' | 'keel' }
 const { source, dark = false, caption = true, product = 'passkeel' } = Astro.props;
 const app = STORE[product];
 const cmd = wingetCommand(app);
 ---
 <div class:list={['winget', dark && 'winget--dark']}>
-  {caption && <p class="winget-cap">Or install it from a terminal with <b>winget</b>:</p>}
+  {caption && <p class="winget-cap" set:html={t('winget.caption')} />}
   <div class="winget-box">
     <pre class="winget-pre"><code>{cmd}</code></pre>
     <button
       type="button"
       class="winget-copy"
       data-copy={cmd}
-      data-label="Copy"
-      data-aria={`Copy the winget command for ${app.name}`}
-      aria-label={`Copy the winget command for ${app.name}`}
+      data-label={t('winget.copy')}
+      data-copied={t('winget.copied')}
+      data-copied-aria={t('winget.copiedAria')}
+      data-aria={t('winget.copyAria', { app: app.name })}
+      aria-label={t('winget.copyAria', { app: app.name })}
       data-dl-source="winget"
       data-dl-placement={source}
       data-dl-product={app.slug}
-    ><Icon name="copy" class="h-4 w-4" /><span data-copy-label>Copy</span></button>
+    ><Icon name="copy" class="h-4 w-4" /><span data-copy-label>{t('winget.copy')}</span></button>
   </div>
 </div>
 
 <style>
   .winget { max-width: 100%; min-width: 0; }
   .winget-cap { font-size: 14px; color: var(--color-muted, #5b6474); margin-bottom: 8px; }
-  .winget-cap b { font-weight: 600; color: var(--color-ink, #0b1530); }
+  .winget-cap :global(b) { font-weight: 600; color: var(--color-ink, #0b1530); }
   .winget-box { display: flex; align-items: stretch; gap: 0; border-radius: 12px; overflow: hidden; background: #0b1530; border: 1px solid #1d2a4a; }
   .winget-pre { flex: 1; min-width: 0; margin: 0; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; color: #e6e9ef; white-space: pre; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
   .winget-copy { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 0 14px; font-size: 13px; font-weight: 600; color: #fff; background: #1b2a52; border: 0; border-left: 1px solid #2a3b66; cursor: pointer; }
   .winget-copy:hover { background: #24376b; }
   .winget-copy:focus-visible { outline: 3px solid #38bdf8; outline-offset: -3px; }
   .winget--dark .winget-cap { color: #c7cfdc; }
-  .winget--dark .winget-cap b { color: #fff; }
+  .winget--dark .winget-cap :global(b) { color: #fff; }
   .winget--dark .winget-box { border-color: #2a3b66; }
 </style>

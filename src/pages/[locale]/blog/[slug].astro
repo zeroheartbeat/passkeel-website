@@ -1,0 +1,19 @@
+---
+// Translated blog posts: src/content/blog/<locale>/<slug>.md -> /<locale>/blog/<slug>. The slug must be the
+// English post's slug (that is how the languages are linked); the build stops if it is not.
+import BlogPost from '../../../views/BlogPost.astro';
+import { getPosts } from '../../../i18n/content';
+import { PREFIXED_LOCALES } from '../../../i18n';
+export async function getStaticPaths() {
+  const english = new Set((await getPosts('en')).map((p) => p.id));
+  const out = [];
+  for (const locale of PREFIXED_LOCALES) {
+    for (const post of await getPosts(locale)) {
+      if (!english.has(post.id)) throw new Error(`src/content/blog/${locale}/${post.id}.md has no English original src/content/blog/${post.id}.md (translations must keep the English file name).`);
+      out.push({ params: { locale, slug: post.id }, props: { post } });
+    }
+  }
+  return out;
+}
+---
+<BlogPost post={Astro.props.post} />

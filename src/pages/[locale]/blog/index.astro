@@ -1,0 +1,12 @@
+---
+// /de/blog, /fr/blog: built only for a language that has at least one translated post (src/content/blog/<locale>/).
+import BlogIndex from '../../../views/BlogIndex.astro';
+import { getPosts } from '../../../i18n/content';
+import { PREFIXED_LOCALES } from '../../../i18n';
+export async function getStaticPaths() {
+  const out = [];
+  for (const locale of PREFIXED_LOCALES) if ((await getPosts(locale)).length) out.push({ params: { locale } });
+  return out;
+}
+---
+<BlogIndex />

@@ -3,10 +3,12 @@
 import DownloadButton from './DownloadButton.astro';
 import Icon from './Icon.astro';
 import KeelMark from './KeelMark.astro';
+import { useI18n } from '../i18n';
 interface Props { title?: string; lead?: string; source: string; product?: 'passkeel' | 'keel' }
+const { t, lp } = useI18n(Astro);
 const {
-  title = 'Start with <span class="grad">five free profiles</span>',
-  lead = 'Download PassKeel for Windows, create a free account in the app, and open your first isolated profile in minutes.',
+  title = t('cta.title'),
+  lead = t('cta.lead'),
   source, product = 'passkeel',
 } = Astro.props;
 ---
@@ -20,16 +22,16 @@ const {
     <p class="lead mx-auto mt-4 max-w-[640px]">{lead}</p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
       <DownloadButton source={source} size="lg" product={product} icon={false} label={product === 'keel' ? 'Download Keel' : 'Download free'} />
-      <a href="/contact" class="btn btn-outline btn-lg">Contact us</a>
+      <a href={lp('/contact')} class="btn btn-outline btn-lg">{t('common.contactUs')}</a>
     </div>
-    <p class="mt-9 text-[17px] text-body"><b class="font-semibold text-ink">Choose a product</b> to explore features and downloads:</p>
+    <p class="mt-9 text-[17px] text-body" set:html={t('cta.choose')} />
     <div class="pills mt-4">
-      <a href="/products" class="chip no-underline hover:border-primary"><Icon name="layers" class="h-4 w-4 text-violet" />PassKeel</a>
-      <a href="/products/fingerprints" class="chip no-underline hover:border-primary"><Icon name="fingerprint" class="h-4 w-4 text-teal" />Fingerprints</a>
-      <a href="/products/proxies" class="chip no-underline hover:border-primary"><Icon name="globe" class="h-4 w-4 text-primary" />Proxies</a>
-      <a href="/products/sync-teams" class="chip no-underline hover:border-primary"><Icon name="cloud" class="h-4 w-4 text-pink" />Sync &amp; teams</a>
-      <a href="/products/automation" class="chip no-underline hover:border-primary"><Icon name="code" class="h-4 w-4 text-amber" />Automation</a>
-      <a href="/products/keel-browser" class="chip no-underline hover:border-primary"><KeelMark size={16} />Keel Browser</a>
+      <a href={lp('/products')} class="chip no-underline hover:border-primary"><Icon name="layers" class="h-4 w-4 text-violet" />PassKeel</a>
+      <a href={lp('/products/fingerprints')} class="chip no-underline hover:border-primary"><Icon name="fingerprint" class="h-4 w-4 text-teal" />{t('nav.fingerprints')}</a>
+      <a href={lp('/products/proxies')} class="chip no-underline hover:border-primary"><Icon name="globe" class="h-4 w-4 text-primary" />{t('nav.proxies')}</a>
+      <a href={lp('/products/sync-teams')} class="chip no-underline hover:border-primary"><Icon name="cloud" class="h-4 w-4 text-pink" />{t('nav.syncTeams')}</a>
+      <a href={lp('/products/automation')} class="chip no-underline hover:border-primary"><Icon name="code" class="h-4 w-4 text-amber" />{t('cta.automation')}</a>
+      <a href={lp('/products/keel-browser')} class="chip no-underline hover:border-primary"><KeelMark size={16} />Keel Browser</a>
     </div>
   </div>
 </section>

@@ -3,32 +3,38 @@ import Logo from './Logo.astro';
 import KeelMark from './KeelMark.astro';
 import Icon from './Icon.astro';
 import DownloadButton from './DownloadButton.astro';
-import { PASSKEEL_MENU, KEEL_MENU, DOCS_MENU, LEARN_MENU } from '../nav';
+import LangSwitcher from './LangSwitcher.astro';
+import { getNav } from '../nav';
 import { STORE } from '../consts';
+import { useI18n } from '../i18n';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const { locale, enPath, t, lp } = useI18n(Astro);
+const { PASSKEEL_MENU, KEEL_MENU, DOCS_MENU, LEARN_MENU } = getNav(locale);
+// Menu highlighting works on the English path, so /de/pricing lights up "Pricing" too.
+const path = enPath;
 const active = (prefixes: string[]) => prefixes.some((p) => path === p || path.startsWith(p + '/'));
 ---
 <header id="site-header" class="site-header">
-  <a href="#main" class="skip-link">Skip to content</a>
+  <a href="#main" class="skip-link">{t('header.skip')}</a>
   <div class="container-x flex h-[70px] items-center gap-3">
-    <a href="/" class="shrink-0 no-underline" aria-label="PassKeel home"><Logo size={30} /></a>
+    <a href={lp('/')} class="shrink-0 no-underline" aria-label={t('header.homeAria')}><Logo size={30} /></a>
 
-    <nav aria-label="Main" class="ml-6 hidden lg:block">
+    <nav aria-label={t('header.mainNav')} class="ml-6 hidden lg:block">
       <ul class="flex items-center gap-0.5">
-        <li><button type="button" class:list={['nv-trigger', active(['/products']) && 'is-current']} aria-expanded="false" aria-controls="mm-products" data-mm="mm-products">Products <Icon name="chevron" class="mm-chev h-4 w-4" /></button></li>
-        <li><button type="button" class:list={['nv-trigger', active(['/docs']) && 'is-current']} aria-expanded="false" aria-controls="mm-docs" data-mm="mm-docs">Docs <Icon name="chevron" class="mm-chev h-4 w-4" /></button></li>
-        <li><button type="button" class:list={['nv-trigger', active(['/blog', '/release-notes', '/support', '/security', '/account']) && 'is-current']} aria-expanded="false" aria-controls="mm-learn" data-mm="mm-learn">Learn &amp; Support <Icon name="chevron" class="mm-chev h-4 w-4" /></button></li>
-        <li><a href="/pricing" class:list={['nv-trigger', active(['/pricing']) && 'is-current']} aria-current={active(['/pricing']) ? 'page' : undefined}>Pricing</a></li>
-        <li><a href="/download" class:list={['nv-trigger', active(['/download']) && 'is-current']} aria-current={active(['/download']) ? 'page' : undefined}>Download</a></li>
+        <li><button type="button" class:list={['nv-trigger', active(['/products']) && 'is-current']} aria-expanded="false" aria-controls="mm-products" data-mm="mm-products">{t('header.products')} <Icon name="chevron" class="mm-chev h-4 w-4" /></button></li>
+        <li><button type="button" class:list={['nv-trigger', active(['/docs']) && 'is-current']} aria-expanded="false" aria-controls="mm-docs" data-mm="mm-docs">{t('header.docs')} <Icon name="chevron" class="mm-chev h-4 w-4" /></button></li>
+        <li><button type="button" class:list={['nv-trigger', active(['/blog', '/release-notes', '/support', '/security', '/account']) && 'is-current']} aria-expanded="false" aria-controls="mm-learn" data-mm="mm-learn">{t('header.learn')} <Icon name="chevron" class="mm-chev h-4 w-4" /></button></li>
+        <li><a href={lp('/pricing')} class:list={['nv-trigger', active(['/pricing']) && 'is-current']} aria-current={active(['/pricing']) ? 'page' : undefined}>{t('header.pricing')}</a></li>
+        <li><a href={lp('/download')} class:list={['nv-trigger', active(['/download']) && 'is-current']} aria-current={active(['/download']) ? 'page' : undefined}>{t('header.download')}</a></li>
       </ul>
     </nav>
 
     <div class="ml-auto flex items-center gap-1 sm:gap-2">
-      <button type="button" class="icon-btn" data-search-open aria-label="Search the site" aria-haspopup="dialog"><Icon name="search" class="h-[18px] w-[18px]" /></button>
-      <a href="/account" class="nv-account hidden sm:inline-flex">Manage plan</a>
+      <span class="hidden sm:inline-flex"><LangSwitcher /></span>
+      <button type="button" class="icon-btn" data-search-open aria-label={t('header.search')} aria-haspopup="dialog"><Icon name="search" class="h-[18px] w-[18px]" /></button>
+      <a href={lp('/account')} class="nv-account hidden sm:inline-flex">{t('header.managePlan')}</a>
       <span class="ml-1 hidden sm:inline-flex"><DownloadButton source="header" size="sm" icon={false} /></span>
-      <button type="button" class="icon-btn burger lg:hidden" id="mobile-open" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><Icon name="menu" class="burger-open h-6 w-6" /><Icon name="close" class="burger-close h-6 w-6" /></button>
+      <button type="button" class="icon-btn burger lg:hidden" id="mobile-open" aria-label={t('header.openMenu')} data-label-open={t('header.openMenu')} data-label-close={t('header.closeMenu')} aria-expanded="false" aria-controls="mobile-nav"><Icon name="menu" class="burger-open h-6 w-6" /><Icon name="close" class="burger-close h-6 w-6" /></button>
     </div>
   </div>
 
@@ -38,13 +44,13 @@ const active = (prefixes: string[]) => prefixes.some((p) => path === p || path.s
       <div class="mm-box col-span-6">
         <p class="mm-head mm-head--violet"><span>PassKeel</span><span class="mm-head-note">{PASSKEEL_MENU.lead.desc}</span></p>
         <div class="px-6 pb-5 pt-4">
-          <a href={PASSKEEL_MENU.lead.href} class="mm-lead"><Logo size={22} /><span class="sr-only">overview</span><span class="mm-lead-more">All features <Icon name="arrow" class="h-4 w-4" /></span></a>
+          <a href={PASSKEEL_MENU.lead.href} class="mm-lead"><Logo size={22} /><span class="sr-only">{t('mm.overviewSr')}</span><span class="mm-lead-more">{t('mm.allFeatures')} <Icon name="arrow" class="h-4 w-4" /></span></a>
           <ul class="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 border-l border-line pl-4">
             {PASSKEEL_MENU.areas.map((it) => (
               <li><a href={it.href} class="mm-link"><span class="mm-label">{it.label}</span><span class="mm-desc">{it.desc}</span></a></li>
             ))}
           </ul>
-          <p class="mm-eyebrow mt-5">More in PassKeel</p>
+          <p class="mm-eyebrow mt-5">{t('mm.morePassKeel')}</p>
           <ul class="mt-2 grid grid-cols-2 gap-x-6 gap-y-1.5">
             {PASSKEEL_MENU.more.map((it) => <li><a href={it.href} class="mm-more">{it.label}</a></li>)}
           </ul>
@@ -53,7 +59,7 @@ const active = (prefixes: string[]) => prefixes.some((p) => path === p || path.s
       <div class="mm-box col-span-3 self-start">
         <p class="mm-head mm-head--blue"><span>Keel Browser</span></p>
         <div class="px-5 pb-5 pt-4">
-          <a href={KEEL_MENU.lead.href} class="mm-lead"><KeelMark size={22} word /><span class="sr-only">browser overview</span></a>
+          <a href={KEEL_MENU.lead.href} class="mm-lead"><KeelMark size={22} word /><span class="sr-only">{t('mm.keelOverviewSr')}</span></a>
           <ul class="mt-3 space-y-3">
             {KEEL_MENU.items.map((it) => (
               <li><a href={it.href} class="mm-link"><span class="mm-label">{it.label}</span><span class="mm-desc">{it.desc}</span></a></li>
@@ -62,39 +68,39 @@ const active = (prefixes: string[]) => prefixes.some((p) => path === p || path.s
         </div>
       </div>
       <div class="mm-promo col-span-3">
-        <span class="mm-promo-badge">Two products</span>
-        <p class="mm-promo-title">One engine, <span class="grad-cyan">two ways to use it</span></p>
-        <p class="mm-promo-text">PassKeel runs every profile in Keel. Keel is also a browser of its own.</p>
-        <a href="/download" class="mm-promo-card"><b>PassKeel {STORE.passkeel.version}</b><span>Profile manager · Microsoft Store</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
-        <a href="/download#keel" class="mm-promo-card"><b>Keel {STORE.keel.version}</b><span>Free browser · Microsoft Store</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
-        <a href="/pricing" class="mm-promo-card"><b>Plans</b><span>Five plans, every feature on each</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
+        <span class="mm-promo-badge">{t('mm.promoBadge')}</span>
+        <p class="mm-promo-title" set:html={t('mm.promoTitle')} />
+        <p class="mm-promo-text">{t('mm.promoText')}</p>
+        <a href={lp('/download')} class="mm-promo-card"><b>PassKeel {STORE.passkeel.version}</b><span>{t('mm.promoPassKeel')}</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
+        <a href={lp('/download#keel')} class="mm-promo-card"><b>Keel {STORE.keel.version}</b><span>{t('mm.promoKeel')}</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
+        <a href={lp('/pricing')} class="mm-promo-card"><b>{t('mm.promoPlans')}</b><span>{t('mm.promoPlansText')}</span><Icon name="arrow" class="mm-promo-arrow h-4 w-4" /></a>
       </div>
     </div>
     <div class="mm-foot">
-      <span>Windows 10 and 11, 64-bit · both from the Microsoft Store</span>
-      <span class="flex items-center gap-5"><a href="/contact" class="link-arrow">Contact us <Icon name="arrow" class="h-4 w-4" /></a><DownloadButton source="mega-menu" size="sm" icon={false} /></span>
+      <span>{t('mm.productsFoot')}</span>
+      <span class="flex items-center gap-5"><a href={lp('/contact')} class="link-arrow">{t('common.contactUs')} <Icon name="arrow" class="h-4 w-4" /></a><DownloadButton source="mega-menu" size="sm" icon={false} /></span>
     </div>
   </div>
 
   <div id="mm-docs" class="mm-panel" hidden>
     <div class="mm-body grid grid-cols-12 gap-5">
       <div class="mm-box col-span-8">
-        <p class="mm-head mm-head--teal"><span>Documentation</span></p>
+        <p class="mm-head mm-head--teal"><span>{t('mm.docsHead')}</span></p>
         <ul class="grid grid-cols-2 gap-x-8 gap-y-4 px-6 pb-6 pt-5">
           {DOCS_MENU.map((it) => (
             <li><a href={it.href} class="mm-link"><span class="mm-label">{it.label}</span><span class="mm-desc">{it.desc}</span></a></li>
           ))}
-          <li><a href="/docs" class="mm-link"><span class="mm-label">All docs</span><span class="mm-desc">Every guide in one place</span></a></li>
+          <li><a href={lp('/docs')} class="mm-link"><span class="mm-label">{t('mm.allDocs')}</span><span class="mm-desc">{t('mm.allDocsDesc')}</span></a></li>
         </ul>
       </div>
-      <a href="/docs/getting-started" class="mm-promo mm-promo--link col-span-4">
-        <span class="mm-promo-badge">New here?</span>
-        <span class="mm-promo-title">First profile <span class="grad-cyan">in minutes</span></span>
-        <span class="mm-promo-text">Install, sign up and open your first profile with a proxy. The getting started guide walks you through it.</span>
-        <span class="mm-promo-cta">Getting started <Icon name="arrow" class="h-4 w-4" /></span>
+      <a href={lp('/docs/getting-started')} class="mm-promo mm-promo--link col-span-4">
+        <span class="mm-promo-badge">{t('mm.newHere')}</span>
+        <span class="mm-promo-title" set:html={t('mm.firstProfile')} />
+        <span class="mm-promo-text">{t('mm.firstProfileText')}</span>
+        <span class="mm-promo-cta">{t('mm.gettingStarted')} <Icon name="arrow" class="h-4 w-4" /></span>
       </a>
     </div>
-    <div class="mm-foot"><span>Guides and reference for PassKeel and its local API</span><a href="/support" class="link-arrow">Contact support <Icon name="arrow" class="h-4 w-4" /></a></div>
+    <div class="mm-foot"><span>{t('mm.docsFoot')}</span><a href={lp('/support')} class="link-arrow">{t('common.contactSupport')} <Icon name="arrow" class="h-4 w-4" /></a></div>
   </div>
 
   <div id="mm-learn" class="mm-panel" hidden>
@@ -109,11 +115,11 @@ const active = (prefixes: string[]) => prefixes.some((p) => path === p || path.s
           </ul>
         </div>
       ))}
-      <a href="/release-notes" class="mm-promo mm-promo--link col-span-4">
-        <span class="mm-promo-badge">Latest builds</span>
-        <span class="mm-promo-title">What changed <span class="grad-cyan">recently</span></span>
-        <span class="mm-promo-text">PassKeel {STORE.passkeel.version} and Keel {STORE.keel.version}: what changed in each version.</span>
-        <span class="mm-promo-cta">Release notes <Icon name="arrow" class="h-4 w-4" /></span>
+      <a href={lp('/release-notes')} class="mm-promo mm-promo--link col-span-4">
+        <span class="mm-promo-badge">{t('mm.latestBuilds')}</span>
+        <span class="mm-promo-title" set:html={t('mm.whatChanged')} />
+        <span class="mm-promo-text">{t('mm.whatChangedText', { pk: STORE.passkeel.version, keel: STORE.keel.version })}</span>
+        <span class="mm-promo-cta">{t('mm.releaseNotes')} <Icon name="arrow" class="h-4 w-4" /></span>
       </a>
     </div>
   </div>
@@ -122,29 +128,30 @@ const active = (prefixes: string[]) => prefixes.some((p) => path === p || path.s
 
   <!-- Mobile menu -->
   <div id="mobile-nav" class="mob lg:hidden" hidden>
-    <nav aria-label="Mobile" class="mob-scroll">
-      <details class="mob-group"><summary>Products <Icon name="chevron" class="h-5 w-5" /></summary>
+    <nav aria-label={t('mob.nav')} class="mob-scroll">
+      <details class="mob-group"><summary>{t('header.products')} <Icon name="chevron" class="h-5 w-5" /></summary>
         <ul>
           <li class="mob-sub-head">PassKeel</li>
-          <li><a href="/products">All features</a></li>
+          <li><a href={lp('/products')}>{t('mm.allFeatures')}</a></li>
           {PASSKEEL_MENU.areas.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
           <li class="mob-sub-head">Keel Browser</li>
-          <li><a href={KEEL_MENU.lead.href}>Overview</a></li>
-          <li><a href="/download#keel">Download Keel</a></li>
+          <li><a href={KEEL_MENU.lead.href}>{t('mob.overview')}</a></li>
+          <li><a href={lp('/download#keel')}>{t('nav.downloadKeel')}</a></li>
         </ul>
       </details>
-      <details class="mob-group"><summary>Docs <Icon name="chevron" class="h-5 w-5" /></summary>
-        <ul><li><a href="/docs">All docs</a></li>{DOCS_MENU.map((it) => <li><a href={it.href}>{it.label}</a></li>)}</ul>
+      <details class="mob-group"><summary>{t('header.docs')} <Icon name="chevron" class="h-5 w-5" /></summary>
+        <ul><li><a href={lp('/docs')}>{t('mm.allDocs')}</a></li>{DOCS_MENU.map((it) => <li><a href={it.href}>{it.label}</a></li>)}</ul>
       </details>
-      <details class="mob-group"><summary>Learn &amp; Support <Icon name="chevron" class="h-5 w-5" /></summary>
+      <details class="mob-group"><summary>{t('header.learn')} <Icon name="chevron" class="h-5 w-5" /></summary>
         <ul>{LEARN_MENU.flatMap((c) => c.items).map((it) => <li><a href={it.href}>{it.label}</a></li>)}</ul>
       </details>
-      <a href="/pricing" class="mob-link">Pricing</a>
-      <a href="/download" class="mob-link">Download</a>
+      <a href={lp('/pricing')} class="mob-link">{t('header.pricing')}</a>
+      <a href={lp('/download')} class="mob-link">{t('header.download')}</a>
       <div class="mob-secondary">
-        <a href="/account">Manage plan</a>
-        <a href="/contact" class="!text-primary">Contact us</a>
-        <span>Windows 10 and 11, 64-bit</span>
+        <a href={lp('/account')}>{t('header.managePlan')}</a>
+        <a href={lp('/contact')} class="!text-primary">{t('common.contactUs')}</a>
+        <span>{t('mob.windows')}</span>
+        <LangSwitcher variant="mobile" />
       </div>
     </nav>
     <div class="mob-cta"><DownloadButton source="mobile-menu" block icon={false} /></div>
@@ -274,7 +281,7 @@ const active = (prefixes: string[]) => prefixes.some((p) => path === p || path.s
   function setMobile(on: boolean) {
     if (!mBtn || !mNav) return;
     mBtn.setAttribute('aria-expanded', String(on));
-    mBtn.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
+    mBtn.setAttribute('aria-label', (on ? mBtn.dataset.labelClose : mBtn.dataset.labelOpen) || (on ? 'Close menu' : 'Open menu'));
     mNav.hidden = !on;
     document.documentElement.style.overflow = on ? 'hidden' : '';
   }

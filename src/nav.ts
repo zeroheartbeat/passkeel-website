@@ -1,156 +1,179 @@
 // Menus, footer columns and the site-search index all come from here, so they never drift apart.
+// Labels are UI strings (src/i18n/<locale>.ts, keys nav.* and sx.*); getNav(locale) returns every menu in a
+// language with its links pointing at that language's pages where they exist (English otherwise).
+// The English constants below (PASSKEEL_MENU, ...) are getNav('en') for older call sites.
+import { t as tr, localizePath, type Locale, type UiKey } from './i18n';
 
 export type Link = { label: string; href: string; desc?: string };
 export type Column = { heading: string; href?: string; items: Link[] };
-
-// Products mega menu: one box per product (PassKeel, Keel Browser), like a product-line column layout.
-export const PASSKEEL_MENU: { lead: Link; areas: Link[]; more: Link[] } = {
-  lead: { label: 'PassKeel', href: '/products', desc: 'Browser profile manager for Windows' },
-  areas: [
-    { label: 'Fingerprints', href: '/products/fingerprints', desc: 'One consistent device per profile' },
-    { label: 'Proxies', href: '/products/proxies', desc: 'Named, checked, location-matched' },
-    { label: 'Sync & teams', href: '/products/sync-teams', desc: 'Encrypted sync, roles, sharing' },
-    { label: 'Automation & API', href: '/products/automation', desc: 'Synchronizer, recorder, local API' },
-  ],
-  more: [
-    { label: 'Templates & bulk actions', href: '/products#organise' },
-    { label: 'Cookies & extensions', href: '/products#cookies' },
-    { label: 'PIN-locked profiles', href: '/products#privacy' },
-    { label: 'Security', href: '/security' },
-  ],
-};
-
-export const KEEL_MENU: { lead: Link; items: Link[] } = {
-  lead: { label: 'Keel Browser', href: '/products/keel-browser', desc: 'Our Chromium 160-based browser' },
-  items: [
-    { label: 'Memory Saver', href: '/products/keel-browser#memory', desc: 'Sleeping tabs, on by default' },
-    { label: 'Quieter by default', href: '/products/keel-browser#privacy', desc: 'Gemini, Lens, Shopping and Topics off' },
-    { label: 'Inside PassKeel', href: '/products/keel-browser#engine', desc: 'Keel Engine, managed mode' },
-    { label: 'Download Keel', href: '/download#keel', desc: 'Free in the Microsoft Store' },
-  ],
-};
-
-export const DOCS_MENU: Link[] = [
-  { label: 'Getting started', href: '/docs/getting-started', desc: 'Install, sign up, first profile' },
-  { label: 'Local API reference', href: '/docs/local-api', desc: 'Endpoints, keys, automation connections' },
-  { label: 'SDKs', href: '/docs/sdks', desc: 'Node.js and Python clients' },
-  { label: 'Automation', href: '/docs/automation', desc: 'Recorder, runs, schedules, synchronizer' },
-  { label: 'FAQ', href: '/docs/faq', desc: 'Short answers to common questions' },
-];
-
-export const LEARN_MENU: Column[] = [
-  {
-    heading: 'Learn',
-    items: [
-      { label: 'Documentation', href: '/docs', desc: 'Guides and reference' },
-      { label: 'Blog', href: '/blog', desc: 'Product news and how-tos' },
-      { label: 'Release notes', href: '/release-notes', desc: 'PassKeel and Keel builds' },
-    ],
-  },
-  {
-    heading: 'Support',
-    items: [
-      { label: 'Contact support', href: '/support', desc: 'Get help from the team' },
-      { label: 'Support policy', href: '/support/policy', desc: 'What we cover and how fast' },
-      { label: 'Security', href: '/security', desc: 'How your data is protected' },
-      { label: 'Manage plan', href: '/account', desc: 'Change or cancel your subscription' },
-    ],
-  },
-];
-
-export const FOOTER: Column[] = [
-  {
-    heading: 'Products',
-    items: [
-      { label: 'PassKeel', href: '/products' },
-      { label: 'Fingerprints', href: '/products/fingerprints' },
-      { label: 'Proxies', href: '/products/proxies' },
-      { label: 'Proxy checker', href: '/proxy-checker' },
-      { label: 'Sync & teams', href: '/products/sync-teams' },
-      { label: 'Automation & API', href: '/products/automation' },
-      { label: 'Keel Browser', href: '/products/keel-browser' },
-      { label: 'Download', href: '/download' },
-    ],
-  },
-  {
-    heading: 'Docs',
-    items: [
-      { label: 'Documentation', href: '/docs' },
-      { label: 'Getting started', href: '/docs/getting-started' },
-      { label: 'Local API', href: '/docs/local-api' },
-      { label: 'SDKs', href: '/docs/sdks' },
-      { label: 'FAQ', href: '/docs/faq' },
-    ],
-  },
-  {
-    heading: 'Learn & Support',
-    items: [
-      { label: 'Blog', href: '/blog' },
-      { label: 'Release notes', href: '/release-notes' },
-      { label: 'Support', href: '/support' },
-      { label: 'Support policy', href: '/support/policy' },
-      { label: 'Security', href: '/security' },
-    ],
-  },
-  {
-    heading: 'Pricing',
-    items: [
-      { label: 'Plans', href: '/pricing' },
-      { label: 'Compare plans', href: '/pricing#compare' },
-      { label: 'How we compare', href: '/pricing#how-we-compare' },
-      { label: 'Pricing FAQ', href: '/pricing#faq' },
-    ],
-  },
-  {
-    heading: 'Company',
-    items: [
-      { label: 'About PassKeel', href: '/blog/introducing-passkeel' },
-      { label: 'Contact', href: '/contact' },
-      { label: 'Manage plan', href: '/account' },
-    ],
-  },
-];
-
-export const LEGAL: Link[] = [
-  { label: 'Privacy policy', href: '/privacy' },
-  { label: 'Terms of service', href: '/terms' },
-  { label: 'Acceptable use', href: '/aup' },
-  { label: 'Telemetry', href: '/telemetry' },
-  { label: 'Cookie policy', href: '/cookies' },
-  { label: 'Sitemap', href: '/sitemap-index.xml' },
-];
-
-// Site search index (rendered to /search-index.json). Keep one entry per page; keywords help short queries.
 export type SearchEntry = { title: string; href: string; desc: string; section: string; keywords?: string };
 
-export const SEARCH: SearchEntry[] = [
-  { title: 'Home', href: '/', section: 'PassKeel', desc: 'Run many isolated browser profiles side by side on Windows.', keywords: 'antidetect anti-detect multi account browser profile manager' },
-  { title: 'PassKeel features', href: '/products', section: 'PassKeel', desc: 'Everything PassKeel does, in one place.', keywords: 'features overview templates groups tags cookies extensions pin hidden' },
-  { title: 'Fingerprints', href: '/products/fingerprints', section: 'PassKeel', desc: 'Consistent device identity per profile: user agent, screen, GPU, fonts, time zone, language.', keywords: 'fingerprint user agent client hints webgl webgpu gpu fonts canvas screen' },
-  { title: 'Proxies', href: '/products/proxies', section: 'PassKeel', desc: 'HTTP, HTTPS and SOCKS5 proxy library with checks, names and location lookup.', keywords: 'proxy socks5 http https check import location kill switch' },
-  { title: 'Proxy checker', href: '/proxy-checker', section: 'PassKeel', desc: 'How to check HTTP, HTTPS and SOCKS5 proxies in bulk, safely, on your own computer.', keywords: 'proxy checker bulk socks5 http online test anonymity alive latency' },
-  { title: 'Sync & teams', href: '/products/sync-teams', section: 'PassKeel', desc: 'Encrypted cloud sync, automatic hand-over, teams, sharing and transfers.', keywords: 'sync cloud encrypted team seats roles share transfer hand-over handover' },
-  { title: 'Automation & API', href: '/products/automation', section: 'PassKeel', desc: 'Window synchronizer, no-code recorder, local API, SDKs and CDP/WebDriver bridge.', keywords: 'automation api sdk puppeteer playwright selenium synchronizer recorder schedule rpa' },
-  { title: 'Keel Browser', href: '/products/keel-browser', section: 'Keel Browser', desc: 'Our Chromium 160-based browser for Windows, and the engine inside PassKeel.', keywords: 'keel chromium browser engine memory saver sleeping tabs discard managed mode download' },
-  { title: 'Download Keel', href: '/download#keel', section: 'Keel Browser', desc: 'Keel Browser for Windows 10 and 11 (64-bit) from the Microsoft Store, or with winget.', keywords: 'keel download install microsoft store winget 9NKLMVT3PPZK' },
-  { title: 'Pricing', href: '/pricing', section: 'Pricing', desc: 'Free, Solo, Pro, Team and Scale plans compared; every feature on every plan. 50 profiles for $5.', keywords: 'price plan free solo pro team scale seats storage cost yearly annual monthly launch pricing compare adspower gologin multilogin octo dolphin' },
-  { title: 'Download', href: '/download', section: 'Download', desc: 'PassKeel and Keel Browser for Windows 10 and 11 (64-bit) from the Microsoft Store, or with winget.', keywords: 'download install windows microsoft store winget keel system requirements' },
-  { title: 'Documentation', href: '/docs', section: 'Docs', desc: 'Guides and reference for PassKeel.', keywords: 'docs help guide' },
-  { title: 'Getting started', href: '/docs/getting-started', section: 'Docs', desc: 'Install PassKeel, create an account and open your first profile.', keywords: 'install sign up first profile proxy import' },
-  { title: 'Local API reference', href: '/docs/local-api', section: 'Docs', desc: 'The HTTP API on 127.0.0.1, API keys, endpoints and automation connections.', keywords: 'api key x-api-key openapi endpoint port 50325 websocket events' },
-  { title: 'SDKs', href: '/docs/sdks', section: 'Docs', desc: 'Python and Node.js clients for the local API.', keywords: 'sdk python node javascript typescript client' },
-  { title: 'Automation guide', href: '/docs/automation', section: 'Docs', desc: 'Recorder, runs across profiles, schedules and the window synchronizer.', keywords: 'recorder schedule cron run csv variables synchronizer' },
-  { title: 'FAQ', href: '/docs/faq', section: 'Docs', desc: 'Short answers to common questions.', keywords: 'faq questions detect ban macos linux offline' },
-  { title: 'Support', href: '/support', section: 'Support', desc: 'Get help, send a support bundle, contact the team.', keywords: 'help support bundle contact logs crash' },
-  { title: 'Support policy', href: '/support/policy', section: 'Support', desc: 'What support covers and how quickly we answer.', keywords: 'support policy response time sla' },
-  { title: 'Release notes', href: '/release-notes', section: 'Learn', desc: 'What changed in each PassKeel and Keel build.', keywords: 'changelog release notes version earlier test builds trial keel' },
-  { title: 'Blog', href: '/blog', section: 'Learn', desc: 'Product news and how-tos.', keywords: 'blog news' },
-  { title: 'Security', href: '/security', section: 'Company', desc: 'How PassKeel protects your profiles, keys and account.', keywords: 'security encryption escrow vulnerability report two-step totp pin' },
-  { title: 'Contact', href: '/contact', section: 'Company', desc: 'Reach the PassKeel team.', keywords: 'contact email sales' },
-  { title: 'Manage your plan', href: '/account', section: 'Company', desc: 'Your plan follows the e-mail you pay with; change or cancel it in Polar’s customer portal.', keywords: 'account plan billing subscription cancel change invoice portal' },
-  { title: 'Privacy policy', href: '/privacy', section: 'Legal', desc: 'What we collect and why.', keywords: 'privacy gdpr data' },
-  { title: 'Terms of service', href: '/terms', section: 'Legal', desc: 'The terms for using PassKeel.', keywords: 'terms conditions' },
-  { title: 'Acceptable use policy', href: '/aup', section: 'Legal', desc: 'What PassKeel must not be used for.', keywords: 'aup acceptable use fraud abuse usage policy' },
-  { title: 'Telemetry', href: '/telemetry', section: 'Legal', desc: 'The one launch ping the app sends, and how to turn it off.', keywords: 'telemetry opt out PASSKEEL_NO_TELEMETRY' },
-  { title: 'Cookie policy', href: '/cookies', section: 'Legal', desc: 'Cookies and local storage on this website.', keywords: 'cookies localstorage analytics' },
+// Site search index entries (rendered to /search-index.json and /<locale>/search-index.json). One entry per page;
+// title, description and keywords are sx.<id>.t / .d / .k, the section is sx.section.<section>.
+const SEARCH_PAGES: [id: string, href: string, section: string][] = [
+  ['home', '/', 'passkeel'],
+  ['products', '/products', 'passkeel'],
+  ['fingerprints', '/products/fingerprints', 'passkeel'],
+  ['proxies', '/products/proxies', 'passkeel'],
+  ['proxyChecker', '/proxy-checker', 'passkeel'],
+  ['syncTeams', '/products/sync-teams', 'passkeel'],
+  ['automation', '/products/automation', 'passkeel'],
+  ['keel', '/products/keel-browser', 'keel'],
+  ['downloadKeel', '/download#keel', 'keel'],
+  ['pricing', '/pricing', 'pricing'],
+  ['download', '/download', 'download'],
+  ['docs', '/docs', 'docs'],
+  ['gettingStarted', '/docs/getting-started', 'docs'],
+  ['localApi', '/docs/local-api', 'docs'],
+  ['sdks', '/docs/sdks', 'docs'],
+  ['automationDocs', '/docs/automation', 'docs'],
+  ['faq', '/docs/faq', 'docs'],
+  ['support', '/support', 'support'],
+  ['supportPolicy', '/support/policy', 'support'],
+  ['releaseNotes', '/release-notes', 'learn'],
+  ['blog', '/blog', 'learn'],
+  ['security', '/security', 'company'],
+  ['contact', '/contact', 'company'],
+  ['account', '/account', 'company'],
+  ['privacy', '/privacy', 'legal'],
+  ['terms', '/terms', 'legal'],
+  ['aup', '/aup', 'legal'],
+  ['telemetry', '/telemetry', 'legal'],
+  ['cookies', '/cookies', 'legal'],
 ];
+
+export function getNav(locale: Locale) {
+  const t = (k: UiKey) => tr(locale, k);
+  const lp = (href: string) => localizePath(href, locale);
+  const link = (label: UiKey, href: string, desc?: UiKey): Link => ({ label: t(label), href: lp(href), ...(desc ? { desc: t(desc) } : {}) });
+
+  // Products mega menu: one box per product (PassKeel, Keel Browser), like a product-line column layout.
+  const PASSKEEL_MENU: { lead: Link; areas: Link[]; more: Link[] } = {
+    lead: { label: 'PassKeel', href: lp('/products'), desc: t('nav.pk.desc') },
+    areas: [
+      link('nav.fingerprints', '/products/fingerprints', 'nav.fingerprints.desc'),
+      link('nav.proxies', '/products/proxies', 'nav.proxies.desc'),
+      link('nav.syncTeams', '/products/sync-teams', 'nav.syncTeams.desc'),
+      link('nav.automation', '/products/automation', 'nav.automation.desc'),
+    ],
+    more: [
+      link('nav.templates', '/products#organise'),
+      link('nav.cookiesExt', '/products#cookies'),
+      link('nav.pinLocked', '/products#privacy'),
+      link('nav.security', '/security'),
+    ],
+  };
+
+  const KEEL_MENU: { lead: Link; items: Link[] } = {
+    lead: { label: 'Keel Browser', href: lp('/products/keel-browser'), desc: t('nav.keel.desc') },
+    items: [
+      link('nav.memorySaver', '/products/keel-browser#memory', 'nav.memorySaver.desc'),
+      link('nav.quieter', '/products/keel-browser#privacy', 'nav.quieter.desc'),
+      link('nav.insidePk', '/products/keel-browser#engine', 'nav.insidePk.desc'),
+      link('nav.downloadKeel', '/download#keel', 'nav.downloadKeel.desc'),
+    ],
+  };
+
+  const DOCS_MENU: Link[] = [
+    link('nav.gettingStarted', '/docs/getting-started', 'nav.gettingStarted.desc'),
+    link('nav.localApiRef', '/docs/local-api', 'nav.localApiRef.desc'),
+    link('nav.sdks', '/docs/sdks', 'nav.sdks.desc'),
+    link('nav.automationDocs', '/docs/automation', 'nav.automationDocs.desc'),
+    link('nav.faq', '/docs/faq', 'nav.faq.desc'),
+  ];
+
+  const LEARN_MENU: Column[] = [
+    {
+      heading: t('nav.learn'),
+      items: [
+        link('nav.documentation', '/docs', 'nav.documentation.desc'),
+        link('nav.blog', '/blog', 'nav.blog.desc'),
+        link('nav.releaseNotes', '/release-notes', 'nav.releaseNotes.desc'),
+      ],
+    },
+    {
+      heading: t('nav.support'),
+      items: [
+        link('nav.contactSupport', '/support', 'nav.contactSupport.desc'),
+        link('nav.supportPolicy', '/support/policy', 'nav.supportPolicy.desc'),
+        link('nav.security', '/security', 'nav.security.desc'),
+        link('nav.managePlan', '/account', 'nav.managePlan.desc'),
+      ],
+    },
+  ];
+
+  const FOOTER: Column[] = [
+    {
+      heading: t('nav.products'),
+      items: [
+        { label: 'PassKeel', href: lp('/products') },
+        link('nav.fingerprints', '/products/fingerprints'),
+        link('nav.proxies', '/products/proxies'),
+        link('nav.proxyChecker', '/proxy-checker'),
+        link('nav.syncTeams', '/products/sync-teams'),
+        link('nav.automation', '/products/automation'),
+        { label: 'Keel Browser', href: lp('/products/keel-browser') },
+        link('nav.download', '/download'),
+      ],
+    },
+    {
+      heading: t('nav.docs'),
+      items: [
+        link('nav.documentation', '/docs'),
+        link('nav.gettingStarted', '/docs/getting-started'),
+        link('nav.localApi', '/docs/local-api'),
+        link('nav.sdks', '/docs/sdks'),
+        link('nav.faq', '/docs/faq'),
+      ],
+    },
+    {
+      heading: t('nav.learnSupport'),
+      items: [
+        link('nav.blog', '/blog'),
+        link('nav.releaseNotes', '/release-notes'),
+        link('nav.support', '/support'),
+        link('nav.supportPolicy', '/support/policy'),
+        link('nav.security', '/security'),
+      ],
+    },
+    {
+      heading: t('nav.pricing'),
+      items: [
+        link('nav.plans', '/pricing'),
+        link('nav.comparePlans', '/pricing#compare'),
+        link('nav.howWeCompare', '/pricing#how-we-compare'),
+        link('nav.pricingFaq', '/pricing#faq'),
+      ],
+    },
+    {
+      heading: t('nav.company'),
+      items: [
+        link('nav.about', '/blog/introducing-passkeel'),
+        link('nav.contact', '/contact'),
+        link('nav.managePlan', '/account'),
+      ],
+    },
+  ];
+
+  const LEGAL: Link[] = [
+    link('nav.privacy', '/privacy'),
+    link('nav.terms', '/terms'),
+    link('nav.aup', '/aup'),
+    link('nav.telemetry', '/telemetry'),
+    link('nav.cookies', '/cookies'),
+    { label: t('nav.sitemap'), href: '/sitemap-index.xml' },
+  ];
+
+  const SEARCH: SearchEntry[] = SEARCH_PAGES.map(([id, href, section]) => ({
+    title: t(`sx.${id}.t` as UiKey),
+    href: lp(href),
+    section: t(`sx.section.${section}` as UiKey),
+    desc: t(`sx.${id}.d` as UiKey),
+    keywords: t(`sx.${id}.k` as UiKey),
+  }));
+
+  return { PASSKEEL_MENU, KEEL_MENU, DOCS_MENU, LEARN_MENU, FOOTER, LEGAL, SEARCH };
+}
+
+const EN = getNav('en');
+export const { PASSKEEL_MENU, KEEL_MENU, DOCS_MENU, LEARN_MENU, FOOTER, LEGAL, SEARCH } = EN;

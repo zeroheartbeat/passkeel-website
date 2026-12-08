@@ -1,0 +1,16 @@
+---
+// "This translation is provided for convenience; the English version is the binding one." Shown on translated
+// legal pages (LegalLayout adds it automatically on /de and /fr; use it directly on any other page that needs
+// it). Renders nothing on English pages.
+import { useI18n, DEFAULT_LOCALE } from '../i18n';
+const { locale, enPath, t } = useI18n(Astro);
+---
+{locale !== DEFAULT_LOCALE && (
+  <p class="translation-note mb-8 max-w-[72ch]" role="note">
+    {t('legal.translationNotice')}{' '}<a href={enPath} hreflang="en" lang="en" class="link">{t('legal.readEnglish')}</a>
+  </p>
+)}
+
+<style>
+  .translation-note { border: 1px solid var(--color-line); border-left: 4px solid var(--color-primary); border-radius: 10px; background: var(--color-primary-soft); padding: .8rem 1rem; font-size: 15px; color: var(--color-body); }
+</style>

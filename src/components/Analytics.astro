@@ -6,9 +6,14 @@
 // on Accept, before the GTM loader runs, so tags inside GTM see the consent state.
 // No <noscript> GTM iframe: without JavaScript there is no way to give consent.
 // Never rendered on /admin pages (they use their own layout; this guard is a second line).
+// Languages: only the notice's text changes (src/i18n/<locale>.ts, consent.*); the consent logic, the storage
+// key and the exclusions are identical in every language. The exclusions match the English path, so they apply
+// under /de and /fr as well (/de/account, /fr/thanks, ...).
 import { ANALYTICS, ANALYTICS_ON } from '../consts';
+import { useI18n } from '../i18n';
 const { gtm, ga4, clarity } = ANALYTICS;
-const path = Astro.url.pathname.replace(/^\/passkeel-website/, '');
+const { t, lp, enPath } = useI18n(Astro);
+const path = enPath;
 const isAdmin = /^\/admin(\/|$)/.test(path);
 // Clarity records the screen, so it stays off pages that show account details (e-mail, plan, invoices).
 const clarityHere = clarity && !/^\/(account|manage|thanks)(\/|$)/.test(path) ? clarity : '';
@@ -20,11 +25,11 @@ const clarityHere = clarity && !/^\/(account|manage|thanks)(\/|$)/.test(path) ? 
       window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
       window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
     </script>
-    <div id="cookie-notice" class="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl rounded-2xl border border-line bg-white p-5 shadow-[var(--shadow-panel)] sm:inset-x-auto sm:right-4" role="region" aria-label="Cookie notice" hidden>
-      <p class="text-[15px] text-body">We would like to use analytics cookies to learn which pages help people. Nothing loads unless you accept. <a href="/cookies" class="link">Cookie policy</a></p>
+    <div id="cookie-notice" class="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl rounded-2xl border border-line bg-white p-5 shadow-[var(--shadow-panel)] sm:inset-x-auto sm:right-4" role="region" aria-label={t('consent.aria')} hidden>
+      <p class="text-[15px] text-body">{t('consent.text')}{' '}<a href={lp('/cookies')} class="link">{t('consent.policy')}</a></p>
       <div class="mt-4 flex gap-2">
-        <button type="button" class="btn btn-primary btn-sm" data-consent="yes">Accept</button>
-        <button type="button" class="btn btn-outline btn-sm" data-consent="no">Decline</button>
+        <button type="button" class="btn btn-primary btn-sm" data-consent="yes">{t('consent.accept')}</button>
+        <button type="button" class="btn btn-outline btn-sm" data-consent="no">{t('consent.decline')}</button>
       </div>
     </div>
     <script is:inline define:vars={{ GTM: gtm, GA4: ga4, CLARITY: clarityHere }}>

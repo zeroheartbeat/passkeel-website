@@ -25,6 +25,11 @@
 //     --devto      only dev.to     (default: both platforms)
 //     --hashnode   only Hashnode
 //     --tags       comma list (max 4 for dev.to). Defaults to sanitized front-matter tags.
+//     --list       print the slugs that would be cross-posted and exit (no network, no secrets needed)
+//
+// ENGLISH ONLY. Translations live in locale subfolders (src/content/blog/de/, src/content/blog/fr/) and must
+// NEVER be cross-posted (they would create duplicate public posts). englishPostFiles() below reads only the .md
+// files directly in src/content/blog, and a <slug> containing a folder separator is refused.
 //
 // Idempotency: remembers created post ids in scripts/.crosspost-state.json AND, when that's missing
 // (e.g. in CI), looks the post up by its canonical URL before creating — so it never duplicates even
@@ -178,6 +183,7 @@ async function hashnodeUpsert(slug, fm, bodyAbs, canonical, tags, coverImage) {
 }
 
 async function crosspost(slug) {
+  if (!isEnglishSlug(slug)) { console.error(`- ${slug}: not an English post in src/content/blog — skipped`); return; }
   const mdPath = join(BLOG_DIR, `${slug}.md`);
   if (!existsSync(mdPath)) { console.error(`Post not found: ${mdPath}`); return; }
   const { data: fm, body } = parseFrontmatter(readFileSync(mdPath, 'utf8'));
@@ -208,7 +214,23 @@ async function crosspost(slug) {
 }
 
 // ---- run ----
-const slugs = all ? readdirSync(BLOG_DIR).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)).sort() : [slugArg];
+/** English posts only: regular .md files directly in src/content/blog; locale subfolders are never read. */
+function englishPostFiles(dir = BLOG_DIR) {
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isFile() && e.name.endsWith('.md'))
+    .map((e) => e.name.slice(0, -3))
+    .sort();
+}
+/** A single <slug> argument must name an English post: no folders (de/x, fr\x), no dots, and the file must exist. */
+function isEnglishSlug(slug, dir = BLOG_DIR) {
+  return typeof slug === 'string' && /^[a-z0-9][a-z0-9-]*$/i.test(slug) && englishPostFiles(dir).includes(slug);
+}
+if (!all && !isEnglishSlug(slugArg)) {
+  console.error(`Refusing "${slugArg}": only English posts directly in src/content/blog are cross-posted (translations in blog/<locale>/ never are).`);
+  process.exit(2);
+}
+const slugs = all ? englishPostFiles() : [slugArg];
+if (flag('list')) { console.log(slugs.join('\n')); process.exit(0); }
 
 // Maintenance: remove duplicate Hashnode posts that share a (passkeel.com) canonical URL (keep oldest).
 if (flag('dedupe') && doHashnode && process.env.HASHNODE_TOKEN) {

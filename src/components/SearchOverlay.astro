@@ -1,21 +1,26 @@
 ---
-// Full-screen site search. The index is /search-index.json (built from SEARCH in nav.ts), fetched on first open.
+// Full-screen site search. The index is /search-index.json (built from SEARCH in nav.ts), fetched on first open;
+// on /de and /fr pages it is that language's index (/de/search-index.json), named in data-search-index.
 import Icon from './Icon.astro';
+import { useI18n, prefixPath, BASE } from '../i18n';
+const { locale, t, lp } = useI18n(Astro);
+const indexUrl = prefixPath('/', locale) + 'search-index.json';
+const popular: [string, string][] = [[t('search.popProxies'), '/products/proxies'], ['Playwright', '/docs/sdks'], [t('search.popSync'), '/products/sync-teams'], ['Keel Browser', '/products/keel-browser'], [t('search.popPricing'), '/pricing'], [t('search.popDownload'), '/download']];
 ---
-<dialog id="search-dialog" class="search-dialog" aria-label="Search the site">
+<dialog id="search-dialog" class="search-dialog" aria-label={t('header.search')} data-search-index={indexUrl} data-no-results={t('search.noResults', { href: BASE + lp('/support') })}>
   <div class="mx-auto w-full max-w-[760px] px-4 pt-[9vh]">
     <div class="search-panel">
       <form method="dialog" class="search-field" role="search" onsubmit="return false">
         <Icon name="search" class="h-5 w-5 shrink-0 text-muted" />
-        <label for="search-input" class="sr-only">Search PassKeel</label>
-        <input id="search-input" type="search" autocomplete="off" placeholder="Search PassKeel, Keel, docs, pricing…" class="h-12 w-full min-w-0 bg-transparent text-[17px] text-ink outline-none" aria-controls="search-results" />
-        <button type="button" class="search-esc" data-search-close aria-label="Close search">Esc</button>
+        <label for="search-input" class="sr-only">{t('search.label')}</label>
+        <input id="search-input" type="search" autocomplete="off" placeholder={t('search.placeholder')} class="h-12 w-full min-w-0 bg-transparent text-[17px] text-ink outline-none" aria-controls="search-results" />
+        <button type="button" class="search-esc" data-search-close aria-label={t('search.close')}>{t('search.esc')}</button>
       </form>
       <ul id="search-results" class="mt-3 max-h-[58vh] overflow-y-auto empty:hidden" aria-live="polite"></ul>
       <div id="search-hint" class="mt-5">
-        <p class="eyebrow !text-muted">Popular</p>
+        <p class="eyebrow !text-muted">{t('search.popular')}</p>
         <div class="mt-3 flex flex-wrap gap-2">
-          {[['Proxies', '/products/proxies'], ['Playwright', '/docs/sdks'], ['Sync', '/products/sync-teams'], ['Keel Browser', '/products/keel-browser'], ['Pricing', '/pricing'], ['Download', '/download']].map(([l, h]) => <a href={h} class="chip chip-sm no-underline hover:border-primary hover:text-primary">{l}</a>)}
+          {popular.map(([l, h]) => <a href={lp(h)} class="chip chip-sm no-underline hover:border-primary hover:text-primary">{l}</a>)}
         </div>
       </div>
     </div>
@@ -44,7 +49,8 @@ import Icon from './Icon.astro';
 
   async function ensureIndex() {
     if (index) return index;
-    try { index = await (await fetch('/search-index.json')).json(); } catch { index = []; }
+    // The site base (GitHub Pages preview) is added to data-search-index after the build (astro.config.mjs).
+    try { index = await (await fetch(dlg.dataset.searchIndex || '/search-index.json')).json(); } catch { index = []; }
     return index!;
   }
   function esc(s: string) { return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!); }
@@ -66,7 +72,7 @@ import Icon from './Icon.astro';
     const hits = idx.map((e) => ({ e, s: score(e, terms) })).filter((h) => h.s > 0).sort((a, b) => b.s - a.s).slice(0, 10);
     list.innerHTML = hits.length
       ? hits.map(({ e }) => `<li><a href="${e.href}" class="block px-4 py-3 no-underline hover:bg-primary-soft focus:bg-primary-soft"><span class="eyebrow !text-[11px]">${esc(e.section)}</span><span class="block font-semibold text-ink">${esc(e.title)}</span><span class="block text-sm text-muted">${esc(e.desc)}</span></a></li>`).join('')
-      : `<li class="px-5 py-4 text-sm text-muted">No pages match “${esc(q)}”. Try fewer words, or <a class="link" href="/support">ask support</a>.</li>`;
+      : `<li class="px-5 py-4 text-sm text-muted">${(dlg.dataset.noResults || '').split('{q}').join(esc(q))}</li>`;
   }
   function openSearch() { dlg.showModal(); input.focus(); ensureIndex(); }
   document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', openSearch));
