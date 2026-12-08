@@ -104,7 +104,7 @@ Si votre formule n’a pas de place pour toutes les lignes, l’assistant l’in
 
 <div class="pk-note pk-planned">
 
-Un export chiffré d’un profil entier (toutes ses données de navigateur dans un seul fichier) est prévu. Aujourd’hui, utilisez la [synchronisation cloud](/docs/sync/how-it-works) ou un [transfert](/docs/teams/sharing#transfer-a-profile) pour déplacer un profil avec ses données.
+Un export chiffré d’un profil entier (toutes ses données de navigateur dans un seul fichier) est prévu. Aujourd’hui, utilisez la [synchronisation cloud](/docs/sync/how-it-works) ou un [transfert](/docs/teams/sharing#transférer-un-profil) pour déplacer un profil avec ses données.
 
 </div>
 

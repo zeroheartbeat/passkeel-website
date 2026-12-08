@@ -50,6 +50,6 @@ Au bout de 7 jours, votre compte, ses clés, les espaces de travail dont vous ê
 
 <div class="pk-note pk-warning">
 
-Avant de supprimer votre compte : cédez ou transférez les espaces de travail d’équipe et les profils dont d’autres personnes dépendent. Les profils présents sur vos ordinateurs y restent, mais ne peuvent plus être ouverts une fois votre compte supprimé, car l’ouverture exige un compte connecté ; [transférez](/docs/teams/sharing#transfer-a-profile) d’abord vers un autre compte ceux que vous voulez garder.
+Avant de supprimer votre compte : cédez ou transférez les espaces de travail d’équipe et les profils dont d’autres personnes dépendent. Les profils présents sur vos ordinateurs y restent, mais ne peuvent plus être ouverts une fois votre compte supprimé, car l’ouverture exige un compte connecté ; [transférez](/docs/teams/sharing#transférer-un-profil) d’abord vers un autre compte ceux que vous voulez garder.
 
 </div>
