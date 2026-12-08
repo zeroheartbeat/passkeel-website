@@ -29,13 +29,16 @@ const translated = [
 for (const f of translated) {
   const md = /\.mdx?$/.test(f);
   let fence = false;
-  readFileSync(join(ROOT, f), 'utf8').split('\n').forEach((line, i) => {
+  readFileSync(join(ROOT, f), 'utf8').split('\n').forEach((raw, i) => {
+    let line = raw.replace(/\r$/, ''); // CRLF checkouts
     if (/^\s*(\/\/|\*|import )/.test(line)) return; // code comments and imports
     // Markdown code (fenced blocks and `inline spans`) holds API identifiers such as /v1/import/preview or the beta channel.
     if (md && /^\s*```/.test(line)) { fence = !fence; return; }
     if (md && fence) return;
     if (md && /^#+ [A-Z]+ \/\S*$/.test(line)) return; // endpoint headings in the API reference, e.g. "### POST /v1/import/preview"
     if (md) line = line.replace(/`[^`]*`/g, '');
+    // The app's import button is literally labelled "Preview" (English-only app); docs quote it as **Preview**.
+    if (md) line = line.replace(/\*\*Preview\*\*/g, '');
     for (const m of line.matchAll(BANNED)) { console.log(`BANNED  ${f.replace(/\\/g, '/')}:${i + 1}: "${m[0]}"`); problems++; }
   });
 }

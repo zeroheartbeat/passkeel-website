@@ -303,6 +303,7 @@ const en = {
   'blog.heroTitle': 'PassKeel <span class="grad">blog</span>',
   'blog.lead': 'Product news, guides and explainers from the PassKeel team.',
   'blog.count': '{n} posts',
+  'blog.countOne': '1 post',
   'blog.rss': 'RSS feed',
   'blog.tags': 'Tags',
   'blog.more': 'More from the blog',

@@ -95,7 +95,7 @@ Avant de désinstaller, vérifiez que chaque profil que vous voulez garder est s
 - Pour supprimer aussi du cloud les profils synchronisés, voir [Supprimer votre compte](/docs/account/privacy#supprimer-votre-compte).
 - Un dossier défini avec `PASSKEEL_DATA_DIR` vous appartient : la désinstallation ne le supprime jamais.
 
-## Passer de la version setup à la version Store
+## Passer de la version setup à la version Store <span id="moving-from-the-setup-version"></span>
 
 Avant d’être disponible dans le Microsoft Store, PassKeel était distribué sous forme de programme d’installation (`PassKeel-<version>-setup.exe`). Cette version ne se met pas à jour d’elle-même vers la version Store. Pour passer de l’une à l’autre en conservant vos profils :
 

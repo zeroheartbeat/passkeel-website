@@ -32,7 +32,7 @@ Le Microsoft Store met Keel à jour automatiquement. Pour le mettre à jour tout
 
 Utilisez **Paramètres > Applications > Applications installées > Keel Browser > Désinstaller**, ou `winget uninstall --id 9NKLMVT3PPZK`. Comme pour les autres applications du Store, la désinstallation supprime aussi les données de navigation de Keel sur cet ordinateur (favoris, historique, mots de passe enregistrés, réglages). Pour conserver vos favoris, exportez-les d’abord : **Bookmarks > Bookmark manager > Export bookmarks** (favoris > gestionnaire de favoris > exporter les favoris).
 
-### Passer de la version setup à la version Store
+### Passer de la version setup à la version Store <span id="moving-from-the-setup-version"></span>
 
 Avant d’être disponible dans le Microsoft Store, Keel Browser était distribué sous forme de programme d’installation. Cette version ne se met pas à jour d’elle-même vers la version Store. Pour passer de l’une à l’autre :
 

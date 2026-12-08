@@ -10,7 +10,7 @@ La synchronisation cloud garde vos profils identiques sur tous vos ordinateurs. 
 
 La synchronisation est **activée par défaut** tant que vous êtes connecté, dans chaque formule.
 
-## Ce qui est synchronisé
+## Ce qui est synchronisé <span id="what-is-synced"></span>
 
 | Synchronisé avec chaque profil | Conservé par ordinateur |
 |---|---|

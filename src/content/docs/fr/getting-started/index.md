@@ -29,7 +29,7 @@ Chaque utilisateur a un compte, formule Free comprise. La formule Free accueille
 
 Détails : [Créer votre compte et vous connecter](/docs/getting-started/account).
 
-## 3. Ajouter des proxys
+## 3. Ajouter des proxys <span id="3-add-proxies"></span>
 
 Cette étape est facultative, mais chaque compte devrait avoir sa propre adresse IP. Ouvrez **Proxies**, choisissez **Add proxy** (ajouter un proxy), puis **One proxy…** (un seul proxy). Collez le proxy sous n’importe quelle forme courante, par exemple :
 

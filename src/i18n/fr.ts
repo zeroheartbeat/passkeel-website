@@ -295,6 +295,7 @@ const fr: Dict = {
   'blog.heroTitle': 'Le <span class="grad">blog</span> PassKeel',
   'blog.lead': 'Actualités produit, guides et explications de l’équipe PassKeel.',
   'blog.count': '{n} articles',
+  'blog.countOne': '1 article',
   'blog.rss': 'Flux RSS',
   'blog.tags': 'Étiquettes',
   'blog.more': 'À lire aussi sur le blog',

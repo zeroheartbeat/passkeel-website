@@ -54,7 +54,7 @@ Vous ne savez pas laquelle garder ? Ouvrez le profil avec la version utilisée
 
 </div>
 
-## Supprimer un profil du cloud
+## Supprimer un profil du cloud <span id="delete-a-profile-from-the-cloud"></span>
 
 Pour supprimer la copie cloud d’un profil, avec toutes ses versions, tout en le gardant sur cet ordinateur :
 

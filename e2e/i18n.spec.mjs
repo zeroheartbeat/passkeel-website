@@ -51,9 +51,6 @@ test('English pages keep their titles, lang and plain addresses', async ({ page 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://passkeel.com${path}`);
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US');
   }
-  // A page that exists only in English has no hreflang alternates.
-  await page.goto('/docs/');
-  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
   // The home page lists its translations.
   await page.goto('/');
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(4);
@@ -79,16 +76,15 @@ test('header switcher: English -> Deutsch -> Français -> English', async ({ pag
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('switcher on an English-only page offers the other languages’ home pages', async ({ page }) => {
+// Every public page is translated now; check:links enforces that each /de or /fr page has an English original.
+test('switcher on a docs page goes to the same page in the other languages', async ({ page }) => {
   await quiet(page);
-  await page.goto('/docs/');
+  await page.goto('/docs/getting-started/');
   const sw = page.locator('#site-header details[data-lang-switcher]');
   await sw.locator('summary').click();
-  const de = sw.getByRole('link', { name: /Deutsch/ });
-  await expect(de).toHaveAttribute('href', '/de/');
-  await expect(de).toContainText('Startseite');
+  await expect(sw.getByRole('link', { name: /Deutsch/ })).toHaveAttribute('href', '/de/docs/getting-started');
   // Footer switcher too.
-  await expect(page.locator('footer nav[aria-label="Language"] a', { hasText: 'Français' })).toHaveAttribute('href', '/fr/');
+  await expect(page.locator('footer nav[aria-label="Language"] a', { hasText: 'Français' })).toHaveAttribute('href', '/fr/docs/getting-started');
 });
 
 test('mobile menu has the switcher', async ({ page }) => {
@@ -163,8 +159,8 @@ test('suggestion bar: once, in the browser language, only where a translation ex
   await expect(bar).toContainText('Diese Seite gibt es auch auf Deutsch.');
   await expect(bar.locator('a')).toHaveAttribute('href', '/de/');
   await expect(page).toHaveURL(/localhost:\d+\/$/); // no automatic redirect
-  await page.goto('/docs/');
-  await expect(page.locator('#lang-suggest')).toHaveCount(0); // no German docs page
+  await page.goto('/docs/getting-started/');
+  await expect(page.locator('#lang-suggest a')).toHaveAttribute('href', '/de/docs/getting-started'); // same page in German
   await page.goto('/');
   await bar.locator('[data-lsg-close]').click();
   await expect(bar).toBeHidden();

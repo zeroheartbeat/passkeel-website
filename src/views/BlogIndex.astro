@@ -13,7 +13,7 @@ const blog = lp('/blog');
   <PageHero eyebrow={t('blog.eyebrow')} title={t('blog.heroTitle')} lead={t('blog.lead')} crumbs={[{ label: t('blog.title'), href: blog }]} />
   <section class="section">
     <div class="container-x">
-      <p class="mb-6 text-sm text-muted">{t('blog.count', { n: posts.length })} · <a href={`${blog}/rss.xml`} class="link">{t('blog.rss')}</a></p>
+      <p class="mb-6 text-sm text-muted">{posts.length === 1 ? t('blog.countOne') : t('blog.count', { n: posts.length })} · <a href={`${blog}/rss.xml`} class="link">{t('blog.rss')}</a></p>
       <div class="grid gap-6 md:grid-cols-2">
         {posts.map((p) => (
           <a href={`${blog}/${p.id}`} class="card card-hover block p-7 no-underline">
