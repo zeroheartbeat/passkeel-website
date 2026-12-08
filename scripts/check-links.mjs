@@ -26,6 +26,8 @@ function resolve(path) {
   return cands.find((c) => existsSync(c) && statSync(c).isFile());
 }
 
+// Browsers match a percent-encoded #fragment (e.g. a French or German heading id) against the decoded id.
+const decodeFrag = (f) => { try { return decodeURIComponent(f); } catch { return f; } };
 let broken = 0, checked = 0;
 for (const file of files) {
   const html = readFileSync(file, 'utf8');
@@ -39,7 +41,7 @@ for (const file of files) {
     checked++;
     const target = resolve(path || '/');
     if (!target) { console.log(`BROKEN ${pagePath} -> ${url}`); broken++; continue; }
-    if (frag && target.endsWith('.html') && !ids(target).has(frag)) { console.log(`BAD FRAGMENT ${pagePath} -> ${url}`); broken++; }
+    if (frag && target.endsWith('.html') && !ids(target).has(decodeFrag(frag))) { console.log(`BAD FRAGMENT ${pagePath} -> ${url}`); broken++; }
   }
 }
 // The site-search indexes (English, and one per other language) must point at real pages too.
@@ -50,7 +52,7 @@ for (const idx of ['search-index.json', ...LOCALE_DIRS.map((l) => `${l}/search-i
     checked++;
     const [path, frag] = e.href.split('#');
     const t = resolve(path || '/');
-    if (!t || (frag && !ids(t).has(frag))) { console.log(`BROKEN ${idx} -> ${e.href}`); broken++; }
+    if (!t || (frag && !ids(t).has(decodeFrag(frag)))) { console.log(`BROKEN ${idx} -> ${e.href}`); broken++; }
   }
 }
 // Languages: every hreflang alternate and canonical must be a built page, and every /de or /fr page must have
