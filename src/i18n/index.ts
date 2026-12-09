@@ -11,12 +11,13 @@ import { LOCALES, DEFAULT_LOCALE, PREFIXED_LOCALES, LOCALE_INFO, isLocale, type 
 import en, { type UiKey, type Dict } from './en';
 import de from './de';
 import fr from './fr';
+import es from './es';
 import { translatedRoutes } from './routes';
 
 export { LOCALES, DEFAULT_LOCALE, PREFIXED_LOCALES, LOCALE_INFO, isLocale };
 export type { Locale, UiKey, Dict };
 
-const DICTS: Record<Locale, Dict> = { en, de, fr };
+const DICTS: Record<Locale, Dict> = { en, de, fr, es };
 
 /** The site's base path ('' in production; '/passkeel-website' on the GitHub Pages preview). */
 export const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
@@ -87,7 +88,7 @@ export function formatDate(locale: Locale, d: Date | string, style: 'long' | 'sh
 /** Numbers in the locale's style (1,000 / 1.000 / 1 000). */
 export const formatNumber = (locale: Locale, n: number) => new Intl.NumberFormat(LOCALE_INFO[locale].intl).format(n);
 
-/** The Microsoft Store link for a product page in a locale (?hl=de-de / fr-fr; English keeps the plain URL). */
+/** The Microsoft Store link for a product page in a locale (?hl=de-de / fr-fr / es-es; English keeps the plain URL). */
 export function storeUrl(url: string, locale: Locale): string {
   const hl = LOCALE_INFO[locale].storeHl;
   return hl ? `${url}${url.includes('?') ? '&' : '?'}hl=${hl}` : url;

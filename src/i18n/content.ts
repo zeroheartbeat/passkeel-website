@@ -3,11 +3,11 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Locale } from './config';
 import { translatedRoutes } from './routes';
 
-export type Post = CollectionEntry<'blog'> | CollectionEntry<'blogDe'> | CollectionEntry<'blogFr'>;
-export type Doc = CollectionEntry<'docs'> | CollectionEntry<'docsDe'> | CollectionEntry<'docsFr'>;
+export type Post = CollectionEntry<'blog'> | CollectionEntry<'blogDe'> | CollectionEntry<'blogFr'> | CollectionEntry<'blogEs'>;
+export type Doc = CollectionEntry<'docs'> | CollectionEntry<'docsDe'> | CollectionEntry<'docsFr'> | CollectionEntry<'docsEs'>;
 
-const BLOG = { en: 'blog', de: 'blogDe', fr: 'blogFr' } as const;
-const DOCS = { en: 'docs', de: 'docsDe', fr: 'docsFr' } as const;
+const BLOG = { en: 'blog', de: 'blogDe', fr: 'blogFr', es: 'blogEs' } as const;
+const DOCS = { en: 'docs', de: 'docsDe', fr: 'docsFr', es: 'docsEs' } as const;
 
 /** The blog posts written in `locale` (English: only English posts). */
 export const getPosts = async (locale: Locale): Promise<Post[]> =>
