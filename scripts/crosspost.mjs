@@ -27,7 +27,7 @@
 //     --tags       comma list (max 4 for dev.to). Defaults to sanitized front-matter tags.
 //     --list       print the slugs that would be cross-posted and exit (no network, no secrets needed)
 //
-// ENGLISH ONLY. Translations live in locale subfolders (src/content/blog/de/, src/content/blog/fr/) and must
+// ENGLISH ONLY. Translations live in locale subfolders (src/content/blog/de/, src/content/blog/fr/, src/content/blog/es/) and must
 // NEVER be cross-posted (they would create duplicate public posts). englishPostFiles() below reads only the .md
 // files directly in src/content/blog, and a <slug> containing a folder separator is refused.
 //

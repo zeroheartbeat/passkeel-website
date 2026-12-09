@@ -1,4 +1,4 @@
-# Translation glossary (German, French)
+# Translation glossary (German, French, Spanish)
 
 Use these terms everywhere (site copy, docs, blog) so the product reads the same on every page. They match the
 home page and the shared UI strings (`de.ts`, `fr.ts`). When the app's own UI uses a different word for a button or
@@ -24,8 +24,9 @@ URLs, e-mail addresses, keyboard keys.
 ## Banned in every language
 
 "Delta1" (any form), "preview", "trial", and their translations: **de** Vorschau, Testversion, Beta;
-**fr** aperçu, version d'essai, essai (also "essai gratuit"). Say what is true instead ("kostenlos für 5 Profile",
-"gratuit jusqu'à 5 profils"). `npm run check:i18n` flags these.
+**fr** aperçu, version d'essai, essai (also "essai gratuit"); **es** vista previa, versión de prueba, prueba gratuita,
+beta. Plain Spanish "prueba" (a test, a proof) is allowed: "QA y pruebas", "nuestra prueba de 12 minutos". Say what is true instead ("kostenlos für 5 Profile",
+"gratuit jusqu'à 5 profils", "gratis hasta 5 perfiles"; a call to action is "Empiece gratis"). `npm run check:i18n` flags these.
 
 ## Prices
 
@@ -233,3 +234,101 @@ the French Windows wording: **Paramètres > Applications > Démarrage**, **Obten
 | pin (an engine) | épingler |
 | retry (on its own) | retenter (never « réessayer », which contains a banned string) |
 <!-- /docs-fr -->
+
+<!-- es -->
+## Spanish (es)
+
+Neutral international Spanish that reads naturally in Spain and in Latin America. The terms below are the ones
+used in `es.ts`, `pages/home/es.ts` and `shots/es.ts`; follow them in every Spanish page, doc and post.
+
+**Tone.** Formal **"usted"** throughout (instale, su perfil, le acompaña), never "tú"/"vosotros". Plain, short
+sentences; keep the meaning, not the English word order. Avoid regionalisms: no "vosotros", no "ordenador"
+(Spain only), no "computador" (Chile/Colombia), no voseo, no "coger".
+
+**Computer → "computadora".** Decided for the whole site. "Equipo" would be the neutral word, but PassKeel also
+has teams ("equipo"), and "sincronizar entre sus equipos" would be ambiguous, so "equipo" means **team only**.
+"Computadora" is understood everywhere and standard in Latin America. Laptop = "portátil"; desktop =
+"computadora de escritorio". Device = "dispositivo".
+
+**Typography.**
+- Opening ¿ and ¡ always: "¿Qué es PassKeel?", "¡Listo!".
+- Quotes: angle quotes « » with no spaces inside («Solo en esta computadora»); “ ” only for a quote inside a quote.
+- Decimal comma (`0,6 ms`); thousands with a dot from five digits (`10.000`), four-digit numbers without a
+  separator (`1000`), as the RAE and `Intl` es-ES do. Percent with a space: `−75 %`.
+- Dash for asides: en dash with spaces ( – ), as in the other languages; em dash only where the English has one.
+- Dates come from `formatDate` (es-ES: "4 de diciembre de 2026").
+- Prices stay in US dollars, written `5 US$`, `39 US$` (a bare "$" means pesos in much of Latin America). Never
+  convert to euros or local currencies.
+
+**UI labels.** The PassKeel app is English-only: quote its labels in English, as on screen and in bold
+(**Settings → Sync**, **New profile**). In docs, the first mention on a page may get a Spanish gloss in
+parentheses: **Sync now** (sincronizar ahora). Role names (owner, admin, manager, member) stay in English.
+Exception kept from German and French: the "Only on this computer" setting is written «Solo en esta computadora».
+
+| English | Español |
+|---|---|
+| browser profile / profile | perfil de navegador (m.) / perfil |
+| profile manager | gestor de perfiles |
+| fingerprint | huella digital (f.) ("huella" alone once the context is clear; "fingerprint" only in keywords) |
+| device / device identity | dispositivo / identidad del dispositivo |
+| consistent (fingerprint) | coherente |
+| isolated | aislado |
+| proxy / proxies | proxy / proxies (m.) |
+| proxy library | biblioteca de proxies |
+| proxy check / proxy checker | verificación del proxy / verificador de proxies |
+| exit location | ubicación de salida |
+| sync (noun) / to sync | sincronización / sincronizar |
+| encrypted sync | sincronización cifrada (encrypt = cifrar, never "encriptar") |
+| cloud sync | sincronización en la nube |
+| hand-over | traspaso |
+| version (saved copy) | versión |
+| team / seat | equipo / puesto |
+| role / permissions | rol / permisos |
+| workspace, "one workspace" | espacio de trabajo, "un solo espacio de trabajo" |
+| share / sharing | compartir / uso compartido |
+| transfer | transferencia |
+| PIN-locked profile | perfil bloqueado con PIN |
+| hide / hidden | ocultar / oculto |
+| trash | papelera |
+| template | plantilla |
+| group / tag | grupo / etiqueta |
+| bulk actions | acciones en bloque |
+| import / export | importación, importar / exportación, exportar |
+| activity log / audit log | registro de actividad / registro de auditoría |
+| support bundle | paquete de diagnóstico |
+| automation | automatización |
+| window synchronizer | sincronizador de ventanas |
+| main window / followers | ventana principal / ventanas seguidoras |
+| recorder (no-code) | grabadora (sin código) |
+| run / schedule | ejecución / programación |
+| local API / API key | API local / clave de API |
+| endpoint | endpoint (m.) |
+| headless | headless |
+| account | cuenta |
+| sign in / sign up / sign out | iniciar sesión / registrarse / cerrar sesión |
+| plan (pricing) / paid plans | plan / planes de pago |
+| subscription / manage plan | suscripción / gestionar plan |
+| free (price) | gratis (adj. "gratuito/a": "cuenta gratuita") |
+| download | Descargar (button) / descarga (noun) |
+| release notes | notas de la versión |
+| docs / documentation | docs / documentación |
+| getting started | primeros pasos |
+| FAQ | preguntas frecuentes |
+| settings (in Keel/PassKeel prose) | ajustes |
+| sleeping tabs | pestañas en reposo |
+| managed mode | modo gestionado |
+| debugging port | puerto de depuración |
+| engine (Keel Engine) | motor |
+| delay (synchronizer) | retardo |
+| privacy policy | Política de privacidad |
+| terms of service | Condiciones de uso |
+| cookie policy | Política de cookies |
+| acceptable use policy | Política de uso aceptable |
+| telemetry | telemetría |
+| analytics cookies | cookies de analítica |
+| legal (section) | aviso legal |
+
+Legal pages: `LegalLayout` adds "Esta traducción se ofrece por comodidad; la versión en inglés es la vinculante."
+The same rules as for German and French apply (do not soften or add obligations; keep an English legal term in
+brackets once when Spanish has no exact equivalent).
+<!-- /es -->

@@ -5,10 +5,11 @@ import { SHOTS } from '../shots';
 import type { Locale } from './config';
 import de from './shots/de';
 import fr from './shots/fr';
+import es from './shots/es';
 
 export type ShotKey = keyof typeof SHOTS;
 export type ShotAlts = Partial<Record<ShotKey, string>>;
-const ALTS: Partial<Record<Locale, ShotAlts>> = { de, fr };
+const ALTS: Partial<Record<Locale, ShotAlts>> = { de, fr, es };
 
 export function shotsFor(locale: Locale): typeof SHOTS {
   const alts = ALTS[locale];

@@ -1,14 +1,15 @@
 // Checks the translations (no build needed): `npm run check:i18n`.
-//  1. src/i18n/de.ts and fr.ts have exactly the keys of en.ts (no missing, no extra).
+//  1. src/i18n/de.ts, fr.ts and es.ts have exactly the keys of en.ts (no missing, no extra).
 //  2. No banned word in any translated file: "Delta1", "preview", "trial" and their translations
-//     (Vorschau, Testversion, Beta, aperçu, version d'essai, essai). See src/i18n/GLOSSARY.md.
+//     (Vorschau, Testversion, Beta, aperçu, version d'essai, essai, vista previa, versión de prueba,
+//     prueba gratuita). See src/i18n/GLOSSARY.md.
 // Exits 1 on any problem.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
-const LOCALES = ['de', 'fr']; // src/i18n/config.ts PREFIXED_LOCALES
+const LOCALES = ['de', 'fr', 'es']; // src/i18n/config.ts PREFIXED_LOCALES
 let problems = 0;
 
 const keys = (file) => new Set([...readFileSync(join(ROOT, 'src/i18n', file), 'utf8').matchAll(/^\s*'([^']+)':/gm)].map((m) => m[1]));
@@ -19,7 +20,8 @@ for (const l of LOCALES) {
   for (const x of k) if (!en.has(x)) { console.log(`EXTRA   src/i18n/${l}.ts: '${x}' (not in en.ts)`); problems++; }
 }
 
-const BANNED = /\b(delta[\s-]?1\w*|preview\w*|trial\w*|vorschau\w*|testversion\w*|beta|aperçu\w*|essai\w*)\b/giu;
+// Spanish: "vista previa", "versión de prueba", "prueba gratuita" (and plurals); plain "prueba" (test, proof) is fine.
+const BANNED = /\b(delta[\s-]?1\w*|preview\w*|trial\w*|vorschau\w*|testversion\w*|beta|aperçu\w*|essai\w*|vistas?\s+previas?|versi[óo]n(?:es)?\s+de\s+prueba|pruebas?\s+gratuitas?)\b/giu;
 const walk = (d) => (existsSync(d) ? readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)])) : []);
 const translated = [
   ...LOCALES.flatMap((l) => [`src/i18n/${l}.ts`, `src/i18n/shots/${l}.ts`]),

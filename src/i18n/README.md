@@ -1,8 +1,8 @@
 # Languages on passkeel.com
 
 English is the default and keeps its addresses (`/`, `/pricing`, `/docs/...`). German lives under `/de/...`,
-French under `/fr/...`. **A page exists in a language only once it has been translated**: there are no English
-fallback pages under `/de` or `/fr`. Links on a German page go to the German page when it exists and to the English
+French under `/fr/...`, Spanish under `/es/...`. **A page exists in a language only once it has been translated**:
+there are no English fallback pages under `/de`, `/fr` or `/es`. Links on a German page go to the German page when it exists and to the English
 page otherwise; that happens automatically.
 
 ## How it works (one minute)
@@ -11,10 +11,10 @@ page otherwise; that happens automatically.
 |---|---|---|
 | Languages | `src/i18n/config.ts` | `LOCALES`, `<html lang>`, `og:locale`, date locale, Store `?hl=`, Store badge per language |
 | Which page exists where | `src/i18n/routes.ts` | Computed from the files (see below). The only source of truth: switcher, hreflang, sitemap, links and search all read it |
-| UI strings (shared chrome) | `src/i18n/en.ts`, `de.ts`, `fr.ts` | Header, menus, footer, search, consent notice, 404, blog/docs frames, buttons. Flat keys; `de.ts`/`fr.ts` must have every key of `en.ts` |
+| UI strings (shared chrome) | `src/i18n/en.ts`, `de.ts`, `fr.ts`, `es.ts` | Header, menus, footer, search, consent notice, 404, blog/docs frames, buttons. Flat keys; `de.ts`/`fr.ts`/`es.ts` must have every key of `en.ts` |
 | Helpers | `src/i18n/index.ts` | `useI18n(Astro)` → `{ locale, t, lp, date, enPath }`; `localizePath`, `alternates`, `formatDate`, `storeUrl`, `pageStrings` |
 | Page strings | `src/i18n/pages/<page>/<locale>.ts` | The words of one page; one file per language so agents never edit the same file |
-| Page markup | `src/views/<Page>.astro` | Written once, used by `/`, `/de/`, `/fr/` |
+| Page markup | `src/views/<Page>.astro` | Written once, used by `/`, `/de/`, `/fr/`, `/es/` |
 | Screenshot alt text | `src/i18n/shots/<locale>.ts` | Translated `alt` by `SHOTS` key; `shotsFor(locale)` |
 | Docs and blog | `src/content/{docs,blog}/<locale>/` | Same file name / path / `slug` as the English original |
 | Glossary | `src/i18n/GLOSSARY.md` | Agreed terms, tone, banned words. **Read it before translating.** |
@@ -27,7 +27,7 @@ A route is "registered" as translated simply by its file existing:
   appear as soon as the language has one post.
 
 The path must be the English page's path. The build stops if a translated doc or post has no English original or a
-slug that does not match its path; `npm run check:links` fails if a `/de` or `/fr` page has no English page.
+slug that does not match its path; `npm run check:links` fails if a `/de`, `/fr` or `/es` page has no English page.
 
 ## Recipe A: translate a page (e.g. `/pricing`)
 
@@ -107,13 +107,13 @@ are localised automatically (see below).
    translated. Omit `author` (shown as "Das PassKeel-Team") unless the English post names a person.
 3. That is all: `/de/blog/<slug>`, `/de/blog`, `/de/blog/rss.xml`, hreflang, sitemap and search follow.
 4. **Translated posts are never cross-posted** to dev.to/Hashnode: `.github/workflows/crosspost.yml` ignores
-   `src/content/blog/de/**` and `fr/**`, and `scripts/crosspost.mjs` only reads `*.md` directly in
+   `src/content/blog/de/**`, `fr/**` and `es/**`, and `scripts/crosspost.mjs` only reads `*.md` directly in
    `src/content/blog` (check with `node scripts/crosspost.mjs --all --list`). Never move a translation to the
    top-level blog folder.
 
 ## Adding a UI string
 
-Add the key to `en.ts`, `de.ts` and `fr.ts` (the type makes a missing key a type error; `npm run check:i18n`
+Add the key to `en.ts`, `de.ts`, `fr.ts` and `es.ts` (the type makes a missing key a type error; `npm run check:i18n`
 reports it too). Use it with `t('key')` from `useI18n(Astro)`. In a client `<script>`, pass the text through a
 `data-` attribute (see `WingetCommand.astro` / `DownloadScript.astro`).
 
@@ -121,7 +121,7 @@ reports it too). Use it with `t('key')` from `useI18n(Astro)`. In a client `<scr
 
 ```
 npm run build && npm run check:links && npm run check:i18n
-PK_E2E_PORT=4339 npx playwright test        # 4329 may be taken by a stale preview
+PK_E2E_PORT=4381 npx playwright test        # 4329 may be taken by a stale preview; use 4380-4389
 ```
 `e2e/i18n.spec.mjs` covers lang, hreflang, the switcher, the consent notice, badges and search. Do not change English
 URLs or English text beyond wiring.
@@ -129,14 +129,20 @@ URLs or English text beyond wiring.
 ## Notes
 
 - **No redirects by browser language.** `LangSuggest.astro` shows a one-time bar ("Diese Seite gibt es auch auf
-  Deutsch.") when the browser's first language is de/fr and this page exists in it; dismissal is kept in
+  Deutsch.") when the browser's first language is de/fr/es and this page exists in it; dismissal is kept in
   localStorage (`pk_lang_suggest`).
-- **404:** GitHub Pages serves the one `404.html`; it switches its message to German/French under `/de/` and `/fr/`.
-- **Store badges:** Microsoft's own artwork per language (`public/badges/microsoft-store-badge-{dark,light}-{de,fr}.svg`,
-  unaltered from `https://get.microsoft.com/images/de%20dark.svg` etc.). German is wider (183×44); the
+- **404:** GitHub Pages serves the one `404.html`; it switches its message to German/French/Spanish under `/de/`, `/fr/` and `/es/`.
+- **Store badges:** Microsoft's own artwork per language (`public/badges/microsoft-store-badge-{dark,light}-{de,fr,es}.svg`,
+  unaltered from `https://get.microsoft.com/images/de%20dark.svg`, `fr%20dark.svg`, `es%20dark.svg` etc.; there is no
+  `es-es` artwork). German is wider (183×44); the
   `DownloadButton` size accounts for it.
 - **Stale links in dev:** rendered Markdown is cached in `node_modules/.astro`; delete it if a link in a translated
   doc still points at English after its target was translated.
-- **Adding a language:** add it to `LOCALES`/`LOCALE_INFO` in `config.ts`, add `<code>.ts` next to `de.ts`, add the
-  `blog<Code>`/`docs<Code>` collections in `src/content.config.ts` and `src/i18n/content.ts`, the two exclusions in
-  `src/content.config.ts` and `.github/workflows/crosspost.yml`, and `LOCALES` in `scripts/check-*.mjs`.
+- **Adding a language** (Spanish was added this way): add it to `LOCALES`/`LOCALE_INFO` in `config.ts` (name, lang,
+  og:locale, Intl locale, Store `hl`, badge); add `<code>.ts` next to `de.ts` and import it in `index.ts` (`DICTS`);
+  add `shots/<code>.ts` and register it in `shots.ts`; add the `blog<Code>`/`docs<Code>` collections in
+  `src/content.config.ts` and `src/i18n/content.ts`, the `!<code>/**` exclusions in `src/content.config.ts` and
+  `.github/workflows/crosspost.yml`; `LOCALES` in `scripts/check-i18n.mjs` and `LOCALE_DIRS` in
+  `scripts/check-links.mjs`; the banned words and a section in `GLOSSARY.md`; the e2e lists in `e2e/i18n.spec.mjs`.
+  Everything else (Astro i18n, sitemap, hreflang, switcher, suggestion bar, 404, search index, RSS, `[locale]`
+  routes) reads `LOCALES`/`PREFIXED_LOCALES` and needs no change.

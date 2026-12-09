@@ -12,13 +12,14 @@ name: Cross-post blogs
 on:
   push:
     branches: [main]
-    # English posts only. Translations (src/content/blog/de/, src/content/blog/fr/, any other locale folder) are
+    # English posts only. Translations (src/content/blog/de/, src/content/blog/fr/, src/content/blog/es/, any other locale folder) are
     # NEVER cross-posted: excluded here, and scripts/crosspost.mjs only ever reads *.md files directly in
     # src/content/blog (never a subfolder) and refuses a slug with a folder in it.
     paths:
       - 'src/content/blog/*.md'
       - '!src/content/blog/de/**'
       - '!src/content/blog/fr/**'
+      - '!src/content/blog/es/**'
   workflow_dispatch:
     inputs:
       publish:

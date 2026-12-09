@@ -45,7 +45,7 @@ for (const file of files) {
   }
 }
 // The site-search indexes (English, and one per other language) must point at real pages too.
-const LOCALE_DIRS = ['de', 'fr']; // src/i18n/config.ts PREFIXED_LOCALES
+const LOCALE_DIRS = ['de', 'fr', 'es']; // src/i18n/config.ts PREFIXED_LOCALES
 for (const idx of ['search-index.json', ...LOCALE_DIRS.map((l) => `${l}/search-index.json`)]) {
   if (!existsSync(join(DIST, idx))) { console.log(`MISSING ${idx}`); broken++; continue; }
   for (const e of JSON.parse(readFileSync(join(DIST, idx), 'utf8'))) {
