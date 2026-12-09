@@ -67,6 +67,8 @@ const compare = s.others.items;
 
 const faq = s.faq.items.map((f) => ({ q: f.q, a: fill(f.a, { contact: lp('/contact'), save: String(maxSave), seat: String(TEAM_EXTRA_SEAT) }) }));
 const cur = s.plans.currencyFirst;
+/** Dollar sign after the number: "5 $" (de, fr), "5 US$" (es: a bare "$" reads as pesos in Latin America). */
+const sign = locale === 'es' ? 'US$' : '$';
 ---
 <BaseLayout title={s.meta.title} description={s.meta.description}>
   <PageHero eyebrow={s.hero.eyebrow} title={s.hero.title} lead={s.hero.lead} blobs="pricing" waves={false}>
@@ -100,7 +102,7 @@ const cur = s.plans.currencyFirst;
               <span class="font-display text-[40px] font-extrabold leading-none tracking-[-1px] text-ink">
                 {cur
                   ? <Fragment><span class="price-m">$<span data-plan={p.id} data-pv="monthly">{C[p.id].monthly}</span></span><span class="price-a">$<span data-plan={p.id} data-pv="annual">{C[p.id].annual}</span></span></Fragment>
-                  : <Fragment><span class="price-m"><span data-plan={p.id} data-pv="monthly">{C[p.id].monthly}</span>&nbsp;$</span><span class="price-a"><span data-plan={p.id} data-pv="annual">{C[p.id].annual}</span>&nbsp;$</span></Fragment>}
+                  : <Fragment><span class="price-m"><span data-plan={p.id} data-pv="monthly">{C[p.id].monthly}</span>&nbsp;{sign}</span><span class="price-a"><span data-plan={p.id} data-pv="annual">{C[p.id].annual}</span>&nbsp;{sign}</span></Fragment>}
               </span><span class="ml-1 text-[14px] font-semibold text-body">{s.plans.perMonth}</span>
             </p>
             <p class="mt-2 min-h-[40px] text-[13.5px] leading-[1.5] text-muted">
@@ -272,7 +274,8 @@ const cur = s.plans.currencyFirst;
   import EN from '../i18n/pages/pricing/client-en';
   import DE from '../i18n/pages/pricing/client-de';
   import FR from '../i18n/pages/pricing/client-fr';
-  const L = ({ de: DE, fr: FR } as Record<string, typeof EN>)[document.documentElement.lang.slice(0, 2)] ?? EN;
+  import ES from '../i18n/pages/pricing/client-es';
+  const L = ({ de: DE, fr: FR, es: ES } as Record<string, typeof EN>)[document.documentElement.lang.slice(0, 2)] ?? EN;
   const fill = (str: string, vars: Record<string, string | number>) => Object.entries(vars).reduce((acc, [k, v]) => acc.split(`{${k}}`).join(String(v)), str);
 
   const t = document.getElementById('compare-toggle') as HTMLButtonElement | null;
