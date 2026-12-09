@@ -1,9 +1,9 @@
 ---
 // Where Polar's checkout returns after payment (?checkout_id=...): buy first, the plan follows
 // the e-mail entered at checkout (passkeel-dev server, billing). No sign-in on the site.
-// Every language: /thanks, /de/thanks, /fr/thanks; the words are in src/i18n/pages/thanks/<locale>.ts.
+// Every language: /thanks, /de/thanks, /fr/thanks, /es/thanks; the words are in src/i18n/pages/thanks/<locale>.ts.
 // The server's checkout success_url is the English /thanks. If the page that opened the checkout left
-// { l: 'de' | 'fr', t: <ms> } in localStorage under pk_checkout_locale (less than a day old), the English
+// { l: 'de' | 'fr' | 'es', t: <ms> } in localStorage under pk_checkout_locale (less than a day old), the English
 // page switches to that language once, keeping ?checkout_id. Nothing is stored, nothing happens otherwise.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
