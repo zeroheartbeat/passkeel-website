@@ -14,8 +14,8 @@ test.beforeEach(async ({ page }) => {
 const quiet = (page) => page.addInitScript(() => { try { localStorage.setItem('pk_consent', 'no'); localStorage.setItem('pk_lang_suggest', 'chosen'); } catch { /* none */ } });
 
 const OG = { de: 'de_DE', fr: 'fr_FR', es: 'es_ES' };
-// The header "Pricing" link: translated in de and fr; Spanish falls back to the English page until /es/pricing exists.
-const PRICING = { de: ['Preise', '/de/pricing'], fr: ['Tarifs', '/fr/pricing'], es: ['Precios', '/pricing'] };
+// The header "Pricing" link: translated in every language, so it stays in the page's language.
+const PRICING = { de: ['Preise', '/de/pricing'], fr: ['Tarifs', '/fr/pricing'], es: ['Precios', '/es/pricing'] };
 for (const [path, lang, title] of [
   ['/de/', 'de', 'PassKeel: viele Browserprofile, ein Arbeitsplatz'],
   ['/fr/', 'fr', 'PassKeel : de nombreux profils de navigateur, un seul espace de travail'],

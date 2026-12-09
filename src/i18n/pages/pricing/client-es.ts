@@ -1,0 +1,47 @@
+// /es/pricing strings that the browser needs, Spanish (formal "usted"). Same shape as client-en.ts.
+import type { PricingClientStrings } from './client-en';
+
+const client: PricingClientStrings = {
+  plan: {
+    intl: 'es-ES',
+    decimal: ',',
+    money: '{n} US$',
+    gb: 'GB',
+    mb: 'MB',
+    unlimited: 'Ilimitados',
+    seatsIncluded: '{n} incluidos',
+    unlimitedSeats: 'puestos ilimitados',
+    seatOne: '{n} puesto',
+    seatMany: '{n} puestos',
+    seatOneIncluded: '{n} puesto incluido',
+    seatManyIncluded: '{n} puestos incluidos',
+    extraSeats: 'Puestos adicionales a {price} al mes cada uno',
+    noLaunchLimits: 'Sin límites diarios de inicios',
+    lastVersions: 'Las últimas {n} versiones de cada perfil',
+    hProfiles: '{n} perfiles, {seats}',
+    hStorage: '{size} de almacenamiento de sincronización cifrado',
+    everyFeature: 'Todas las funciones incluidas',
+    freeNote: 'Sin tarjeta · gratis para siempre',
+    monthlyNote: 'Facturación mensual · {price} / mes con pago anual',
+    annualNote: '{price} facturados una vez al año',
+    monthlyOnly: 'Solo facturación mensual',
+    extraSeatCell: '{price} / mes cada uno',
+    notNeeded: 'No es necesario',
+  },
+  showCompare: 'Mostrar la comparación detallada',
+  hideCompare: 'Ocultar la comparación detallada',
+  seatsBetween: 'Elija entre {min} y {max} puestos.',
+  seatsAtLeast: 'Elija al menos {min} puestos.',
+  opening: 'Abriendo el pago…',
+  httpError: 'No se pudo iniciar el pago (HTTP {status}). Vuelva a intentarlo en un minuto.',
+  retryAfter: 'Vuelva a intentarlo en {s} segundos.',
+  unreachable: 'No es posible conectar con el servicio de PassKeel en este momento. Vuelva a intentarlo en un minuto.',
+  choose: 'Elegir {plan}',
+  noteTeam: 'Desde 10 puestos. Pago seguro con Polar; cancele cuando quiera.',
+  note: 'Pago seguro con Polar; cancele cuando quiera.',
+  footOpen: 'Precios en dólares estadounidenses, sin impuestos. Polar, nuestro proveedor de pagos y vendedor oficial (merchant of record), envía los recibos y las facturas; cambie o cancele su plan en el portal de clientes de Polar. Los primeros clientes conservan los precios de lanzamiento mientras mantengan la suscripción.',
+  faqQ: '¿Puedo comprar hoy un plan de pago?',
+  faqA: 'Sí. Elija un plan arriba y pague de forma segura a través de Polar, nuestro vendedor oficial (merchant of record), con el correo electrónico de su cuenta de PassKeel. El plan va ligado a ese correo: si ya tiene una cuenta, cambia en unos segundos; si no, cree su cuenta en la aplicación PassKeel con el mismo correo y el plan se aplicará en cuanto lo confirme. Los precios de lanzamiento quedan garantizados mientras mantenga la suscripción.',
+};
+
+export default client;

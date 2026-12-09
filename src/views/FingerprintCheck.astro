@@ -134,8 +134,9 @@ const faqLd = {
   import EN from '../i18n/pages/fingerprint-check/client-en';
   import DE from '../i18n/pages/fingerprint-check/client-de';
   import FR from '../i18n/pages/fingerprint-check/client-fr';
+  import ES from '../i18n/pages/fingerprint-check/client-es';
   const lang = document.documentElement.lang.slice(0, 2);
-  const T = ({ de: DE, fr: FR } as Record<string, typeof EN>)[lang] ?? EN;
+  const T = ({ de: DE, fr: FR, es: ES } as Record<string, typeof EN>)[lang] ?? EN;
   setFpText(T.check);
 
   const LABEL = T.page.label;
