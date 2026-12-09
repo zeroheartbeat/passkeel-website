@@ -332,3 +332,79 @@ Legal pages: `LegalLayout` adds "Esta traducción se ofrece por comodidad; la ve
 The same rules as for German and French apply (do not soften or add obligations; keep an English legal term in
 brackets once when Spanish has no exact equivalent).
 <!-- /es -->
+
+<!-- docs-es -->
+## Spanish docs: added terms (docs-es)
+
+Used across `src/content/docs/es/`. UI labels follow the Spanish section above: English in bold, Spanish gloss in
+parentheses on first use per page (**Sync now** (sincronizar ahora)); quoted app messages in English in « », then a
+Spanish gloss in parentheses. Windows and Microsoft Store labels use the Spanish Windows wording:
+**Configuración > Aplicaciones > Inicio**, **Aplicaciones instaladas**, **Desinstalar**, **Obtener**, **Biblioteca**,
+**Descargas**, **Obtener actualizaciones**. The import button stays `**Preview**`; the screen it opens is
+"la pantalla de revisión" / "la revisión" (never "vista previa"). Anchors: as in the German docs, a translated heading
+that is a link target ends with `<span id="english-id"></span>`; endpoint headings in `reference/api.md` stay English.
+
+| English | Español |
+|---|---|
+| endpoint reference | referencia de endpoints |
+| request body / response shape | cuerpo de la solicitud / forma de la respuesta |
+| required (field) | obligatorio |
+| base URL | URL base |
+| event / event stream | evento / flujo de eventos |
+| rate limit | límite de frecuencia |
+| background service | servicio en segundo plano |
+| tray icon / notification area | icono de la bandeja / área de notificación (bandeja del sistema) |
+| data folder | carpeta de datos |
+| two-step sign-in | inicio de sesión en dos pasos |
+| authentication code / authenticator app | código de autenticación / app de autenticación |
+| recovery codes | códigos de recuperación |
+| account PIN / account password | PIN de la cuenta / contraseña de la cuenta |
+| account key / security key (team) | clave de la cuenta / clave de seguridad |
+| session | sesión |
+| check-in (computer to service) | comprobación periódica |
+| offline grace | período de gracia sin conexión |
+| checkout | proceso de pago |
+| merchant of record | vendedor registrado (merchant of record) |
+| customer portal | portal del cliente |
+| launch prices | precios de lanzamiento |
+| conflict version | versión en conflicto |
+| "Two versions" (status) | **Two versions** (dos versiones) |
+| take over | tomar el control |
+| idle / idle time | inactividad / tiempo de inactividad |
+| exit IP | IP de salida |
+| location warning / location matching | aviso de ubicación / ajuste a la ubicación |
+| location database | base de datos de ubicaciones |
+| locale (browser) | configuración regional |
+| device pixel ratio / screen scale | relación de píxeles del dispositivo / escala de pantalla |
+| work area (monitor) | área de trabajo |
+| graphics card | tarjeta gráfica |
+| noise (canvas, audio) | noise (ruido) |
+| seed (fingerprint) | semilla (seed) |
+| major version | versión principal |
+| user agent | user agent |
+| datacenter / residential / mobile proxy | proxy de centro de datos / residencial / móvil |
+| sticky / rotating session | sesión fija / rotativa |
+| paste a list (the recognised lines) | pegar una lista (las líneas reconocidas) |
+| import wizard | asistente de importación |
+| import "preview" step (the screen) | pantalla de revisión (the button stays **Preview**) |
+| extension library | biblioteca de extensiones |
+| browser policies (Chrome) | directivas del navegador |
+| start pages | páginas de inicio |
+| "continue where I left off" | continuar donde lo dejó |
+| tile / cascade | mosaico / cascada |
+| recording / steps | grabación / pasos |
+| crash report / crash dump | informe de fallos / volcado de fallos |
+| banner (in-app notice) | aviso |
+| bulk bar | barra de acciones en bloque |
+| row menu | menú de fila |
+| command palette | paleta de comandos |
+| badge (store / status) | insignia |
+| lease (sync) | concesión |
+| heartbeat | señal de actividad |
+| key rotation / key holder | rotación de claves / poseedor de la clave |
+| entitlement | derecho de uso |
+| pin (an engine) | fijar |
+| retry | reintentar |
+| setup version (old installer) | versión de instalador |
+| desktop computer / laptop | computadora de escritorio / portátil |
+<!-- /docs-es -->
