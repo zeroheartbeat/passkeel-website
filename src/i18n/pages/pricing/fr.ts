@@ -5,11 +5,11 @@ import type { PricingStrings } from './en';
 const pricing: PricingStrings = {
   meta: {
     title: 'Tarifs',
-    description: 'Tarifs de PassKeel : Free pour 5 profils ; Solo à  $ pour 50 profils ; Pro à 1 $ pour 200 ; Team à 3 $ pour 1 000 profils et 10 sièges ; Scale à 9 $ pour 5 000. Toutes les fonctionnalités dans chaque formule. Le navigateur Keel est gratuit.',
+    description: 'Tarifs de PassKeel : Free pour 5 profils ; Solo à 5 $ pour 50 profils ; Pro à 15 $ pour 200 ; Team à 39 $ pour 1 000 profils et 10 sièges ; Scale à 99 $ pour 5 000. Toutes les fonctionnalités dans chaque formule. Le navigateur Keel est gratuit.',
   },
   hero: {
     eyebrow: 'Tarifs des produits',
-    title: '50 profils pour  $.<br class="hidden sm:block" /> <span class="grad">Des équipes de 10 dès 3 $.</span>',
+    title: '50 profils pour 5 $.<br class="hidden sm:block" /> <span class="grad">Des équipes de 10 dès 39 $.</span>',
     lead: 'Chaque formule comprend toutes les fonctionnalités : l’API locale, le synchroniseur de fenêtres, l’enregistreur et les planifications, et la synchronisation chiffrée. Les formules ne diffèrent que par le nombre de profils, de sièges et le stockage, et tout le monde commence gratuitement.',
     nav: 'Sections de la page des tarifs',
     navPlans: 'Formules PassKeel',
@@ -82,9 +82,9 @@ const pricing: PricingStrings = {
     title: 'PassKeel face aux autres',
     lead: 'Ce que coûte un nombre comparable de profils par mois, d’après les pages de tarifs publiques.',
     items: [
-      { band: '10 à 50 profils', us: ' $', usNote: 'pour 50 profils (Solo)', them: 'Environ  $ pour 10 profils chez AdsPower, GoLogin et Multilogin.' },
-      { band: '100 à 200 profils', us: '1 $', usNote: 'pour 200 profils (Pro)', them: '3 $ pour 100 profils chez AdsPower ; 79 € pour 200 profils chez Octo Browser.' },
-      { band: 'Équipes', us: '3 $', usNote: 'pour 1 000 profils et 10 sièges (Team)', them: '15 $ pour 300 profils chez Dolphin Anty ; 169 € pour 600 profils chez Octo Browser.' },
+      { band: '10 à 50 profils', us: '5 $', usNote: 'pour 50 profils (Solo)', them: 'Environ 9 $ pour 10 profils chez AdsPower, GoLogin et Multilogin.' },
+      { band: '100 à 200 profils', us: '15 $', usNote: 'pour 200 profils (Pro)', them: '36 $ pour 100 profils chez AdsPower ; 79 € pour 200 profils chez Octo Browser.' },
+      { band: 'Équipes', us: '39 $', usNote: 'pour 1 000 profils et 10 sièges (Team)', them: '159 $ pour 300 profils chez Dolphin Anty ; 169 € pour 600 profils chez Octo Browser.' },
       { band: 'Formule gratuite', us: '5', usNote: 'profils, sans limite quotidienne de lancement', them: '2 à 3 profils dans la plupart des autres formules gratuites.' },
     ],
     note: 'Comparaison du {date} d’après les pages de tarifs publiques, en facturation mensuelle ; les prix évoluent. Les noms de produits appartiennent à leurs propriétaires.',
@@ -116,7 +116,7 @@ const pricing: PricingStrings = {
       { q: 'La formule Free limite-t-elle le nombre d’ouvertures de profils ?', a: 'Non. Free n’a aucune limite quotidienne de lancement. Ouvrez vos 5 profils aussi souvent que vous le souhaitez.' },
       { q: 'Faut-il un compte pour la formule Free ?', a: 'Oui. Chaque utilisateur, Free compris, a un compte : créez-le dans l’application PassKeel. C’est lui qui fait fonctionner la synchronisation, le partage et les limites de formule. Aucune carte bancaire n’est demandée.' },
       { q: 'Qu’est-ce qui compte comme un profil ?', a: 'Chaque profil que vous conservez, synchronisé ou gardé sur un seul ordinateur, compte dans votre formule. Les profils dans la corbeille restent restaurables pendant 30 jours et comptent toujours.' },
-      { q: 'Qu’est-ce qu’un siège ?', a: 'Une personne de vos espaces de travail d’équipe, propriétaire compris. Free et Solo sont prévus pour une personne, Pro inclut 3 sièges, Team 10 (sièges supplémentaires à {seat $ par mois chacun) et Scale des sièges illimités. Les ordinateurs ne sont pas comptés.' },
+      { q: 'Qu’est-ce qu’un siège ?', a: 'Une personne de vos espaces de travail d’équipe, propriétaire compris. Free et Solo sont prévus pour une personne, Pro inclut 3 sièges, Team 10 (sièges supplémentaires à {seat} $ par mois chacun) et Scale des sièges illimités. Les ordinateurs ne sont pas comptés.' },
       { q: 'Que se passe-t-il si je dépasse une limite ?', a: 'Les limites sont contrôlées par notre serveur. La création de profils au-delà de ce que permet votre formule est refusée, et PassKeel vous indique la limite atteinte et votre utilisation. Rien n’est supprimé.' },
       { q: 'Le navigateur Keel est-il gratuit ?', a: 'Oui. Le navigateur Keel autonome est gratuit pour Windows. Il ne nécessite ni compte ni formule. PassKeel inclut sa propre copie de Keel : inutile de l’installer séparément.' },
     ],

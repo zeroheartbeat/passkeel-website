@@ -49,7 +49,7 @@ const releaseNotes: ReleaseNotesStrings = {
     ],
     'v2.1.0': [
       'Die erste öffentliche Version. Windows 10 und 11 (64 Bit), Installation pro Benutzer; die Keel Engine (Chromium 160.0.8180.0) ist enthalten, sodass PassKeel direkt nach der Installation funktioniert.',
-      'Neue Tarife: Free (5 Profile), Solo ( $ im Monat, 50 Profile), Pro (1 $, 200 Profile, 3 Plätze), Team (3 $, 1.000 Profile, 10 Plätze) und Scale (9 $, 5.000 Profile, unbegrenzt viele Plätze), mit niedrigeren Preisen bei jährlicher Abrechnung.',
+      'Neue Tarife: Free (5 Profile), Solo (5 $ im Monat, 50 Profile), Pro (15 $, 200 Profile, 3 Plätze), Team (39 $, 1.000 Profile, 10 Plätze) und Scale (99 $, 5.000 Profile, unbegrenzt viele Plätze), mit niedrigeren Preisen bei jährlicher Abrechnung.',
       'Jeder Tarif enthält alle Funktionen: die lokale API und Automatisierung, den Fenster-Synchronizer, den Recorder und Zeitpläne, Cloud-Sync, Workspaces und Freigaben über Ihren Workspace hinaus. „Account › Plan“ zeigt Ihre Limits und vergleicht die Tarife.',
       'Ein neues PassKeel-Logo in der App, der Taskleiste, im Infobereich und im Installationsprogramm.',
       'Die Seite „About“ nennt den Support (support@passkeel.com) und das Unternehmen, Vanguard Systems Group LLC.',

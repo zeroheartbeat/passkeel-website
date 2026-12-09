@@ -5,11 +5,11 @@ import type { PricingStrings } from './en';
 const pricing: PricingStrings = {
   meta: {
     title: 'Preise',
-    description: 'PassKeel-Preise: Free für 5 Profile; Solo  $ für 50 Profile; Pro 1 $ für 200; Team 3 $ für 1.000 Profile und 10 Plätze; Scale 9 $ für 5.000. Alle Funktionen in jedem Tarif. Der Keel-Browser ist kostenlos.',
+    description: 'PassKeel-Preise: Free für 5 Profile; Solo 5 $ für 50 Profile; Pro 15 $ für 200; Team 39 $ für 1.000 Profile und 10 Plätze; Scale 99 $ für 5.000. Alle Funktionen in jedem Tarif. Der Keel-Browser ist kostenlos.',
   },
   hero: {
     eyebrow: 'Produktpreise',
-    title: '50 Profile für  $.<br class="hidden sm:block" /> <span class="grad">Teams mit 10 Personen ab 3 $.</span>',
+    title: '50 Profile für 5 $.<br class="hidden sm:block" /> <span class="grad">Teams mit 10 Personen ab 39 $.</span>',
     lead: 'Jeder Tarif enthält alle Funktionen: die lokale API, den Fenster-Synchronizer, den Recorder und Zeitpläne sowie verschlüsselten Sync. Die Tarife unterscheiden sich nur bei Profilen, Plätzen und Speicher – und alle starten kostenlos.',
     nav: 'Bereiche der Preisseite',
     navPlans: 'PassKeel-Tarife',
@@ -82,9 +82,9 @@ const pricing: PricingStrings = {
     title: 'PassKeel im Vergleich',
     lead: 'Was eine ähnliche Zahl von Profilen pro Monat kostet, laut öffentlichen Preisseiten.',
     items: [
-      { band: '10–50 Profile', us: ' $', usNote: 'für 50 Profile (Solo)', them: 'Etwa  $ für 10 Profile bei AdsPower, GoLogin und Multilogin.' },
-      { band: '100–200 Profile', us: '1 $', usNote: 'für 200 Profile (Pro)', them: '3 $ für 100 Profile bei AdsPower; 79 € für 200 Profile bei Octo Browser.' },
-      { band: 'Teams', us: '3 $', usNote: 'für 1.000 Profile und 10 Plätze (Team)', them: '15 $ für 300 Profile bei Dolphin Anty; 169 € für 600 Profile bei Octo Browser.' },
+      { band: '10–50 Profile', us: '5 $', usNote: 'für 50 Profile (Solo)', them: 'Etwa 9 $ für 10 Profile bei AdsPower, GoLogin und Multilogin.' },
+      { band: '100–200 Profile', us: '15 $', usNote: 'für 200 Profile (Pro)', them: '36 $ für 100 Profile bei AdsPower; 79 € für 200 Profile bei Octo Browser.' },
+      { band: 'Teams', us: '39 $', usNote: 'für 1.000 Profile und 10 Plätze (Team)', them: '159 $ für 300 Profile bei Dolphin Anty; 169 € für 600 Profile bei Octo Browser.' },
       { band: 'Kostenloser Tarif', us: '5', usNote: 'Profile, keine täglichen Startlimits', them: '2–3 Profile in den meisten anderen kostenlosen Tarifen.' },
     ],
     note: 'Verglichen am {date} anhand öffentlicher Preisseiten, monatliche Abrechnung; Preise ändern sich. Produktnamen gehören ihren Inhabern.',
@@ -116,7 +116,7 @@ const pricing: PricingStrings = {
       { q: 'Begrenzt der Free-Tarif, wie oft ich Profile öffnen kann?', a: 'Nein. Free hat keine täglichen Startlimits. Öffnen Sie Ihre 5 Profile, so oft Sie möchten.' },
       { q: 'Brauche ich für den Free-Tarif ein Konto?', a: 'Ja. Jeder Nutzer, auch bei Free, hat ein Konto: Sie legen es in der PassKeel-App an. Erst damit funktionieren Sync, Freigaben und die Tariflimits. Eine Kreditkarte ist nicht nötig.' },
       { q: 'Was zählt als Profil?', a: 'Jedes Profil, das Sie behalten – synchronisiert oder nur auf einem Computer –, zählt für Ihren Tarif. Profile im Papierkorb lassen sich 30 Tage lang wiederherstellen und zählen weiterhin mit.' },
-      { q: 'Was ist ein Platz?', a: 'Eine Person in Ihren Team-Workspaces, den Owner eingeschlossen. Free und Solo sind für eine Person, Pro enthält 3 Plätze, Team 10 (zusätzliche Plätze je {seat $ im Monat) und Scale unbegrenzt viele. Computer werden nicht gezählt.' },
+      { q: 'Was ist ein Platz?', a: 'Eine Person in Ihren Team-Workspaces, den Owner eingeschlossen. Free und Solo sind für eine Person, Pro enthält 3 Plätze, Team 10 (zusätzliche Plätze je {seat} $ im Monat) und Scale unbegrenzt viele. Computer werden nicht gezählt.' },
       { q: 'Was passiert, wenn ich ein Limit überschreite?', a: 'Die Limits prüft unser Server. Mehr Profile anzulegen, als Ihr Tarif erlaubt, wird abgelehnt, und PassKeel sagt Ihnen, welches Limit Sie erreicht haben und was Sie nutzen. Es wird nichts gelöscht.' },
       { q: 'Ist der Keel-Browser kostenlos?', a: 'Ja. Der eigenständige Keel-Browser ist für Windows kostenlos. Er braucht kein Konto und keinen Tarif. PassKeel bringt seine eigene Kopie von Keel mit, Sie müssen ihn also nicht separat installieren.' },
     ],

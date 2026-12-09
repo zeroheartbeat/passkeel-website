@@ -31,6 +31,8 @@ for (const f of translated) {
   let fence = false;
   readFileSync(join(ROOT, f), 'utf8').split('\n').forEach((raw, i) => {
     let line = raw.replace(/\r$/, ''); // CRLF checkouts
+    // Control characters: a botched "$1" regex replacement once turned "$5" into "\x01 $" on the live de/fr pricing page.
+    if (/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/.test(line)) { console.log(`CONTROL ${f.replace(/\\/g, '/')}:${i + 1}: control character in text`); problems++; }
     if (/^\s*(\/\/|\*|import )/.test(line)) return; // code comments and imports
     // Markdown code (fenced blocks and `inline spans`) holds API identifiers such as /v1/import/preview or the beta channel.
     if (md && /^\s*```/.test(line)) { fence = !fence; return; }

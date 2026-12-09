@@ -5,7 +5,7 @@ const client: PricingClientStrings = {
   plan: {
     intl: 'fr-FR',
     decimal: ',',
-    money: '{n $',
+    money: '{n} $',
     gb: 'Go',
     mb: 'Mo',
     unlimited: 'Illimités',
