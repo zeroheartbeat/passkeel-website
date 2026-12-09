@@ -97,10 +97,7 @@ test('switcher on a docs page goes to the same page in the other languages', asy
   const sw = page.locator('#site-header details[data-lang-switcher]');
   await sw.locator('summary').click();
   await expect(sw.getByRole('link', { name: /Deutsch/ })).toHaveAttribute('href', '/de/docs/getting-started');
-  // Spanish docs are not translated yet: the switcher offers the Spanish home page, marked as such.
-  const es = sw.getByRole('link', { name: /Español/ });
-  await expect(es).toHaveAttribute('href', '/es/');
-  await expect(es).toContainText('página de inicio');
+  await expect(sw.getByRole('link', { name: /Español/ })).toHaveAttribute('href', '/es/docs/getting-started');
   // Footer switcher too.
   await expect(page.locator('footer nav[aria-label="Language"] a', { hasText: 'Français' })).toHaveAttribute('href', '/fr/docs/getting-started');
 });
@@ -189,7 +186,7 @@ test('suggestion bar: once, in the browser language, only where a translation ex
   await ctx.close();
 });
 
-test('suggestion bar in Spanish: offered on the home page, not on a page without a Spanish version', async ({ browser }) => {
+test('suggestion bar in Spanish: offered on the home page and on docs pages', async ({ browser }) => {
   const ctx = await browser.newContext({ locale: 'es-ES' });
   const page = await ctx.newPage();
   await page.route(/googletagmanager\.com|clarity\.ms|telemetry\./, (r) => r.abort());
@@ -200,7 +197,7 @@ test('suggestion bar in Spanish: offered on the home page, not on a page without
   await expect(bar).toContainText('Esta página también está disponible en español.');
   await expect(bar.locator('a')).toHaveAttribute('href', '/es/');
   await page.goto('/docs/getting-started/');
-  await expect(page.locator('#lang-suggest')).toBeHidden();
+  await expect(page.locator('#lang-suggest a')).toHaveAttribute('href', '/es/docs/getting-started');
   await ctx.close();
 });
 
