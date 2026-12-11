@@ -24,6 +24,11 @@ const releaseNotes: ReleaseNotesStrings = {
   buildLabel: 'Test-Build',
   untranslated: 'Diese Hinweise gibt es bisher nur auf Englisch.',
   notes: {
+    'v2.1.4': [
+      'Nachdem Sie Ihre PIN eingegeben haben, fragt PassKeel 5 Minuten lang nicht erneut danach: Gesperrte Profile öffnen sich, Sperren lassen sich ändern und ausgeblendete Profile werden ohne Nachfrage angezeigt. Das Sperren von Windows, „Hide hidden profiles now“ und das Schließen von PassKeel beenden diese 5 Minuten vorzeitig. Automatisierung und API übergeben die PIN weiterhin bei jeder Anfrage.',
+      'Microsoft-Store-Version: Windows legt die Dateien, die PassKeel anlegt, im eigenen Speicher der Store-App ab; beim Deinstallieren oder Zurücksetzen der Store-App werden sie entfernt. Synchronisierte Profile kommen aus Ihrem Konto zurück, sobald Sie sich wieder anmelden.',
+      'Verwenden Sie entweder die Setup-Version oder die Store-Version, nicht beide. Eine Installation über eine frühere Version behält Ihre Profile und Einstellungen; die Keel Engine (Chromium 160.0.8180.0) ist weiterhin enthalten.',
+    ],
     'v2.1.3': [
       'Ist ein Profil zu groß für die Sync-Größe Ihres Tarifs, nennt die Meldung den Tarif, der passen würde, und Sie können festlegen, die Offline-Daten einer Website (etwa den Cache einer Web-App) nicht zu synchronisieren. Diese Daten bleiben auf diesem Computer.',
       'Umstieg von GoLogin, Dolphin Anty oder Octo Browser: Deren Profillisten aus der API und deren Proxy-Formate lassen sich importieren, ohne sie von Hand zu korrigieren. Für die eigenen verschlüsselten Exportdateien von Multilogin und Octo gibt es eine klare Meldung, was Sie stattdessen importieren können.',
@@ -37,7 +42,7 @@ const releaseNotes: ReleaseNotesStrings = {
       'Geteilte Profile sind erkennbar: ein Abzeichen „Shared · Can edit“ (oder „Can open“) in der Liste und im Profilkopf, und nur der Eigentümer kann ein solches Profil löschen oder seinen Sync ändern. Der neue Filter „Shared with me“ zeigt nur diese Profile.',
       '„Team › Transfers“ hat zwei Bereiche: „Waiting for you“ und „Sent by you“. Nachdem Sie angenommen haben, steht das Profil sofort in Ihrer Liste.',
       'Korrekturen: Mit Ihnen geteilte Profile erscheinen in Ihrer Liste, auch wenn Sie keinem Team angehören; die Annahme der Übertragung eines großen Profils läuft nicht mehr in eine Zeitüberschreitung.',
-      'Microsoft-Store-Version: Alle Daten liegen – wie bei der Setup-Version – im PassKeel-Ordner unter %LOCALAPPDATA% und überstehen so Deinstallation und Neuinstallation; was 2.1.1 aus dem Store in seinem privaten Ordner abgelegt hat, wird beim ersten Start zurückverschoben (eine Sicherung bleibt erhalten). Der Store hält die App aktuell.',
+      'Eine Änderung für die Microsoft-Store-Version, die alle Daten im PassKeel-Ordner unter %LOCALAPPDATA% hielt, war in diesem Build enthalten, doch der Store hat 2.1.2 und 2.1.3 nie ausgeliefert. Siehe 2.1.4.',
       'Verwenden Sie entweder die Setup-Version oder die Store-Version, nicht beide. Eine Installation über 2.1.1 behält Ihre Profile und Einstellungen; die Keel Engine (Chromium 160.0.8180.0) ist weiterhin enthalten.',
     ],
     'v2.1.1': [
@@ -45,7 +50,7 @@ const releaseNotes: ReleaseNotesStrings = {
       'Ein Profil, das mit der PIN oder dem Passwort eines Kontos gesperrt ist, bleibt immer bei diesem Konto.',
       'Nutzen mehrere PassKeel-Konten denselben Computer, melden Sie sich vor der Installation von 2.1.1 mit Ihrem eigenen Konto an: Beim ersten Start gehen Profile auf dem Computer, die noch keinem Konto zugeordnet sind, an das angemeldete Konto.',
       'Eine Installation über 2.1.0 behält Ihre Profile und Einstellungen. Die Keel Engine (Chromium 160.0.8180.0) ist weiterhin enthalten, sodass PassKeel direkt nach der Installation funktioniert.',
-      'Dies ist die Version, die jetzt im Microsoft Store erhältlich ist; spätere Versionen installiert der Store für Sie, sobald sie dort verfügbar sind.',
+      'Dies war die erste Version im Microsoft Store; spätere Versionen installiert der Store für Sie, sobald sie dort verfügbar sind.',
     ],
     'v2.1.0': [
       'Die erste öffentliche Version. Windows 10 und 11 (64 Bit), Installation pro Benutzer; die Keel Engine (Chromium 160.0.8180.0) ist enthalten, sodass PassKeel direkt nach der Installation funktioniert.',

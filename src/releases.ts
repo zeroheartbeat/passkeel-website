@@ -6,6 +6,14 @@ export type Release = { version: string; tag: string; date: string; notes: strin
 
 export const RELEASES: Release[] = [
   {
+    version: '2.1.4', tag: 'v2.1.4', date: '2026-12-11',
+    notes: [
+      'After you enter your PIN, PassKeel doesn’t ask for it again for 5 minutes: locked profiles open, locks change and hidden profiles show without asking. Locking Windows, Hide hidden profiles now and closing PassKeel end those 5 minutes early. Automation and the API still pass the PIN with each request.',
+      'Microsoft Store version: Windows keeps the files PassKeel creates in the Store app’s own storage, so uninstalling or resetting the Store app removes them. Profiles you sync come back from your account when you sign in again.',
+      'Use either the setup version or the Store version, not both. Installing over an earlier version keeps your profiles and settings; the Keel engine (Chromium 160.0.8180.0) is still included.',
+    ],
+  },
+  {
     version: '2.1.3', tag: 'v2.1.3', date: '2026-12-05',
     notes: [
       'When a profile is too big for your plan’s sync size, the message names the plan that would fit, and you can choose not to sync a site’s offline data (for example a web app’s cache). That data stays on this computer.',
@@ -23,7 +31,7 @@ export const RELEASES: Release[] = [
       'Shared profiles look different: a ‘Shared · Can edit’ (or Can open) badge in the list and the profile header, and only the owner can delete one or change its sync. The new Shared with me chip shows only them.',
       'Team › Transfers has two parts, Waiting for you and Sent by you. After you accept, the profile is in your list right away.',
       'Fixes: profiles shared with you show in your list even if you aren’t in a team; accepting a transfer of a large profile no longer times out.',
-      'Microsoft Store version: all data stays in the PassKeel folder under %LOCALAPPDATA%, like the setup version, so it survives uninstalling and reinstalling; what 2.1.1 from the Store kept in its private folder moves back at the first start (a backup is kept). The Store updates it.',
+      'A change for the Microsoft Store version that kept all data in the PassKeel folder under %LOCALAPPDATA% was in this build, but the Store never served 2.1.2 or 2.1.3. See 2.1.4.',
       'Use either the setup version or the Store version, not both. Installing over 2.1.1 keeps your profiles and settings; the Keel engine (Chromium 160.0.8180.0) is still included.',
     ],
   },
@@ -34,7 +42,7 @@ export const RELEASES: Release[] = [
       'A profile locked with an account’s PIN or password always stays with that account.',
       'If several PassKeel accounts use the same computer, sign in to your own account before you install 2.1.1: when it first starts, profiles on the computer that aren’t linked to an account yet go to the account that is signed in.',
       'Installing over 2.1.0 keeps your profiles and settings. The Keel engine (Chromium 160.0.8180.0) is still included, so PassKeel works straight after it is installed.',
-      'This is the version in the Microsoft Store now; the Store installs later versions for you when they are live there.',
+      'This was the first version in the Microsoft Store; the Store installs later versions for you when they are live there.',
     ],
   },
   {

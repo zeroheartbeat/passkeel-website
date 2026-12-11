@@ -24,6 +24,11 @@ const releaseNotes: ReleaseNotesStrings = {
   buildLabel: 'compilación de prueba',
   untranslated: 'Por ahora, estas notas solo están disponibles en inglés.',
   notes: {
+    'v2.1.4': [
+      'Después de introducir su PIN, PassKeel no vuelve a pedirlo durante 5 minutos: los perfiles bloqueados se abren, los bloqueos se cambian y los perfiles ocultos se muestran sin preguntar. Bloquear Windows, «Hide hidden profiles now» y cerrar PassKeel terminan esos 5 minutos antes. La automatización y la API siguen enviando el PIN en cada solicitud.',
+      'Versión de Microsoft Store: Windows guarda los archivos que crea PassKeel en el almacenamiento propio de la aplicación de la Store, así que desinstalar o restablecer la aplicación de la Store los elimina. Los perfiles sincronizados vuelven desde su cuenta cuando inicia sesión de nuevo.',
+      'Use la versión del instalador o la de la Store, no las dos. Instalar sobre una versión anterior conserva sus perfiles y ajustes; el motor Keel (Chromium 160.0.8180.0) sigue incluido.',
+    ],
     'v2.1.3': [
       'Cuando un perfil es demasiado grande para el tamaño de sincronización de su plan, el mensaje indica qué plan le serviría, y puede optar por no sincronizar los datos sin conexión de un sitio (por ejemplo, la caché de una aplicación web). Esos datos se quedan en esta computadora.',
       '¿Viene de GoLogin, Dolphin Anty u Octo Browser? Sus listas de perfiles obtenidas de la API y sus formatos de proxy se importan sin retoques manuales. Para los archivos de exportación cifrados propios de Multilogin y Octo, un mensaje claro indica qué importar en su lugar.',
@@ -37,7 +42,7 @@ const releaseNotes: ReleaseNotesStrings = {
       'Los perfiles compartidos se distinguen: una insignia «Shared · Can edit» (o «Can open») en la lista y en el encabezado del perfil, y solo el propietario puede eliminarlo o cambiar su sincronización. El nuevo filtro «Shared with me» muestra solo esos perfiles.',
       '«Team › Transfers» tiene dos partes, «Waiting for you» y «Sent by you». Tras aceptarlo, el perfil aparece de inmediato en su lista.',
       'Correcciones: los perfiles compartidos con usted aparecen en su lista aunque no pertenezca a ningún equipo; aceptar la transferencia de un perfil grande ya no agota el tiempo de espera.',
-      'Versión de Microsoft Store: todos los datos se quedan en la carpeta PassKeel dentro de %LOCALAPPDATA%, como en la versión del instalador, así que se conservan al desinstalar y volver a instalar; lo que la 2.1.1 de la Store guardaba en su carpeta privada vuelve a su sitio en el primer inicio (se conserva una copia de seguridad). La Store la mantiene actualizada.',
+      'Este build incluía un cambio para la versión de Microsoft Store que mantenía todos los datos en la carpeta PassKeel dentro de %LOCALAPPDATA%, pero la Store nunca distribuyó la 2.1.2 ni la 2.1.3. Vea la 2.1.4.',
       'Use la versión del instalador o la de la Store, no las dos. Instalar sobre la 2.1.1 conserva sus perfiles y ajustes; el motor Keel (Chromium 160.0.8180.0) sigue incluido.',
     ],
     'v2.1.1': [
@@ -45,7 +50,7 @@ const releaseNotes: ReleaseNotesStrings = {
       'Un perfil bloqueado con el PIN o la contraseña de una cuenta siempre se queda con esa cuenta.',
       'Si varias cuentas de PassKeel usan la misma computadora, inicie sesión en su propia cuenta antes de instalar la 2.1.1: en el primer inicio, los perfiles de la computadora que aún no están vinculados a ninguna cuenta pasan a la cuenta con la sesión iniciada.',
       'Instalar sobre la 2.1.0 conserva sus perfiles y ajustes. El motor Keel (Chromium 160.0.8180.0) sigue incluido, así que PassKeel funciona nada más instalarlo.',
-      'Esta es ahora la versión de Microsoft Store; la Store instala por usted las versiones posteriores en cuanto están disponibles allí.',
+      'Esta fue la primera versión en Microsoft Store; la Store instala por usted las versiones posteriores en cuanto están disponibles allí.',
     ],
     'v2.1.0': [
       'La primera versión pública. Windows 10 y 11 (64 bits), instalación por usuario; el motor Keel (Chromium 160.0.8180.0) viene incluido, así que PassKeel funciona nada más instalarlo.',
