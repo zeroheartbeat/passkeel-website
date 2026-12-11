@@ -17,11 +17,11 @@ PassKeel asks you to **Create your PIN** the first time you lock or hide a profi
 
 ## Lock with PIN: for profiles where a stranger could do damage
 
-Open a profile's editor, go to the **Security** tab and turn on **Lock with PIN**. The app describes it: "Its cookies and saved logins are encrypted. Every time it opens, PassKeel asks for your PIN, on every computer."
+Open a profile's editor, go to the **Security** tab and turn on **Lock with PIN**. Its cookies and saved logins are encrypted, and opening it needs your PIN, on every computer.
 
 A few things worth knowing:
 
-- PassKeel asks for the PIN **every time** the profile opens, even right after you closed it. There's no "unlocked for a while" window.
+- After you enter your PIN, PassKeel doesn't ask for it again for **5 minutes** (from PassKeel 2.1.4): locked profiles open, locks change and hidden profiles show without asking. The 5 minutes count from your PIN and aren't extended by use. They end early when you choose **Hide hidden profiles now**, lock Windows, sign out or close the PassKeel window, and when the PIN is changed or reset. The PIN is never stored on disk.
 - The lock syncs, so a profile you lock at home is locked at the office too.
 - Locked profiles show a lock icon in the list. Removing the lock needs the PIN.
 - Scripts that open a locked profile through the local API have to send the PIN with each open.

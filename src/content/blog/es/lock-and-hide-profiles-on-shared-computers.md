@@ -17,11 +17,11 @@ PassKeel le pide **Create your PIN** la primera vez que bloquea u oculta un perf
 
 ## Lock with PIN: para los perfiles donde un extraño podría hacer daño
 
-Abra el editor de un perfil, vaya a la pestaña **Security** y active **Lock with PIN**. La aplicación lo describe así: «Its cookies and saved logins are encrypted. Every time it opens, PassKeel asks for your PIN, on every computer.» (sus cookies y sus inicios de sesión guardados se cifran; cada vez que se abre, PassKeel pide su PIN, en todas las computadoras).
+Abra el editor de un perfil, vaya a la pestaña **Security** y active **Lock with PIN**. Sus cookies e inicios de sesión guardados se cifran, y abrirlo requiere su PIN, en todas las computadoras.
 
 Conviene saber algunas cosas:
 
-- PassKeel pide el PIN **cada vez** que se abre el perfil, aunque acabe de cerrarlo. No hay un intervalo en el que quede «desbloqueado un rato».
+- Después de introducir su PIN, PassKeel no vuelve a pedirlo durante **5 minutos** (desde PassKeel 2.1.4): los perfiles bloqueados se abren, los bloqueos se cambian y los perfiles ocultos se muestran sin preguntar. Los 5 minutos cuentan desde su PIN y no se alargan con el uso. Terminan antes si elige **Hide hidden profiles now**, bloquea Windows, cierra sesión o cierra la ventana de PassKeel, y cuando se cambia o restablece el PIN. El PIN nunca se guarda en el disco.
 - El bloqueo se sincroniza: un perfil que bloquea en casa queda bloqueado también en la oficina.
 - Los perfiles bloqueados muestran un candado en la lista. Para quitar el bloqueo hace falta el PIN.
 - Los scripts que abren un perfil bloqueado mediante la API local tienen que enviar el PIN en cada apertura.

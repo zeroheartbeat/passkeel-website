@@ -18,10 +18,10 @@ Die PIN wird auf Ihrem Computer geprüft. Sie wird nie an die Server von PassKee
 
 ## Profil mit Ihrer PIN sperren
 
-Schalten Sie auf dem Tab **Security** des Profils **Lock with PIN** ein: „Its cookies and saved logins are encrypted. Every time it opens, PassKeel asks for your PIN, on every computer.“ (Seine Cookies und gespeicherten Anmeldungen werden verschlüsselt. Bei jedem Öffnen fragt PassKeel nach Ihrer PIN, auf jedem Computer.)
+Schalten Sie auf dem Tab **Security** des Profils **Lock with PIN** ein. Seine Cookies und gespeicherten Anmeldungen werden verschlüsselt, und zum Öffnen ist Ihre PIN nötig, auf jedem Computer.
 
-- PassKeel fragt **jedes Mal** nach der PIN, wenn das Profil geöffnet wird, auch direkt nach dem Schließen. Ein „eine Weile entsperrt“ gibt es nicht.
-- Öffnen Sie mehrere gesperrte Profile auf einmal, wird für jedes Profil einmal gefragt; **Cancel** (Abbrechen) überspringt eines.
+- Nachdem Sie Ihre PIN eingegeben haben, fragt PassKeel **5 Minuten** lang nicht erneut danach (ab PassKeel 2.1.4): Gesperrte Profile öffnen sich, Sperren lassen sich ändern und ausgeblendete Profile werden ohne Nachfrage angezeigt. Die 5 Minuten zählen ab Ihrer PIN und verlängern sich nicht durch Nutzung. Sie enden vorzeitig, wenn Sie **Hide hidden profiles now** wählen, Windows sperren, sich abmelden oder das PassKeel-Fenster schließen, und wenn die PIN geändert oder zurückgesetzt wird. Die PIN wird nie auf der Festplatte gespeichert.
+- Öffnen Sie mehrere gesperrte Profile auf einmal, wird die PIN einmal abgefragt; die übrigen öffnen sich dann innerhalb der 5 Minuten. **Cancel** (Abbrechen) überspringt ein Profil.
 - Skripte müssen die PIN bei jedem Öffnen mitsenden (`"pin": "123456"` in der [Anfrage zum Öffnen](/docs/local-api#open-options)).
 - Zum Entfernen der Sperre ist die PIN nötig.
 - Gesperrte Profile zeigen in der Liste ein Schloss-Symbol.

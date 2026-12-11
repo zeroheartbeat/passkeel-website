@@ -18,10 +18,10 @@ The PIN is checked on your computer. It's never sent to PassKeel's servers, whic
 
 ## Lock a profile with your PIN
 
-Turn on **Lock with PIN** on the profile's **Security** tab: "Its cookies and saved logins are encrypted. Every time it opens, PassKeel asks for your PIN, on every computer."
+Turn on **Lock with PIN** on the profile's **Security** tab. Its cookies and saved logins are encrypted, and opening it needs your PIN, on every computer.
 
-- PassKeel asks for the PIN **every time** the profile opens, even right after closing it. There is no "unlocked for a while".
-- Opening several locked profiles at once asks once per profile; **Cancel** skips one.
+- After you enter your PIN, PassKeel doesn't ask for it again for **5 minutes** (from PassKeel 2.1.4): locked profiles open, locks change and hidden profiles show without asking. The 5 minutes count from your PIN and aren't extended by use. They end early when you choose **Hide hidden profiles now**, lock Windows, sign out or close the PassKeel window, and when the PIN is changed or reset. The PIN is never stored on disk.
+- Opening several locked profiles at once asks for the PIN once; the others then open within the 5 minutes. **Cancel** skips a profile.
 - Scripts must send the PIN with each open (`"pin": "123456"` in the [open request](/docs/local-api#open-options)).
 - Removing the lock needs the PIN.
 - Locked profiles show a lock icon in the list.

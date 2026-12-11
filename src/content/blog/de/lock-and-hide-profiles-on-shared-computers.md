@@ -17,11 +17,11 @@ PassKeel fordert Sie mit **Create your PIN** dazu auf, sobald Sie zum ersten Mal
 
 ## Lock with PIN: für Profile, mit denen Fremde Schaden anrichten könnten
 
-Öffnen Sie den Editor eines Profils, gehen Sie zum Tab **Security** und aktivieren Sie **Lock with PIN**. Die App erklärt: Cookies und gespeicherte Anmeldungen des Profils werden verschlüsselt, und bei jedem Öffnen fragt PassKeel auf jedem Computer nach Ihrer PIN.
+Öffnen Sie den Editor eines Profils, gehen Sie zum Tab **Security** und aktivieren Sie **Lock with PIN**. Cookies und gespeicherte Anmeldungen des Profils werden verschlüsselt, und zum Öffnen ist Ihre PIN nötig, auf jedem Computer.
 
 Gut zu wissen:
 
-- PassKeel fragt **jedes Mal** nach der PIN, wenn das Profil geöffnet wird – auch direkt nachdem Sie es geschlossen haben. Es gibt kein Zeitfenster, in dem es „eine Weile entsperrt“ bleibt.
+- Nachdem Sie Ihre PIN eingegeben haben, fragt PassKeel **5 Minuten** lang nicht erneut danach (ab PassKeel 2.1.4): Gesperrte Profile öffnen sich, Sperren lassen sich ändern und ausgeblendete Profile werden ohne Nachfrage angezeigt. Die 5 Minuten zählen ab Ihrer PIN und verlängern sich nicht durch Nutzung. Sie enden vorzeitig, wenn Sie **Hide hidden profiles now** wählen, Windows sperren, sich abmelden oder das PassKeel-Fenster schließen, und wenn die PIN geändert oder zurückgesetzt wird. Die PIN wird nie auf der Festplatte gespeichert.
 - Die Sperre wird synchronisiert: Ein Profil, das Sie zu Hause sperren, ist auch im Büro gesperrt.
 - Gesperrte Profile tragen in der Liste ein Schloss-Symbol. Um die Sperre aufzuheben, brauchen Sie die PIN.
 - Skripte, die ein gesperrtes Profil über die lokale API öffnen, müssen bei jedem Öffnen die PIN mitsenden.

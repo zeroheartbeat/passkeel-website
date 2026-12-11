@@ -18,10 +18,10 @@ El PIN se comprueba en su computadora. Nunca se envía a los servidores de PassK
 
 ## Bloquear un perfil con su PIN
 
-Active **Lock with PIN** en la pestaña **Security** del perfil: «Its cookies and saved logins are encrypted. Every time it opens, PassKeel asks for your PIN, on every computer.» (Sus cookies e inicios de sesión guardados se cifran. Cada vez que se abre, PassKeel pide su PIN, en todas las computadoras.)
+Active **Lock with PIN** en la pestaña **Security** del perfil. Sus cookies e inicios de sesión guardados se cifran, y abrirlo requiere su PIN, en todas las computadoras.
 
-- PassKeel pide el PIN **cada vez** que se abre el perfil, incluso justo después de cerrarlo. No hay un «desbloqueado durante un rato».
-- Al abrir varios perfiles bloqueados a la vez, se pregunta una vez por perfil; **Cancel** (cancelar) omite uno.
+- Después de introducir su PIN, PassKeel no vuelve a pedirlo durante **5 minutos** (desde PassKeel 2.1.4): los perfiles bloqueados se abren, los bloqueos se cambian y los perfiles ocultos se muestran sin preguntar. Los 5 minutos cuentan desde su PIN y no se alargan con el uso. Terminan antes si elige **Hide hidden profiles now**, bloquea Windows, cierra sesión o cierra la ventana de PassKeel, y cuando se cambia o restablece el PIN. El PIN nunca se guarda en el disco.
+- Al abrir varios perfiles bloqueados a la vez, se pide el PIN una vez; los demás se abren después dentro de los 5 minutos. **Cancel** (cancelar) omite uno.
 - Los scripts deben enviar el PIN en cada apertura (`"pin": "123456"` en la [solicitud de apertura](/docs/local-api#open-options)).
 - Quitar el bloqueo requiere el PIN.
 - Los perfiles bloqueados muestran un icono de candado en la lista.

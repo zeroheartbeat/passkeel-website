@@ -17,11 +17,11 @@ PassKeel vous invite à le créer (**Create your PIN**) la première fois que vo
 
 ## Lock with PIN : pour les profils dont un inconnu pourrait abuser
 
-Ouvrez l’éditeur d’un profil, allez dans l’onglet **Security** et activez **Lock with PIN**. L’application le décrit ainsi : les cookies et identifiants enregistrés du profil sont chiffrés, et à chaque ouverture, PassKeel demande votre PIN, sur tous vos ordinateurs.
+Ouvrez l’éditeur d’un profil, allez dans l’onglet **Security** et activez **Lock with PIN**. Les cookies et identifiants enregistrés du profil sont chiffrés, et son ouverture demande votre PIN, sur chaque ordinateur.
 
 Quelques points à connaître :
 
-- PassKeel demande le PIN **à chaque fois** que le profil s’ouvre, même juste après l’avoir fermé. Il n’y a pas de période où il reste « déverrouillé un moment ».
+- Après la saisie de votre PIN, PassKeel ne le redemande pas pendant **5 minutes** (depuis PassKeel 2.1.4) : les profils verrouillés s’ouvrent, les verrous se modifient et les profils masqués s’affichent sans nouvelle demande. Les 5 minutes partent de votre PIN et ne sont pas prolongées par l’utilisation. Elles prennent fin plus tôt si vous choisissez **Hide hidden profiles now**, verrouillez Windows, vous déconnectez ou fermez la fenêtre de PassKeel, et quand le PIN est modifié ou réinitialisé. Le PIN n’est jamais enregistré sur le disque.
 - Le verrouillage se synchronise : un profil verrouillé à la maison l’est aussi au bureau.
 - Les profils verrouillés affichent un cadenas dans la liste. Retirer le verrouillage nécessite le PIN.
 - Les scripts qui ouvrent un profil verrouillé via l’API locale doivent envoyer le PIN à chaque ouverture.

@@ -1,0 +1,66 @@
+# PassKeel blog plan
+
+The owner asked (11 Dec 2026) for a new post every 6 hours, from different perspectives, so that both
+businesses and individual users find PassKeel. This file is the queue and the rules. Each run takes the
+first unchecked topic, alternating business and individual audiences, writes it, publishes it, and ticks
+it here with the date and slug. Add new topics at the end of the right list when the queue runs low.
+
+## Rules for every post
+
+- **True to the product.** Every feature, button label and behaviour must match PassKeel as it ships
+  (Microsoft Store version, now 2.1.4). Check names and behaviour in the docs (`src/content/docs`) or the
+  app source (`E:\Personal\projects\passkeel-dev`) before writing them. Quote UI labels exactly. If unsure,
+  leave it out.
+- **No invented facts.** No made-up statistics, customers, testimonials, quotes or case studies. Say
+  "for example" scenarios, not "one of our customers". Prices and plans only as on the site's pricing page.
+- **Legitimate uses only.** Separate accounts the user is entitled to have, client work, testing,
+  privacy. Never suggest evading bans, platform limits, fraud detection, or a site's terms. Where a
+  platform restricts multiple accounts (marketplaces, ad networks), say to follow its rules.
+- **Honest limits.** Say what PassKeel doesn't do (e.g. it isn't a VPN; a fingerprint can't make anyone
+  anonymous on its own).
+- **Words.** Never write "Delta1", "preview", "trial" or "beta". The company is Vanguard Systems Group LLC.
+  Plain, friendly English; short sentences; no hype ("revolutionary", "game-changer").
+- **Shape.** 900-1,500 words. Front matter: `title`, `description` (one or two sentences, under 160
+  characters where possible), `date` (today), `tags` (reuse existing tags). A clear intro saying who it's
+  for, `##` sections, a short "Getting started" at the end pointing to /download (the Microsoft Store).
+  Link 2-4 related posts or docs pages with site-relative links (`/blog/<slug>`, `/docs/<path>`).
+- **Languages.** Write the English post in `src/content/blog/<slug>.md`, then the same post in German
+  (formal "Sie"), French and Spanish in `src/content/blog/{de,fr,es}/<slug>.md`, same slug and front matter
+  shape. App labels stay in English, as the app shows them.
+- **Publish.** Work in the worktree `E:\keel-bench\site-blog` (branch `blog-runs`): `git fetch` and
+  `git reset --hard origin/main` first, then write, `npm run build`, `npm run check:links` (0 broken),
+  commit as `Keel Dev <keel@localhost>` with the co-author line, `git push origin HEAD:main`. The push
+  deploys the site and cross-posts the English post to dev.to and Hashnode (`crosspost.yml`). Check the
+  live `https://passkeel.com/blog/<slug>/` answers 200.
+
+## Business topics
+
+- [ ] Social media agencies: one profile per client account, sharing with the team without sharing passwords
+- [ ] Moving from GoLogin, Dolphin Anty or Octo Browser: what imports and what to check afterwards
+- [ ] When an employee leaves: transferring their profiles instead of losing the accounts
+- [ ] QA and web testing: locales, time zones and screen sizes in separate profiles, driven by the Local API
+- [ ] PPC and ad operations: checking how ads look from a client's country with a matching proxy (within ad-network rules)
+- [ ] E-commerce brands running separate stores per region or brand, and following each marketplace's account rules
+- [ ] A security checklist for IT: where profile data lives, what is encrypted, PIN, sign-out, telemetry
+- [ ] Customer support teams that sign in to many client consoles
+- [ ] Market and price research across regions without mixing cookies
+- [ ] Choosing a plan for a team: what every plan includes and when to move up
+
+## Individual topics
+
+- [x] No PIN again for 5 minutes: what changed in PassKeel 2.1.4 and how it stays safe (2026-12-11, pin-once-for-five-minutes)
+- [ ] Keeping personal and work browsing apart on one laptop
+- [ ] Freelancers with several clients' Google and Microsoft accounts
+- [ ] Browser profiles vs Chrome profiles vs Firefox containers: what is actually separated
+- [ ] What a browser fingerprint is, in plain words, and what isolation can and can't do for privacy
+- [ ] One family PC: lock and hide profiles so each person's accounts stay theirs
+- [ ] Creators managing several brand channels without signing in and out
+- [ ] Lost or replaced laptop: getting every profile back on a new computer
+- [ ] Travelling: keeping your usual logins working without new-device alerts every day
+- [ ] Your first 10 minutes with PassKeel: install from the Store, first profile, first proxy
+
+## Published
+
+(newest first: date, audience, slug)
+
+- 2026-12-11, individual, pin-once-for-five-minutes
