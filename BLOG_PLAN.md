@@ -49,7 +49,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 ## Individual topics
 
 - [x] No PIN again for 5 minutes: what changed in PassKeel 2.1.4 and how it stays safe (2026-12-11, pin-once-for-five-minutes)
-- [ ] Keeping personal and work browsing apart on one laptop
+- [x] Keeping personal and work browsing apart on one laptop (2026-12-12, work-and-personal-on-one-laptop)
 - [ ] Freelancers with several clients' Google and Microsoft accounts
 - [ ] Browser profiles vs Chrome profiles vs Firefox containers: what is actually separated
 - [ ] What a browser fingerprint is, in plain words, and what isolation can and can't do for privacy
@@ -63,5 +63,6 @@ it here with the date and slug. Add new topics at the end of the right list when
 
 (newest first: date, audience, slug)
 
+- 2026-12-12, individual, work-and-personal-on-one-laptop
 - 2026-12-12, business, social-media-agency-client-profiles
 - 2026-12-11, individual, pin-once-for-five-minutes
