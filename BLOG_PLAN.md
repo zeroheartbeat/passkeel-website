@@ -36,7 +36,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 ## Business topics
 
 - [x] Social media agencies: one profile per client account, sharing with the team without sharing passwords (2026-12-12, social-media-agency-client-profiles)
-- [ ] Moving from GoLogin, Dolphin Anty or Octo Browser: what imports and what to check afterwards
+- [x] Moving from GoLogin, Dolphin Anty or Octo Browser: what imports and what to check afterwards (2026-12-12, moving-from-gologin-dolphin-anty-octo)
 - [ ] When an employee leaves: transferring their profiles instead of losing the accounts
 - [ ] QA and web testing: locales, time zones and screen sizes in separate profiles, driven by the Local API
 - [ ] PPC and ad operations: checking how ads look from a client's country with a matching proxy (within ad-network rules)
@@ -63,6 +63,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 
 (newest first: date, audience, slug)
 
+- 2026-12-12, business, moving-from-gologin-dolphin-anty-octo
 - 2026-12-12, individual, work-and-personal-on-one-laptop
 - 2026-12-12, business, social-media-agency-client-profiles
 - 2026-12-11, individual, pin-once-for-five-minutes
