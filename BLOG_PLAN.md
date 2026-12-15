@@ -39,7 +39,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 - [x] Moving from GoLogin, Dolphin Anty or Octo Browser: what imports and what to check afterwards (2026-12-12, moving-from-gologin-dolphin-anty-octo)
 - [x] When an employee leaves: transferring their profiles instead of losing the accounts (2026-12-13, when-an-employee-leaves)
 - [x] QA and web testing: locales, time zones and screen sizes in separate profiles, driven by the Local API (2026-12-13, qa-testing-locales-time-zones-screens)
-- [ ] PPC and ad operations: checking how ads look from a client's country with a matching proxy (within ad-network rules)
+- [x] PPC and ad operations: checking how ads look from a client's country with a matching proxy (within ad-network rules) (2026-12-15, ppc-checking-ads-from-a-clients-country)
 - [ ] E-commerce brands running separate stores per region or brand, and following each marketplace's account rules
 - [ ] A security checklist for IT: where profile data lives, what is encrypted, PIN, sign-out, telemetry
 - [ ] Customer support teams that sign in to many client consoles
@@ -63,6 +63,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 
 (newest first: date, audience, slug)
 
+- 2026-12-15, business, ppc-checking-ads-from-a-clients-country
 - 2026-12-14, individual, browser-fingerprint-in-plain-words
 - 2026-12-13, business, qa-testing-locales-time-zones-screens
 - 2026-12-13, individual, profiles-vs-chrome-profiles-vs-firefox-containers
