@@ -53,7 +53,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 - [x] Freelancers with several clients' Google and Microsoft accounts (2026-12-12, freelancer-client-google-microsoft-accounts)
 - [x] Browser profiles vs Chrome profiles vs Firefox containers: what is actually separated (2026-12-13, profiles-vs-chrome-profiles-vs-firefox-containers)
 - [x] What a browser fingerprint is, in plain words, and what isolation can and can't do for privacy (2026-12-14, browser-fingerprint-in-plain-words)
-- [ ] One family PC: lock and hide profiles so each person's accounts stay theirs
+- [x] One family PC: lock and hide profiles so each person's accounts stay theirs (2026-12-16, one-family-pc-separate-profiles)
 - [ ] Creators managing several brand channels without signing in and out
 - [ ] Lost or replaced laptop: getting every profile back on a new computer
 - [ ] Travelling: keeping your usual logins working without new-device alerts every day
@@ -63,6 +63,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 
 (newest first: date, audience, slug)
 
+- 2026-12-16, individual, one-family-pc-separate-profiles
 - 2026-12-15, business, ppc-checking-ads-from-a-clients-country
 - 2026-12-14, individual, browser-fingerprint-in-plain-words
 - 2026-12-13, business, qa-testing-locales-time-zones-screens
