@@ -96,6 +96,10 @@ const ogImage = new URL(image, Astro.site).toString();
     <!-- Device label (d1_fp / d1_fpd) for download analytics; see lib/deviceHash.ts. Not on quiet pages. -->
     {!quiet && <script src="../lib/deviceHashInit.ts"></script>}
     {!quiet && <Analytics />}
+    <!-- PassKeel Outreach: a visit that arrives from a tagged link in one of our e-mails (?ref=…) is
+         reported with the page's path; any other visit sends nothing. No cookie; the ref is kept in
+         sessionStorage for the visit. Disclosed in the cookie and privacy policies. -->
+    <script is:inline set:html={`!function(){try{var e="pk_ref",t=new URLSearchParams(location.search).get("ref");if(t&&/^[A-Za-z0-9_-]{20,120}$/.test(t)?sessionStorage.setItem(e,t):t=sessionStorage.getItem(e),!t)return;var a=JSON.stringify({ref:t,path:location.pathname}),o="https://api.passkeel.com/v1/outreach/t";navigator.sendBeacon?navigator.sendBeacon(o,a):fetch(o,{method:"POST",body:a,keepalive:!0,mode:"no-cors"})}catch(e){}}()`}></script>
   </head>
   <body class="flex min-h-screen flex-col">
     <LangSuggest />

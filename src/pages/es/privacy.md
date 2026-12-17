@@ -2,7 +2,7 @@
 layout: ../../layouts/LegalLayout.astro
 title: Política de privacidad
 description: Qué datos recopilan PassKeel y passkeel.com, para qué, durante cuánto tiempo los conservamos y cuáles son sus derechos.
-updated: 7 de diciembre de 2026
+updated: 17 de diciembre de 2026
 ---
 
 Esta política se aplica a la aplicación de escritorio PassKeel, al servicio en la nube de PassKeel y a este sitio web. PassKeel es un servicio de **Vanguard Systems Group LLC** («nosotros»). Contacto: [%PRIVACY_EMAIL%](%PRIVACY_MAILTO%).
@@ -29,7 +29,7 @@ PassKeel es una aplicación de escritorio para usar perfiles de navegador separa
 
 **Telemetría de la aplicación.** Un único ping de inicio de PassKeel con un identificador de instalación aleatorio, la versión y la versión de Windows. Usted puede desactivarlo. El Keel de la Store no envía ningún ping de instalación (el antiguo programa de instalación de Keel Browser enviaba uno similar). Consulte [Telemetría](/telemetry).
 
-**Este sitio web.** Un identificador de visitante aleatorio (`d1_vid`) y una etiqueta de dispositivo seudónima calculada en su navegador, que se envían con los registros de descarga a nuestro registro de descargas; no hay analítica salvo que usted dé su consentimiento. Consulte la [Política de cookies](/cookies). Si nos escribe por correo electrónico, conservamos el mensaje y su dirección para responderle.
+**Este sitio web.** Un identificador de visitante aleatorio (`d1_vid`) y una etiqueta de dispositivo seudónima calculada en su navegador, que se envían con los registros de descarga a nuestro registro de descargas; no hay analítica salvo que usted dé su consentimiento. Consulte la [Política de cookies](/cookies). Si nos escribe por correo electrónico, conservamos el mensaje y su dirección para responderle. Si llega desde un enlace de uno de nuestros correos, registramos qué páginas ve durante esa visita (la referencia del enlace y la ruta de la página, sin dirección IP ni cookie), para saber si el correo fue útil; lo conservamos 90 días.
 
 ## 3. Para qué y con qué base jurídica
 

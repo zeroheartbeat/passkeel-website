@@ -2,7 +2,7 @@
 layout: ../layouts/LegalLayout.astro
 title: Privacy policy
 description: What PassKeel and passkeel.com collect, why, how long we keep it, and your rights.
-updated: 7 December 2026
+updated: 17 December 2026
 ---
 
 This policy covers the PassKeel desktop app, the PassKeel cloud service and this website. PassKeel is provided by **Vanguard Systems Group LLC** ("we", "us"). Contact: [%PRIVACY_EMAIL%](%PRIVACY_MAILTO%).
@@ -29,7 +29,7 @@ We do **not** record the websites you visit, page addresses, page content, your 
 
 **App telemetry.** One launch ping from PassKeel with a random install ID, the version and the Windows version. You can turn it off. The Store Keel sends no install ping (the earlier Keel Browser setup program sent a similar one). See [Telemetry](/telemetry).
 
-**This website.** A random visitor ID (`d1_vid`) and a pseudonymous device label computed in your browser, sent with download records to our download log; no analytics unless you consent. See the [cookie policy](/cookies). If you e-mail us, we keep the message and your address to answer it.
+**This website.** A random visitor ID (`d1_vid`) and a pseudonymous device label computed in your browser, sent with download records to our download log; no analytics unless you consent. See the [cookie policy](/cookies). If you e-mail us, we keep the message and your address to answer it. If you arrive from a link in one of our e-mails, we record which pages you view during that visit (the link's reference and the page path, no IP address and no cookie), so we know the e-mail was useful; we keep it for 90 days.
 
 ## 3. Why, and on what legal basis
 

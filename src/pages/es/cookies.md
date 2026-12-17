@@ -2,7 +2,7 @@
 layout: ../../layouts/LegalLayout.astro
 title: Política de cookies
 description: Cookies y almacenamiento del navegador que utiliza passkeel.com.
-updated: 7 de diciembre de 2026
+updated: 17 de diciembre de 2026
 ---
 
 Esta política se aplica al **sitio web passkeel.com**. La aplicación PassKeel se rige por la [Política de privacidad](/privacy) y la página de [telemetría](/telemetry).
@@ -14,6 +14,7 @@ Esta política se aplica al **sitio web passkeel.com**. La aplicación PassKeel 
 | `d1_vid` | Cookie propia y almacenamiento local | Un identificador de visitante aleatorio, para distinguir a los visitantes nuevos de los recurrentes y vincular una visita con una descarga. Solo lo establece este sitio. | 1 año |
 | `d1_fp`, `d1_fpd`, `d1_fp_ts` | Almacenamiento local | Una etiqueta de dispositivo seudónima calculada en su navegador (a partir de la pantalla, la zona horaria, el idioma, la tarjeta gráfica y valores similares) y su resumen legible, que se envían con los registros de descarga para distinguir dispositivos y detectar abusos. No es su identidad; cambia con el tiempo. | Se recalcula aproximadamente cada mes |
 | `pk_consent` | Almacenamiento local | Recuerda su respuesta al aviso de analítica, si se muestra. | Hasta que usted lo borre |
+| `pk_ref` | Almacenamiento de sesión | Solo si llega desde un enlace de uno de nuestros correos: la referencia del enlace, para que las páginas que vea durante esa visita se asocien a ese correo. En otras visitas no se guarda nada. No se registra su dirección IP. | Hasta que cierre la pestaña |
 
 Cuando usted hace clic en una insignia **Descargar de Microsoft Store** o en el botón **Copiar** de un comando de winget (para PassKeel o Keel Browser), el sitio web envía un registro de descarga (producto, insignia de la Store o comando de winget, plataforma y los valores anteriores) a nuestro registro de descargas.
 

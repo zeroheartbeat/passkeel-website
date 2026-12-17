@@ -2,7 +2,7 @@
 layout: ../../layouts/LegalLayout.astro
 title: Datenschutzerklärung
 description: Was PassKeel und passkeel.com erheben, wozu, wie lange wir es speichern und welche Rechte Sie haben.
-updated: 7. Dezember 2026
+updated: 17. Dezember 2026
 ---
 
 Diese Erklärung gilt für die PassKeel-Desktop-App, den PassKeel-Cloud-Dienst und diese Website. PassKeel wird von der **Vanguard Systems Group LLC** („wir“, „uns“) bereitgestellt. Kontakt: [%PRIVACY_EMAIL%](%PRIVACY_MAILTO%).
@@ -29,7 +29,7 @@ Wir erfassen **nicht** die Websites, die Sie besuchen, Seitenadressen, Seiteninh
 
 **App-Telemetrie.** Ein Start-Ping von PassKeel mit einer zufälligen Installations-ID, der Version und der Windows-Version. Sie können ihn abschalten. Der Keel aus dem Store sendet keinen Installations-Ping (das frühere Setup-Programm des Keel Browser sendete einen ähnlichen). Siehe [Telemetrie](/telemetry).
 
-**Diese Website.** Eine zufällige Besucher-ID (`d1_vid`) und eine pseudonyme Gerätekennung, die in Ihrem Browser berechnet wird, gesendet mit Download-Einträgen an unser Download-Protokoll; keine Analyse ohne Ihre Einwilligung. Siehe die [Cookie-Richtlinie](/cookies). Wenn Sie uns eine E-Mail schreiben, bewahren wir die Nachricht und Ihre Adresse auf, um sie zu beantworten.
+**Diese Website.** Eine zufällige Besucher-ID (`d1_vid`) und eine pseudonyme Gerätekennung, die in Ihrem Browser berechnet wird, gesendet mit Download-Einträgen an unser Download-Protokoll; keine Analyse ohne Ihre Einwilligung. Siehe die [Cookie-Richtlinie](/cookies). Wenn Sie uns eine E-Mail schreiben, bewahren wir die Nachricht und Ihre Adresse auf, um sie zu beantworten. Wenn Sie über einen Link in einer unserer E-Mails kommen, erfassen wir, welche Seiten Sie bei diesem Besuch ansehen (die Kennung des Links und den Seitenpfad, ohne IP-Adresse und ohne Cookie), damit wir wissen, ob die E-Mail nützlich war; wir bewahren dies 90 Tage auf.
 
 ## 3. Zwecke und Rechtsgrundlagen
 

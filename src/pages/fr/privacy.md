@@ -2,7 +2,7 @@
 layout: ../../layouts/LegalLayout.astro
 title: Politique de confidentialité
 description: "Ce que PassKeel et passkeel.com collectent, pourquoi, combien de temps nous le conservons, et vos droits."
-updated: 7 décembre 2026
+updated: 17 décembre 2026
 ---
 
 Cette politique couvre l’application de bureau PassKeel, le service cloud PassKeel et ce site web. PassKeel est fourni par **Vanguard Systems Group LLC** (« nous »). Contact : [%PRIVACY_EMAIL%](%PRIVACY_MAILTO%).
@@ -29,7 +29,7 @@ Nous n’enregistrons **pas** les sites web que vous visitez, les adresses des p
 
 **Télémétrie de l’application.** Un ping de lancement de PassKeel avec un identifiant d’installation aléatoire, la version et la version de Windows. Vous pouvez le désactiver. Keel installé depuis le Store n’envoie aucun ping d’installation (l’ancien programme d’installation de Keel Browser en envoyait un similaire). Voir [Télémétrie](/telemetry).
 
-**Ce site web.** Un identifiant de visiteur aléatoire (`d1_vid`) et un libellé d’appareil pseudonyme calculé dans votre navigateur, envoyés avec les enregistrements de téléchargement à notre journal des téléchargements ; aucune mesure d’audience sans votre consentement. Voir la [politique relative aux cookies](/cookies). Si vous nous écrivez par e-mail, nous conservons le message et votre adresse pour y répondre.
+**Ce site web.** Un identifiant de visiteur aléatoire (`d1_vid`) et un libellé d’appareil pseudonyme calculé dans votre navigateur, envoyés avec les enregistrements de téléchargement à notre journal des téléchargements ; aucune mesure d’audience sans votre consentement. Voir la [politique relative aux cookies](/cookies). Si vous nous écrivez par e-mail, nous conservons le message et votre adresse pour y répondre. Si vous arrivez par un lien d’un de nos e-mails, nous enregistrons les pages que vous consultez pendant cette visite (la référence du lien et le chemin de la page, sans adresse IP ni cookie), pour savoir si l’e-mail a été utile ; nous le conservons 90 jours.
 
 ## 3. Finalités et bases légales
 

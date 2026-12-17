@@ -2,7 +2,7 @@
 layout: ../layouts/LegalLayout.astro
 title: Cookie policy
 description: Cookies and browser storage used on passkeel.com.
-updated: 7 December 2026
+updated: 17 December 2026
 ---
 
 This policy covers the **passkeel.com website**. The PassKeel app is covered by the [privacy policy](/privacy) and the [telemetry](/telemetry) page.
@@ -14,6 +14,7 @@ This policy covers the **passkeel.com website**. The PassKeel app is covered by 
 | `d1_vid` | First-party cookie and local storage | A random visitor ID, so we can tell new from returning visitors and link a visit to a download. Set by this site only. | 1 year |
 | `d1_fp`, `d1_fpd`, `d1_fp_ts` | Local storage | A pseudonymous device label computed in your browser (from screen, time zone, language, graphics and similar values) and its readable summary, sent with download records to tell devices apart and spot abuse. Not your identity; it changes over time. | Recomputed about monthly |
 | `pk_consent` | Local storage | Remembers your answer to the analytics notice, if one is shown. | Until you clear it |
+| `pk_ref` | Session storage | Only when you arrive from a link in one of our e-mails: the link's reference, so the pages you view during that visit are counted for that e-mail. Nothing is stored for other visits. No IP address is recorded. | Until you close the tab |
 
 When you click a **Download from the Microsoft Store** badge or a winget command's **Copy** button (for PassKeel or Keel Browser), the website sends a download record (product, Store badge or winget command, platform, and the values above) to our download log.
 

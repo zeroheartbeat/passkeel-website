@@ -2,7 +2,7 @@
 layout: ../../layouts/LegalLayout.astro
 title: Politique relative aux cookies
 description: "Les cookies et le stockage du navigateur utilisés sur passkeel.com."
-updated: 7 décembre 2026
+updated: 17 décembre 2026
 ---
 
 Cette politique couvre le **site web passkeel.com**. L’application PassKeel est couverte par la [politique de confidentialité](/privacy) et la page [Télémétrie](/telemetry).
@@ -14,6 +14,7 @@ Cette politique couvre le **site web passkeel.com**. L’application PassKeel es
 | `d1_vid` | Cookie propriétaire et stockage local (local storage) | Un identifiant de visiteur aléatoire, pour distinguer les nouveaux visiteurs des visiteurs réguliers et relier une visite à un téléchargement. Déposé par ce site uniquement. | 1 an |
 | `d1_fp`, `d1_fpd`, `d1_fp_ts` | Stockage local | Un libellé d’appareil pseudonyme calculé dans votre navigateur (à partir de l’écran, du fuseau horaire, de la langue, de la carte graphique et de valeurs similaires) et son résumé lisible, envoyés avec les enregistrements de téléchargement pour distinguer les appareils et repérer les abus. Ce n’est pas votre identité ; il change avec le temps. | Recalculé environ une fois par mois |
 | `pk_consent` | Stockage local | Mémorise votre réponse à l’avis de mesure d’audience, s’il est affiché. | Jusqu’à ce que vous l’effaciez |
+| `pk_ref` | Stockage de session | Uniquement si vous arrivez par un lien d’un de nos e-mails : la référence du lien, pour que les pages consultées pendant cette visite soient rattachées à cet e-mail. Rien n’est stocké pour les autres visites. Votre adresse IP n’est pas enregistrée. | Jusqu’à la fermeture de l’onglet |
 
 Lorsque vous cliquez sur un badge **Télécharger à partir de Microsoft Store** ou sur le bouton **Copier** d’une commande winget (pour PassKeel ou Keel Browser), le site envoie un enregistrement de téléchargement (produit, badge du Store ou commande winget, plateforme et les valeurs ci-dessus) à notre journal des téléchargements.
 
