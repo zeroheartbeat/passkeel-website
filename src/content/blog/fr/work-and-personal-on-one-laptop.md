@@ -66,7 +66,7 @@ PassKeel est conçu pour garder ordonnés et séparés les comptes que vous avez
 
 ## Seulement sur cet ordinateur, ou partout
 
-PassKeel peut synchroniser les profils, chiffrés, avec votre compte : ils sont alors aussi sur vos autres ordinateurs et reviennent si votre portable est perdu ou remplacé. Pour séparer travail et vie privée, vous choisissez profil par profil :
+À partir de Solo, PassKeel peut synchroniser les profils, chiffrés, avec votre compte : ils sont alors aussi sur vos autres ordinateurs et reviennent si votre portable est perdu ou remplacé. Pour séparer travail et vie privée, vous choisissez profil par profil :
 
 - Synchronisez Perso pour qu’il vous suive sur l’ordinateur de la maison.
 - Réglez Travail sur **Only on this computer** si votre entreprise préfère que les données de travail restent sur la machine de travail. La synchronisation ne l’envoie jamais.

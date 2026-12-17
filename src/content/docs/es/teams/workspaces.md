@@ -2,7 +2,7 @@
 title: 'Espacios de trabajo, roles e invitaciones'
 nav: 'Espacios de trabajo y roles'
 slug: teams/workspaces
-description: 'Cree un espacio de trabajo de equipo, invite a personas, elija roles (owner, admin, manager, member, viewer), gestione los puestos, quite miembros y traspase un equipo.'
+description: 'Cree un espacio de trabajo de equipo, invite a personas, elija roles (owner, admin, manager, member, viewer), gestione los miembros y los puestos, quite miembros y traspase un equipo.'
 keywords: 'team workspace roles owner admin manager member viewer invite invitation seats remove member leave team make owner security key fingerprint equipo espacio de trabajo roles invitar invitación puestos quitar miembro abandonar el equipo clave de seguridad'
 ---
 
@@ -13,7 +13,7 @@ PassKeel organiza los perfiles en **espacios de trabajo**:
 
 El selector de espacios de trabajo también ofrece **All profiles** (todos los perfiles), que muestra en una sola lista todo lo que puede ver.
 
-Los espacios de trabajo de equipo están en todos los planes. A cuántas personas puede invitar depende de los puestos de su plan: Free y Solo tienen un puesto (usted), así que puede crear un equipo pero aún no invitar a nadie; Pro tiene 3, Team 10 y Scale ilimitados.
+Los espacios de trabajo de equipo funcionan mediante la sincronización, así que están desde Solo. A cuántas personas puede invitar depende de los miembros de su plan: Solo tiene uno (usted), así que puede crear un equipo pero aún no invitar a nadie; Pro tiene 3, Team 10 y Scale 30, y Team y Scale pueden añadir miembros hasta 100 en total.
 
 ## Crear un equipo
 
@@ -69,17 +69,19 @@ La persona invitada ve **Invitations for you** (invitaciones para usted) en Pass
 
 Los owners, admins y managers que se unen necesitan la clave del equipo, que la computadora de un owner o de un admin transmite automáticamente en un minuto aproximadamente. Hasta entonces, su pertenencia muestra «Waiting for key» (esperando la clave).
 
-## Puestos
+## Miembros (puestos)
 
-Un **puesto** es una persona. Los puestos de un plan cubren a todas las personas de todos los equipos de los que es propietario el owner, incluido el propio owner, más las invitaciones pendientes a personas que aún no son miembros. La pestaña **Members** muestra «*n* of 10 seats used» (*n* de 10 puestos usados).
+Un **puesto** es un miembro, es decir, una persona. Los puestos de un plan cubren a todas las personas de todos los equipos de los que es propietario el owner, incluido el propio owner, más las invitaciones pendientes a personas que aún no son miembros. La pestaña **Members** muestra «*n* of 10 seats used» (*n* de 10 puestos usados).
 
-| Plan | Puestos |
+| Plan | Miembros |
 |---|---|
-| Free | 1 |
+| Free | 1 (sin espacios de trabajo de equipo: Free no tiene sincronización) |
 | Solo | 1 |
 | Pro | 3 |
-| Team | 10 incluidos; puestos adicionales a 2 US$ al mes cada uno |
-| Scale | Ilimitados |
+| Team | 10 incluidos; miembros adicionales a 2 US$ al mes cada uno, hasta 100 en total |
+| Scale | 30 incluidos; miembros adicionales a 2 US$ al mes cada uno, hasta 100 en total |
+
+¿Más de 100 miembros? Escriba a [sales@passkeel.com](mailto:sales@passkeel.com) para un plan a medida.
 
 Si una invitación superara el límite: «The Team plan has 10 seats and 10 are in use (members and pending invitations); upgrade for more» (el plan Team tiene 10 puestos y los 10 están en uso, contando miembros e invitaciones pendientes; mejore el plan para tener más). Cancele las invitaciones pendientes que ya no necesite para liberar puestos.
 
@@ -103,7 +105,7 @@ Quitar a alguien le impide abrir los perfiles del equipo y leer cualquier cosa q
 
 ## Traspasar un equipo
 
-El owner puede elegir **Make owner…** (hacer owner) en un admin: «You become an admin. Their plan must have room for the team.» (Usted pasa a ser admin. Su plan debe tener espacio para el equipo.) A partir de entonces se aplican al equipo los límites de perfiles y de puestos del plan de esa persona.
+El owner puede elegir **Make owner…** (hacer owner) en un admin: «You become an admin. Their plan must have room for the team.» (Usted pasa a ser admin. Su plan debe tener espacio para el equipo.) A partir de entonces se aplican al equipo los límites de perfiles y de miembros del plan de esa persona.
 
 ## Claves de seguridad
 

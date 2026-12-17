@@ -3,7 +3,7 @@ import type { HomeStrings } from './en';
 
 const home: HomeStrings = {
   meta: {
-    description: 'PassKeel betreibt viele isolierte Browserprofile unter Windows – jedes mit eigenem, stimmigem Fingerprint, eigenem Proxy, eigenen Cookies und Erweiterungen – auf Keel, unserem Chromium-basierten Browser. Verschlüsselter Sync, Teams, Automatisierung. Kostenlos für 5 Profile; 50 Profile für 5 $.',
+    description: 'PassKeel betreibt viele isolierte Browserprofile unter Windows – jedes mit eigenem, stimmigem Fingerprint, eigenem Proxy, eigenen Cookies und Erweiterungen – auf Keel, unserem Chromium-basierten Browser. Verschlüsselter Sync, Teams, Automatisierung. Kostenlos für 5 Profile; 50 Profile für 7 $.',
   },
   hero: {
     badge: 'Browser-Profilmanager für Windows · kostenlos für 5 Profile',
@@ -163,7 +163,7 @@ const home: HomeStrings = {
     items: [
       { q: 'Was ist PassKeel?', a: 'Eine Windows-App, mit der Sie viele Browserprofile nebeneinander betreiben. Jedes Profil ist isoliert (eigene Cookies, eigener Speicher, eigener Proxy und eigene Erweiterungen) und zeigt Websites ein einziges, stimmiges Gerät. Die Profile laufen in Keel, unserem eigenen Chromium-basierten Browser.' },
       { q: 'Was ist Keel Browser?', a: 'Unser Browser auf Basis von Chromium 160. PassKeel führt jedes Profil darin aus, und Sie können ihn auch eigenständig als Alltagsbrowser installieren – mit eingeschaltetem Memory Saver und abgeschaltetem Gemini, Lens, Shopping und Topics. <a class="link" href="{keel}">Mehr über Keel</a>.' },
-      { q: 'Ist PassKeel kostenlos?', a: 'Ja. Der Free-Tarif bietet 5 Profile mit allen Funktionen, einschließlich verschlüsseltem Sync, lokaler API und Fenster-Synchronizer, ohne tägliche Startlimits. Kostenpflichtige Tarife bringen mehr Profile, Plätze und Speicher: 50 Profile für 5 $, Teams mit 10 Personen ab 39 $. <a class="link" href="{pricing}">Tarife vergleichen</a>.' },
+      { q: 'Ist PassKeel kostenlos?', a: 'Ja. Der Free-Tarif bietet 5 Profile mit dem Anti-Detect-Browser, Proxys, Erweiterungen, dem Fenster-Synchronizer und Mails, ohne tägliche Startlimits. Kostenpflichtige Tarife bringen mehr Profile und Mitglieder, verschlüsselten Sync, die lokale API, den Recorder und Outreach: 50 Profile für 7 $, Teams mit 10 Personen ab 49 $. <a class="link" href="{pricing}">Tarife vergleichen</a>.' },
       { q: 'Macht mich PassKeel unerkennbar?', a: 'Das kann kein Produkt versprechen, und wir tun es auch nicht. PassKeel macht jedes Profil zu einem stimmigen, gewöhnlich wirkenden Gerät und hält die Profile getrennt. Ob eine Website mehrere Konten erlaubt, bestimmen die Regeln dieser Website – und an die müssen Sie sich halten.' },
       { q: 'Auf welchen Systemen läuft es?', a: 'Windows 10 und 11, 64 Bit, installiert aus dem Microsoft Store (oder mit winget), der PassKeel aktuell hält. macOS und Linux sind geplant; einen Termin gibt es noch nicht.' },
       { q: 'Kann ich meine eigenen Proxys verwenden?', a: 'Ja. Fügen Sie HTTP-, HTTPS- und SOCKS5-Proxys einzeln oder als Liste hinzu, prüfen und benennen Sie sie und weisen Sie jedem Profil einen zu. PassKeel ist kein Proxy-Anbieter.' },

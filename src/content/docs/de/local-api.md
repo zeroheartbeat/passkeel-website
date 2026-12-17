@@ -148,8 +148,8 @@ Browser können beim WebSocket-Handshake keine Header setzen, daher steht der Sc
 ## Grenzen
 
 - **Ratenbegrenzung:** 3.000 Anfragen pro Minute und Schlüssel, mit Spitzen bis zu 200. Über der Grenze antworten Anfragen mit `429` und der Anzahl Sekunden, die zu warten sind.
-- **Tarifgrenzen** gelten wie in der App: die Anzahl der Profile, gleichzeitige Automatisierungsausführungen, Zeitpläne und der Fenster-Synchronizer. Siehe [Tarife und Grenzen](/docs/account/plans).
-- Die lokale API, die SDKs und die Verbindungen für Puppeteer, Playwright und Selenium sind in jedem Tarif enthalten, auch in Free.
+- **Tarifgrenzen** gelten wie in der App: die Anzahl der Profile, gleichzeitige Automatisierungsausführungen, Zeitpläne (ab Pro) und der Fenster-Synchronizer. Siehe [Tarife und Grenzen](/docs/account/plans).
+- Die lokale API mit API-Schlüssel, die SDKs und die Verbindungen für Puppeteer, Playwright und Selenium sind ab Solo enthalten; in Free antworten Anfragen mit API-Schlüssel mit `403 plan_not_allowed`. Die eigenen Aufrufe der PassKeel-App werden nie abgelehnt.
 
 ## Die OpenAPI-Beschreibung
 

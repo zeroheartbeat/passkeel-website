@@ -22,7 +22,7 @@ Cada perfil se ejecuta en **Keel**, un navegador basado en Chromium que compilam
 - **Equipos**: roles, puestos, permisos por perfil, uso compartido con otras cuentas y transferencias.
 - **Automatización**: una API local con SDK para Python y Node.js, conexión con Puppeteer, Playwright y Selenium, una grabadora sin código con programaciones y un sincronizador de ventanas.
 
-El plan Free incluye 5 perfiles con todas las funciones. Los planes de pago empiezan en 5 US$ al mes por 50 perfiles; consulte los [precios](/pricing).
+El plan Free incluye 5 perfiles con el navegador antidetección, proxies, extensiones y Mails. Los planes de pago empiezan en 7 US$ al mes por 50 perfiles, con sincronización cifrada y API local; consulte los [precios](/pricing).
 
 ## Lo que no prometemos
 

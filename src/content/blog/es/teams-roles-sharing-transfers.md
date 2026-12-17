@@ -35,7 +35,7 @@ Algunas acciones están limitadas a propósito. Solo los owners y los admins pue
 
 **Invite people**, en la pestaña Members, pide una dirección de correo electrónico y un rol, y el selector de roles explica qué puede hacer cada uno. La persona recibe un correo y ve la invitación en PassKeel; necesita una cuenta de PassKeel para unirse. Las invitaciones caducan a los 7 días.
 
-Un **puesto** es una persona. Los puestos vienen con su plan (Pro 3, Team 10, Scale ilimitados) y cubren a todas las personas de todos los equipos de los que es owner el titular, incluido él mismo, además de las invitaciones pendientes. Las computadoras no cuentan: cada persona puede usar PassKeel en tantas computadoras propias como quiera.
+Un **puesto** es una persona. Los puestos vienen con su plan (Pro 3, Team 10, Scale 30) y cubren a todas las personas de todos los equipos de los que es owner el titular, incluido él mismo, además de las invitaciones pendientes. Las computadoras no cuentan: cada persona puede usar PassKeel en tantas computadoras propias como quiera.
 
 ## Compartir un perfil
 
@@ -52,13 +52,13 @@ En equipos grandes, compartir perfiles uno por uno se vuelve tedioso enseguida. 
 
 ## Compartir fuera del equipo
 
-A veces quien necesita un perfil no está en su equipo: un cliente que quiere revisar su propia cuenta o un colaborador externo durante una semana. En todos los planes, **Share with any PassKeel account** comparte un perfil con cualquier persona que tenga una cuenta de PassKeel, con cualquier plan, Free incluido. El perfil sigue contando solo para su plan.
+A veces quien necesita un perfil no está en su equipo: un cliente que quiere revisar su propia cuenta o un colaborador externo durante una semana. En todos los planes con sincronización (a partir de Solo), **Share with any PassKeel account** comparte un perfil con cualquier persona que tenga una cuenta de PassKeel, con cualquier plan, Free incluido. El perfil sigue contando solo para su plan.
 
 ## Transferencias
 
 Al compartir, el perfil sigue siendo suyo. Una **transferencia** lo entrega para siempre: el perfil pasa a la otra cuenta con todas sus versiones y datos, cuenta para el plan de esa cuenta y usted pierde el acceso en cuanto la otra persona acepta. Es la herramienta adecuada cuando una cuenta cambia de manos: un cliente pasa a gestionar sus cuentas internamente o un proyecto se traslada a otra empresa.
 
-Las transferencias se ofrecen por dirección de correo electrónico, esperan a que el destinatario pulse **Accept** o **Decline** y caducan a los 14 días. Están disponibles en todos los planes.
+Las transferencias se ofrecen por dirección de correo electrónico, esperan a que el destinatario pulse **Accept** o **Decline** y caducan a los 14 días. Están disponibles en todos los planes con sincronización (a partir de Solo).
 
 ## Quién hizo qué
 
@@ -76,4 +76,4 @@ Por tanto: comparta con personas de confianza, asigne a cada una el rol y los pe
 
 ## Primeros pasos
 
-Los equipos de más de una persona necesitan un plan con puestos para todos: Pro (3 puestos), Team (10, puestos adicionales a 2 US$ al mes cada uno) o Scale (ilimitados). Las guías lo explican paso a paso: [espacios de trabajo, roles e invitaciones](/docs/teams/workspaces), [uso compartido, permisos y transferencias](/docs/teams/sharing) y [los registros de auditoría y de actividad](/docs/teams/activity-log).
+Los equipos de más de una persona necesitan un plan con puestos para todos: Pro (3 puestos), Team (10) o Scale (30). En Team y Scale, los puestos adicionales cuestan 2 US$ al mes cada uno, hasta 100 en total; para más, contáctenos. Las guías lo explican paso a paso: [espacios de trabajo, roles e invitaciones](/docs/teams/workspaces), [uso compartido, permisos y transferencias](/docs/teams/sharing) y [los registros de auditoría y de actividad](/docs/teams/activity-log).

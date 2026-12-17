@@ -11,7 +11,7 @@ Genau dafür gibt es den Cloud-Sync von PassKeel. Dieser Beitrag geht die Routin
 
 ## Tag eins: Anmeldung am zweiten Computer
 
-Installieren Sie PassKeel auf Ihrem Heim-PC und melden Sie sich mit demselben Konto an wie im Büro. Es gibt nichts zu exportieren oder zu importieren und nichts einzuschalten: Der Sync ist **standardmäßig aktiv**, solange Sie angemeldet sind – in jedem Tarif, auch in Free.
+Installieren Sie PassKeel auf Ihrem Heim-PC und melden Sie sich mit demselben Konto an wie im Büro. Es gibt nichts zu exportieren oder zu importieren und nichts einzuschalten: Der Sync ist **standardmäßig aktiv**, solange Sie angemeldet sind – ab Solo in jedem Tarif (in Free bleiben Profile auf einem Computer).
 
 Nach etwa einer Minute erscheinen Ihre Profile aus dem Büro in der Liste. Namen, Gruppen, Tags, Notizen, Einstellungen und Proxys kommen sofort mit. Die Dateien der Profile (Cookies, Speicher, Anmeldungen usw.) werden nicht alle auf einmal heruntergeladen: Jedes Profil zeigt **In the cloud**, bis Sie es öffnen, und wird beim ersten Öffnen heruntergeladen. Ein Heimcomputer, der nur drei Ihrer dreißig Profile jemals öffnet, lädt auch nur diese drei herunter.
 

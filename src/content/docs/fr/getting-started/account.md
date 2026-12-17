@@ -6,7 +6,7 @@ description: 'Créez votre compte PassKeel, confirmez votre adresse e-mail, conn
 keywords: 'inscription créer un compte connexion se connecter e-mail confirmation lien deux étapes double authentification mot de passe oublié réinitialiser sign up register create account login sign in verification e-mail confirm link two-step 2fa totp authenticator forgot password reset'
 ---
 
-Toute personne qui utilise PassKeel a un compte PassKeel, formule Free comprise. Le compte porte votre formule, vous permet de synchroniser des profils entre ordinateurs et de les partager avec une équipe. Vous le créez dans l’application ; il n’y a ni connexion ni inscription sur le site web.
+Toute personne qui utilise PassKeel a un compte PassKeel, formule Free comprise. Le compte porte votre formule et, dans les formules avec synchronisation, vous permet de synchroniser des profils entre ordinateurs et de les partager avec une équipe. Vous le créez dans l’application ; il n’y a ni connexion ni inscription sur le site web.
 
 <div class="pk-note pk-info">
 

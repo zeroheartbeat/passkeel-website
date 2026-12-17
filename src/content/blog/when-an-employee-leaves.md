@@ -17,7 +17,7 @@ Neither outcome should depend on how the goodbye went. The fix is to decide, fro
 
 ## Step one: work profiles live in a team workspace
 
-PassKeel organises profiles in **workspaces**. Every account has **My profiles**, its personal workspace. A **team workspace** is shared with the people you work with, and it's on every plan; how many people you can invite depends on your plan's seats (Pro has 3, Team 10, Scale unlimited).
+PassKeel organises profiles in **workspaces**. Every account has **My profiles**, its personal workspace. A **team workspace** is shared with the people you work with, and it comes with every plan that has sync; how many people you can invite depends on your plan's seats (Pro has 3, Team 10, Scale 30, with extra seats on Team and Scale).
 
 The difference matters at a departure:
 

@@ -11,7 +11,7 @@ That is what PassKeel's cloud sync is for. This post walks through the office-an
 
 ## Day one: sign in on the second computer
 
-Install PassKeel on your home PC and sign in with the same account you use at the office. There's nothing to export or import, and nothing to turn on: sync is **on by default** while you're signed in, on every plan, including Free.
+Install PassKeel on your home PC and sign in with the same account you use at the office. There's nothing to export or import, and nothing to turn on: sync is **on by default** while you're signed in, on Solo and every plan above it (Free keeps profiles on one computer).
 
 Within about a minute, your profiles from the office appear in the list. Their names, groups, tags, notes, settings and proxies come across straight away. The profiles' files (cookies, storage, logins and so on) don't all download at once; each profile shows **In the cloud** until you open it, and downloads the first time you do. A home computer that only ever opens three of your thirty profiles only downloads those three.
 

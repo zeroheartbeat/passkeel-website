@@ -2,7 +2,7 @@
 title: 'Espaces de travail, rôles et invitations'
 nav: 'Espaces de travail et rôles'
 slug: teams/workspaces
-description: 'Créez un espace de travail d’équipe, invitez des personnes, choisissez les rôles (owner, admin, manager, member, viewer), gérez les sièges, retirez des membres et cédez une équipe.'
+description: 'Créez un espace de travail d’équipe, invitez des personnes, choisissez les rôles (owner, admin, manager, member, viewer), gérez les membres et les sièges, retirez des membres et cédez une équipe.'
 keywords: 'équipe espace de travail rôles propriétaire inviter invitation sièges retirer un membre quitter l’équipe céder clé de sécurité team workspace roles owner admin manager member viewer invite invitation seats remove member leave team make owner security key fingerprint'
 ---
 
@@ -13,7 +13,7 @@ PassKeel organise les profils en **espaces de travail** :
 
 Le sélecteur d’espace de travail propose aussi **All profiles** (tous les profils), qui affiche dans une seule liste tout ce que vous pouvez voir.
 
-Les espaces de travail d’équipe sont disponibles dans chaque formule. Le nombre de personnes que vous pouvez inviter dépend des sièges de votre formule : Free et Solo ont un siège (vous) ; vous pouvez donc créer une équipe, mais pas encore inviter qui que ce soit ; Pro en a 3, Team 10 et Scale un nombre illimité.
+Les espaces de travail d’équipe passent par la synchronisation : ils sont donc disponibles à partir de Solo. Le nombre de personnes que vous pouvez inviter dépend des membres de votre formule : Solo en a un (vous) ; vous pouvez donc créer une équipe, mais pas encore inviter qui que ce soit ; Pro en a 3, Team 10 et Scale 30, et Team et Scale peuvent ajouter des membres jusqu’à 100 au total.
 
 ## Créer une équipe
 
@@ -71,17 +71,19 @@ La personne invitée voit **Invitations for you** (invitations pour vous) dans P
 
 Les owners, admins et managers qui rejoignent l’équipe ont besoin de la clé de l’équipe, que l’ordinateur d’un owner ou d’un admin leur transmet automatiquement en une minute environ. D’ici là, leur adhésion affiche « Waiting for key » (en attente de la clé).
 
-## Sièges
+## Membres (sièges)
 
-Un **siège** correspond à une personne. Les sièges d’une formule couvrent toutes les personnes de toutes les équipes dont l’owner est propriétaire, owner compris, plus les invitations en attente adressées à des personnes qui ne sont pas encore membres. L’onglet **Members** affiche « *n* of 10 seats used » (*n* sièges utilisés sur 10).
+Un **siège** correspond à un membre, c’est-à-dire une personne. Les sièges d’une formule couvrent toutes les personnes de toutes les équipes dont l’owner est propriétaire, owner compris, plus les invitations en attente adressées à des personnes qui ne sont pas encore membres. L’onglet **Members** affiche « *n* of 10 seats used » (*n* sièges utilisés sur 10).
 
-| Formule | Sièges |
+| Formule | Membres |
 |---|---|
-| Free | 1 |
+| Free | 1 (pas d’espaces de travail d’équipe : Free n’a pas de synchronisation) |
 | Solo | 1 |
 | Pro | 3 |
-| Team | 10 inclus ; sièges supplémentaires à 2 $ par mois chacun |
-| Scale | Illimités |
+| Team | 10 inclus ; membres supplémentaires à 2 $ par mois chacun, jusqu’à 100 au total |
+| Scale | 30 inclus ; membres supplémentaires à 2 $ par mois chacun, jusqu’à 100 au total |
+
+Plus de 100 membres ? Écrivez à [sales@passkeel.com](mailto:sales@passkeel.com) pour une formule sur mesure.
 
 Si une invitation dépasse la limite : « The Team plan has 10 seats and 10 are in use (members and pending invitations); upgrade for more » (la formule Team a 10 sièges, tous utilisés ; passez à une formule supérieure pour en avoir plus). Annulez les invitations en attente dont vous n’avez plus besoin pour libérer des sièges.
 
@@ -105,7 +107,7 @@ Retirer quelqu’un l’empêche d’ouvrir les profils de l’équipe et de lir
 
 ## Céder une équipe
 
-L’owner peut choisir **Make owner…** (nommer propriétaire) sur un admin : « You become an admin. Their plan must have room for the team. » (vous devenez admin ; sa formule doit avoir de la place pour l’équipe). Les limites de profils et de sièges de sa formule s’appliquent alors à l’équipe.
+L’owner peut choisir **Make owner…** (nommer propriétaire) sur un admin : « You become an admin. Their plan must have room for the team. » (vous devenez admin ; sa formule doit avoir de la place pour l’équipe). Les limites de profils et de membres de sa formule s’appliquent alors à l’équipe.
 
 ## Clés de sécurité
 

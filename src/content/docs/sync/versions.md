@@ -11,10 +11,10 @@ Every upload of a synced profile becomes a new **version** in the cloud. PassKee
 
 | Plan | Earlier versions per profile |
 |---|---|
-| Free | 1 |
+| Free | None (Free has no sync) |
 | Solo, Pro, Team and Scale | 5 |
 
-On every plan, up to 5 **conflict versions** are kept on top. Versions are kept by number, not by age: each upload drops the oldest one beyond your plan's count.
+On every plan with sync, up to 5 **conflict versions** are kept on top. Versions are kept by number, not by age: each upload drops the oldest one beyond your plan's count.
 
 ## Restore a version
 

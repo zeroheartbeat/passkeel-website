@@ -92,6 +92,6 @@ A separate device identity is worth having when your accounts belong to differen
 
 ## Getting started
 
-PassKeel is free for 5 profiles, with every feature. Install it from the Microsoft Store on the [download page](/download), choose **New profile**, give it a name and open it. There is nothing to set up for the fingerprint.
+PassKeel is free for 5 profiles, with proxies and extensions. Install it from the Microsoft Store on the [download page](/download), choose **New profile**, give it a name and open it. There is nothing to set up for the fingerprint.
 
 If you're curious, open the profile's editor and choose **Fingerprint**. The line at the top describes the device that this profile shows to websites. What each value means is in [Fingerprint settings](/docs/profiles/fingerprint), and [Your first profile](/docs/getting-started/first-profile) walks you through the rest.

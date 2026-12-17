@@ -148,7 +148,7 @@ test('B: Free is the Store badge; Team seats default 10, 12 reaches the checkout
   await page.goto(`/pricing?${q()}`);
   await page.locator('[data-seats="team"]').fill('9');
   await page.click('[data-choose="team"]');
-  await expect(page.locator('[data-choose-err="team"]')).toContainText('seats');
+  await expect(page.locator('[data-choose-err="team"]')).toContainText('members');
   expect(checkouts().length).toBe(before + 1);
 
   // Free: no checkout, the Microsoft Store badge (opens the Store page in a new tab; not followed here).

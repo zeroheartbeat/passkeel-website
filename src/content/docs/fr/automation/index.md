@@ -96,12 +96,14 @@ Les planifications s’exécutent dans le service d’arrière-plan de PassKeel,
 
 ## Limites des formules
 
-L’automatisation est identique dans chaque formule, Free comprise :
+L’enregistreur, les exécutions et les planifications sont disponibles avec Pro, Team et Scale (avec Free et Solo, PassKeel indique ce qu’ils font et quelle formule les inclut). Les limites sont les mêmes dans ces formules :
 
-| | Toutes les formules |
+| | Pro, Team et Scale |
 |---|---|
 | Profils en même temps dans une exécution | Jusqu’à 50 |
 | Planifications | Jusqu’à 200 |
+
+Les planifications créées restent enregistrées après un passage à une formule qui ne les inclut pas, mais ne s’exécutent pas, et disent pourquoi. L’API locale avec une clé d’API (et donc Puppeteer, Playwright, Selenium et les SDK) est disponible à partir de Solo ; le synchroniseur de fenêtres, dans chaque formule.
 
 Les profils d’une exécution comptent dans la limite de profils de votre formule comme tous les autres. Voir [Formules et limites](/docs/account/plans).
 

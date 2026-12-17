@@ -13,13 +13,13 @@ AdsPower es uno de los navegadores multiperfil más conocidos, y muchos usuarios
 
 | | PassKeel | AdsPower |
 |---|---|---|
-| Plan gratuito | 5 perfiles, todas las funciones, sin tarjeta | 2 perfiles, sin miembros de equipo; la sincronización en la nube, el uso compartido, las herramientas por lotes y la Local API no están en el plan gratuito |
-| Unos 50 perfiles | **Solo**: 50 perfiles, 5 US$ al mes | Plan **Professional**, con precio según el número de perfiles en su página (de 10 a 100 perfiles) |
-| Unos 200 perfiles | **Pro**: 200 perfiles y 3 puestos, 15 US$ al mes | **Business**: 61 US$ al mes por 200 perfiles, según el ejemplo de cálculo del propio AdsPower (0,90 US$ cada uno los 10 primeros, 0,30 US$ los 90 siguientes, 0,25 US$ los 100 siguientes) |
-| Equipos más grandes | **Team**: 1000 perfiles y 10 puestos, 39 US$ al mes (puestos adicionales a 2 US$ cada uno); **Scale**: 5000 perfiles, puestos ilimitados, 99 US$ al mes | Business hasta 5000 perfiles, Enterprise a partir de ahí, precio bajo consulta |
-| Miembros del equipo | Incluidos en el plan (1, 1, 3, 10, ilimitados) | Un superadministrador gratis en todos los planes; miembros a 5 US$ cada uno al mes |
-| Facturación más larga | El pago anual sale más barato (por ejemplo, Solo por 42 US$ al año) | Planes de 90, 360 y 540 días con un 15 %, 50 % y 60 % de descuento |
-| Funciones según el plan | Ninguna restricción: todos los planes tienen todas las funciones y solo se diferencian en los límites | Varias funciones dependen del plan (consulte la tabla comparativa de AdsPower) |
+| Plan gratuito | 5 perfiles con proxies, extensiones y Mails, sin tarjeta; sin sincronización ni API local | 2 perfiles, sin miembros de equipo; la sincronización en la nube, el uso compartido, las herramientas por lotes y la Local API no están en el plan gratuito |
+| Unos 50 perfiles | **Solo**: 50 perfiles, 7 US$ al mes | Plan **Professional**, con precio según el número de perfiles en su página (de 10 a 100 perfiles) |
+| Unos 200 perfiles | **Pro**: 200 perfiles y 3 puestos, 19 US$ al mes | **Business**: 61 US$ al mes por 200 perfiles, según el ejemplo de cálculo del propio AdsPower (0,90 US$ cada uno los 10 primeros, 0,30 US$ los 90 siguientes, 0,25 US$ los 100 siguientes) |
+| Equipos más grandes | **Team**: 1000 perfiles y 10 puestos, 49 US$ al mes; **Scale**: 5000 perfiles y 30 puestos, 129 US$ al mes (en ambos, puestos adicionales a 2 US$ cada uno, hasta 100 en total) | Business hasta 5000 perfiles, Enterprise a partir de ahí, precio bajo consulta |
+| Miembros del equipo | Incluidos en el plan (1, 1, 3, 10, 30); más en Team y Scale a 2 US$ cada uno al mes | Un superadministrador gratis en todos los planes; miembros a 5 US$ cada uno al mes |
+| Facturación más larga | El pago anual sale un 30 % más barato, aproximadamente (por ejemplo, Solo por 58,80 US$ al año) | Planes de 90, 360 y 540 días con un 15 %, 50 % y 60 % de descuento |
+| Funciones según el plan | Todos los planes tienen el navegador, los proxies, las extensiones y Mails; sincronización y API local desde Solo, grabadora, programaciones y Outreach desde Pro | Varias funciones dependen del plan (consulte la tabla comparativa de AdsPower) |
 
 ## En qué destaca AdsPower
 
@@ -33,8 +33,8 @@ Preferimos que elija la herramienta adecuada a que tenga que cambiar dos veces, 
 
 ## En qué destaca PassKeel
 
-- **Precio por perfil.** 50 perfiles por 5 US$ y 200 perfiles con 3 puestos por 15 US$ al mes.
-- **Sin funciones restringidas por plan.** La sincronización en la nube, el uso compartido, la API local, el sincronizador y la importación están en todos los planes, Free incluido; los planes solo se diferencian en perfiles, puestos y almacenamiento.
+- **Precio por perfil.** 50 perfiles por 7 US$ y 200 perfiles con 3 puestos por 19 US$ al mes.
+- **Pocos niveles de funciones.** Los proxies, las extensiones, el sincronizador y la importación están en todos los planes, Free incluido; la sincronización en la nube, el uso compartido y la API local están en todos los planes de pago, desde 7 US$ al mes.
 - **Coherencia antes que opciones.** Cada perfil es un único dispositivo creíble: la versión del navegador en el user agent es la versión real de Keel, la tarjeta gráfica corresponde a la familia de su hardware, y la zona horaria, el idioma y la ubicación siguen al proxy del perfil. Más detalles en [por qué la coherencia gana a la aleatoriedad](/blog/fingerprint-consistency).
 - **Cifrado en su computadora.** Los perfiles se cifran en su computadora (AES-GCM, con claves derivadas de su contraseña mediante Argon2id) antes de sincronizarse, y nuestros servidores guardan texto cifrado. También somos transparentes sobre la única excepción: una clave de recuperación sellada para que pueda restablecer una contraseña olvidada. Consulte [Seguridad](/security).
 - **Nuestro propio navegador.** Keel lo compilamos y actualizamos nosotros, y aplica por sí mismo los ajustes de cada perfil: se niega a arrancar con una combinación que no cuadra. Consulte [Keel Browser](/products/keel-browser).
@@ -43,6 +43,6 @@ Preferimos que elija la herramienta adecuada a que tenga que cambiar dos veces, 
 
 PassKeel lee la exportación del propio AdsPower: seleccione sus perfiles en AdsPower, elija **Export**, guárdelos como TXT o Excel y, en PassKeel, elija **Profiles › Import**. Se traspasan los nombres, grupos, notas, proxies, cookies y páginas de inicio; cada perfil recibe una huella digital nueva de PassKeel. Paso a paso: [Pasar de AdsPower a PassKeel](/docs/migrate/adspower).
 
-Empiece con el plan Free: 5 perfiles, todas las funciones, sin tarjeta. [Descargue PassKeel](/download) o consulte [todos los planes](/pricing).
+Empiece con el plan Free: 5 perfiles, sin tarjeta. [Descargue PassKeel](/download) o consulte [todos los planes](/pricing).
 
 <p class="text-sm text-muted">AdsPower es una marca comercial de su propietario. Esta comparación se basa en información pública en las fechas indicadas; si algo está desactualizado, escríbanos a support@passkeel.com y lo corregiremos.</p>

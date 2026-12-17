@@ -7,15 +7,16 @@ const client = {
   plan: PLAN_TEXT_EN as PlanText,
   showCompare: 'Show detailed comparison',
   hideCompare: 'Hide detailed comparison',
-  seatsBetween: 'Choose between {min} and {max} seats.',
-  seatsAtLeast: 'Choose at least {min} seats.',
+  seatsBetween: 'Choose between {min} and {max} members.',
+  seatsAtLeast: 'Choose at least {min} members.',
   opening: 'Opening checkout…',
   /** Shown when the server gives no message of its own. */
   httpError: 'Checkout couldn’t start (HTTP {status}). Try again in a minute.',
   retryAfter: 'Try again in {s} seconds.',
   unreachable: 'Can’t reach the PassKeel service right now. Try again in a minute.',
   choose: 'Choose {plan}',
-  noteTeam: 'From 10 seats. Secure checkout by Polar; cancel any time.',
+  /** A plan that sells extra members; {n} = members included. */
+  noteSeats: 'From {n} members. Secure checkout by Polar; cancel any time.',
   note: 'Secure checkout by Polar; cancel any time.',
   footOpen: 'Prices in US dollars, before any taxes. Polar, our payment provider and merchant of record, sends receipts and invoices; change or cancel a plan in Polar’s customer portal. Launch prices are locked for early customers for as long as they stay subscribed.',
   /** The FAQ question whose answer changes once checkout is open (must equal faq.items[0].q in en.ts). */

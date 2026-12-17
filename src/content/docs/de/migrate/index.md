@@ -55,7 +55,7 @@ Websites bemerken eventuell, dass sich ein Konto nun von einem anderen Gerät au
 
 ## Platz im Tarif
 
-Der gesamte Import muss in Ihren Tarif passen. Passt er nicht, sagt der Assistent, wie viele Profile passen, und bietet an, nur die ersten zu importieren. Free umfasst 5 Profile, Solo 50, Pro 200; siehe [Preise](/pricing). Jeder Tarif bietet jede Funktion, auch den Import.
+Der gesamte Import muss in Ihren Tarif passen. Passt er nicht, sagt der Assistent, wie viele Profile passen, und bietet an, nur die ersten zu importieren. Free umfasst 5 Profile, Solo 50, Pro 200; siehe [Preise](/pricing). Den Import gibt es in jedem Tarif.
 
 ## Nach dem Import
 

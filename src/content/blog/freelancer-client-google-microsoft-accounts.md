@@ -67,7 +67,7 @@ To be clear about the limits: PassKeel doesn't store or fill in your clients' pa
 
 ## How many profiles do you need?
 
-Count your clients, add one or two for yourself, and compare with [Pricing](/pricing). The Free plan holds 5 profiles, which already covers a freelancer with three or four regular clients; Solo holds 50. Every plan has every feature.
+Count your clients, add one or two for yourself, and compare with [Pricing](/pricing). The Free plan holds 5 profiles, which already covers a freelancer with three or four regular clients; Solo holds 50 and adds encrypted sync. Every plan has the anti-detect browser, proxies, extensions and Mails.
 
 If you also want to keep your own work and personal browsing apart on the same laptop, [Work and personal on one laptop](/blog/work-and-personal-on-one-laptop) walks through that side.
 

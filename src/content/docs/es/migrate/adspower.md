@@ -58,6 +58,6 @@ Si una columna no se reconoció (la exportación de Excel de AdsPower puede nomb
 
 ## Planes
 
-Free admite 5 perfiles, Solo 50 y Pro 200, y todos los planes tienen todas las funciones. Si el archivo tiene más filas de las que caben en su plan, el asistente lo indica y ofrece importar solo las primeras. Consulte [Precios](/pricing) o compare en [PassKeel frente a AdsPower](/blog/passkeel-vs-adspower).
+Free admite 5 perfiles, Solo 50 y Pro 200, y la importación está en todos los planes. Si el archivo tiene más filas de las que caben en su plan, el asistente lo indica y ofrece importar solo las primeras. Consulte [Precios](/pricing) o compare en [PassKeel frente a AdsPower](/blog/passkeel-vs-adspower).
 
 [Descargar PassKeel](/download) · [Todas las guías de migración](/docs/migrate)

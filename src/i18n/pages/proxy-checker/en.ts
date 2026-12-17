@@ -76,7 +76,7 @@ const proxyChecker = {
       ['Passwords stay encrypted', 'Stored encrypted on your computer, never shown in logs, left out of CSV exports.'],
     ],
     more: 'More about proxies in PassKeel',
-    free: 'Free for 5 profiles, every feature included. Windows 10 and 11.',
+    free: 'Free for 5 profiles, proxy checks included. Windows 10 and 11.',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -87,7 +87,7 @@ const proxyChecker = {
       { q: 'Which proxy types does PassKeel check?', a: 'HTTP, HTTPS and SOCKS5 (socks5h is read as SOCKS5), with or without a user name and password. SOCKS4 isn’t supported: it resolves host names on your computer, which leaks the sites you visit to your own network.' },
       { q: 'Does PassKeel show the anonymity level of a proxy?', a: 'No. It shows whether the proxy works, its speed, the exit IP websites will see, where that IP is (country, region, city) and which network it belongs to. That tells you the location and the network a site will see. Proxies that pass your real IP on in headers are rare among paid providers.' },
       { q: 'Do my proxy passwords leave my computer?', a: 'Not to check a proxy: the check runs on your computer, through the proxy, to public IP-echo pages (ipify, Amazon’s checkip, icanhazip), and the location comes from a database stored on your computer. Passwords are stored encrypted on your computer. If you sync a profile to your account, its proxy settings travel inside that profile’s encrypted sync data, like the rest of the profile.' },
-      { q: 'Is PassKeel’s proxy checker free?', a: 'Yes. PassKeel is free for 5 profiles with every feature included, proxy checks among them. It runs on Windows 10 and 11.' },
+      { q: 'Is PassKeel’s proxy checker free?', a: 'Yes. PassKeel is free for 5 profiles, proxies and proxy checks included. It runs on Windows 10 and 11.' },
       { q: 'What does “Not working” mean?', a: 'PassKeel tells you why in plain words: it can’t connect, it needs a password, the password is wrong, it’s too slow, the address wasn’t found, or the type is wrong (for example a SOCKS5 proxy added as HTTP).' },
       { q: 'Why does the proxy’s location matter for my browser?', a: 'Sites compare your IP’s location with your browser’s time zone and languages. In PassKeel, each profile’s time zone, languages and location follow its proxy’s exit by default. <a class="link" href="{fingerprints}">How fingerprints work in PassKeel</a>.' },
     ],

@@ -63,7 +63,7 @@ The missing computer's unsynced changes aren't thrown away. When it comes back, 
 
 Conflicts happen when the same profile changed in two places without either seeing the other's changes: after a take-over, or after someone chose **Open offline** while another computer had the profile. PassKeel never picks a winner silently. The profile shows **Two versions**, and its Sync dialog says "This profile was changed on two computers. We kept both", with a button to use the other version instead. The one you don't choose stays in the versions list.
 
-Separately, every upload becomes a version. Free keeps one earlier version, paid plans keep five, and all plans keep up to five conflict versions on top. **Restore** makes an earlier version current everywhere, and saves your unsynced changes as a version first, so a restore can itself be undone.
+Separately, every upload becomes a version. Every plan with sync (Solo and up) keeps five earlier versions, plus up to five conflict versions on top. **Restore** makes an earlier version current everywhere, and saves your unsynced changes as a version first, so a restore can itself be undone.
 
 ## Offline
 

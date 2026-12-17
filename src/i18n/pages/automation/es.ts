@@ -51,7 +51,7 @@ const automation: AutomationStrings = {
       'Los perfiles cerrados se abren para la ejecución y se cierran al terminar',
       'Registros y capturas de pantalla de cada perfil en cada ejecución',
       'Programaciones por intervalo o por expresión cron, mientras PassKeel está en marcha',
-      'Todos los planes, Free incluido, ejecutan en muchos perfiles y tienen programaciones',
+      'En Pro, Team y Scale, con programaciones; ejecuta en muchos perfiles',
     ],
     shotTitle: 'Programaciones',
   },

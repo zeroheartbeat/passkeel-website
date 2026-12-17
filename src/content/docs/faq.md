@@ -26,7 +26,7 @@ Windows 10 and 11, 64-bit. PassKeel is installed from the Microsoft Store (or wi
 
 ### Is it free?
 
-Yes, with 5 profiles, every feature and no daily launch limits. Paid plans (Solo $5, Pro $15, Team $39 and Scale $99 a month, less when billed yearly) add profiles, seats and storage; checkout opens soon. See [Plans and limits](/docs/account/plans).
+Yes, with 5 profiles, the anti-detect browser, proxies, extensions and Mails, and no daily launch limits. Paid plans (Solo $7, Pro $19, Team $49 and Scale $129 a month, about 30% less when billed yearly) add profiles, members and encrypted sync, then the local API (Solo), the recorder, schedules and Outreach (Pro); checkout opens soon. See [Plans and limits](/docs/account/plans).
 
 ### Can I create my account on the website?
 

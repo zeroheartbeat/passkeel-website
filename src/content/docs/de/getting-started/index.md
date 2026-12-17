@@ -25,7 +25,7 @@ Details: [PassKeel installieren](/docs/getting-started/install).
 
 PassKeel öffnet sich mit der Anmeldeseite. Wählen Sie **Create a free account** (Kostenloses Konto anlegen), geben Sie Ihre E-Mail-Adresse und ein Passwort ein, setzen Sie das Häkchen bei **I agree to the Usage policy** (Ich stimme der Nutzungsrichtlinie zu) und wählen Sie **Create account**. Öffnen Sie den Bestätigungslink, den wir Ihnen per E-Mail senden; die App meldet Sie dann von selbst an. Sie haben zuerst einen Tarif unter [Preise](/pricing) gekauft? Legen Sie das Konto mit derselben E-Mail-Adresse an, die Sie beim Bezahlen angegeben haben; der Tarif wird angewendet, sobald Sie die Adresse bestätigen.
 
-Jeder Benutzer hat ein Konto, auch im Tarif Free. Free umfasst 5 Profile, bietet jede Funktion und braucht keine Karte.
+Jeder Benutzer hat ein Konto, auch im Tarif Free. Free umfasst 5 Profile mit dem Anti-Detect-Browser, Proxys, Erweiterungen und Mails und braucht keine Karte.
 
 Details: [Konto anlegen und anmelden](/docs/getting-started/account).
 

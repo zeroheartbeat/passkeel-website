@@ -58,6 +58,6 @@ If a column wasn't recognised (AdsPower's Excel export can name columns differen
 
 ## Plans
 
-Free holds 5 profiles, Solo 50 and Pro 200, and every plan has every feature. If the file has more rows than your plan has room for, the wizard says so and offers to import the first ones only. See [Pricing](/pricing) or compare in [PassKeel vs AdsPower](/blog/passkeel-vs-adspower).
+Free holds 5 profiles, Solo 50 and Pro 200, and import is on every plan. If the file has more rows than your plan has room for, the wizard says so and offers to import the first ones only. See [Pricing](/pricing) or compare in [PassKeel vs AdsPower](/blog/passkeel-vs-adspower).
 
 [Download PassKeel](/download) · [All migration guides](/docs/migrate)

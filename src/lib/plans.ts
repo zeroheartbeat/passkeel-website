@@ -4,7 +4,9 @@
 
 /** One plan from GET /v1/plans (passkeel-dev server/src/plans.rs `public_json`, D556), keys in
  *  snake_case after normalizePlans. Prices in cents: monthly per month (null = not sold monthly, e.g.
- *  Free), annual for the WHOLE year (null = no yearly option), extra seat per month (null = not sold). */
+ *  Free), annual for the WHOLE year (null = no yearly option), extra seat per month (null = not sold).
+ *  Pricing v2 (17 Dec 2026, docs/PRICING_V2.md in passkeel-dev) adds mail accounts, the API and recorder
+ *  features, Outreach leads and whether the "Sent with PassKeel" line can be removed. */
 export type ApiPlan = {
   id: string;
   name: string;
@@ -16,6 +18,7 @@ export type ApiPlan = {
   max_extra_seats?: number;
   max_profiles: number;
   max_seats: number | null;
+  /** 0: no sync on this plan. */
   storage_bytes: number;
   profile_cap_bytes: number;
   versions: number;
@@ -24,6 +27,15 @@ export type ApiPlan = {
   max_followers?: number;
   outside_sharing?: boolean;
   kyc_required?: boolean;
+  mail_accounts?: number;
+  /** Local API used with an API key (browser automation through it). */
+  api?: boolean;
+  /** Recorder and schedules. */
+  recorder?: boolean;
+  /** Leads an Outreach workspace may store; 0 = no Outreach. */
+  outreach_leads?: number;
+  /** The "Sent with PassKeel" line on Outreach mail can be removed. */
+  badge_removable?: boolean;
 };
 
 export const PLANS_API = 'https://api.passkeel.com';
@@ -40,14 +52,29 @@ export function normalizePlans(raw: unknown): ApiPlan[] {
     const o: any = {};
     for (const [k, v] of Object.entries(r)) o[snake(k)] = v;
     if (typeof o.id !== 'string' || typeof o.max_profiles !== 'number' || !('monthly_cents' in o) || typeof o.storage_bytes !== 'number') continue;
+    // Pricing v2 values the server may send only inside `limits` (features, outreachLeads, outreachBadgeRemovable).
+    const lim = o.limits && typeof o.limits === 'object' ? o.limits : null;
+    const feat = lim && lim.features && typeof lim.features === 'object' ? lim.features : null;
+    if (feat) {
+      if (o.api === undefined && typeof feat.api === 'boolean') o.api = feat.api;
+      if (o.recorder === undefined && typeof feat.recorder === 'boolean') o.recorder = feat.recorder;
+    }
+    if (lim) {
+      if (o.outreach_leads === undefined && typeof lim.outreachLeads === 'number') o.outreach_leads = lim.outreachLeads;
+      if (o.badge_removable === undefined && typeof lim.outreachBadgeRemovable === 'boolean') o.badge_removable = lim.outreachBadgeRemovable;
+    }
     out.push(o as ApiPlan);
   }
   return out.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
 }
 
-/** The words and number style of the plan texts in one language. Templates fill {n}, {price}, {seats}, {size}.
- *  English is PLAN_TEXT_EN; German and French live in src/i18n/pages/pricing/client-<locale>.ts (also used by the
- *  browser when /de/pricing or /fr/pricing refreshes the numbers live). */
+/** The server already sells pricing v2 (it says which plans have the API and the recorder). An older answer
+ *  carries the plans of before 17 Dec 2026, so /pricing keeps its published numbers instead of mixing the two. */
+export const isPricingV2 = (plans: ApiPlan[]) => plans.length > 0 && plans.every((p) => typeof p.api === 'boolean' && typeof p.recorder === 'boolean');
+
+/** The words and number style of the plan texts in one language. Templates fill {n}, {price}, {seats}, {size}, {max}.
+ *  English is PLAN_TEXT_EN; German, French and Spanish live in src/i18n/pages/pricing/client-<locale>.ts (also used by
+ *  the browser when /de/pricing, /fr/pricing or /es/pricing refreshes the numbers live). */
 export type PlanText = {
   /** Intl locale for counts (1,000 / 1.000 / 1 000). */
   intl: string;
@@ -57,25 +84,45 @@ export type PlanText = {
   money: string;
   gb: string;
   mb: string;
-  unlimited: string;
+  /** "3 included" (members on a plan that sells extra members). */
   seatsIncluded: string;
-  unlimitedSeats: string;
+  /** "1 member", "3 members"; with "included" when extra members are sold. */
   seatOne: string;
   seatMany: string;
   seatOneIncluded: string;
   seatManyIncluded: string;
+  /** Card highlight: "Extra members $2 a month each, up to 100 in all". */
   extraSeats: string;
-  noLaunchLimits: string;
-  lastVersions: string;
   hProfiles: string;
   hStorage: string;
-  everyFeature: string;
+  /** Card highlight of a plan without sync. */
+  hNoSync: string;
+  hMail: string;
+  /** Card highlight of the plan without the API: what every plan has. */
+  hBasics: string;
+  /** With the API, without the recorder. */
+  hApi: string;
+  /** With the API and the recorder. */
+  hRecorder: string;
+  /** Outreach with the "Sent with PassKeel" line shown. */
+  hOutreach: string;
+  /** Outreach, the line removable. */
+  hOutreachClean: string;
   freeNote: string;
   monthlyNote: string;
   annualNote: string;
   monthlyOnly: string;
+  /** Comparison cell: "$2 / month each, up to 100 in all". */
   extraSeatCell: string;
-  notNeeded: string;
+  /** Comparison cell: the yearly total, "$58.80 a year". */
+  annualTotalCell: string;
+  /** Sync storage cell of a plan without sync. */
+  noSync: string;
+  /** "Sent with PassKeel" cell: shown / removable. */
+  badgeShown: string;
+  badgeRemovable: string;
+  /** An empty cell. */
+  none: string;
 };
 
 export const PLAN_TEXT_EN: PlanText = {
@@ -84,25 +131,31 @@ export const PLAN_TEXT_EN: PlanText = {
   money: '${n}',
   gb: 'GB',
   mb: 'MB',
-  unlimited: 'Unlimited',
   seatsIncluded: '{n} included',
-  unlimitedSeats: 'unlimited seats',
-  seatOne: '{n} seat',
-  seatMany: '{n} seats',
-  seatOneIncluded: '{n} seat included',
-  seatManyIncluded: '{n} seats included',
-  extraSeats: 'Extra seats {price} a month each',
-  noLaunchLimits: 'No daily launch limits',
-  lastVersions: 'Last {n} versions of every profile',
+  seatOne: '{n} member',
+  seatMany: '{n} members',
+  seatOneIncluded: '{n} member included',
+  seatManyIncluded: '{n} members included',
+  extraSeats: 'Extra members {price} a month each, up to {max} in all',
   hProfiles: '{n} profiles, {seats}',
   hStorage: '{size} encrypted sync storage',
-  everyFeature: 'Every feature included',
+  hNoSync: 'Profiles stay on this computer (no sync)',
+  hMail: '{n} mail accounts in Mails',
+  hBasics: 'Anti-detect browser, proxies, extensions and Mails',
+  hApi: 'Local API and browser automation',
+  hRecorder: 'Local API, recorder and schedules',
+  hOutreach: 'Outreach with {n} leads',
+  hOutreachClean: 'Outreach with {n} leads, no “Sent with PassKeel” line',
   freeNote: 'No card needed · free forever',
   monthlyNote: 'Billed monthly · {price} / month yearly',
   annualNote: 'Billed {price} once a year',
   monthlyOnly: 'Billed monthly only',
-  extraSeatCell: '{price} / month each',
-  notNeeded: 'Not needed',
+  extraSeatCell: '{price} / month each, up to {max} in all',
+  annualTotalCell: '{price}',
+  noSync: 'No sync',
+  badgeShown: 'Shown',
+  badgeRemovable: 'Removable',
+  none: '—',
 };
 
 /** Fill {key} placeholders. */
@@ -110,8 +163,8 @@ const fill = (tpl: string, vars: Record<string, string>) => Object.entries(vars)
 
 const nf = new Intl.NumberFormat('en-US');
 export const count = (n: number, T: PlanText = PLAN_TEXT_EN) => (T.intl === 'en-US' ? nf : new Intl.NumberFormat(T.intl)).format(n);
-/** Dollars: 5 → "5", 3.5 → "3.50" ("3,50" with a decimal comma). */
-export const dollars = (n: number, T: PlanText = PLAN_TEXT_EN) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', T.decimal));
+/** Dollars: 5 → "5", 1068 → "1,068" (the language's grouping), 4.9 → "4.90" ("4,90" with a decimal comma). */
+export const dollars = (n: number, T: PlanText = PLAN_TEXT_EN) => (Number.isInteger(n) ? count(n, T) : n.toFixed(2).replace('.', T.decimal));
 /** A price with its dollar sign where the language puts it: "$5" / "5 $". */
 export const money = (n: number, T: PlanText = PLAN_TEXT_EN) => fill(T.money, { n: dollars(n, T) });
 /** Bytes → "200 MB", "2 GB" (binary units, as the app counts). */
@@ -130,36 +183,53 @@ export type PlanView = {
   annual: number | null;
   /** The whole year's price. */
   annualTotal: number | null;
+  /** Extra member, per month. */
   extraSeat: number | null;
-  /** Seat-based plans (extra seats sold): the most seats a checkout can ask for (included +
-   *  max_extra_seats); null for plans without extra seats. */
+  /** Plans that sell extra members: the most members a checkout can ask for (included +
+   *  max_extra_seats); null for plans without extra members. */
   seatMax: number | null;
-  /** Seats included in the plan (the checkout minimum of a seat-based plan). */
+  /** Members included in the plan (the checkout minimum of a plan that sells extra members). */
   seatMin: number | null;
   profiles: string;
   seats: string;
-  /** No seat limit (the plan has unlimited seats). */
-  seatsUnlimited: boolean;
+  /** The plan has sync (storage above 0). */
+  sync: boolean;
   storage: string;
   profileCap: string;
   versions: string;
+  mail: string;
+  api: boolean;
+  recorder: boolean;
+  /** Outreach leads, 0 = no Outreach. */
+  leads: number;
+  badgeRemovable: boolean;
   highlights: string[];
 };
 
 export function view(p: ApiPlan, T: PlanText = PLAN_TEXT_EN): PlanView {
   const monthly = (p.monthly_cents ?? 0) / 100;
-  // Per month when billed yearly, rounded to the cent (4200 a year -> 3.50).
+  // Per month when billed yearly, rounded to the cent (5880 a year -> 4.90).
   const annual = p.annual_cents ? Math.round(p.annual_cents / 12) / 100 : null;
   const extraSeat = p.extra_seat_cents ? p.extra_seat_cents / 100 : null;
-  const unlimited = p.max_seats === null || p.max_seats === undefined;
-  const n = unlimited ? '' : count(p.max_seats as number, T);
-  const seats = unlimited ? T.unlimited : extraSeat ? fill(T.seatsIncluded, { n }) : n;
-  const seatText = unlimited ? T.unlimitedSeats : fill(p.max_seats === 1 ? (extraSeat ? T.seatOneIncluded : T.seatOne) : (extraSeat ? T.seatManyIncluded : T.seatMany), { n });
-  const third = extraSeat
-    ? fill(T.extraSeats, { price: money(extraSeat, T) })
-    : monthly === 0
-      ? T.noLaunchLimits
-      : fill(T.lastVersions, { n: count(p.versions, T) });
+  const seatsN = p.max_seats ?? 1;
+  const n = count(seatsN, T);
+  const seatMax = extraSeat ? seatsN + (p.max_extra_seats ?? 0) : null;
+  const seats = extraSeat ? fill(T.seatsIncluded, { n }) : n;
+  const seatText = fill(seatsN === 1 ? (extraSeat ? T.seatOneIncluded : T.seatOne) : (extraSeat ? T.seatManyIncluded : T.seatMany), { n });
+  const sync = p.storage_bytes > 0;
+  const api = p.api ?? true;
+  const recorder = p.recorder ?? true;
+  const leads = p.outreach_leads ?? 0;
+  const badgeRemovable = Boolean(p.badge_removable);
+  const mail = count(p.mail_accounts ?? 0, T);
+  const highlights = [
+    fill(T.hProfiles, { n: count(p.max_profiles, T), seats: seatText }),
+    sync ? fill(T.hStorage, { size: size(p.storage_bytes, T) }) : T.hNoSync,
+    fill(T.hMail, { n: mail }),
+    recorder ? T.hRecorder : api ? T.hApi : T.hBasics,
+  ];
+  if (leads > 0) highlights.push(fill(badgeRemovable ? T.hOutreachClean : T.hOutreach, { n: count(leads, T) }));
+  if (extraSeat && seatMax) highlights.push(fill(T.extraSeats, { price: money(extraSeat, T), max: count(seatMax, T) }));
   return {
     id: p.id,
     name: p.name,
@@ -167,36 +237,43 @@ export function view(p: ApiPlan, T: PlanText = PLAN_TEXT_EN): PlanView {
     annual,
     annualTotal: p.annual_cents ? p.annual_cents / 100 : null,
     extraSeat,
-    seatMin: extraSeat && p.max_seats ? p.max_seats : null,
-    seatMax: extraSeat && p.max_seats ? p.max_seats + (p.max_extra_seats ?? 0) : null,
+    seatMin: extraSeat ? seatsN : null,
+    seatMax,
     profiles: count(p.max_profiles, T),
     seats,
-    seatsUnlimited: unlimited,
-    storage: size(p.storage_bytes, T),
-    profileCap: size(p.profile_cap_bytes, T),
-    versions: count(p.versions, T),
-    highlights: [fill(T.hProfiles, { n: count(p.max_profiles, T), seats: seatText }), fill(T.hStorage, { size: size(p.storage_bytes, T) }), third, T.everyFeature],
+    sync,
+    storage: sync ? size(p.storage_bytes, T) : T.noSync,
+    profileCap: sync ? size(p.profile_cap_bytes, T) : T.none,
+    versions: sync ? count(p.versions, T) : T.none,
+    mail,
+    api,
+    recorder,
+    leads,
+    badgeRemovable,
+    highlights,
   };
 }
 
 /** Text of each [data-pv="<key>"] cell for a plan (pricing cards and comparison table). */
 export function cells(v: PlanView, T: PlanText = PLAN_TEXT_EN): Record<string, string> {
-  return {
+  const c: Record<string, string> = {
     monthly: dollars(v.monthly, T),
     annual: dollars(v.annual ?? 0, T),
     monthlyCell: money(v.monthly, T),
-    annualCell: money(v.annual ?? 0, T),
+    annualCell: v.annual === null ? T.none : money(v.annual, T),
+    annualTotalCell: v.annualTotal === null ? T.none : fill(T.annualTotalCell, { price: money(v.annualTotal, T) }),
     monthlyNote: v.monthly === 0 ? T.freeNote : fill(T.monthlyNote, { price: money(v.annual ?? v.monthly, T) }),
     annualNote: v.monthly === 0 ? T.freeNote : v.annualTotal ? fill(T.annualNote, { price: money(v.annualTotal, T) }) : T.monthlyOnly,
-    extraSeat: v.extraSeat ? fill(T.extraSeatCell, { price: money(v.extraSeat, T) }) : v.seatsUnlimited ? T.notNeeded : '—',
+    extraSeat: v.extraSeat && v.seatMax ? fill(T.extraSeatCell, { price: money(v.extraSeat, T), max: count(v.seatMax, T) }) : T.none,
     profiles: v.profiles,
     seats: v.seats,
     storage: v.storage,
     profileCap: v.profileCap,
     versions: v.versions,
-    h0: v.highlights[0],
-    h1: v.highlights[1],
-    h2: v.highlights[2],
-    h3: v.highlights[3],
+    mail: v.mail,
+    leads: v.leads > 0 ? count(v.leads, T) : T.none,
+    badge: v.leads > 0 ? (v.badgeRemovable ? T.badgeRemovable : T.badgeShown) : T.none,
   };
+  v.highlights.forEach((h, i) => { c[`h${i}`] = h; });
+  return c;
 }

@@ -75,7 +75,7 @@ const proxyChecker: ProxyCheckerStrings = {
       ['Las contraseñas siguen cifradas', 'Guardadas cifradas en su computadora, nunca aparecen en los registros y quedan fuera de las exportaciones CSV.'],
     ],
     more: 'Más sobre los proxies en PassKeel',
-    free: 'Gratis hasta 5 perfiles, con todas las funciones incluidas. Windows 10 y 11.',
+    free: 'Gratis hasta 5 perfiles, con la verificación de proxies incluida. Windows 10 y 11.',
   },
   faq: {
     eyebrow: 'Preguntas frecuentes',
@@ -86,7 +86,7 @@ const proxyChecker: ProxyCheckerStrings = {
       { q: '¿Qué tipos de proxy verifica PassKeel?', a: 'HTTP, HTTPS y SOCKS5 (socks5h se lee como SOCKS5), con o sin nombre de usuario y contraseña. SOCKS4 no es compatible: resuelve los nombres de host en su computadora, lo que revela a su propia red los sitios que visita.' },
       { q: '¿Muestra PassKeel el nivel de anonimato de un proxy?', a: 'No. Muestra si el proxy funciona, su velocidad, la IP de salida que verán los sitios web, dónde está esa IP (país, región, ciudad) y a qué red pertenece. Eso le indica la ubicación y la red que verá un sitio. Los proxies que transmiten su IP real en las cabeceras son poco frecuentes entre los proveedores de pago.' },
       { q: '¿Salen mis contraseñas de proxy de mi computadora?', a: 'No para verificar un proxy: la verificación se ejecuta en su computadora, a través del proxy, hacia páginas públicas que devuelven la IP (ipify, checkip de Amazon, icanhazip), y la ubicación procede de una base de datos guardada en su computadora. Las contraseñas se guardan cifradas en su computadora. Si sincroniza un perfil con su cuenta, sus ajustes de proxy viajan dentro de los datos de sincronización cifrados de ese perfil, como el resto del perfil.' },
-      { q: '¿El verificador de proxies de PassKeel es gratis?', a: 'Sí. PassKeel es gratis hasta 5 perfiles con todas las funciones incluidas, entre ellas la verificación de proxies. Funciona en Windows 10 y 11.' },
+      { q: '¿El verificador de proxies de PassKeel es gratis?', a: 'Sí. PassKeel es gratis hasta 5 perfiles, con los proxies y su verificación incluidos. Funciona en Windows 10 y 11.' },
       { q: '¿Qué significa «Not working»?', a: 'PassKeel le explica el motivo con palabras sencillas: no se puede conectar, requiere contraseña, la contraseña es errónea, es demasiado lento, no se encontró la dirección o el tipo es incorrecto (por ejemplo, un proxy SOCKS5 añadido como HTTP).' },
       { q: '¿Por qué importa la ubicación del proxy para mi navegador?', a: 'Los sitios comparan la ubicación de su IP con la zona horaria y los idiomas de su navegador. En PassKeel, la zona horaria, los idiomas y la ubicación de cada perfil siguen de forma predeterminada la salida de su proxy. <a class="link" href="{fingerprints}">Cómo funcionan las huellas digitales en PassKeel</a>.' },
     ],

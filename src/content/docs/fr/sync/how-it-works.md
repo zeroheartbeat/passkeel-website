@@ -8,7 +8,7 @@ keywords: 'synchronisation cloud chiffrée chiffrement de bout en bout séquestr
 
 La synchronisation cloud garde vos profils identiques sur tous vos ordinateurs. Ouvrez un profil sur votre ordinateur fixe le matin et sur votre portable le soir : mêmes cookies, mêmes identifiants, mêmes onglets et mêmes réglages, et même identité d’appareil.
 
-La synchronisation est **activée par défaut** tant que vous êtes connecté, dans chaque formule.
+La synchronisation est **activée par défaut** tant que vous êtes connecté, dans chaque formule avec synchronisation (à partir de Solo). La formule Free n’a pas de synchronisation : les profils restent sur l’ordinateur où ils ont été créés, et les réglages de synchronisation indiquent la formule qui l’inclut.
 
 ## Ce qui est synchronisé <span id="what-is-synced"></span>
 
@@ -91,9 +91,9 @@ Les profils présents sur un seul ordinateur comptent toujours dans la limite de
 | | Free | Solo | Pro | Team | Scale |
 |---|---|---|---|---|---|
 | Profils par compte (synchronisés et locaux confondus) | 5 | 50 | 200 | 1 000 | 5 000 |
-| Taille maximale par profil synchronisé | 200 Mo | 200 Mo | 500 Mo | 500 Mo | 500 Mo |
-| Stockage de synchronisation chiffrée | 200 Mo | 2 Go | 10 Go | 50 Go | 200 Go |
-| Versions antérieures conservées par profil | 1 | 5 | 5 | 5 | 5 |
+| Taille maximale par profil synchronisé | Pas de synchronisation | 200 Mo | 500 Mo | 500 Mo | 500 Mo |
+| Stockage de synchronisation chiffrée (total du compte) | Pas de synchronisation | 2 Go | 10 Go | 50 Go | 200 Go |
+| Versions antérieures conservées par profil | Pas de synchronisation | 5 | 5 | 5 | 5 |
 
 - **Taille du profil :** si un profil dépasse la limite de votre formule, les données facultatives du navigateur (comme le cache des favicons) sont d’abord exclues, en commençant par les plus volumineuses : « Other computers rebuild it. » (les autres ordinateurs les reconstruisent). Si les données essentielles à elles seules sont trop volumineuses, le profil n’est pas envoyé.
 - **Formule pleine :** les profils qui ne tiennent pas affichent **Not synced: plan full** et restent sur cet ordinateur. « It uploads by itself when there's room. » (il s’envoie de lui-même dès qu’il y a de la place).

@@ -37,7 +37,7 @@ curl -H "X-Api-Key: $PASSKEEL_API_KEY" http://127.0.0.1:50325/v1/profiles
 
 The API describes itself in OpenAPI 3 at `/openapi.json`, so you can generate a client in any language or import it into Postman or Insomnia. A WebSocket at `/v1/events` streams what happens: profiles opening and closing, proxy checks, sync progress, run progress, resource use.
 
-The API and the SDKs are included on every plan, Free included, with a rate limit of 3,000 requests a minute per key.
+The API and the SDKs are included on Solo and every plan above it, with a rate limit of 3,000 requests a minute per key; the recorder and schedules come with Pro and up.
 
 ## Opening a profile for your tool
 

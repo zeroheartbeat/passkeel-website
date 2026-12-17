@@ -1,36 +1,52 @@
 ---
 title: 'Tarife und Grenzen'
 slug: account/plans
-description: 'Die Tarife Free, Solo, Pro, Team und Scale: jede Funktion in jedem Tarif, alle Grenzen in einer Tabelle, was an einer Grenze passiert und wie Sie einen Tarif kaufen, wechseln oder kündigen.'
-keywords: 'plans pricing limits free solo pro team scale yearly annual launch pricing profiles seats storage sync versions automation schedules synchronizer upgrade billing payment plan limit tarife preise grenzen jährlich plätze speicher abrechnung zahlung kündigen wechseln'
+description: 'Die Tarife Free, Solo, Pro, Team und Scale: was jeder enthält, alle Grenzen in einer Tabelle, was an einer Grenze passiert und wie Sie einen Tarif kaufen, wechseln oder kündigen.'
+keywords: 'plans pricing limits free solo pro team scale yearly annual launch pricing profiles members seats mail accounts outreach leads api recorder storage sync versions automation schedules synchronizer upgrade billing payment plan limit tarife preise grenzen jährlich mitglieder plätze e-mail-konten speicher abrechnung zahlung kündigen wechseln'
 ---
 
 ## Die Tarife
 
-Jeder Tarif bietet jede Funktion. Die Tarife unterscheiden sich nur in den Grenzen: Profile, Plätze und Sync-Speicher.
+Jeder Tarif enthält den Anti-Detect-Browser, Proxys, Erweiterungen und Mails. Die Tarife unterscheiden sich in den Grenzen (Profile, Mitglieder, E-Mail-Konten, Sync-Speicher und Outreach-Leads) und in einigen Funktionen: Verschlüsselter Sync und die lokale API beginnen bei Solo, Recorder und Zeitpläne sowie Outreach bei Pro.
 
 | | Free | Solo | Pro | Team | Scale |
 |---|---|---|---|---|---|
-| **Preis bei monatlicher Abrechnung** | 0 $ | 5 $ / Monat | 15 $ / Monat | 39 $ / Monat | 99 $ / Monat |
-| **Preis bei jährlicher Abrechnung** | 0 $ | 3,50 $ / Monat | 10 $ / Monat | 29 $ / Monat | 79 $ / Monat |
+| **Preis bei monatlicher Abrechnung** | 0 $ | 7 $ / Monat | 19 $ / Monat | 49 $ / Monat | 129 $ / Monat |
+| **Preis bei jährlicher Abrechnung** | 0 $ | 58,80 $ / Jahr (4,90 $ / Monat) | 156 $ / Jahr (13 $ / Monat) | 408 $ / Jahr (34 $ / Monat) | 1.068 $ / Jahr (89 $ / Monat) |
 | **Profile** (pro Konto, synchronisierte und lokale zusammen) | 5 | 50 | 200 | 1.000 | 5.000 |
-| **Plätze** (Personen in Ihren Team-Workspaces) | 1 | 1 | 3 | 10 inklusive, weitere Plätze je 2 $ / Monat | Unbegrenzt |
-| **Verschlüsselter Sync-Speicher** | 200 MB | 2 GB | 10 GB | 50 GB | 200 GB |
-| **Größengrenze pro synchronisiertem Profil** | 200 MB | 200 MB | 500 MB | 500 MB | 500 MB |
-| **Aufbewahrte frühere Versionen pro Profil** | 1 | 5 | 5 | 5 | 5 |
-| **Aufbewahrte Konfliktversionen** | 5 | 5 | 5 | 5 | 5 |
+| **Enthaltene Teammitglieder** (Personen in Ihren Team-Workspaces) | 1 | 1 | 3 | 10 | 30 |
+| **Weitere Mitglieder** | — | — | — | je 2 $ / Monat, bis 100 insgesamt | je 2 $ / Monat, bis 100 insgesamt |
+| **E-Mail-Konten** in Mails | 2 | 10 | 50 | 200 | 1.000 |
+| **Verschlüsselter Sync-Speicher** (Konto gesamt) | Keiner (kein Sync) | 2 GB | 10 GB | 50 GB | 200 GB |
+| **Größengrenze pro synchronisiertem Profil** | — | 200 MB | 500 MB | 500 MB | 500 MB |
+| **Aufbewahrte frühere Versionen pro Profil** | — | 5 | 5 | 5 | 5 |
+| **Aufbewahrte Konfliktversionen** | — | 5 | 5 | 5 | 5 |
+| **Lokale API** mit API-Schlüssel (Browser-Automatisierung darüber) | Nein | Ja | Ja | Ja | Ja |
+| **Recorder und Zeitpläne** | Nein | Nein | Ja | Ja | Ja |
+| **Outreach, gespeicherte Leads** | Kein Outreach | Kein Outreach | 10.000 | 50.000 | 200.000 |
+| **Zeile „Sent with PassKeel“** in Outreach-Mails | — | — | Sichtbar | Entfernbar | Entfernbar |
 | **Tägliche Startgrenzen** | Keine | Keine | Keine | Keine | Keine |
+
+Mehr als 100 Mitglieder? Schreiben Sie an [sales@passkeel.com](mailto:sales@passkeel.com), für einen individuellen Tarif.
 
 In jedem Tarif enthalten, auch in Free:
 
-- Cloud-Sync und automatische Übergabe
-- Lokale API, SDKs, Puppeteer, Playwright und Selenium
+- Der Anti-Detect-Browser: konsistente Fingerprints, Proxys, Cookies und Erweiterungen
+- Vorlagen, Gruppen, Tags, Massenaktionen, Importe sowie PIN-gesperrte und versteckte Profile
 - Fenster-Synchronizer (bis zu 50 Folgefenster)
-- No-Code-Recorder, Ausführungen mit bis zu 50 Profilen gleichzeitig und bis zu 200 Zeitpläne
-- Team-Workspaces mit Rollen und Rechten pro Profil (laden Sie so viele Personen ein, wie Ihre Plätze erlauben)
+- Mails: Ihre E-Mail-Konten in PassKeel, bis zur Kontenzahl Ihres Tarifs
+
+In Tarifen mit Sync (ab Solo):
+
+- Cloud-Sync und automatische Übergabe
+- Team-Workspaces mit Rollen und Rechten pro Profil (laden Sie so viele Personen ein, wie die Mitglieder Ihres Tarifs erlauben, also ab Pro)
 - Teilen mit jedem PassKeel-Konto und Übertragungen an ein anderes Konto
 
-Die Preise sind in US-Dollar angegeben, zuzüglich Steuern. Die jährliche Abrechnung ist günstiger, weil es eine Zahlung im Jahr statt zwölf ist. Es gibt keine Grenze dafür, wie viele Computer Sie nutzen oder wie viele Profile gleichzeitig geöffnet sind; die praktische Grenze ist der Arbeitsspeicher Ihres Computers (rechnen Sie mit etwa 600 MB pro geöffnetem Profil).
+In Tarifen mit lokaler API (ab Solo): die lokale API mit API-Schlüssel, die SDKs, Puppeteer, Playwright und Selenium. Ab Pro zusätzlich der No-Code-Recorder, Ausführungen mit bis zu 50 Profilen gleichzeitig und bis zu 200 Zeitpläne.
+
+**Outreach** (ab Pro) versendet Kaltakquise-Kampagnen per E-Mail von Ihrer eigenen verifizierten Domain; die Antworten kommen in PassKeel an. Der Tarif bestimmt, wie viele Leads Sie speichern können; die Versandgrenzen sind in jedem Tarif gleich. In Pro tragen Outreach-Mails eine kurze Zeile „Sent with PassKeel“; in Team und Scale können Sie sie entfernen.
+
+Die Preise sind in US-Dollar angegeben, zuzüglich Steuern. Die jährliche Abrechnung ist etwa 30 % günstiger, weil es eine Zahlung im Jahr statt zwölf ist. Es gibt keine Grenze dafür, wie viele Computer Sie nutzen oder wie viele Profile gleichzeitig geöffnet sind; die praktische Grenze ist der Arbeitsspeicher Ihres Computers (rechnen Sie mit etwa 600 MB pro geöffnetem Profil).
 
 <div class="pk-note pk-planned">
 
@@ -44,7 +60,7 @@ Sobald der Bezahlvorgang geöffnet ist, kaufen Sie kostenpflichtige Tarife auf d
 
 ### Tarif kaufen <span id="buy-a-plan"></span>
 
-1. Wählen Sie unter [Preise](/pricing) monatliche oder jährliche Abrechnung und einen Tarif. Legen Sie bei Team zuerst die Anzahl der Plätze fest (10 oder mehr; jeder Platz über 10 wird als zusätzlicher Platz abgerechnet; auch im Bezahlvorgang von Polar lässt sich die Zahl ändern).
+1. Wählen Sie unter [Preise](/pricing) monatliche oder jährliche Abrechnung und einen Tarif. Legen Sie bei Team und Scale zuerst die Anzahl der Mitglieder fest (mindestens die enthaltenen, 10 oder 30, und bis 100; jedes Mitglied darüber wird als weiteres Mitglied mit 2 $ im Monat abgerechnet; auch im Bezahlvorgang von Polar lässt sich die Zahl ändern).
 2. Der sichere Bezahlvorgang von Polar öffnet sich. **Polar** ist unser Zahlungsanbieter und Verkäufer im eigenen Namen (Merchant of Record): Polar nimmt die Zahlung entgegen, berechnet etwaige Umsatz- oder Mehrwertsteuer und sendet Ihnen Quittung und Rechnungen per E-Mail.
 3. Geben Sie beim Bezahlen die **E-Mail-Adresse Ihres PassKeel-Kontos** ein (oder die Adresse, mit der Sie es anlegen werden).
 4. Nach der Zahlung sehen Sie **Payment received** (Zahlung erhalten), und wir schreiben Ihnen per E-Mail, wie es weitergeht:
@@ -55,7 +71,7 @@ Sobald der Bezahlvorgang geöffnet ist, kaufen Sie kostenpflichtige Tarife auf d
 
 Abonnements verwalten Sie im **Kundenportal von Polar**: Öffnen Sie es mit **Manage subscription** (Abonnement verwalten) unter [Tarif verwalten](/account) und melden Sie sich dort mit der E-Mail-Adresse an, mit der Sie bezahlt haben (Polar sendet Ihnen einen Einmalcode per E-Mail). Dort können Sie:
 
-- in einen anderen Tarif oder zum anderen Abrechnungszeitraum wechseln oder die Anzahl der Team-Plätze ändern,
+- in einen anderen Tarif oder zum anderen Abrechnungszeitraum wechseln oder die Anzahl der Mitglieder in Team oder Scale ändern,
 - Ihre Zahlungsmethode aktualisieren und Rechnungen und Quittungen einsehen,
 - **kündigen.** Ein gekündigter Tarif bleibt bis zum Ende des bezahlten Zeitraums bestehen; danach wechselt das Konto zu Free. Nichts wird gelöscht (siehe unten).
 
@@ -78,9 +94,11 @@ PassKeel lehnt die Aktion ab und sagt, welche Grenze erreicht ist und was zu tun
 | Ein Profil über die Grenze hinaus anlegen | „Your plan allows 5 profiles per account and your account has 5 (synced ones plus those kept only on your computers). Delete profiles, sign out computers you no longer use (Account page, Computers), or upgrade the plan.“ (Ihr Tarif erlaubt 5 Profile pro Konto, und Ihr Konto hat 5. Löschen Sie Profile, melden Sie nicht mehr genutzte Computer ab oder wechseln Sie in einen größeren Tarif.) |
 | Mehr Profile importieren, als Platz haben | „Your plan has room for 2 of these 40 profiles (3 of 5 used)…“ (Ihr Tarif hat Platz für 2 dieser 40 Profile), mit **Import the first 2 only** (Nur die ersten 2 importieren) |
 | Kein Platz in der Cloud | Status **Not synced: plan full** (Nicht synchronisiert: Tarif voll); das Profil bleibt auf diesem Computer und wird hochgeladen, sobald Platz ist |
-| Ein Profil ist zu groß für den Sync | Zuerst werden optionale Daten weggelassen; reicht das nicht, wird es nicht hochgeladen („The Free plan syncs up to 200 MB per profile“, Der Tarif Free synchronisiert bis zu 200 MB pro Profil) |
+| Ein Profil ist zu groß für den Sync | Zuerst werden optionale Daten weggelassen; reicht das nicht, wird es nicht hochgeladen („The Solo plan syncs up to 200 MB per profile“, Der Tarif Solo synchronisiert bis zu 200 MB pro Profil) |
 | Cloud-Speicher voll | „The workspace's storage is full“ (Der Speicher des Workspaces ist voll) |
-| Über die Platzgrenze hinaus einladen | „The Pro plan has 3 seats and 3 are in use (members and pending invitations); upgrade for more“ (Der Tarif Pro hat 3 Plätze, und 3 sind belegt; für mehr wechseln Sie in einen größeren Tarif) |
+| Eine Funktion, die Ihr Tarif nicht hat (Sync, die API mit API-Schlüssel, Recorder und Zeitpläne, Outreach) | PassKeel erklärt, was die Funktion tut und welcher Tarif sie hat, mit **See plans** (Tarife ansehen). Ein Profil bleibt auf diesem Computer; bereits eingerichtete Zeitpläne bleiben gespeichert, laufen aber nicht und sagen, warum |
+| Mehr Outreach-Leads hinzufügen, als erlaubt | Der Import speichert die Leads, die passen, und nennt die Zahl der ausgelassenen |
+| Über die Mitgliedergrenze hinaus einladen | „The Pro plan has 3 seats and 3 are in use (members and pending invitations); upgrade for more“ (Der Tarif Pro hat 3 Plätze, und 3 sind belegt; für mehr wechseln Sie in einen größeren Tarif) |
 
 <div class="pk-note pk-tip">
 

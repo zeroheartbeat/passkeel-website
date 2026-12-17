@@ -6,7 +6,7 @@ description: 'Cree su cuenta de PassKeel, confirme su dirección de correo, inic
 keywords: 'sign up register create account login sign in verification e-mail confirm link two-step 2fa totp authenticator forgot password reset registrarse crear cuenta iniciar sesión verificación correo confirmar enlace dos pasos autenticador olvidé contraseña restablecer'
 ---
 
-Todas las personas que usan PassKeel tienen una cuenta de PassKeel, también en el plan Free. La cuenta guarda su plan y le permite sincronizar perfiles entre computadoras y compartirlos con un equipo. Se crea dentro de la app; en el sitio web no hay inicio de sesión ni registro.
+Todas las personas que usan PassKeel tienen una cuenta de PassKeel, también en el plan Free. La cuenta guarda su plan y, en los planes con sincronización, le permite sincronizar perfiles entre computadoras y compartirlos con un equipo. Se crea dentro de la app; en el sitio web no hay inicio de sesión ni registro.
 
 <div class="pk-note pk-info">
 

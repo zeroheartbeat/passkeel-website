@@ -50,7 +50,7 @@ const automation: AutomationStrings = {
       'Geschlossene Profile werden für die Ausführung geöffnet und danach wieder geschlossen',
       'Protokolle und Screenshots für jedes Profil in jeder Ausführung',
       'Zeitpläne nach Intervall oder Cron-Ausdruck, solange PassKeel läuft',
-      'Jeder Tarif, auch Free, führt Aufzeichnungen in vielen Profilen aus und hat Zeitpläne',
+      'In Pro, Team und Scale, mit Zeitplänen; führt Aufzeichnungen in vielen Profilen aus',
     ],
     shotTitle: 'Zeitpläne',
   },

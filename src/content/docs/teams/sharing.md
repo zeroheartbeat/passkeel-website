@@ -80,7 +80,7 @@ Remove the person on the profile's **Access** tab or in **Share…**: "Stop shar
 
 **Share with any PassKeel account** lets you share a profile with someone who isn't in your team, for example a client or a contractor. They need a PassKeel account; the profile counts against your plan only.
 
-- Available on every plan, Free included.
+- Available on every plan with sync (Solo and up).
 - The recipient can be on any plan, Free included.
 - Sharing a profile from **My profiles** (your personal workspace) with anyone counts as sharing outside the team, because nobody else is in your personal workspace.
 
@@ -95,7 +95,7 @@ A **transfer** gives a profile to another account for good: "Permanent: the prof
 
 Until they answer, **Cancel transfer** withdraws the offer; offers expire after 14 days. When they accept, the profile moves with all its versions and data, and its shares, locks and other offers end. Your copies are deleted from your computers. Their plan needs room for it.
 
-Transfers are available on every plan. In a team, owners and admins can transfer the team's profiles.
+Transfers are available on every plan with sync (Solo and up). In a team, owners and admins can transfer the team's profiles.
 
 ![The Transfer dialog for moving a profile to another account.](../../../assets/shots/app/transfer.webp)
 

@@ -55,7 +55,7 @@ Les sites peuvent remarquer qu’un compte se connecte désormais depuis un autr
 
 ## Place dans votre formule
 
-L’import entier doit tenir dans votre formule. Si ce n’est pas le cas, l’assistant indique combien de profils tiennent et propose de n’importer que les premiers. Free accueille 5 profils, Solo 50, Pro 200 ; voir [Tarifs](/pricing). Chaque formule comprend toutes les fonctions, import compris.
+L’import entier doit tenir dans votre formule. Si ce n’est pas le cas, l’assistant indique combien de profils tiennent et propose de n’importer que les premiers. Free accueille 5 profils, Solo 50, Pro 200 ; voir [Tarifs](/pricing). L’import est disponible dans chaque formule.
 
 ## Après l’import
 

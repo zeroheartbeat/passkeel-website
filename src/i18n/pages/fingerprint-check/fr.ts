@@ -24,7 +24,7 @@ const fingerprintCheck: FingerprintCheckStrings = {
   privacy: '<b>Votre vie privée :</b> chaque vérification s’exécute localement, dans votre navigateur. Rien de ce que cette page apprend sur votre empreinte ne nous est envoyé ni n’est conservé, et cette page ne charge aucun outil d’analyse d’audience. La seule requête vers notre serveur est la recherche d’IP : elle voit votre adresse IP (comme tout site que vous visitez), et cette adresse n’est ni conservée ni journalisée. La vérification WebRTC interroge aussi un serveur STUN public (celui de Google) pour connaître votre adresse, la même requête que font les sites de visioconférence.',
   cta: {
     title: 'Vous gérez plusieurs comptes ?',
-    text: 'PassKeel donne à chaque profil son propre fuseau horaire et ses langues accordés au proxy, cantonne WebRTC au proxy, donne à chaque profil sa propre identité canvas et GPU, et garde navigator.webdriver désactivé même avec une automatisation branchée. Gratuit jusqu’à 5 profils, toutes les fonctionnalités incluses.',
+    text: 'PassKeel donne à chaque profil son propre fuseau horaire et ses langues accordés au proxy, cantonne WebRTC au proxy, donne à chaque profil sa propre identité canvas et GPU, et garde navigator.webdriver désactivé même avec une automatisation branchée. Gratuit jusqu’à 5 profils.',
     button: 'Obtenir PassKeel gratuitement',
   },
   explain: {

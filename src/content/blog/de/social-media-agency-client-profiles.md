@@ -90,7 +90,7 @@ Wenn ein Kunde fragt „Wer hatte im März Zugriff auf unser Konto?“, antworte
 
 ## Welcher Tarif
 
-Team-Arbeitsbereiche gibt es in jedem Tarif; der Unterschied sind die Plätze. Free und Solo haben einen Platz (Sie), Pro hat 3, Team 10 (weitere Plätze lassen sich hinzufügen) und Scale unbegrenzt. Plätze zählen Personen, nicht Computer: Jeder kann PassKeel auf beliebig vielen eigenen Computern nutzen. Tarife und aktuelle Preise finden Sie auf der [Preisseite](/de/pricing).
+Team-Arbeitsbereiche gibt es in jedem Tarif mit Synchronisierung; der Unterschied sind die Plätze. Solo hat einen Platz (Sie), Pro hat 3, Team 10 und Scale 30 (in Team und Scale kosten weitere Plätze je 2 $ im Monat, bis 100 insgesamt). Plätze zählen Personen, nicht Computer: Jeder kann PassKeel auf beliebig vielen eigenen Computern nutzen. Tarife und aktuelle Preise finden Sie auf der [Preisseite](/de/pricing).
 
 ## Loslegen
 

@@ -22,7 +22,7 @@ Chaque profil s’exécute dans **Keel**, un navigateur basé sur Chromium que n
 - **Des équipes** : rôles, sièges, droits par profil, partage avec d’autres comptes et transferts.
 - **L’automatisation** : une API locale avec des SDK Python et Node.js, des connexions Puppeteer, Playwright et Selenium, un enregistreur sans code avec planification et un synchroniseur de fenêtres.
 
-La formule Free comprend 5 profils avec toutes les fonctionnalités. Les formules payantes commencent à 5 $ par mois pour 50 profils ; voir les [tarifs](/pricing).
+La formule Free comprend 5 profils avec le navigateur anti-détection, les proxys, les extensions et Mails. Les formules payantes commencent à 7 $ par mois pour 50 profils, avec la synchronisation chiffrée et l’API locale ; voir les [tarifs](/pricing).
 
 ## Ce que nous ne promettons pas
 

@@ -50,7 +50,7 @@ const automation = {
       'Closed profiles are opened for the run and closed afterwards',
       'Logs and screenshots for every profile in every run',
       'Schedules by interval or cron expression, while PassKeel is running',
-      'Every plan, Free included, runs across many profiles and has schedules',
+      'On Pro, Team and Scale, with schedules; runs across many profiles',
     ],
     shotTitle: 'Schedules',
   },

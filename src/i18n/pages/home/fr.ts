@@ -3,7 +3,7 @@ import type { HomeStrings } from './en';
 
 const home: HomeStrings = {
   meta: {
-    description: 'PassKeel fait fonctionner de nombreux profils de navigateur isolés sous Windows, chacun avec son empreinte cohérente, son proxy, ses cookies et ses extensions, sur Keel, notre navigateur basé sur Chromium. Synchronisation chiffrée, équipes, automatisation. Gratuit jusqu’à 5 profils ; 50 profils pour 5 $.',
+    description: 'PassKeel fait fonctionner de nombreux profils de navigateur isolés sous Windows, chacun avec son empreinte cohérente, son proxy, ses cookies et ses extensions, sur Keel, notre navigateur basé sur Chromium. Synchronisation chiffrée, équipes, automatisation. Gratuit jusqu’à 5 profils ; 50 profils pour 7 $.',
   },
   hero: {
     badge: 'Gestionnaire de profils de navigateur pour Windows · gratuit jusqu’à 5 profils',
@@ -163,7 +163,7 @@ const home: HomeStrings = {
     items: [
       { q: 'Qu’est-ce que PassKeel ?', a: 'Une application Windows pour faire fonctionner de nombreux profils de navigateur côte à côte. Chaque profil est isolé (ses propres cookies, stockage, proxy et extensions) et présente aux sites web un seul appareil cohérent. Les profils s’exécutent dans Keel, notre propre navigateur basé sur Chromium.' },
       { q: 'Qu’est-ce que Keel Browser ?', a: 'Notre navigateur basé sur Chromium 160. PassKeel y exécute chaque profil, et vous pouvez aussi l’installer seul comme navigateur du quotidien, avec Memory Saver activé et Gemini, Lens, Shopping et Topics désactivés. <a class="link" href="{keel}">À propos de Keel</a>.' },
-      { q: 'PassKeel est-il gratuit ?', a: 'Oui. La formule Free vous donne 5 profils avec toutes les fonctionnalités, y compris la synchronisation chiffrée, l’API locale et le synchroniseur de fenêtres, sans limite quotidienne de lancements. Les formules payantes ajoutent des profils, des sièges et du stockage : 50 profils pour 5 $, des équipes de 10 à partir de 39 $. <a class="link" href="{pricing}">Comparer les formules</a>.' },
+      { q: 'PassKeel est-il gratuit ?', a: 'Oui. La formule Free vous donne 5 profils avec le navigateur anti-détection, les proxys, les extensions, le synchroniseur de fenêtres et Mails, sans limite quotidienne de lancements. Les formules payantes ajoutent des profils, des membres, la synchronisation chiffrée, l’API locale, l’enregistreur et Outreach : 50 profils pour 7 $, des équipes de 10 à partir de 49 $. <a class="link" href="{pricing}">Comparer les formules</a>.' },
       { q: 'PassKeel me rend-il indétectable ?', a: 'Aucun produit ne peut le promettre, et nous ne le faisons pas. PassKeel fait de chaque profil un appareil cohérent, d’apparence ordinaire, et garde les profils séparés. C’est à chaque site de décider s’il autorise plusieurs comptes, selon ses propres règles, que vous devez respecter.' },
       { q: 'Sur quels systèmes fonctionne-t-il ?', a: 'Windows 10 et 11, 64 bits, installé depuis le Microsoft Store (ou avec winget), qui maintient PassKeel à jour. macOS et Linux sont prévus, sans date pour l’instant.' },
       { q: 'Puis-je utiliser mes propres proxys ?', a: 'Oui. Ajoutez des proxys HTTP, HTTPS et SOCKS5 un par un ou sous forme de liste, vérifiez-les, nommez-les et attribuez-en un à chaque profil. PassKeel n’est pas un fournisseur de proxys.' },

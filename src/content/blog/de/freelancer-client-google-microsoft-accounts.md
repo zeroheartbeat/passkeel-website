@@ -67,7 +67,7 @@ Damit die Grenzen klar sind: PassKeel speichert keine Passwörter Ihrer Kunden u
 
 ## Wie viele Profile brauchen Sie?
 
-Zählen Sie Ihre Kunden, rechnen Sie ein oder zwei Profile für sich selbst dazu und vergleichen Sie mit den [Preisen](/de/pricing). Der Free-Tarif fasst 5 Profile, das reicht bereits für Freiberufler mit drei oder vier festen Kunden; Solo fasst 50. Jeder Tarif enthält jede Funktion.
+Zählen Sie Ihre Kunden, rechnen Sie ein oder zwei Profile für sich selbst dazu und vergleichen Sie mit den [Preisen](/de/pricing). Der Free-Tarif fasst 5 Profile, das reicht bereits für Freiberufler mit drei oder vier festen Kunden; Solo fasst 50 und bringt verschlüsselte Synchronisierung mit. Jeder Tarif enthält den Anti-Detect-Browser, Proxys, Erweiterungen und Mails.
 
 Wenn Sie auch Ihr eigenes berufliches und privates Surfen auf demselben Laptop trennen möchten, zeigt [Beruflich und privat auf einem Laptop](/de/blog/work-and-personal-on-one-laptop) diese Seite.
 

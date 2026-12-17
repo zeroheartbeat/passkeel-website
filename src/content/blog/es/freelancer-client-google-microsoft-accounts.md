@@ -67,7 +67,7 @@ Para que los límites queden claros: PassKeel no guarda ni rellena las contrase�
 
 ## ¿Cuántos perfiles necesita?
 
-Cuente sus clientes, sume uno o dos para usted y compare con los [Precios](/es/pricing). El plan Free admite 5 perfiles, suficiente para un freelance con tres o cuatro clientes habituales; Solo admite 50. Todos los planes tienen todas las funciones.
+Cuente sus clientes, sume uno o dos para usted y compare con los [Precios](/es/pricing). El plan Free admite 5 perfiles, suficiente para un freelance con tres o cuatro clientes habituales; Solo admite 50 y añade la sincronización cifrada. Todos los planes incluyen el navegador antidetección, los proxies, las extensiones y Mails.
 
 Si además quiere separar su navegación profesional y personal en el mismo portátil, [Trabajo y vida personal en un solo portátil](/es/blog/work-and-personal-on-one-laptop) trata esa parte.
 

@@ -73,7 +73,7 @@ Faites ensuite trois choix :
 - **Proxies** : From the file (added to the proxy library), Proxies from the library, in turn ou No proxy.
 - **Add a tag to every profile** : par exemple `from-gologin` ou `import-2026-12`. C’est le moyen le plus simple de retrouver le lot, puis de le vérifier profil par profil.
 
-L’import doit tenir dans votre offre. Sinon, l’assistant indique combien de profils tiennent et propose de n’importer que les premiers. Free contient 5 profils, Solo 50, Pro 200 et Team 1 000 ; chaque offre a toutes les fonctions, import compris. Voir les [Tarifs](/fr/pricing).
+L’import doit tenir dans votre offre. Sinon, l’assistant indique combien de profils tiennent et propose de n’importer que les premiers. Free contient 5 profils, Solo 50, Pro 200 et Team 1 000 ; l’import est inclus dans chaque offre. Voir les [Tarifs](/fr/pricing).
 
 ## Un ordre raisonnable pour une équipe
 

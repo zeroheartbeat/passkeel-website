@@ -50,7 +50,7 @@ const automation: AutomationStrings = {
       'Les profils fermés sont ouverts pour l’exécution puis refermés',
       'Journaux et captures d’écran pour chaque profil à chaque exécution',
       'Planifications par intervalle ou expression cron, tant que PassKeel est lancé',
-      'Chaque formule, Free comprise, exécute sur de nombreux profils et dispose des planifications',
+      'Avec Pro, Team et Scale, planifications comprises ; exécute sur de nombreux profils',
     ],
     shotTitle: 'Planifications',
   },

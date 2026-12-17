@@ -14,7 +14,7 @@ const contact = {
   },
   cards: {
     support: ['Product support', 'Problems, questions, bug reports. Attach a support bundle if you can.', 'PassKeel support'],
-    sales: ['Plans and teams', 'More profiles or seats, team setups, paid plans before checkout is live.', 'PassKeel plans'],
+    sales: ['Plans and teams', 'More profiles or members (over 100), team setups, paid plans before checkout is live.', 'PassKeel plans'],
     privacy: ['Privacy requests', 'Access, correction or deletion of your personal data.', 'Privacy request'],
     abuse: ['Report abuse', 'Misuse of PassKeel that breaks the acceptable use policy.', 'Abuse report'],
   },

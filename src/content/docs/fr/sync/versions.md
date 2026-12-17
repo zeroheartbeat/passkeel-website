@@ -11,10 +11,10 @@ Chaque envoi d’un profil synchronisé devient une nouvelle **version** dans le
 
 | Formule | Versions antérieures par profil |
 |---|---|
-| Free | 1 |
+| Free | Aucune (Free n’a pas de synchronisation) |
 | Solo, Pro, Team et Scale | 5 |
 
-Dans chaque formule, jusqu’à 5 **versions de conflit** sont conservées en plus. Les versions sont conservées en nombre, et non selon leur ancienneté : chaque envoi supprime la plus ancienne au-delà du nombre prévu par votre formule.
+Dans chaque formule avec synchronisation, jusqu’à 5 **versions de conflit** sont conservées en plus. Les versions sont conservées en nombre, et non selon leur ancienneté : chaque envoi supprime la plus ancienne au-delà du nombre prévu par votre formule.
 
 ## Restaurer une version
 

@@ -8,7 +8,7 @@ keywords: 'cloud sync encrypted encryption end-to-end escrow recovery upload aut
 
 Cloud sync keeps your profiles the same on all your computers. Open a profile on your desktop in the morning and on your laptop in the evening: the same cookies, logins, tabs and settings, and the same device identity.
 
-Sync is **on by default** while you're signed in, on every plan.
+Sync is **on by default** while you're signed in, on every plan with sync (Solo and up). The Free plan has no sync: profiles stay on the computer they were made on, and the sync settings say which plan has it.
 
 ## What is synced
 
@@ -91,9 +91,9 @@ Profiles that are only on one computer still count towards your plan's profile l
 | | Free | Solo | Pro | Team | Scale |
 |---|---|---|---|---|---|
 | Profiles per account (synced and local together) | 5 | 50 | 200 | 1,000 | 5,000 |
-| Size limit per synced profile | 200 MB | 200 MB | 500 MB | 500 MB | 500 MB |
-| Encrypted sync storage | 200 MB | 2 GB | 10 GB | 50 GB | 200 GB |
-| Earlier versions kept per profile | 1 | 5 | 5 | 5 | 5 |
+| Size limit per synced profile | No sync | 200 MB | 500 MB | 500 MB | 500 MB |
+| Encrypted sync storage (account total) | No sync | 2 GB | 10 GB | 50 GB | 200 GB |
+| Earlier versions kept per profile | No sync | 5 | 5 | 5 | 5 |
 
 - **Profile size:** if a profile is larger than your plan's limit, optional browser data (such as the favicon cache) is left out first, largest first: "Other computers rebuild it." If the essential data alone is too large, the profile doesn't upload.
 - **Plan full:** profiles that don't fit show **Not synced: plan full** and stay on this computer. "It uploads by itself when there's room."

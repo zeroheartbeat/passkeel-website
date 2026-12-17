@@ -75,7 +75,7 @@ const proxyChecker: ProxyCheckerStrings = {
       ['Mots de passe toujours chiffrés', 'Stockés chiffrés sur votre ordinateur, jamais affichés dans les journaux, exclus des exports CSV.'],
     ],
     more: 'En savoir plus sur les proxys dans PassKeel',
-    free: 'Gratuit jusqu’à 5 profils, toutes les fonctionnalités incluses. Windows 10 et 11.',
+    free: 'Gratuit jusqu’à 5 profils, vérification des proxys incluse. Windows 10 et 11.',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -86,7 +86,7 @@ const proxyChecker: ProxyCheckerStrings = {
       { q: 'Quels types de proxy PassKeel vérifie-t-il ?', a: 'HTTP, HTTPS et SOCKS5 (socks5h est lu comme SOCKS5), avec ou sans nom d’utilisateur et mot de passe. SOCKS4 n’est pas pris en charge : il résout les noms d’hôte sur votre ordinateur, ce qui révèle les sites visités à votre propre réseau.' },
       { q: 'PassKeel indique-t-il le niveau d’anonymat d’un proxy ?', a: 'Non. Il indique si le proxy fonctionne, sa vitesse, l’IP de sortie que verront les sites, sa localisation (pays, région, ville) et le réseau auquel elle appartient. Vous savez ainsi quelle localisation et quel réseau un site verra. Les proxys qui transmettent votre vraie IP dans les en-têtes sont rares chez les fournisseurs payants.' },
       { q: 'Mes mots de passe de proxy quittent-ils mon ordinateur ?', a: 'Pas pour vérifier un proxy : la vérification s’exécute sur votre ordinateur, à travers le proxy, vers des pages publiques d’écho d’IP (ipify, checkip d’Amazon, icanhazip), et la localisation vient d’une base de données stockée sur votre ordinateur. Les mots de passe sont stockés chiffrés sur votre ordinateur. Si vous synchronisez un profil avec votre compte, ses réglages de proxy voyagent dans les données de synchronisation chiffrées de ce profil, comme le reste du profil.' },
-      { q: 'Le vérificateur de proxys de PassKeel est-il gratuit ?', a: 'Oui. PassKeel est gratuit jusqu’à 5 profils avec toutes les fonctionnalités, dont la vérification des proxys. Il fonctionne sous Windows 10 et 11.' },
+      { q: 'Le vérificateur de proxys de PassKeel est-il gratuit ?', a: 'Oui. PassKeel est gratuit jusqu’à 5 profils, proxys et vérification des proxys compris. Il fonctionne sous Windows 10 et 11.' },
       { q: 'Que signifie « Not working » ?', a: 'PassKeel vous en donne la raison en termes simples : connexion impossible, mot de passe requis, mot de passe erroné, trop lent, adresse introuvable ou mauvais type (par exemple un proxy SOCKS5 ajouté comme HTTP).' },
       { q: 'Pourquoi la localisation du proxy compte-t-elle pour mon navigateur ?', a: 'Les sites comparent la localisation de votre IP avec le fuseau horaire et les langues de votre navigateur. Dans PassKeel, le fuseau horaire, les langues et la localisation de chaque profil suivent par défaut la sortie de son proxy. <a class="link" href="{fingerprints}">Le fonctionnement des empreintes dans PassKeel</a>.' },
     ],

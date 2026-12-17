@@ -80,7 +80,7 @@ Retirez la personne dans l’onglet **Access** du profil ou dans **Share…** 
 
 **Share with any PassKeel account** (partager avec n’importe quel compte PassKeel) vous permet de partager un profil avec une personne qui ne fait pas partie de votre équipe, par exemple un client ou un prestataire. Elle a besoin d’un compte PassKeel ; le profil ne compte que dans votre formule.
 
-- Disponible dans chaque formule, Free comprise.
+- Disponible dans chaque formule avec synchronisation (à partir de Solo).
 - Le destinataire peut avoir n’importe quelle formule, Free comprise.
 - Partager un profil de **My profiles** (votre espace de travail personnel) avec quiconque compte comme un partage hors de l’équipe, car personne d’autre ne fait partie de votre espace de travail personnel.
 
@@ -95,7 +95,7 @@ Un **transfert** cède définitivement un profil à un autre compte : « Per
 
 Tant qu’il n’a pas répondu, **Cancel transfer** (annuler le transfert) retire la proposition ; les propositions expirent au bout de 14 jours. Lorsqu’il accepte, le profil part avec toutes ses versions et ses données, et ses partages, verrous et autres propositions prennent fin. Vos copies sont supprimées de vos ordinateurs. Sa formule doit avoir de la place pour le profil.
 
-Les transferts sont disponibles dans chaque formule. Dans une équipe, les owners et admins peuvent transférer les profils de l’équipe.
+Les transferts sont disponibles dans chaque formule avec synchronisation (à partir de Solo). Dans une équipe, les owners et admins peuvent transférer les profils de l’équipe.
 
 ![La boîte de dialogue Transfer pour céder un profil à un autre compte.](../../../../assets/shots/app/transfer.webp)
 

@@ -80,7 +80,7 @@ Entfernen Sie die Person auf dem Tab **Access** des Profils oder unter **Share�
 
 **Share with any PassKeel account** (Mit jedem PassKeel-Konto teilen) erlaubt es, ein Profil mit jemandem zu teilen, der nicht in Ihrem Team ist, zum Beispiel einem Kunden oder einem Auftragnehmer. Die Person braucht ein PassKeel-Konto; das Profil zählt nur zu Ihrem Tarif.
 
-- Verfügbar in jedem Tarif, auch in Free.
+- Verfügbar in jedem Tarif mit Sync (ab Solo).
 - Der Empfänger kann jeden Tarif haben, auch Free.
 - Ein Profil aus **My profiles** (Ihrem persönlichen Workspace) mit irgendjemandem zu teilen, gilt als Teilen außerhalb des Teams, da niemand sonst in Ihrem persönlichen Workspace ist.
 
@@ -95,7 +95,7 @@ Eine **Übertragung** gibt ein Profil endgültig an ein anderes Konto: „Perman
 
 Bis die Person antwortet, zieht **Cancel transfer** (Übertragung abbrechen) das Angebot zurück; Angebote laufen nach 14 Tagen ab. Nimmt sie an, wechselt das Profil mit allen Versionen und Daten, und seine Freigaben, Sperren und anderen Angebote enden. Ihre Kopien werden von Ihren Computern gelöscht. Der Tarif der Person muss Platz dafür haben.
 
-Übertragungen sind in jedem Tarif verfügbar. In einem Team können Owner und Admins die Profile des Teams übertragen.
+Übertragungen sind in jedem Tarif mit Sync verfügbar (ab Solo). In einem Team können Owner und Admins die Profile des Teams übertragen.
 
 ![Der Dialog „Transfer“, um ein Profil an ein anderes Konto zu übertragen.](../../../../assets/shots/app/transfer.webp)
 

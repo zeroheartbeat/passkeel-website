@@ -96,12 +96,14 @@ Las programaciones se ejecutan en el servicio en segundo plano de PassKeel, que 
 
 ## Límites del plan
 
-La automatización es igual en todos los planes, Free incluido:
+La grabadora, las ejecuciones y las programaciones están en Pro, Team y Scale (en Free y Solo, PassKeel muestra qué hacen y qué plan las incluye). Los límites son los mismos en esos planes:
 
-| | Todos los planes |
+| | Pro, Team y Scale |
 |---|---|
 | Perfiles a la vez en una ejecución | Hasta 50 |
 | Programaciones | Hasta 200 |
+
+Las programaciones creadas siguen guardadas tras pasar a un plan sin ellas, pero no se ejecutan, e indican por qué. La API local con una clave de API (y, con ella, Puppeteer, Playwright, Selenium y los SDK) está desde Solo; el sincronizador de ventanas, en todos los planes.
 
 Los perfiles de una ejecución siguen contando para el límite de perfiles de su plan como cualquier otro. Consulte [Planes y límites](/docs/account/plans).
 

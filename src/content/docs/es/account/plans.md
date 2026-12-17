@@ -1,36 +1,52 @@
 ---
 title: 'Planes y límites'
 slug: account/plans
-description: 'Los planes Free, Solo, Pro, Team y Scale: todas las funciones en todos los planes, todos los límites en una tabla, qué ocurre al llegar a un límite y cómo comprar, cambiar o cancelar un plan.'
-keywords: 'plans pricing limits free solo pro team scale yearly annual launch pricing profiles seats storage sync versions automation schedules synchronizer upgrade billing payment plan limit planes precios límites anual precios de lanzamiento perfiles puestos almacenamiento sincronización versiones automatización facturación pago'
+description: 'Los planes Free, Solo, Pro, Team y Scale: qué incluye cada uno, todos los límites en una tabla, qué ocurre al llegar a un límite y cómo comprar, cambiar o cancelar un plan.'
+keywords: 'plans pricing limits free solo pro team scale yearly annual launch pricing profiles members seats mail accounts outreach leads api recorder storage sync versions automation schedules synchronizer upgrade billing payment plan limit planes precios límites anual precios de lanzamiento perfiles miembros puestos cuentas de correo leads outreach almacenamiento sincronización versiones automatización facturación pago'
 ---
 
 ## Los planes
 
-Todos los planes incluyen todas las funciones. Solo se diferencian en los límites: perfiles, puestos y almacenamiento de sincronización.
+Todos los planes incluyen el navegador antidetección, los proxies, las extensiones y Mails. Los planes se diferencian en sus límites (perfiles, miembros, cuentas de correo, almacenamiento de sincronización y leads de Outreach) y en algunas funciones: la sincronización cifrada y la API local empiezan en Solo; la grabadora, las programaciones y Outreach, en Pro.
 
 | | Free | Solo | Pro | Team | Scale |
 |---|---|---|---|---|---|
-| **Precio, facturación mensual** | 0 US$ | 5 US$ / mes | 15 US$ / mes | 39 US$ / mes | 99 US$ / mes |
-| **Precio, facturación anual** | 0 US$ | 3,50 US$ / mes | 10 US$ / mes | 29 US$ / mes | 79 US$ / mes |
+| **Precio, facturación mensual** | 0 US$ | 7 US$ / mes | 19 US$ / mes | 49 US$ / mes | 129 US$ / mes |
+| **Precio, facturación anual** | 0 US$ | 58,80 US$ / año (4,90 US$ / mes) | 156 US$ / año (13 US$ / mes) | 408 US$ / año (34 US$ / mes) | 1068 US$ / año (89 US$ / mes) |
 | **Perfiles** (por cuenta, sincronizados y locales juntos) | 5 | 50 | 200 | 1000 | 5000 |
-| **Puestos** (personas en sus espacios de trabajo de equipo) | 1 | 1 | 3 | 10 incluidos, puestos adicionales a 2 US$ / mes cada uno | Ilimitados |
-| **Almacenamiento de sincronización cifrada** | 200 MB | 2 GB | 10 GB | 50 GB | 200 GB |
-| **Tamaño máximo por perfil sincronizado** | 200 MB | 200 MB | 500 MB | 500 MB | 500 MB |
-| **Versiones anteriores conservadas por perfil** | 1 | 5 | 5 | 5 | 5 |
-| **Versiones en conflicto conservadas** | 5 | 5 | 5 | 5 | 5 |
+| **Miembros del equipo incluidos** (personas en sus espacios de trabajo de equipo) | 1 | 1 | 3 | 10 | 30 |
+| **Miembros adicionales** | — | — | — | 2 US$ / mes cada uno, hasta 100 en total | 2 US$ / mes cada uno, hasta 100 en total |
+| **Cuentas de correo** en Mails | 2 | 10 | 50 | 200 | 1000 |
+| **Almacenamiento de sincronización cifrada** (total de la cuenta) | Ninguno (sin sincronización) | 2 GB | 10 GB | 50 GB | 200 GB |
+| **Tamaño máximo por perfil sincronizado** | — | 200 MB | 500 MB | 500 MB | 500 MB |
+| **Versiones anteriores conservadas por perfil** | — | 5 | 5 | 5 | 5 |
+| **Versiones en conflicto conservadas** | — | 5 | 5 | 5 | 5 |
+| **API local** con una clave de API (automatización del navegador a través de ella) | No | Sí | Sí | Sí | Sí |
+| **Grabadora y programaciones** | No | No | Sí | Sí | Sí |
+| **Outreach, leads guardados** | Sin Outreach | Sin Outreach | 10.000 | 50.000 | 200.000 |
+| **Línea «Sent with PassKeel»** en el correo de Outreach | — | — | Visible | Se puede quitar | Se puede quitar |
 | **Límites diarios de apertura** | Ninguno | Ninguno | Ninguno | Ninguno | Ninguno |
+
+¿Más de 100 miembros? Escriba a [sales@passkeel.com](mailto:sales@passkeel.com) para un plan a medida.
 
 Incluido en todos los planes, también en Free:
 
-- Sincronización en la nube y traspaso automático
-- API local, SDK, Puppeteer, Playwright y Selenium
+- El navegador antidetección: huellas coherentes, proxies, cookies y extensiones
+- Plantillas, grupos, etiquetas, acciones en bloque, importaciones y perfiles bloqueados con PIN y ocultos
 - Sincronizador de ventanas (hasta 50 ventanas seguidoras)
-- Grabadora sin código, ejecuciones de hasta 50 perfiles a la vez y hasta 200 programaciones
-- Espacios de trabajo de equipo con roles y permisos por perfil (invite a tantas personas como permitan sus puestos)
+- Mails: sus cuentas de correo dentro de PassKeel, hasta el número de cuentas de su plan
+
+En los planes con sincronización (desde Solo):
+
+- Sincronización en la nube y traspaso automático
+- Espacios de trabajo de equipo con roles y permisos por perfil (invite a tantas personas como permitan los miembros de su plan, es decir, desde Pro)
 - Uso compartido con cualquier cuenta de PassKeel y transferencias a otra cuenta
 
-Los precios están en dólares estadounidenses, sin impuestos. La facturación anual es más barata porque es un solo pago al año en lugar de doce. No hay límite de computadoras ni de perfiles abiertos a la vez; el límite práctico es la memoria de su computadora (calcule unos 600 MB por perfil abierto).
+En los planes con la API local (desde Solo): la API local con una clave de API, los SDK, Puppeteer, Playwright y Selenium. Desde Pro, además, la grabadora sin código, ejecuciones de hasta 50 perfiles a la vez y hasta 200 programaciones.
+
+**Outreach** (desde Pro) envía campañas de correo en frío desde su propio dominio verificado, y las respuestas llegan dentro de PassKeel. El plan fija cuántos leads puede guardar; los límites de envío son los mismos en todos los planes. En Pro, el correo de Outreach lleva una breve línea «Sent with PassKeel»; en Team y Scale puede quitarla.
+
+Los precios están en dólares estadounidenses, sin impuestos. La facturación anual es alrededor de un 30 % más barata porque es un solo pago al año en lugar de doce. No hay límite de computadoras ni de perfiles abiertos a la vez; el límite práctico es la memoria de su computadora (calcule unos 600 MB por perfil abierto).
 
 <div class="pk-note pk-planned">
 
@@ -44,7 +60,7 @@ Cuando el proceso de pago esté abierto, los planes de pago se compran en la [p�
 
 ### Comprar un plan <span id="buy-a-plan"></span>
 
-1. En [Precios](/pricing), elija facturación mensual o anual y escoja un plan. Para Team, indique primero el número de puestos (10 o más; cada puesto por encima de 10 se factura como puesto adicional; el proceso de pago de Polar también permite cambiarlo).
+1. En [Precios](/pricing), elija facturación mensual o anual y escoja un plan. Para Team y Scale, indique primero el número de miembros (al menos los incluidos, 10 o 30, y hasta 100; cada miembro por encima se factura como miembro adicional a 2 US$ al mes; el proceso de pago de Polar también permite cambiarlo).
 2. Se abre el proceso de pago seguro de Polar. **Polar** es nuestro proveedor de pagos y vendedor registrado (merchant of record): cobra el pago, calcula el impuesto sobre las ventas o el IVA que corresponda y le envía por correo el recibo y las facturas.
 3. En el proceso de pago, introduzca la **dirección de correo electrónico de su cuenta de PassKeel** (o aquella con la que la va a crear).
 4. Tras el pago verá **Payment received** (pago recibido) y le enviaremos por correo lo que ocurre a continuación:
@@ -55,7 +71,7 @@ Cuando el proceso de pago esté abierto, los planes de pago se compran en la [p�
 
 Las suscripciones se gestionan en el **portal del cliente de Polar**: ábralo con **Manage subscription** (gestionar suscripción) en [Gestionar plan](/account) e inicie sesión allí con el correo con el que pagó (Polar le envía un código de un solo uso). Allí puede:
 
-- Pasar a otro plan o al otro período de facturación, o cambiar el número de puestos de Team.
+- Pasar a otro plan o al otro período de facturación, o cambiar el número de miembros de Team o Scale.
 - Actualizar su método de pago y ver facturas y recibos.
 - **Cancelar.** Un plan cancelado se mantiene hasta el final del período pagado; después la cuenta pasa a Free. No se elimina nada (vea más abajo).
 
@@ -78,9 +94,11 @@ PassKeel rechaza la acción e indica qué límite se ha alcanzado y qué hacer. 
 | Crear un perfil por encima del límite | «Your plan allows 5 profiles per account and your account has 5 (synced ones plus those kept only on your computers). Delete profiles, sign out computers you no longer use (Account page, Computers), or upgrade the plan.» (Su plan permite 5 perfiles por cuenta y su cuenta tiene 5, sumando los sincronizados y los guardados solo en sus computadoras. Elimine perfiles, cierre la sesión de las computadoras que ya no usa o mejore el plan.) |
 | Importar más perfiles de los que caben | «Your plan has room for 2 of these 40 profiles (3 of 5 used)…» (su plan tiene espacio para 2 de estos 40 perfiles; 3 de 5 en uso), con **Import the first 2 only** (importar solo los 2 primeros) |
 | No hay espacio en la nube | Estado **Not synced: plan full** (no sincronizado: plan lleno); el perfil se queda en esta computadora y se sube cuando haya espacio |
-| Un perfil demasiado grande para sincronizar | Primero se omiten los datos opcionales; si no basta, no se sube («The Free plan syncs up to 200 MB per profile»: el plan Free sincroniza hasta 200 MB por perfil) |
+| Un perfil demasiado grande para sincronizar | Primero se omiten los datos opcionales; si no basta, no se sube («The Solo plan syncs up to 200 MB per profile»: el plan Solo sincroniza hasta 200 MB por perfil) |
 | Almacenamiento en la nube lleno | «The workspace's storage is full» (el almacenamiento del espacio de trabajo está lleno) |
-| Invitar por encima del límite de puestos | «The Pro plan has 3 seats and 3 are in use (members and pending invitations); upgrade for more» (el plan Pro tiene 3 puestos y los 3 están en uso, contando miembros e invitaciones pendientes; mejore el plan para tener más) |
+| Una función que su plan no tiene (sincronización, la API con clave de API, la grabadora y las programaciones, Outreach) | PassKeel explica qué hace la función y qué plan la incluye, con **See plans** (ver planes). Un perfil se queda en esta computadora; las programaciones ya creadas siguen guardadas pero no se ejecutan, e indican por qué |
+| Añadir más leads de Outreach que el límite | La importación guarda los leads que caben e indica cuántos quedaron fuera |
+| Invitar por encima del límite de miembros | «The Pro plan has 3 seats and 3 are in use (members and pending invitations); upgrade for more» (el plan Pro tiene 3 puestos y los 3 están en uso, contando miembros e invitaciones pendientes; mejore el plan para tener más) |
 
 <div class="pk-note pk-tip">
 

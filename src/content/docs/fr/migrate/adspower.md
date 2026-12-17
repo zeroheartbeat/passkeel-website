@@ -58,6 +58,6 @@ Si une colonne n’a pas été reconnue (l’export Excel d’AdsPower peut nomm
 
 ## Formules
 
-Free accueille 5 profils, Solo 50 et Pro 200, et chaque formule comprend toutes les fonctions. Si le fichier contient plus de lignes que votre formule n’a de place, l’assistant l’indique et propose de n’importer que les premières. Voir [Tarifs](/pricing) ou la comparaison [PassKeel vs AdsPower](/blog/passkeel-vs-adspower).
+Free accueille 5 profils, Solo 50 et Pro 200, et l’import est disponible dans chaque formule. Si le fichier contient plus de lignes que votre formule n’a de place, l’assistant l’indique et propose de n’importer que les premières. Voir [Tarifs](/pricing) ou la comparaison [PassKeel vs AdsPower](/blog/passkeel-vs-adspower).
 
 [Télécharger PassKeel](/download) · [Tous les guides de migration](/docs/migrate)

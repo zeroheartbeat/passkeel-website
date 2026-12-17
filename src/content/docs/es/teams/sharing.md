@@ -80,7 +80,7 @@ Quite a la persona en la pestaña **Access** del perfil o en **Share…**: «Sto
 
 **Share with any PassKeel account** (compartir con cualquier cuenta de PassKeel) le permite compartir un perfil con alguien que no está en su equipo, por ejemplo un cliente o un colaborador externo. Necesita una cuenta de PassKeel; el perfil solo cuenta para su plan.
 
-- Disponible en todos los planes, Free incluido.
+- Disponible en todos los planes con sincronización (desde Solo).
 - El destinatario puede estar en cualquier plan, Free incluido.
 - Compartir un perfil de **My profiles** (su espacio de trabajo personal) con cualquiera cuenta como compartir fuera del equipo, porque nadie más está en su espacio de trabajo personal.
 
@@ -95,7 +95,7 @@ Una **transferencia** entrega un perfil a otra cuenta para siempre: «Permanent:
 
 Hasta que responda, **Cancel transfer** (cancelar transferencia) retira la oferta; las ofertas caducan a los 14 días. Cuando la acepta, el perfil se traslada con todas sus versiones y datos, y terminan sus usos compartidos, bloqueos y otras ofertas. Sus copias se eliminan de sus computadoras. Su plan necesita espacio para él.
 
-Las transferencias están disponibles en todos los planes. En un equipo, los owners y admins pueden transferir los perfiles del equipo.
+Las transferencias están disponibles en todos los planes con sincronización (desde Solo). En un equipo, los owners y admins pueden transferir los perfiles del equipo.
 
 ![El diálogo Transfer para trasladar un perfil a otra cuenta.](../../../../assets/shots/app/transfer.webp)
 

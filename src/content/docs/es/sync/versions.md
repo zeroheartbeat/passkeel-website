@@ -11,10 +11,10 @@ Cada subida de un perfil sincronizado se convierte en una nueva **versión** en 
 
 | Plan | Versiones anteriores por perfil |
 |---|---|
-| Free | 1 |
+| Free | Ninguna (Free no tiene sincronización) |
 | Solo, Pro, Team y Scale | 5 |
 
-En todos los planes se conservan además hasta 5 **versiones en conflicto**. Las versiones se conservan por número, no por antigüedad: cada subida descarta la más antigua que supere el número de su plan.
+En todos los planes con sincronización se conservan además hasta 5 **versiones en conflicto**. Las versiones se conservan por número, no por antigüedad: cada subida descarta la más antigua que supere el número de su plan.
 
 ## Restaurar una versión
 

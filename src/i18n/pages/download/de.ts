@@ -15,7 +15,7 @@ const download: DownloadStrings = {
   passkeel: {
     chip: 'Profilmanager',
     blurb: 'Der Browser-Profilmanager. Eine Installation aus dem Microsoft Store liefert die App, ihren Hintergrunddienst und die Keel Engine.',
-    facts: ['Kostenlos für 5 Profile, mit allen Funktionen; das Konto legen Sie in der App an', 'Aus dem Microsoft Store: von Microsoft signiert, Updates kommen automatisch', 'Bringt eine eigene Kopie der Keel Engine mit'],
+    facts: ['Kostenlos für 5 Profile, mit Proxys, Erweiterungen und Mails; das Konto legen Sie in der App an', 'Aus dem Microsoft Store: von Microsoft signiert, Updates kommen automatisch', 'Bringt eine eigene Kopie der Keel Engine mit'],
   },
   keel: {
     chip: 'Browser',

@@ -63,7 +63,7 @@ Los cambios no sincronizados de la computadora desaparecida no se descartan. Cua
 
 Los conflictos se producen cuando el mismo perfil cambió en dos lugares sin que ninguno viera los cambios del otro: después de tomar el control, o después de que alguien eligiera **Open offline** mientras otra computadora tenía el perfil. PassKeel nunca elige un ganador en silencio. El perfil muestra **Two versions**, y su cuadro de diálogo de sincronización dice «This profile was changed on two computers. We kept both» (este perfil se modificó en dos computadoras; conservamos ambas versiones), con un botón para usar la otra versión. La que usted no elija permanece en la lista de versiones.
 
-Además, cada subida se convierte en una versión. Free conserva una versión anterior, los planes de pago conservan cinco, y todos los planes guardan además hasta cinco versiones en conflicto. **Restore** convierte una versión anterior en la actual en todas partes, y antes guarda sus cambios no sincronizados como versión, de modo que una restauración también se puede deshacer.
+Además, cada subida se convierte en una versión. Cada plan con sincronización (a partir de Solo) conserva cinco versiones anteriores y, además, hasta cinco versiones en conflicto. **Restore** convierte una versión anterior en la actual en todas partes, y antes guarda sus cambios no sincronizados como versión, de modo que una restauración también se puede deshacer.
 
 ## Sin conexión
 

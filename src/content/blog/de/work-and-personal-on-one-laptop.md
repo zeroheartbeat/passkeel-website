@@ -66,7 +66,7 @@ PassKeel ist dafür gemacht, Konten, die Sie nutzen dürfen, ordentlich und getr
 
 ## Nur auf diesem Computer oder überall
 
-PassKeel kann Profile verschlüsselt mit Ihrem Konto synchronisieren, sodass sie auch auf Ihren anderen Computern sind und zurückkommen, wenn Ihr Laptop verloren geht oder ersetzt wird. Für die Trennung von Arbeit und Privatem können Sie pro Profil wählen:
+Ab Solo kann PassKeel Profile verschlüsselt mit Ihrem Konto synchronisieren, sodass sie auch auf Ihren anderen Computern sind und zurückkommen, wenn Ihr Laptop verloren geht oder ersetzt wird. Für die Trennung von Arbeit und Privatem können Sie pro Profil wählen:
 
 - Synchronisieren Sie Privat, damit es Ihnen auf den Rechner zu Hause folgt.
 - Stellen Sie Arbeit auf **Only on this computer**, wenn Ihre Firma möchte, dass Arbeitsdaten auf dem Arbeitsrechner bleiben. Der Sync lädt es nie hoch.

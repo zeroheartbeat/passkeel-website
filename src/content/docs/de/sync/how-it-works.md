@@ -8,7 +8,7 @@ keywords: 'cloud sync encrypted encryption end-to-end escrow recovery upload aut
 
 Der Cloud-Sync hält Ihre Profile auf all Ihren Computern gleich. Öffnen Sie ein Profil morgens auf Ihrem Desktop-Computer und abends auf Ihrem Laptop: dieselben Cookies, Anmeldungen, Tabs und Einstellungen und dieselbe Geräteidentität.
 
-Der Sync ist **standardmäßig aktiv**, solange Sie angemeldet sind, in jedem Tarif.
+Der Sync ist **standardmäßig aktiv**, solange Sie angemeldet sind, in jedem Tarif mit Sync (ab Solo). Der Tarif Free hat keinen Sync: Profile bleiben auf dem Computer, auf dem sie angelegt wurden, und die Sync-Einstellungen nennen den Tarif, der ihn hat.
 
 ## Was synchronisiert wird <span id="what-is-synced"></span>
 
@@ -91,9 +91,9 @@ Profile, die nur auf einem Computer liegen, zählen weiterhin zur Profilgrenze I
 | | Free | Solo | Pro | Team | Scale |
 |---|---|---|---|---|---|
 | Profile pro Konto (synchronisierte und lokale zusammen) | 5 | 50 | 200 | 1.000 | 5.000 |
-| Größengrenze pro synchronisiertem Profil | 200 MB | 200 MB | 500 MB | 500 MB | 500 MB |
-| Verschlüsselter Sync-Speicher | 200 MB | 2 GB | 10 GB | 50 GB | 200 GB |
-| Aufbewahrte frühere Versionen pro Profil | 1 | 5 | 5 | 5 | 5 |
+| Größengrenze pro synchronisiertem Profil | Kein Sync | 200 MB | 500 MB | 500 MB | 500 MB |
+| Verschlüsselter Sync-Speicher (Konto gesamt) | Kein Sync | 2 GB | 10 GB | 50 GB | 200 GB |
+| Aufbewahrte frühere Versionen pro Profil | Kein Sync | 5 | 5 | 5 | 5 |
 
 - **Profilgröße:** Ist ein Profil größer als die Grenze Ihres Tarifs, werden zuerst optionale Browserdaten (etwa der Favicon-Cache) weggelassen, die größten zuerst: „Other computers rebuild it.“ (Andere Computer bauen sie neu auf.) Sind schon die wesentlichen Daten allein zu groß, wird das Profil nicht hochgeladen.
 - **Tarif voll:** Profile, die nicht passen, zeigen **Not synced: plan full** und bleiben auf diesem Computer. „It uploads by itself when there's room.“ (Es wird von selbst hochgeladen, sobald Platz ist.)

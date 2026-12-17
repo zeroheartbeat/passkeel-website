@@ -13,14 +13,14 @@ GoLogin est un navigateur multiprofil répandu, avec des options cloud et mobile
 
 | | PassKeel | GoLogin |
 |---|---|---|
-| Formule gratuite | 5 profils, toutes les fonctionnalités, sans carte | Jusqu’à 3 profils, sans carte ; pas de navigation dans le cloud, de partage de profils ni d’API REST dans la formule gratuite |
-| Première formule payante | **Solo** : 50 profils, 5 $ par mois | **Professional** : 10 profils, 9 $ par mois (paliers Professional plus grands jusqu’à 100 profils) |
-| Environ 200 à 300 profils | **Pro** : 200 profils et 3 sièges, 15 $ par mois | **Business** : 300 profils, 99 $ par mois |
-| Environ 1 000 profils | **Team** : 1 000 profils et 10 sièges, 39 $ par mois (sièges supplémentaires à 2 $ chacun) | **Enterprise** : 1 000 profils, 179 $ par mois |
-| Jusqu’à 5 000 profils | **Scale** : 5 000 profils, sièges illimités, 99 $ par mois | Formules sur mesure à partir de 2 000 profils (279 $ par mois) |
-| Membres de l’équipe | Inclus dans la formule (1, 1, 3, 10, illimité) | Les membres supplémentaires sont des options payantes (10 $ par membre et par mois en facturation mensuelle) |
-| Facturation annuelle | Moins chère que la mensuelle (par exemple Solo à 42 $ par an) | −50 % sur le prix mensuel (par exemple Professional 10 à 4,50 $ par mois) |
-| Fonctionnalités selon la formule | Aucune restriction : chaque formule a toutes les fonctionnalités | Partages de profils, lancements dans le cloud et limites de l’API augmentent avec la formule |
+| Formule gratuite | 5 profils avec proxys, extensions et Mails, sans carte ; sans synchronisation ni API locale | Jusqu’à 3 profils, sans carte ; pas de navigation dans le cloud, de partage de profils ni d’API REST dans la formule gratuite |
+| Première formule payante | **Solo** : 50 profils, 7 $ par mois | **Professional** : 10 profils, 9 $ par mois (paliers Professional plus grands jusqu’à 100 profils) |
+| Environ 200 à 300 profils | **Pro** : 200 profils et 3 sièges, 19 $ par mois | **Business** : 300 profils, 99 $ par mois |
+| Environ 1 000 profils | **Team** : 1 000 profils et 10 sièges, 49 $ par mois (sièges supplémentaires à 2 $ chacun) | **Enterprise** : 1 000 profils, 179 $ par mois |
+| Jusqu’à 5 000 profils | **Scale** : 5 000 profils et 30 sièges, 129 $ par mois (sièges supplémentaires à 2 $ chacun, jusqu’à 100 au total) | Formules sur mesure à partir de 2 000 profils (279 $ par mois) |
+| Membres de l’équipe | Inclus dans la formule (1, 1, 3, 10, 30) ; davantage sur Team et Scale à 2 $ chacun par mois | Les membres supplémentaires sont des options payantes (10 $ par membre et par mois en facturation mensuelle) |
+| Facturation annuelle | Environ 30 % moins chère que la mensuelle (par exemple Solo à 58,80 $ par an) | −50 % sur le prix mensuel (par exemple Professional 10 à 4,50 $ par mois) |
+| Fonctionnalités selon la formule | Synchronisation et API locale dès Solo ; enregistreur, planifications et Outreach dès Pro | Partages de profils, lancements dans le cloud et limites de l’API augmentent avec la formule |
 
 ## Là où GoLogin fait mieux
 
@@ -31,9 +31,9 @@ GoLogin est un navigateur multiprofil répandu, avec des options cloud et mobile
 
 ## Là où PassKeel fait mieux
 
-- **Prix par profil.** 50 profils pour 5 $ par mois, 200 avec 3 sièges pour 15 $, 1 000 avec 10 sièges pour 39 $.
+- **Prix par profil.** 50 profils pour 7 $ par mois, 200 avec 3 sièges pour 19 $, 1 000 avec 10 sièges pour 49 $.
 - **Sièges inclus.** Pro, Team et Scale incluent des sièges d’équipe : vous ne payez pas par membre jusqu’au nombre de sièges de la formule.
-- **Aucune fonctionnalité réservée.** Synchronisation cloud, partage, API locale, synchroniseur et import sont disponibles dans toutes les formules, Free comprise.
+- **Peu de paliers de fonctionnalités.** Proxys, extensions, synchroniseur et import sont disponibles dans toutes les formules, Free comprise ; synchronisation cloud, partage et API locale sont dans toutes les formules payantes, dès 7 $ par mois.
 - **Des appareils cohérents.** La version du navigateur, la carte graphique, les polices, le fuseau horaire et la langue de chaque profil concordent entre eux et avec son proxy, car Keel, notre propre navigateur basé sur Chromium, les applique lui-même. Découvrez [pourquoi la cohérence l’emporte sur l’aléatoire](/blog/fingerprint-consistency).
 - **Chiffrement sur votre ordinateur.** Les profils sont chiffrés sur votre ordinateur (AES-GCM, clés dérivées de votre mot de passe avec Argon2id) avant d’être synchronisés ; nos serveurs ne stockent que du texte chiffré. La seule exception, une clé de récupération scellée pour réinitialiser le mot de passe, est expliquée sur la page [Sécurité](/security).
 
@@ -47,6 +47,6 @@ Ce que vous pouvez emporter, et comment, dépend de ce que GoLogin permet d’ex
 
 Pas à pas : [Passer de GoLogin à PassKeel](/docs/migrate/gologin).
 
-Commencez par la formule Free : 5 profils, toutes les fonctionnalités, sans carte. [Téléchargez PassKeel](/download) ou consultez [toutes les formules](/pricing).
+Commencez par la formule Free : 5 profils, sans carte. [Téléchargez PassKeel](/download) ou consultez [toutes les formules](/pricing).
 
 <p class="text-sm text-muted">GoLogin est une marque de son propriétaire. Ce comparatif repose sur des informations publiques aux dates indiquées ; si quelque chose n’est plus à jour, écrivez-nous à support@passkeel.com et nous le corrigerons.</p>

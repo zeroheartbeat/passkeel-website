@@ -67,7 +67,7 @@ Soyons clairs sur les limites : PassKeel ne stocke ni ne remplit les mots de pas
 
 ## Combien de profils vous faut-il ?
 
-Comptez vos clients, ajoutez-en un ou deux pour vous, et comparez avec les [Tarifs](/fr/pricing). L’offre Free contient 5 profils, ce qui suffit déjà à un freelance avec trois ou quatre clients réguliers ; Solo en contient 50. Chaque offre a toutes les fonctions.
+Comptez vos clients, ajoutez-en un ou deux pour vous, et comparez avec les [Tarifs](/fr/pricing). L’offre Free contient 5 profils, ce qui suffit déjà à un freelance avec trois ou quatre clients réguliers ; Solo en contient 50 et ajoute la synchronisation chiffrée. Chaque offre comprend le navigateur anti-détection, les proxys, les extensions et Mails.
 
 Si vous voulez aussi séparer votre navigation pro et perso sur le même ordinateur, [Travail et vie privée sur un seul ordinateur portable](/fr/blog/work-and-personal-on-one-laptop) traite ce côté-là.
 

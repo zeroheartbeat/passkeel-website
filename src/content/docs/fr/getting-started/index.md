@@ -25,7 +25,7 @@ Détails : [Installer PassKeel](/docs/getting-started/install).
 
 PassKeel s’ouvre sur la page de connexion. Choisissez **Create a free account** (créer un compte gratuit), saisissez votre adresse e-mail et un mot de passe, cochez **I agree to the Usage policy** (j’accepte la politique d’utilisation) et choisissez **Create account**. Ouvrez le lien de confirmation que nous vous envoyons par e-mail : l’application vous connecte d’elle-même. Vous avez d’abord acheté une formule sur la page [Tarifs](/pricing) ? Créez le compte avec l’adresse e-mail saisie lors du paiement ; la formule s’applique dès que vous la confirmez.
 
-Chaque utilisateur a un compte, formule Free comprise. La formule Free accueille 5 profils, offre toutes les fonctions et ne demande aucune carte bancaire.
+Chaque utilisateur a un compte, formule Free comprise. La formule Free accueille 5 profils, avec le navigateur anti-détection, les proxys, les extensions et Mails, et ne demande aucune carte bancaire.
 
 Détails : [Créer votre compte et vous connecter](/docs/getting-started/account).
 

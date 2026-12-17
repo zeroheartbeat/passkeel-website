@@ -26,7 +26,7 @@ Windows 10 y 11, de 64 bits. PassKeel se instala desde Microsoft Store (o con wi
 
 ### ¿Es gratis?
 
-Sí, con 5 perfiles, todas las funciones y sin límites diarios de apertura. Los planes de pago (Solo 5 US$, Pro 15 US$, Team 39 US$ y Scale 99 US$ al mes, menos con facturación anual) añaden perfiles, puestos y almacenamiento; el proceso de pago abrirá pronto. Consulte [Planes y límites](/docs/account/plans).
+Sí, con 5 perfiles, el navegador antidetección, los proxies, las extensiones y Mails, y sin límites diarios de apertura. Los planes de pago (Solo 7 US$, Pro 19 US$, Team 49 US$ y Scale 129 US$ al mes, alrededor de un 30 % menos con facturación anual) añaden perfiles, miembros y sincronización cifrada, además de la API local (Solo), la grabadora, las programaciones y Outreach (Pro); el proceso de pago abrirá pronto. Consulte [Planes y límites](/docs/account/plans).
 
 ### ¿Puedo crear mi cuenta en el sitio web?
 

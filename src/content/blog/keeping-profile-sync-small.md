@@ -23,7 +23,7 @@ Uploads are also incremental: after a profile's first upload, only the parts tha
 
 ## The per-profile limit
 
-Each synced profile has a size limit set by your plan: 200 MB on Free and Solo, 500 MB on Pro and higher (see [plans and limits](/docs/account/plans) for the current table, including total storage). If a profile is a little over, optional browser data is left out first. If it's still over, nothing is uploaded, and the profile's status becomes **Sync problem**.
+Each synced profile has a size limit set by your plan: 200 MB on Solo, 500 MB on Pro and higher (Free has no sync) (see [plans and limits](/docs/account/plans) for the current table, including total storage). If a profile is a little over, optional browser data is left out first. If it's still over, nothing is uploaded, and the profile's status becomes **Sync problem**.
 
 ## Choosing what not to sync
 

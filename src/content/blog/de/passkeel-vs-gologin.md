@@ -13,14 +13,14 @@ GoLogin ist ein verbreiteter Multi-Profil-Browser mit Cloud- und Mobil-Optionen.
 
 | | PassKeel | GoLogin |
 |---|---|---|
-| Kostenloser Tarif | 5 Profile, alle Funktionen, keine Karte | Bis zu 3 Profile, keine Karte; im kostenlosen Tarif kein Cloud-Browsing, keine Profilfreigabe und keine REST-API |
-| Einstiegstarif | **Solo**: 50 Profile, 5 $ im Monat | **Professional**: 10 Profile, 9 $ im Monat (größere Professional-Stufen bis 100 Profile) |
-| Etwa 200–300 Profile | **Pro**: 200 Profile und 3 Plätze, 15 $ im Monat | **Business**: 300 Profile, 99 $ im Monat |
-| Etwa 1.000 Profile | **Team**: 1.000 Profile und 10 Plätze, 39 $ im Monat (weitere Plätze je 2 $) | **Enterprise**: 1.000 Profile, 179 $ im Monat |
-| Bis 5.000 Profile | **Scale**: 5.000 Profile, unbegrenzte Plätze, 99 $ im Monat | Individuelle Tarife ab 2.000 Profilen (279 $ im Monat) aufwärts |
-| Teammitglieder | Im Tarif enthalten (1, 1, 3, 10, unbegrenzt) | Weitere Mitglieder sind kostenpflichtige Zusatzoptionen (10 $ pro Mitglied und Monat bei monatlicher Abrechnung) |
-| Jährliche Abrechnung | Günstiger als monatlich (z. B. Solo 42 $ im Jahr) | 50 % Rabatt auf den Monatspreis (z. B. Professional 10 für 4,50 $ im Monat) |
-| Funktionen nach Tarif | Keine Einschränkung: Jeder Tarif hat alle Funktionen | Profilfreigaben, Cloud-Starts und API-Limits wachsen mit dem Tarif |
+| Kostenloser Tarif | 5 Profile mit Proxys, Erweiterungen und Mails, keine Karte; ohne Synchronisierung und lokale API | Bis zu 3 Profile, keine Karte; im kostenlosen Tarif kein Cloud-Browsing, keine Profilfreigabe und keine REST-API |
+| Einstiegstarif | **Solo**: 50 Profile, 7 $ im Monat | **Professional**: 10 Profile, 9 $ im Monat (größere Professional-Stufen bis 100 Profile) |
+| Etwa 200–300 Profile | **Pro**: 200 Profile und 3 Plätze, 19 $ im Monat | **Business**: 300 Profile, 99 $ im Monat |
+| Etwa 1.000 Profile | **Team**: 1.000 Profile und 10 Plätze, 49 $ im Monat (weitere Plätze je 2 $) | **Enterprise**: 1.000 Profile, 179 $ im Monat |
+| Bis 5.000 Profile | **Scale**: 5.000 Profile und 30 Plätze, 129 $ im Monat (weitere Plätze je 2 $, bis 100 insgesamt) | Individuelle Tarife ab 2.000 Profilen (279 $ im Monat) aufwärts |
+| Teammitglieder | Im Tarif enthalten (1, 1, 3, 10, 30); in Team und Scale weitere je 2 $ im Monat | Weitere Mitglieder sind kostenpflichtige Zusatzoptionen (10 $ pro Mitglied und Monat bei monatlicher Abrechnung) |
+| Jährliche Abrechnung | Etwa 30 % günstiger als monatlich (z. B. Solo 58,80 $ im Jahr) | 50 % Rabatt auf den Monatspreis (z. B. Professional 10 für 4,50 $ im Monat) |
+| Funktionen nach Tarif | Synchronisierung und lokale API ab Solo; Rekorder, Zeitpläne und Outreach ab Pro | Profilfreigaben, Cloud-Starts und API-Limits wachsen mit dem Tarif |
 
 ## Wo GoLogin stärker ist
 
@@ -31,9 +31,9 @@ GoLogin ist ein verbreiteter Multi-Profil-Browser mit Cloud- und Mobil-Optionen.
 
 ## Wo PassKeel stärker ist
 
-- **Preis pro Profil.** 50 Profile für 5 $ im Monat, 200 mit 3 Plätzen für 15 $, 1.000 mit 10 Plätzen für 39 $.
+- **Preis pro Profil.** 50 Profile für 7 $ im Monat, 200 mit 3 Plätzen für 19 $, 1.000 mit 10 Plätzen für 49 $.
 - **Plätze inklusive.** Pro, Team und Scale enthalten Teamplätze; bis zur Platzzahl des Tarifs zahlen Sie nicht pro Mitglied.
-- **Keine Funktionssperren.** Cloud-Sync, Freigabe, die lokale API, der Synchronizer und der Import sind in jedem Tarif enthalten, auch in Free.
+- **Wenige Funktionsstufen.** Proxys, Erweiterungen, der Synchronizer und der Import sind in jedem Tarif enthalten, auch in Free; Cloud-Sync, Freigabe und die lokale API gibt es in jedem kostenpflichtigen Tarif, ab 7 $ im Monat.
 - **Stimmige Geräte.** Browserversion, Grafik, Schriften, Zeitzone und Sprache eines Profils passen zueinander und zu seinem Proxy, weil Keel, unser eigener Chromium-basierter Browser, sie selbst anwendet. Lesen Sie, [warum Stimmigkeit mehr bringt als Zufall](/blog/fingerprint-consistency).
 - **Verschlüsselung auf Ihrem Computer.** Profile werden auf Ihrem Computer verschlüsselt (AES-GCM, Schlüssel per Argon2id aus Ihrem Passwort abgeleitet), bevor sie synchronisiert werden; unsere Server speichern nur Chiffretext. Die einzige Ausnahme, ein versiegelter Wiederherstellungsschlüssel für das Zurücksetzen des Passworts, ist unter [Sicherheit](/security) erklärt.
 
@@ -47,6 +47,6 @@ Was Sie mitnehmen können und wie, hängt davon ab, was GoLogin exportieren läs
 
 Schritt für Schritt: [Von GoLogin zu PassKeel wechseln](/docs/migrate/gologin).
 
-Probieren Sie PassKeel zuerst im Tarif Free aus: 5 Profile, alle Funktionen, keine Karte. [PassKeel herunterladen](/download) oder [alle Tarife](/pricing) ansehen.
+Probieren Sie PassKeel zuerst im Tarif Free aus: 5 Profile, keine Karte. [PassKeel herunterladen](/download) oder [alle Tarife](/pricing) ansehen.
 
 <p class="text-sm text-muted">GoLogin ist eine Marke ihres Inhabers. Dieser Vergleich beruht auf öffentlichen Informationen zu den angegebenen Daten. Wenn hier etwas veraltet ist, schreiben Sie uns an support@passkeel.com, und wir korrigieren es.</p>

@@ -17,7 +17,7 @@ Aucune des deux ne devrait dépendre de la façon dont se passe l’au revoir. L
 
 ## Étape 1 : les profils de travail vivent dans un espace d’équipe
 
-PassKeel range les profils dans des **espaces de travail** (workspaces). Chaque compte a **My profiles**, son espace personnel. Un **espace d’équipe** est partagé avec les personnes avec qui vous travaillez, et il est inclus dans toutes les offres ; le nombre de personnes que vous pouvez inviter dépend des places de votre offre (Pro en a 3, Team 10, Scale illimité).
+PassKeel range les profils dans des **espaces de travail** (workspaces). Chaque compte a **My profiles**, son espace personnel. Un **espace d’équipe** est partagé avec les personnes avec qui vous travaillez, et il est inclus dans toutes les offres avec synchronisation ; le nombre de personnes que vous pouvez inviter dépend des places de votre offre (Pro en a 3, Team 10, Scale 30, avec des places supplémentaires sur Team et Scale).
 
 Au moment d’un départ, la différence compte :
 

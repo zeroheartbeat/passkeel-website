@@ -16,7 +16,7 @@ const download = {
   passkeel: {
     chip: 'Profile manager',
     blurb: 'The browser profile manager. One install from the Microsoft Store gives you the app, its background service and the Keel engine.',
-    facts: ['Free for 5 profiles, every feature; account created in the app', 'From the Microsoft Store: signed by Microsoft, updates arrive automatically', 'Includes its own copy of the Keel engine'],
+    facts: ['Free for 5 profiles, with proxies, extensions and Mails; account created in the app', 'From the Microsoft Store: signed by Microsoft, updates arrive automatically', 'Includes its own copy of the Keel engine'],
   },
   keel: {
     chip: 'Browser',

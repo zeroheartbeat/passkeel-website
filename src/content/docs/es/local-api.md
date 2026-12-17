@@ -148,8 +148,8 @@ Los navegadores no pueden definir encabezados en el handshake de un WebSocket, a
 ## Límites
 
 - **Límite de frecuencia:** 3000 solicitudes por minuto y por clave, con ráfagas de hasta 200. Por encima del límite, las solicitudes responden `429` con los segundos que hay que esperar.
-- **Los límites del plan** se aplican como en la app: el número de perfiles, de ejecuciones de automatización a la vez, de programaciones y el sincronizador de ventanas. Consulte [Planes y límites](/docs/account/plans).
-- La API local, los SDK y las conexiones de Puppeteer, Playwright y Selenium están incluidos en todos los planes, Free incluido.
+- **Los límites del plan** se aplican como en la app: el número de perfiles, de ejecuciones de automatización a la vez, de programaciones (desde Pro) y el sincronizador de ventanas. Consulte [Planes y límites](/docs/account/plans).
+- La API local con una clave de API, los SDK y las conexiones de Puppeteer, Playwright y Selenium están incluidos desde Solo; en Free, las solicitudes con una clave de API responden `403 plan_not_allowed`. Las llamadas de la propia app de PassKeel nunca se rechazan.
 
 ## La descripción OpenAPI
 

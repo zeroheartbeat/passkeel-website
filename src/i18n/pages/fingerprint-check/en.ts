@@ -25,7 +25,7 @@ const fingerprintCheck = {
   privacy: '<b>Your privacy:</b> every browser check runs locally, in your browser. Nothing this page learns about your fingerprint is sent to us or stored, and this page loads no analytics. The only request to our server is the IP lookup: it sees your IP address (as every website you visit does), and the address is not stored or logged. The WebRTC check also asks a public STUN server (Google’s) for your address, the same request video-call sites make.',
   cta: {
     title: 'Running several accounts?',
-    text: 'PassKeel gives every profile its own proxy-matched time zone and languages, keeps WebRTC to the proxy, gives each profile its own canvas and GPU identity, and keeps navigator.webdriver off even with automation attached. Free for 5 profiles, every feature included.',
+    text: 'PassKeel gives every profile its own proxy-matched time zone and languages, keeps WebRTC to the proxy, gives each profile its own canvas and GPU identity, and keeps navigator.webdriver off even with automation attached. Free for 5 profiles.',
     button: 'Get PassKeel free',
   },
   explain: {

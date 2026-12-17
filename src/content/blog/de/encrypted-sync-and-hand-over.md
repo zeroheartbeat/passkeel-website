@@ -63,7 +63,7 @@ Nicht synchronisierte Änderungen des verschwundenen Computers werden nicht verw
 
 Konflikte entstehen, wenn sich dasselbe Profil an zwei Orten geändert hat, ohne dass einer die Änderungen des anderen gesehen hat: nach einer Übernahme oder nachdem jemand **Open offline** gewählt hat, während ein anderer Computer das Profil hatte. PassKeel bestimmt nie stillschweigend einen Gewinner. Das Profil zeigt **Two versions**, und sein Sync-Dialog meldet „This profile was changed on two computers. We kept both“ (das Profil wurde auf zwei Computern geändert, beide Fassungen wurden behalten), mit einer Schaltfläche, um stattdessen die andere Version zu verwenden. Die Version, die Sie nicht wählen, bleibt in der Versionsliste.
 
-Unabhängig davon wird jeder Upload zu einer Version. Free behält eine frühere Version, kostenpflichtige Tarife behalten fünf, und alle Tarife behalten zusätzlich bis zu fünf Konfliktversionen. **Restore** macht eine frühere Version überall zur aktuellen und speichert Ihre nicht synchronisierten Änderungen zuvor als Version – so lässt sich auch eine Wiederherstellung rückgängig machen.
+Unabhängig davon wird jeder Upload zu einer Version. Jeder Tarif mit Synchronisierung (ab Solo) behält fünf frühere Versionen und zusätzlich bis zu fünf Konfliktversionen. **Restore** macht eine frühere Version überall zur aktuellen und speichert Ihre nicht synchronisierten Änderungen zuvor als Version – so lässt sich auch eine Wiederherstellung rückgängig machen.
 
 ## Offline
 

@@ -148,8 +148,8 @@ Les navigateurs ne peuvent pas définir d’en-têtes lors de la négociation d�
 ## Limites
 
 - **Limite de débit :** 3 000 requêtes par minute et par clé, avec des pointes jusqu’à 200. Au-delà de la limite, les requêtes répondent `429` avec le nombre de secondes à attendre.
-- **Les limites des formules** s’appliquent comme dans l’application : le nombre de profils, d’exécutions d’automatisation simultanées, de planifications et le synchroniseur de fenêtres. Voir [Formules et limites](/docs/account/plans).
-- L’API locale, les SDK et les connexions Puppeteer, Playwright et Selenium sont inclus dans chaque formule, Free comprise.
+- **Les limites des formules** s’appliquent comme dans l’application : le nombre de profils, d’exécutions d’automatisation simultanées, de planifications (à partir de Pro) et le synchroniseur de fenêtres. Voir [Formules et limites](/docs/account/plans).
+- L’API locale avec une clé d’API, les SDK et les connexions Puppeteer, Playwright et Selenium sont inclus à partir de Solo ; avec Free, les requêtes avec une clé d’API répondent `403 plan_not_allowed`. Les appels de l’application PassKeel elle-même ne sont jamais refusés.
 
 ## La description OpenAPI
 

@@ -23,7 +23,7 @@ Uploads sind außerdem inkrementell: Nach dem ersten Upload eines Profils werden
 
 ## Das Limit pro Profil
 
-Jedes synchronisierte Profil hat ein Größenlimit, das von Ihrem Tarif abhängt: 200 MB in Free und Solo, 500 MB ab Pro (die aktuelle Tabelle samt Gesamtspeicher finden Sie unter [Tarife und Limits](/docs/account/plans)). Liegt ein Profil knapp darüber, werden zuerst optionale Browserdaten weggelassen. Ist es dann immer noch zu groß, wird nichts hochgeladen, und der Status des Profils wechselt zu **Sync problem**.
+Jedes synchronisierte Profil hat ein Größenlimit, das von Ihrem Tarif abhängt: 200 MB in Solo, 500 MB ab Pro (Free hat keine Synchronisierung) (die aktuelle Tabelle samt Gesamtspeicher finden Sie unter [Tarife und Limits](/docs/account/plans)). Liegt ein Profil knapp darüber, werden zuerst optionale Browserdaten weggelassen. Ist es dann immer noch zu groß, wird nichts hochgeladen, und der Status des Profils wechselt zu **Sync problem**.
 
 ## Auswählen, was nicht synchronisiert wird
 

@@ -23,7 +23,7 @@ Les envois sont en outre incrémentiels : après le premier envoi d’un profi
 
 ## La limite par profil
 
-Chaque profil synchronisé a une limite de taille fixée par votre formule : 200 Mo pour Free et Solo, 500 Mo à partir de Pro (consultez [formules et limites](/docs/account/plans) pour le tableau à jour, stockage total compris). Si un profil dépasse légèrement, les données de navigation facultatives sont exclues en premier. S’il dépasse encore, rien n’est envoyé et le statut du profil passe à **Sync problem**.
+Chaque profil synchronisé a une limite de taille fixée par votre formule : 200 Mo pour Solo, 500 Mo à partir de Pro (Free n’a pas de synchronisation) (consultez [formules et limites](/docs/account/plans) pour le tableau à jour, stockage total compris). Si un profil dépasse légèrement, les données de navigation facultatives sont exclues en premier. S’il dépasse encore, rien n’est envoyé et le statut du profil passe à **Sync problem**.
 
 ## Choisir ce qui ne se synchronise pas
 

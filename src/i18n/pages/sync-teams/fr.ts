@@ -17,7 +17,7 @@ const syncTeams: SyncTeamsStrings = {
       { label: 'Équipe', title: 'Membres et rôles de l’équipe', desc: 'Owner, Admin, Manager et Member, avec des sièges selon la formule.', tag: 'Team' },
       { label: 'Partage', title: 'Partager un profil', desc: 'Donnez accès à un profil, pas à ses mots de passe.', tag: 'Profile › Share' },
     ],
-    stats: ['Chiffrement <b class="text-ink">AES-GCM</b>', '<b class="text-ink">5</b> versions conservées', '<b class="text-ink">10</b> sièges avec Team', '<b class="text-ink">1</b> ordinateur à la fois'],
+    stats: ['Chiffrement <b class="text-ink">AES-GCM</b>', '<b class="text-ink">5</b> versions conservées', '<b class="text-ink">10</b> membres avec Team', '<b class="text-ink">1</b> ordinateur à la fois'],
     compare: 'Comparer les formules',
   },
   sync: {
@@ -27,7 +27,7 @@ const syncTeams: SyncTeamsStrings = {
     bullets: [
       'Chiffré sur votre ordinateur (AES-GCM) avant l’envoi ; le serveur ne stocke que du texte chiffré et ne reçoit jamais votre mot de passe',
       'Seuls les fichiers dont un profil a besoin sont synchronisés, par blocs, en n’envoyant que ce qui a changé',
-      'Une taille maximale par profil (200 Mo avec Free et Solo, 500 Mo à partir de Pro) et une alerte qui nomme les sites les plus volumineux',
+      'Une taille maximale par profil (200 Mo avec Solo, 500 Mo à partir de Pro) et une alerte qui nomme les sites les plus volumineux',
       'Les formules payantes conservent les 5 dernières versions de chaque profil, toutes restaurables',
       'Réglez un profil sur « Uniquement sur cet ordinateur » et il n’est jamais envoyé',
     ],
@@ -59,7 +59,7 @@ const syncTeams: SyncTeamsStrings = {
   teams: {
     eyebrow: 'Équipes',
     title: 'Des espaces de travail avec <span class="grad">rôles et sièges</span>',
-    lead: 'Créez une équipe, invitez des personnes par e-mail et donnez à chacune exactement l’accès dont elle a besoin. Les sièges sont inclus dans votre formule (Pro : 3, Team : 10, Scale : illimités).',
+    lead: 'Créez une équipe, invitez des personnes par e-mail et donnez à chacune exactement l’accès dont elle a besoin. Les membres sont inclus dans votre formule (Pro : 3, Team : 10, Scale : 30), et Team et Scale peuvent en ajouter.',
     bullets: [
       'Droits par groupe et par profil : voir, ouvrir, modifier les réglages, modifier le proxy, exporter les cookies, supprimer, partager',
       'Les actions sensibles ont leurs propres droits : exporter les cookies, voir les mots de passe de proxy',

@@ -17,7 +17,7 @@ Keines von beidem sollte davon abhängen, wie der Abschied verläuft. Die Lösun
 
 ## Schritt eins: Arbeitsprofile liegen in einem Team-Arbeitsbereich
 
-PassKeel ordnet Profile in **Arbeitsbereichen** (Workspaces). Jedes Konto hat **My profiles**, seinen persönlichen Arbeitsbereich. Ein **Team-Arbeitsbereich** wird mit den Menschen geteilt, mit denen Sie arbeiten, und ist in jedem Tarif enthalten; wie viele Personen Sie einladen können, hängt von den Plätzen Ihres Tarifs ab (Pro hat 3, Team 10, Scale unbegrenzt).
+PassKeel ordnet Profile in **Arbeitsbereichen** (Workspaces). Jedes Konto hat **My profiles**, seinen persönlichen Arbeitsbereich. Ein **Team-Arbeitsbereich** wird mit den Menschen geteilt, mit denen Sie arbeiten, und ist in jedem Tarif mit Synchronisierung enthalten; wie viele Personen Sie einladen können, hängt von den Plätzen Ihres Tarifs ab (Pro hat 3, Team 10, Scale 30, mit weiteren Plätzen in Team und Scale).
 
 Beim Ausscheiden macht das den Unterschied:
 

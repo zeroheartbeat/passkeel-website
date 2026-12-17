@@ -6,7 +6,7 @@ description: 'Create your PassKeel account, confirm your e-mail address, sign in
 keywords: 'sign up register create account login sign in verification e-mail confirm link two-step 2fa totp authenticator forgot password reset'
 ---
 
-Everyone who uses PassKeel has a PassKeel account, Free plan included. The account holds your plan, lets you sync profiles between computers and share them with a team. You create it inside the app; there is no sign-in or sign-up on the website.
+Everyone who uses PassKeel has a PassKeel account, Free plan included. The account holds your plan and, on plans with sync, lets you sync profiles between computers and share them with a team. You create it inside the app; there is no sign-in or sign-up on the website.
 
 <div class="pk-note pk-info">
 

@@ -11,7 +11,7 @@ Para eso sirve la sincronización en la nube de PassKeel. Este artículo recorre
 
 ## El primer día: inicie sesión en la segunda computadora
 
-Instale PassKeel en la computadora de casa e inicie sesión con la misma cuenta que usa en la oficina. No hay nada que exportar ni importar, ni nada que activar: la sincronización está **activada de forma predeterminada** mientras tenga la sesión iniciada, en todos los planes, incluido Free.
+Instale PassKeel en la computadora de casa e inicie sesión con la misma cuenta que usa en la oficina. No hay nada que exportar ni importar, ni nada que activar: la sincronización está **activada de forma predeterminada** mientras tenga la sesión iniciada, en todos los planes a partir de Solo (con Free, los perfiles se quedan en una sola computadora).
 
 En aproximadamente un minuto, sus perfiles de la oficina aparecen en la lista. Sus nombres, grupos, etiquetas, notas, ajustes y proxies llegan de inmediato. Los archivos de los perfiles (cookies, almacenamiento, inicios de sesión, etc.) no se descargan todos a la vez: cada perfil muestra **In the cloud** hasta que lo abre, y se descarga la primera vez que lo hace. Una computadora de casa que solo abre tres de sus treinta perfiles solo descarga esos tres.
 

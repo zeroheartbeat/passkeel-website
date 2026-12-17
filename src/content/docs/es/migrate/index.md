@@ -55,7 +55,7 @@ Los sitios pueden notar que una cuenta inicia sesión ahora desde otro dispositi
 
 ## Espacio en el plan
 
-Toda la importación tiene que caber en su plan. Si no cabe, el asistente indica cuántos perfiles caben y ofrece importar solo los primeros. Free admite 5 perfiles, Solo 50, Pro 200; consulte [Precios](/pricing). Todos los planes tienen todas las funciones, importación incluida.
+Toda la importación tiene que caber en su plan. Si no cabe, el asistente indica cuántos perfiles caben y ofrece importar solo los primeros. Free admite 5 perfiles, Solo 50, Pro 200; consulte [Precios](/pricing). La importación está en todos los planes.
 
 ## Después de importar
 

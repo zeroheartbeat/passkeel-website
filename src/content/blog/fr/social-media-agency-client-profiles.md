@@ -90,7 +90,7 @@ Quand un client demande « qui avait accès à notre compte en mars ? », vous r
 
 ## Quelle offre
 
-Les espaces d’équipe existent dans toutes les offres ; la différence, ce sont les places. Free et Solo ont une place (vous), Pro en a 3, Team 10 (on peut en ajouter) et Scale un nombre illimité. Les places comptent des personnes, pas des ordinateurs : chacun peut utiliser PassKeel sur autant de ses ordinateurs qu’il le souhaite. Les offres et les prix actuels sont sur la [page des tarifs](/fr/pricing).
+Les espaces d’équipe existent dans toutes les offres avec synchronisation ; la différence, ce sont les places. Solo a une place (vous), Pro en a 3, Team 10 et Scale 30 (avec Team et Scale, les places supplémentaires coûtent 2 $ par mois chacune, jusqu’à 100 au total). Les places comptent des personnes, pas des ordinateurs : chacun peut utiliser PassKeel sur autant de ses ordinateurs qu’il le souhaite. Les offres et les prix actuels sont sur la [page des tarifs](/fr/pricing).
 
 ## Pour commencer
 

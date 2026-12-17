@@ -15,7 +15,7 @@ const download: DownloadStrings = {
   passkeel: {
     chip: 'Gestor de perfiles',
     blurb: 'El gestor de perfiles de navegador. Una sola instalación desde Microsoft Store le da la aplicación, su servicio en segundo plano y el motor Keel.',
-    facts: ['Gratis hasta 5 perfiles, con todas las funciones; la cuenta se crea en la aplicación', 'Desde Microsoft Store: firmado por Microsoft, las actualizaciones llegan solas', 'Incluye su propia copia del motor Keel'],
+    facts: ['Gratis hasta 5 perfiles, con proxies, extensiones y Mails; la cuenta se crea en la aplicación', 'Desde Microsoft Store: firmado por Microsoft, las actualizaciones llegan solas', 'Incluye su propia copia del motor Keel'],
   },
   keel: {
     chip: 'Navegador',

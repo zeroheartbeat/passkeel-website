@@ -25,7 +25,7 @@ Detalles: [Instalar PassKeel](/docs/getting-started/install).
 
 PassKeel se abre en la página de inicio de sesión. Elija **Create a free account** (crear una cuenta gratuita), introduzca su dirección de correo y una contraseña, marque **I agree to the Usage policy** (acepto la política de uso) y elija **Create account** (crear cuenta). Abra el enlace de confirmación que le enviamos por correo; la app inicia sesión por sí sola. ¿Compró antes un plan en [Precios](/pricing)? Cree la cuenta con la misma dirección de correo que introdujo en el proceso de pago; el plan se aplica en cuanto la confirme.
 
-Todos los usuarios tienen una cuenta, también en Free. El plan Free admite 5 perfiles, tiene todas las funciones y no requiere tarjeta.
+Todos los usuarios tienen una cuenta, también en Free. El plan Free admite 5 perfiles, con el navegador antidetección, los proxies, las extensiones y Mails, y no requiere tarjeta.
 
 Detalles: [Crear su cuenta e iniciar sesión](/docs/getting-started/account).
 

@@ -11,10 +11,10 @@ Jeder Upload eines synchronisierten Profils wird zu einer neuen **Version** in d
 
 | Tarif | Frühere Versionen pro Profil |
 |---|---|
-| Free | 1 |
+| Free | Keine (Free hat keinen Sync) |
 | Solo, Pro, Team und Scale | 5 |
 
-In jedem Tarif werden zusätzlich bis zu 5 **Konfliktversionen** aufbewahrt. Versionen werden nach Anzahl aufbewahrt, nicht nach Alter: Jeder Upload verwirft die älteste Version, die über die Anzahl Ihres Tarifs hinausgeht.
+In jedem Tarif mit Sync werden zusätzlich bis zu 5 **Konfliktversionen** aufbewahrt. Versionen werden nach Anzahl aufbewahrt, nicht nach Alter: Jeder Upload verwirft die älteste Version, die über die Anzahl Ihres Tarifs hinausgeht.
 
 ## Version wiederherstellen
 

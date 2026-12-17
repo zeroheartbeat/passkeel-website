@@ -13,14 +13,14 @@ GoLogin es un navegador multiperfil popular con opciones en la nube y para móvi
 
 | | PassKeel | GoLogin |
 |---|---|---|
-| Plan gratuito | 5 perfiles, todas las funciones, sin tarjeta | Hasta 3 perfiles, sin tarjeta; sin navegación en la nube, uso compartido de perfiles ni API REST en el plan gratuito |
-| Primer plan de pago | **Solo**: 50 perfiles, 5 US$ al mes | **Professional**: 10 perfiles, 9 US$ al mes (niveles Professional mayores, hasta 100 perfiles) |
-| Unos 200–300 perfiles | **Pro**: 200 perfiles y 3 puestos, 15 US$ al mes | **Business**: 300 perfiles, 99 US$ al mes |
-| Unos 1000 perfiles | **Team**: 1000 perfiles y 10 puestos, 39 US$ al mes (puestos adicionales a 2 US$ cada uno) | **Enterprise**: 1000 perfiles, 179 US$ al mes |
-| Hasta 5000 perfiles | **Scale**: 5000 perfiles, puestos ilimitados, 99 US$ al mes | Planes a medida desde 2000 perfiles (279 US$ al mes) |
-| Miembros del equipo | Incluidos en el plan (1, 1, 3, 10, ilimitados) | Los miembros adicionales son complementos de pago (10 US$ por miembro al mes con facturación mensual) |
-| Facturación anual | Más barata que la mensual (por ejemplo, Solo por 42 US$ al año) | 50 % de descuento sobre la mensual (por ejemplo, Professional 10 a 4,50 US$ al mes) |
-| Funciones según el plan | Ninguna restricción: todos los planes tienen todas las funciones | El uso compartido de perfiles, los inicios en la nube y los límites de la API crecen con el plan |
+| Plan gratuito | 5 perfiles con proxies, extensiones y Mails, sin tarjeta; sin sincronización ni API local | Hasta 3 perfiles, sin tarjeta; sin navegación en la nube, uso compartido de perfiles ni API REST en el plan gratuito |
+| Primer plan de pago | **Solo**: 50 perfiles, 7 US$ al mes | **Professional**: 10 perfiles, 9 US$ al mes (niveles Professional mayores, hasta 100 perfiles) |
+| Unos 200–300 perfiles | **Pro**: 200 perfiles y 3 puestos, 19 US$ al mes | **Business**: 300 perfiles, 99 US$ al mes |
+| Unos 1000 perfiles | **Team**: 1000 perfiles y 10 puestos, 49 US$ al mes (puestos adicionales a 2 US$ cada uno) | **Enterprise**: 1000 perfiles, 179 US$ al mes |
+| Hasta 5000 perfiles | **Scale**: 5000 perfiles y 30 puestos, 129 US$ al mes (puestos adicionales a 2 US$ cada uno, hasta 100 en total) | Planes a medida desde 2000 perfiles (279 US$ al mes) |
+| Miembros del equipo | Incluidos en el plan (1, 1, 3, 10, 30); más en Team y Scale a 2 US$ cada uno al mes | Los miembros adicionales son complementos de pago (10 US$ por miembro al mes con facturación mensual) |
+| Facturación anual | Aproximadamente un 30 % más barata que la mensual (por ejemplo, Solo por 58,80 US$ al año) | 50 % de descuento sobre la mensual (por ejemplo, Professional 10 a 4,50 US$ al mes) |
+| Funciones según el plan | Sincronización y API local desde Solo; grabadora, programaciones y Outreach desde Pro | El uso compartido de perfiles, los inicios en la nube y los límites de la API crecen con el plan |
 
 ## En qué destaca GoLogin
 
@@ -31,9 +31,9 @@ GoLogin es un navegador multiperfil popular con opciones en la nube y para móvi
 
 ## En qué destaca PassKeel
 
-- **Precio por perfil.** 50 perfiles por 5 US$ al mes, 200 con 3 puestos por 15 US$ y 1000 con 10 puestos por 39 US$.
+- **Precio por perfil.** 50 perfiles por 7 US$ al mes, 200 con 3 puestos por 19 US$ y 1000 con 10 puestos por 49 US$.
 - **Puestos incluidos.** Pro, Team y Scale incluyen puestos de equipo; no paga por miembro hasta el número de puestos del plan.
-- **Sin funciones restringidas por plan.** La sincronización en la nube, el uso compartido, la API local, el sincronizador y la importación están en todos los planes, Free incluido.
+- **Pocos niveles de funciones.** Los proxies, las extensiones, el sincronizador y la importación están en todos los planes, Free incluido; la sincronización en la nube, el uso compartido y la API local están en todos los planes de pago, desde 7 US$ al mes.
 - **Dispositivos coherentes.** La versión del navegador, los gráficos, las fuentes, la zona horaria y el idioma de cada perfil concuerdan entre sí y con su proxy, porque Keel, nuestro propio navegador basado en Chromium, los aplica por sí mismo. Lea [por qué la coherencia gana a la aleatoriedad](/blog/fingerprint-consistency).
 - **Cifrado en su computadora.** Los perfiles se cifran en su computadora (AES-GCM, con claves derivadas de su contraseña mediante Argon2id) antes de sincronizarse; nuestros servidores guardan texto cifrado. La única excepción, una clave de recuperación sellada para restablecer contraseñas, se explica en [Seguridad](/security).
 
@@ -47,6 +47,6 @@ Qué puede traer, y cómo, depende de lo que GoLogin permita exportar:
 
 Paso a paso: [Pasar de GoLogin a PassKeel](/docs/migrate/gologin).
 
-Empiece con el plan Free de PassKeel: 5 perfiles, todas las funciones, sin tarjeta. [Descargue PassKeel](/download) o consulte [todos los planes](/pricing).
+Empiece con el plan Free de PassKeel: 5 perfiles, sin tarjeta. [Descargue PassKeel](/download) o consulte [todos los planes](/pricing).
 
 <p class="text-sm text-muted">GoLogin es una marca comercial de su propietario. Esta comparación se basa en información pública en las fechas indicadas; si algo está desactualizado, escríbanos a support@passkeel.com y lo corregiremos.</p>

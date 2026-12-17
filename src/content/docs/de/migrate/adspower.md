@@ -58,6 +58,6 @@ Wurde eine Spalte nicht erkannt (der Excel-Export von AdsPower kann Spalten ande
 
 ## Tarife
 
-Free umfasst 5 Profile, Solo 50 und Pro 200, und jeder Tarif bietet jede Funktion. Hat die Datei mehr Zeilen, als Ihr Tarif Platz bietet, sagt der Assistent das und bietet an, nur die ersten zu importieren. Siehe [Preise](/pricing) oder vergleichen Sie unter [PassKeel vs AdsPower](/blog/passkeel-vs-adspower).
+Free umfasst 5 Profile, Solo 50 und Pro 200, und den Import gibt es in jedem Tarif. Hat die Datei mehr Zeilen, als Ihr Tarif Platz bietet, sagt der Assistent das und bietet an, nur die ersten zu importieren. Siehe [Preise](/pricing) oder vergleichen Sie unter [PassKeel vs AdsPower](/blog/passkeel-vs-adspower).
 
 [PassKeel herunterladen](/download) · [Alle Umzugsanleitungen](/docs/migrate)

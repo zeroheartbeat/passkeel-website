@@ -11,7 +11,7 @@ C’est précisément le rôle de la synchronisation cloud de PassKeel. Cet arti
 
 ## Premier jour : connexion sur le second ordinateur
 
-Installez PassKeel sur votre PC personnel et connectez-vous avec le compte que vous utilisez au bureau. Rien à exporter ni à importer, rien à activer : la synchronisation est **activée par défaut** tant que vous êtes connecté, dans toutes les formules, Free comprise.
+Installez PassKeel sur votre PC personnel et connectez-vous avec le compte que vous utilisez au bureau. Rien à exporter ni à importer, rien à activer : la synchronisation est **activée par défaut** tant que vous êtes connecté, dans toutes les formules à partir de Solo (avec Free, les profils restent sur un seul ordinateur).
 
 En une minute environ, vos profils du bureau apparaissent dans la liste. Leurs noms, groupes, étiquettes, notes, paramètres et proxys arrivent immédiatement. Les fichiers des profils (cookies, stockage, identifiants, etc.) ne se téléchargent pas tous d’un coup : chaque profil affiche **In the cloud** jusqu’à ce que vous l’ouvriez, et se télécharge à sa première ouverture. Un ordinateur personnel qui n’ouvre jamais que trois de vos trente profils ne télécharge que ces trois-là.
 

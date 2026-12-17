@@ -19,7 +19,7 @@ Beaucoup de familles partagent pourtant une seule session Windows. La suite de c
 
 ## Un compte PassKeel par personne
 
-Toute personne qui utilise PassKeel a un compte PassKeel, et le forfait Free ne demande pas de carte. Il comprend jusqu’à **5 profils** par compte, avec la synchronisation et toutes les autres fonctions. Pour la plupart des gens à la maison, cinq profils séparés (banque, e-mail, achats, travail et un de réserve) suffisent largement.
+Toute personne qui utilise PassKeel a un compte PassKeel, et le forfait Free ne demande pas de carte. Il comprend jusqu’à **5 profils** par compte, avec les proxys, les extensions et le verrouillage par PIN ; la synchronisation chiffrée commence avec Solo. Pour la plupart des gens à la maison, cinq profils séparés (banque, e-mail, achats, travail et un de réserve) suffisent largement.
 
 La règle est donc simple : **chaque personne crée son propre compte** dans l’application, avec **Create a free account** sur la page de connexion, et se connecte avec sa propre adresse e-mail et son propre mot de passe.
 
@@ -61,7 +61,7 @@ Tout le monde quitte l’ordinateur en vitesse un jour ou l’autre. Un profil v
 
 ## Partager quelque chose volontairement
 
-Parfois, vous voulez vraiment qu’un membre de la famille utilise l’un de vos profils, par exemple le compte du fournisseur d’électricité du foyer. Plutôt que de donner le mot de passe, vous pouvez partager le profil avec son compte PassKeel : choisissez **Share…**, ajoutez son adresse e-mail et laissez la permission sur **Open**. Le profil doit être synchronisé pour être partagé. L’autre personne l’ouvre alors depuis son propre compte, et vous pouvez arrêter le partage plus tard.
+Parfois, vous voulez vraiment qu’un membre de la famille utilise l’un de vos profils, par exemple le compte du fournisseur d’électricité du foyer. Plutôt que de donner le mot de passe, vous pouvez partager le profil avec son compte PassKeel : choisissez **Share…**, ajoutez son adresse e-mail et laissez la permission sur **Open**. Le profil doit être synchronisé pour être partagé, ce qui demande Solo ou une formule supérieure. L’autre personne l’ouvre alors depuis son propre compte, et vous pouvez arrêter le partage plus tard.
 
 L’application prévient à juste titre : quiconque peut ouvrir un profil peut, avec un peu d’effort, copier ses cookies. Ne partagez qu’avec des personnes de confiance. En famille, c’est généralement le cas, mais il vaut mieux le savoir. Le [guide du partage](/docs/teams/sharing) donne les détails.
 
@@ -87,4 +87,4 @@ Pour en savoir plus sur ces protections, voir [verrouiller, masquer et se décon
 
 ## Pour commencer
 
-PassKeel est gratuit pour démarrer, et le forfait Free inclut toutes les fonctions. [Téléchargez-le depuis le Microsoft Store](/download), créez votre compte et votre premier profil. Montrez ensuite aux autres membres du foyer comment faire, pour que chacun ait son propre espace.
+PassKeel est gratuit pour démarrer, et le forfait Free inclut 5 profils. [Téléchargez-le depuis le Microsoft Store](/download), créez votre compte et votre premier profil. Montrez ensuite aux autres membres du foyer comment faire, pour que chacun ait son propre espace.

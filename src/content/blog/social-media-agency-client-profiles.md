@@ -90,7 +90,7 @@ When a client asks "who had access to our account in March?", you can answer fro
 
 ## Which plan
 
-Team workspaces are on every plan; the difference is seats. Free and Solo have one seat (you), Pro has 3, Team has 10 (extra seats can be added) and Scale is unlimited. Seats count people, not computers: everyone can use PassKeel on as many of their own computers as they like. Plans and current prices are on the [pricing page](/pricing).
+Team workspaces come with every plan that has sync; the difference is seats. Solo has one seat (you), Pro has 3, Team has 10 and Scale 30 (on Team and Scale, extra seats are $2 a month each, up to 100 in all). Seats count people, not computers: everyone can use PassKeel on as many of their own computers as they like. Plans and current prices are on the [pricing page](/pricing).
 
 ## Getting started
 

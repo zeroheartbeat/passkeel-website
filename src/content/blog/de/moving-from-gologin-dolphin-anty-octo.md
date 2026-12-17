@@ -73,7 +73,7 @@ Dann treffen Sie drei Entscheidungen:
 - **Proxies**: From the file (added to the proxy library), Proxies from the library, in turn oder No proxy.
 - **Add a tag to every profile**: zum Beispiel `from-gologin` oder `import-2026-12`. So finden Sie den Stapel am einfachsten wieder und können ihn später Profil für Profil prüfen.
 
-Der Import muss in Ihren Tarif passen. Wenn nicht, sagt der Assistent, wie viele Profile passen, und bietet an, nur die ersten zu importieren. Free fasst 5 Profile, Solo 50, Pro 200 und Team 1.000; jeder Tarif enthält jede Funktion, auch den Import. Siehe [Preise](/de/pricing).
+Der Import muss in Ihren Tarif passen. Wenn nicht, sagt der Assistent, wie viele Profile passen, und bietet an, nur die ersten zu importieren. Free fasst 5 Profile, Solo 50, Pro 200 und Team 1.000; der Import ist in jedem Tarif enthalten. Siehe [Preise](/de/pricing).
 
 ## Eine sinnvolle Reihenfolge für ein Team
 

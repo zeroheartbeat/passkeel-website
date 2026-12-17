@@ -73,7 +73,7 @@ Then make three choices:
 - **Proxies**: From the file (added to the proxy library), Proxies from the library, in turn, or No proxy.
 - **Add a tag to every profile**: for example `from-gologin` or `import-2026-12`. This is the simplest way to find the batch again, and to check it profile by profile later.
 
-The import has to fit your plan. If it doesn't, the wizard says how many fit and offers to import the first ones only. Free holds 5 profiles, Solo 50, Pro 200 and Team 1,000; every plan has every feature, import included. See [Pricing](/pricing).
+The import has to fit your plan. If it doesn't, the wizard says how many fit and offers to import the first ones only. Free holds 5 profiles, Solo 50, Pro 200 and Team 1,000; import is on every plan. See [Pricing](/pricing).
 
 ## A sensible order for a team
 

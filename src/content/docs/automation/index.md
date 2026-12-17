@@ -96,12 +96,14 @@ Schedules run in PassKeel's background service, which keeps running when you clo
 
 ## Plan limits
 
-Automation is the same on every plan, Free included:
+The recorder, runs and schedules are on Pro, Team and Scale (on Free and Solo, PassKeel shows what they do and which plan has them). The limits are the same on those plans:
 
-| | Every plan |
+| | Pro, Team and Scale |
 |---|---|
 | Profiles at the same time in a run | Up to 50 |
 | Schedules | Up to 200 |
+
+Schedules you set up stay saved after a move to a plan without them, but don't run, and say why. The local API with an API key (and so Puppeteer, Playwright, Selenium and the SDKs) is on Solo and up; the window synchronizer is on every plan.
 
 The profiles in a run still count towards your plan's profile limit like any others. See [Plans and limits](/docs/account/plans).
 

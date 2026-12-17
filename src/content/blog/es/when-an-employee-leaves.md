@@ -17,7 +17,7 @@ Ninguno de los dos debería depender de cómo vaya la despedida. La solución es
 
 ## Paso uno: los perfiles de trabajo viven en un espacio de equipo
 
-PassKeel organiza los perfiles en **espacios de trabajo** (workspaces). Cada cuenta tiene **My profiles**, su espacio personal. Un **espacio de equipo** se comparte con las personas con las que trabaja y está incluido en todos los planes; cuántas personas puede invitar depende de las plazas de su plan (Pro tiene 3, Team 10, Scale ilimitadas).
+PassKeel organiza los perfiles en **espacios de trabajo** (workspaces). Cada cuenta tiene **My profiles**, su espacio personal. Un **espacio de equipo** se comparte con las personas con las que trabaja y está incluido en todos los planes con sincronización; cuántas personas puede invitar depende de las plazas de su plan (Pro tiene 3, Team 10, Scale 30, con plazas adicionales en Team y Scale).
 
 En una salida, la diferencia importa:
 

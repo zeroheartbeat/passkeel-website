@@ -19,7 +19,7 @@ Many families, though, share a single Windows login. The rest of this post is ma
 
 ## One PassKeel account per person
 
-Everyone who uses PassKeel has a PassKeel account, and the Free plan needs no card. It includes up to **5 profiles** per account, with sync and every other feature. For most people at home, five separate profiles (bank, e-mail, shopping, work, and one spare) is plenty.
+Everyone who uses PassKeel has a PassKeel account, and the Free plan needs no card. It includes up to **5 profiles** per account, with proxies, extensions and PIN locks; encrypted sync starts with Solo. For most people at home, five separate profiles (bank, e-mail, shopping, work, and one spare) is plenty.
 
 So the simple rule is: **each person creates their own account** in the app, with **Create a free account** on the sign-in page, and signs in with their own e-mail address and password.
 
@@ -61,7 +61,7 @@ Everyone leaves the computer in a hurry now and then. A locked profile that's st
 
 ## Sharing something on purpose
 
-Sometimes you do want a family member to use one of your profiles, for example the account for the household's electricity supplier. Rather than handing over the password, you can share the profile with their PassKeel account: choose **Share…**, add their e-mail address and leave the permission at **Open**. The profile needs to be synced to be shared. The other person can then open it from their own account, and you can stop sharing later.
+Sometimes you do want a family member to use one of your profiles, for example the account for the household's electricity supplier. Rather than handing over the password, you can share the profile with their PassKeel account: choose **Share…**, add their e-mail address and leave the permission at **Open**. The profile needs to be synced to be shared, so this needs Solo or a plan above it. The other person can then open it from their own account, and you can stop sharing later.
 
 The app gives a fair warning here: "Anyone who can open a profile can, with effort, copy its cookies. Share only with people you trust." Within a family that's usually fine, but it's worth knowing. The [sharing guide](/docs/teams/sharing) has the details.
 
@@ -87,4 +87,4 @@ For more on the same protections, see [lock, hide and sign out on shared compute
 
 ## Getting started
 
-PassKeel is free to start, and the Free plan includes every feature. [Get it from the Microsoft Store](/download), create your account, and make your first profile. Then show the others in the house how to do the same, so each of you has a space of your own.
+PassKeel is free to start, and the Free plan includes 5 profiles. [Get it from the Microsoft Store](/download), create your account, and make your first profile. Then show the others in the house how to do the same, so each of you has a space of your own.

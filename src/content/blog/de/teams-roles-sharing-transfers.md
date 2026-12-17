@@ -35,7 +35,7 @@ Manche Aktionen sind bewusst eng gefasst. Nur Owner und Admins können Profile e
 
 **Invite people** auf dem Tab „Members“ nimmt eine E-Mail-Adresse und eine Rolle entgegen, und die Rollenauswahl erklärt, was jede Rolle darf. Die Person erhält eine E-Mail und sieht die Einladung in PassKeel; um beizutreten, braucht sie ein PassKeel-Konto. Einladungen verfallen nach 7 Tagen.
 
-Ein **Platz** ist eine Person. Plätze sind in Ihrem Tarif enthalten (Pro 3, Team 10, Scale unbegrenzt) und decken alle Personen in allen Teams ab, die dem Owner gehören – den Owner eingeschlossen –, dazu offene Einladungen. Computer werden nicht gezählt: Jede Person kann PassKeel auf beliebig vielen eigenen Computern nutzen.
+Ein **Platz** ist eine Person. Plätze sind in Ihrem Tarif enthalten (Pro 3, Team 10, Scale 30) und decken alle Personen in allen Teams ab, die dem Owner gehören – den Owner eingeschlossen –, dazu offene Einladungen. Computer werden nicht gezählt: Jede Person kann PassKeel auf beliebig vielen eigenen Computern nutzen.
 
 ## Ein Profil freigeben
 
@@ -52,13 +52,13 @@ In größeren Teams wird es schnell mühsam, Profile einzeln freizugeben. **Grou
 
 ## Freigabe außerhalb des Teams
 
-Manchmal ist die Person, die ein Profil braucht, nicht in Ihrem Team: ein Kunde, der sein eigenes Konto prüfen möchte, oder ein Freelancer für eine Woche. In jedem Tarif gibt **Share with any PassKeel account** ein Profil für jede Person mit PassKeel-Konto frei, in jedem Tarif, auch Free. Das Profil zählt weiterhin nur zu Ihrem Tarif.
+Manchmal ist die Person, die ein Profil braucht, nicht in Ihrem Team: ein Kunde, der sein eigenes Konto prüfen möchte, oder ein Freelancer für eine Woche. In jedem Tarif mit Synchronisierung (ab Solo) gibt **Share with any PassKeel account** ein Profil für jede Person mit PassKeel-Konto frei, in jedem Tarif, auch Free. Das Profil zählt weiterhin nur zu Ihrem Tarif.
 
 ## Übertragungen
 
 Bei einer Freigabe bleibt das Profil Ihres. Eine **Übertragung** gibt es endgültig ab: Das Profil wechselt mit all seinen Versionen und Daten zum anderen Konto und zählt zu dessen Tarif, und Sie verlieren den Zugriff, sobald die andere Seite annimmt. Das ist das richtige Werkzeug, wenn ein Konto den Besitzer wechselt: Ein Kunde holt seine Konten ins eigene Haus, oder ein Projekt geht an ein anderes Unternehmen.
 
-Übertragungen werden per E-Mail-Adresse angeboten, warten darauf, dass der Empfänger sie annimmt (**Accept**) oder ablehnt (**Decline**), und verfallen nach 14 Tagen. Sie stehen in jedem Tarif zur Verfügung.
+Übertragungen werden per E-Mail-Adresse angeboten, warten darauf, dass der Empfänger sie annimmt (**Accept**) oder ablehnt (**Decline**), und verfallen nach 14 Tagen. Sie stehen in jedem Tarif mit Synchronisierung (ab Solo) zur Verfügung.
 
 ## Wer hat was getan
 
@@ -76,4 +76,4 @@ Deshalb: Geben Sie Profile nur für Menschen frei, denen Sie vertrauen, geben Si
 
 ## Erste Schritte
 
-Teams mit mehr als einer Person brauchen einen Tarif mit Plätzen für alle: Pro (3 Plätze), Team (10, weitere Plätze je 2 $ im Monat) oder Scale (unbegrenzt). Die Anleitungen führen Schritt für Schritt: [Workspaces, Rollen und Einladungen](/docs/teams/workspaces), [Freigabe, Rechte und Übertragungen](/docs/teams/sharing) sowie [Audit- und Aktivitätsprotokolle](/docs/teams/activity-log).
+Teams mit mehr als einer Person brauchen einen Tarif mit Plätzen für alle: Pro (3 Plätze), Team (10) oder Scale (30). In Team und Scale kosten weitere Plätze je 2 $ im Monat, bis 100 insgesamt; für mehr sprechen Sie uns an. Die Anleitungen führen Schritt für Schritt: [Workspaces, Rollen und Einladungen](/docs/teams/workspaces), [Freigabe, Rechte und Übertragungen](/docs/teams/sharing) sowie [Audit- und Aktivitätsprotokolle](/docs/teams/activity-log).

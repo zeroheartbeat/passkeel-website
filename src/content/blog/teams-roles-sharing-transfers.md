@@ -35,7 +35,7 @@ Some actions are deliberately narrow. Only owners and admins can transfer a team
 
 **Invite people** on the Members tab takes an e-mail address and a role, and the role picker explains what each role can do. The person gets an e-mail and sees the invitation in PassKeel; they need a PassKeel account to join. Invitations expire after 7 days.
 
-A **seat** is a person. Seats come with your plan (Pro 3, Team 10, Scale unlimited) and cover everyone in all the teams the owner owns, the owner included, plus pending invitations. Computers aren't counted: each person can use PassKeel on as many of their own computers as they like.
+A **seat** is a person. Seats come with your plan (Pro 3, Team 10, Scale 30) and cover everyone in all the teams the owner owns, the owner included, plus pending invitations. Computers aren't counted: each person can use PassKeel on as many of their own computers as they like.
 
 ## Sharing a profile
 
@@ -52,13 +52,13 @@ For larger teams, sharing profiles one by one gets old quickly. **Group shares**
 
 ## Sharing outside the team
 
-Sometimes the person who needs a profile isn't in your team: a client who wants to check their own account, or a contractor for a week. On every plan, **Share with any PassKeel account** shares a profile with anyone who has a PassKeel account, on any plan, Free included. The profile still counts only against your plan.
+Sometimes the person who needs a profile isn't in your team: a client who wants to check their own account, or a contractor for a week. On every plan with sync (Solo and up), **Share with any PassKeel account** shares a profile with anyone who has a PassKeel account, on any plan, Free included. The profile still counts only against your plan.
 
 ## Transfers
 
 A share keeps the profile yours. A **transfer** gives it away for good: the profile moves to the other account with all its versions and data and counts against their plan, and you lose access once they accept. It's the right tool when an account changes hands: a client takes their accounts in-house, or a project moves to another company.
 
-Transfers are offered by e-mail address, wait for the recipient to **Accept** or **Decline**, and expire after 14 days. They're available on every plan.
+Transfers are offered by e-mail address, wait for the recipient to **Accept** or **Decline**, and expire after 14 days. They're available on every plan with sync (Solo and up).
 
 ## Who did what
 
@@ -76,4 +76,4 @@ So: share with people you trust, give each person the smallest role and permissi
 
 ## Getting started
 
-Teams with more than one person need a plan with seats for them: Pro (3 seats), Team (10, extra seats $2 a month each) or Scale (unlimited). The guides go step by step: [workspaces, roles and invitations](/docs/teams/workspaces), [sharing, permissions and transfers](/docs/teams/sharing), and [the audit and activity logs](/docs/teams/activity-log).
+Teams with more than one person need a plan with seats for them: Pro (3 seats), Team (10) or Scale (30). On Team and Scale extra seats are $2 a month each, up to 100 in all; for more, contact us. The guides go step by step: [workspaces, roles and invitations](/docs/teams/workspaces), [sharing, permissions and transfers](/docs/teams/sharing), and [the audit and activity logs](/docs/teams/activity-log).

@@ -148,8 +148,8 @@ Browsers can't set headers on a WebSocket handshake, so the key goes in the `key
 ## Limits
 
 - **Rate limit:** 3,000 requests a minute per key, with bursts of up to 200. Over the limit, requests answer `429` with the seconds to wait.
-- **Plan limits** apply as in the app: the number of profiles, automation runs at once, schedules and the window synchronizer. See [Plans and limits](/docs/account/plans).
-- The local API, the SDKs and Puppeteer, Playwright and Selenium connections are included in every plan, Free included.
+- **Plan limits** apply as in the app: the number of profiles, automation runs at once, schedules (Pro and up) and the window synchronizer. See [Plans and limits](/docs/account/plans).
+- The local API with an API key, the SDKs and Puppeteer, Playwright and Selenium connections are included on Solo and up; on Free, requests with an API key answer `403 plan_not_allowed`. The PassKeel app's own calls are never refused.
 
 ## The OpenAPI description
 

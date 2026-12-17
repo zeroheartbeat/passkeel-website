@@ -22,7 +22,7 @@ Jedes Profil läuft in **Keel**, einem Chromium-basierten Browser, den wir selbs
 - **Teams**: Rollen, Plätze, Rechte pro Profil, Freigabe an andere Konten und Übertragungen.
 - **Automatisierung**: eine lokale API mit SDKs für Python und Node.js, Anbindung von Puppeteer, Playwright und Selenium, ein No-Code-Recorder mit Zeitplänen und ein Fenster-Synchronizer.
 
-Der Tarif Free enthält 5 Profile mit allen Funktionen. Kostenpflichtige Tarife beginnen bei 5 $ im Monat für 50 Profile; siehe [Preise](/pricing).
+Der Tarif Free enthält 5 Profile mit dem Anti-Detect-Browser, Proxys, Erweiterungen und Mails. Kostenpflichtige Tarife beginnen bei 7 $ im Monat für 50 Profile, mit verschlüsselter Synchronisierung und lokaler API; siehe [Preise](/pricing).
 
 ## Was wir nicht versprechen
 

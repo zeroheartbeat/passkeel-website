@@ -116,4 +116,4 @@ En équipe, la permission **Export data and automate** décide qui obtient une c
 
 ## Pour commencer
 
-PassKeel est gratuit pour 5 profils, avec toutes les fonctions, et l’API locale, les SDK et les connexions Puppeteer, Playwright et Selenium sont inclus dans tous les forfaits. Installez-le depuis le Microsoft Store via la [page de téléchargement](/fr/download), créez votre premier profil de test, puis lisez le [guide de l’API locale](/fr/docs/local-api) et [Automatiser les profils avec l’API locale](/fr/blog/automation-with-the-local-api) pour l’intégrer à vos tests.
+PassKeel est gratuit pour 5 profils ; l’API locale, les SDK et les connexions Puppeteer, Playwright et Selenium sont inclus à partir de Solo (7 $ par mois pour 50 profils). Installez-le depuis le Microsoft Store via la [page de téléchargement](/fr/download), créez votre premier profil de test, puis lisez le [guide de l’API locale](/fr/docs/local-api) et [Automatiser les profils avec l’API locale](/fr/blog/automation-with-the-local-api) pour l’intégrer à vos tests.

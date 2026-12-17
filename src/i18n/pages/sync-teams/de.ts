@@ -17,7 +17,7 @@ const syncTeams: SyncTeamsStrings = {
       { label: 'Team', title: 'Teammitglieder und Rollen', desc: 'Owner, Admin, Manager und Member, mit Plätzen je nach Tarif.', tag: 'Team' },
       { label: 'Freigabe', title: 'Ein Profil teilen', desc: 'Geben Sie Zugriff auf ein Profil, nicht auf seine Passwörter.', tag: 'Profile › Share' },
     ],
-    stats: ['<b class="text-ink">AES-GCM</b>-Verschlüsselung', '<b class="text-ink">5</b> Versionen aufbewahrt', '<b class="text-ink">10</b> Plätze im Team-Tarif', '<b class="text-ink">1</b> Computer gleichzeitig'],
+    stats: ['<b class="text-ink">AES-GCM</b>-Verschlüsselung', '<b class="text-ink">5</b> Versionen aufbewahrt', '<b class="text-ink">10</b> Mitglieder im Team-Tarif', '<b class="text-ink">1</b> Computer gleichzeitig'],
     compare: 'Tarife vergleichen',
   },
   sync: {
@@ -27,7 +27,7 @@ const syncTeams: SyncTeamsStrings = {
     bullets: [
       'Auf Ihrem Computer verschlüsselt (AES-GCM), bevor es hochgeladen wird; der Server speichert nur Chiffretext und erhält nie Ihr Passwort',
       'Nur die Dateien, die ein Profil braucht, werden synchronisiert – in Blöcken, und nur was sich geändert hat',
-      'Eine Größengrenze pro Profil (200 MB bei Free und Solo, 500 MB ab Pro) und eine Warnung, die die größten Websites nennt',
+      'Eine Größengrenze pro Profil (200 MB bei Solo, 500 MB ab Pro) und eine Warnung, die die größten Websites nennt',
       'Kostenpflichtige Tarife bewahren die letzten 5 Versionen jedes Profils auf, um jede davon wiederherzustellen',
       'Markieren Sie ein Profil mit „Nur auf diesem Computer“, und es wird nie hochgeladen',
     ],
@@ -59,7 +59,7 @@ const syncTeams: SyncTeamsStrings = {
   teams: {
     eyebrow: 'Teams',
     title: 'Workspaces mit <span class="grad">Rollen und Plätzen</span>',
-    lead: 'Legen Sie ein Team an, laden Sie Personen per E-Mail ein und geben Sie jeder genau den Zugriff, den sie braucht. Die Plätze sind in Ihrem Tarif enthalten (Pro: 3, Team: 10, Scale: unbegrenzt).',
+    lead: 'Legen Sie ein Team an, laden Sie Personen per E-Mail ein und geben Sie jeder genau den Zugriff, den sie braucht. Die Mitglieder sind in Ihrem Tarif enthalten (Pro: 3, Team: 10, Scale: 30); Team und Scale können weitere hinzufügen.',
     bullets: [
       'Rechte pro Gruppe und pro Profil: ansehen, öffnen, Einstellungen bearbeiten, Proxy bearbeiten, Cookies exportieren, löschen, teilen',
       'Sensible Aktionen erfordern eigene Rechte: Cookies exportieren, Proxy-Passwörter sehen',
@@ -82,7 +82,7 @@ const syncTeams: SyncTeamsStrings = {
     title: 'Teilen oder übertragen – <span class="grad">ohne Passwörter</span>',
     lead: 'Geben Sie jemandem ein Profil mit seiner gespeicherten Sitzung: Die Person öffnet es und ist bereits angemeldet, ohne das Passwort je zu sehen.',
     share: { file: 'Share profile', eyebrow: 'Teilen', title: 'Widerrufbarer Zugriff', text: 'Teilen Sie ein Profil mit einem Teammitglied oder mit einem beliebigen anderen PassKeel-Konto außerhalb Ihres Workspaces. Die Freigabe lässt sich jederzeit widerrufen; endet der Zugriff, wird die Kopie der anderen Person entfernt.' },
-    transfer: { file: 'Transfer profile', eyebrow: 'Übertragen', title: 'Endgültig übergeben', text: 'Übergeben Sie ein Profil an ein anderes Konto, in jedem Tarif. Der Empfänger nimmt es an, und der Schlüssel des Profils wird an sein Konto gebunden. „Share“ und „Transfer“ finden Sie direkt in der Profilliste.' },
+    transfer: { file: 'Transfer profile', eyebrow: 'Übertragen', title: 'Endgültig übergeben', text: 'Übergeben Sie ein Profil an ein anderes Konto, in jedem Tarif mit Sync. Der Empfänger nimmt es an, und der Schlüssel des Profils wird an sein Konto gebunden. „Share“ und „Transfer“ finden Sie direkt in der Profilliste.' },
   },
   plain: {
     title: 'Offen gesagt: wer synchronisierte Daten lesen kann',

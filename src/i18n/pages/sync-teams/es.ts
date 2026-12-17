@@ -18,7 +18,7 @@ const syncTeams: SyncTeamsStrings = {
       { label: 'Equipo', title: 'Miembros y roles del equipo', desc: 'Owner, Admin, Manager y Member, con puestos según el plan.', tag: 'Team' },
       { label: 'Uso compartido', title: 'Compartir un perfil', desc: 'Dé acceso a un perfil, no a sus contraseñas.', tag: 'Profile › Share' },
     ],
-    stats: ['Cifrado <b class="text-ink">AES-GCM</b>', '<b class="text-ink">5</b> versiones guardadas', '<b class="text-ink">10</b> puestos con Team', '<b class="text-ink">1</b> computadora a la vez'],
+    stats: ['Cifrado <b class="text-ink">AES-GCM</b>', '<b class="text-ink">5</b> versiones guardadas', '<b class="text-ink">10</b> miembros con Team', '<b class="text-ink">1</b> computadora a la vez'],
     compare: 'Comparar planes',
   },
   sync: {
@@ -28,7 +28,7 @@ const syncTeams: SyncTeamsStrings = {
     bullets: [
       'Cifrado en su computadora (AES-GCM) antes de la subida; el servidor guarda texto cifrado y nunca recibe su contraseña',
       'Solo se sincronizan los archivos que necesita un perfil, por fragmentos, enviando únicamente lo que ha cambiado',
-      'Un tamaño máximo por perfil (200 MB en Free y Solo, 500 MB en Pro y superiores) y un aviso que indica los sitios que más ocupan',
+      'Un tamaño máximo por perfil (200 MB en Solo, 500 MB en Pro y superiores) y un aviso que indica los sitios que más ocupan',
       'Los planes de pago guardan las últimas 5 versiones de cada perfil, para restaurar cualquiera de ellas',
       'Marque un perfil como «Solo en esta computadora» y nunca se subirá',
     ],
@@ -60,7 +60,7 @@ const syncTeams: SyncTeamsStrings = {
   teams: {
     eyebrow: 'Equipos',
     title: 'Espacios de trabajo con <span class="grad">roles y puestos</span>',
-    lead: 'Cree un equipo, invite a personas por correo electrónico y dé a cada una exactamente el acceso que necesita. Los puestos vienen con su plan (Pro: 3, Team: 10, Scale: ilimitados).',
+    lead: 'Cree un equipo, invite a personas por correo electrónico y dé a cada una exactamente el acceso que necesita. Los miembros vienen con su plan (Pro: 3, Team: 10, Scale: 30), y Team y Scale pueden añadir más.',
     bullets: [
       'Permisos por grupo y por perfil: ver, abrir, editar ajustes, editar el proxy, exportar cookies, eliminar, compartir',
       'Las acciones sensibles tienen permisos propios: exportar cookies, ver contraseñas de proxy',
@@ -83,7 +83,7 @@ const syncTeams: SyncTeamsStrings = {
     title: 'Comparta o transfiera, <span class="grad">sin contraseñas</span>',
     lead: 'Entregue a alguien un perfil con su sesión guardada: lo abre y ya ha iniciado sesión, sin ver nunca la contraseña.',
     share: { file: 'Share profile', eyebrow: 'Compartir', title: 'Acceso revocable', text: 'Comparta un perfil con un compañero de equipo o con cualquier otra cuenta de PassKeel ajena a su espacio de trabajo. El uso compartido se puede revocar en cualquier momento; cuando termina el acceso, se elimina su copia.' },
-    transfer: { file: 'Transfer profile', eyebrow: 'Transferir', title: 'Cédalo para siempre', text: 'Ceda un perfil a otra cuenta, con cualquier plan. El destinatario lo acepta y la clave del perfil queda sellada para su cuenta. Share y Transfer están en la propia lista de perfiles.' },
+    transfer: { file: 'Transfer profile', eyebrow: 'Transferir', title: 'Cédalo para siempre', text: 'Ceda un perfil a otra cuenta, con cualquier plan con sincronización. El destinatario lo acepta y la clave del perfil queda sellada para su cuenta. Share y Transfer están en la propia lista de perfiles.' },
   },
   plain: {
     title: 'Dicho con claridad: quién puede leer los datos sincronizados',

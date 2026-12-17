@@ -4,7 +4,7 @@
 
 const home = {
   meta: {
-    description: 'PassKeel runs many isolated browser profiles on Windows, each with its own consistent fingerprint, proxy, cookies and extensions, on Keel, our Chromium-based browser. Encrypted sync, teams, automation. Free for 5 profiles; 50 profiles for $5.',
+    description: 'PassKeel runs many isolated browser profiles on Windows, each with its own consistent fingerprint, proxy, cookies and extensions, on Keel, our Chromium-based browser. Encrypted sync, teams, automation. Free for 5 profiles; 50 profiles for $7.',
   },
   hero: {
     badge: 'Browser profile manager for Windows · free for 5 profiles',
@@ -164,7 +164,7 @@ const home = {
     items: [
       { q: 'What is PassKeel?', a: 'A Windows app for running many browser profiles side by side. Each profile is isolated (its own cookies, storage, proxy and extensions) and presents one consistent device to websites. Profiles run in Keel, our own Chromium-based browser.' },
       { q: 'What is Keel Browser?', a: 'Our Chromium 160-based browser. PassKeel runs every profile in it, and you can also install it on its own as an everyday browser, with Memory Saver on and Gemini, Lens, Shopping and Topics off. <a class="link" href="{keel}">About Keel</a>.' },
-      { q: 'Is PassKeel free?', a: 'Yes. The Free plan gives you 5 profiles with every feature, including encrypted sync, the local API and the window synchronizer, and no daily launch limits. Paid plans add profiles, seats and storage: 50 profiles for $5, teams of 10 from $39. <a class="link" href="{pricing}">Compare plans</a>.' },
+      { q: 'Is PassKeel free?', a: 'Yes. The Free plan gives you 5 profiles with the anti-detect browser, proxies, extensions, the window synchronizer and Mails, and no daily launch limits. Paid plans add profiles, members, encrypted sync, the local API, the recorder and Outreach: 50 profiles for $7, teams of 10 from $49. <a class="link" href="{pricing}">Compare plans</a>.' },
       { q: 'Does PassKeel make me undetectable?', a: 'No product can promise that, and we don’t. PassKeel makes each profile one consistent, ordinary-looking device and keeps profiles separate. Whether a site allows several accounts is up to that site’s rules, which you must follow.' },
       { q: 'Which systems does it run on?', a: 'Windows 10 and 11, 64-bit, installed from the Microsoft Store (or with winget), which keeps PassKeel up to date. macOS and Linux are planned; there is no date yet.' },
       { q: 'Can I use my own proxies?', a: 'Yes. Add HTTP, HTTPS and SOCKS5 proxies one at a time or as a list, check them, name them and assign one per profile. PassKeel is not a proxy provider.' },

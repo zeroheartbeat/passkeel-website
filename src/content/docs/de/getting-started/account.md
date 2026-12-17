@@ -6,7 +6,7 @@ description: 'Legen Sie Ihr PassKeel-Konto an, bestätigen Sie Ihre E-Mail-Adres
 keywords: 'sign up register create account login sign in verification e-mail confirm link two-step 2fa totp authenticator forgot password reset registrieren konto anlegen anmelden bestätigen zwei-schritt-anmeldung passwort vergessen zurücksetzen'
 ---
 
-Jeder, der PassKeel nutzt, hat ein PassKeel-Konto, auch im Tarif Free. Das Konto enthält Ihren Tarif, ermöglicht den Sync von Profilen zwischen Computern und das Teilen mit einem Team. Sie legen es in der App an; auf der Website gibt es weder Anmeldung noch Registrierung.
+Jeder, der PassKeel nutzt, hat ein PassKeel-Konto, auch im Tarif Free. Das Konto enthält Ihren Tarif und ermöglicht in Tarifen mit Sync den Sync von Profilen zwischen Computern und das Teilen mit einem Team. Sie legen es in der App an; auf der Website gibt es weder Anmeldung noch Registrierung.
 
 <div class="pk-note pk-info">
 

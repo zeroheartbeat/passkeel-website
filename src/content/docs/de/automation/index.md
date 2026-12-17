@@ -96,12 +96,14 @@ Zeitpläne laufen im Hintergrunddienst von PassKeel, der weiterläuft, wenn Sie 
 
 ## Tarifgrenzen
 
-Die Automatisierung ist in jedem Tarif gleich, auch in Free:
+Recorder, Ausführungen und Zeitpläne gibt es in Pro, Team und Scale (in Free und Solo zeigt PassKeel, was sie tun und welcher Tarif sie hat). Die Grenzen sind in diesen Tarifen gleich:
 
-| | Jeder Tarif |
+| | Pro, Team und Scale |
 |---|---|
 | Gleichzeitige Profile in einer Ausführung | Bis zu 50 |
 | Zeitpläne | Bis zu 200 |
+
+Eingerichtete Zeitpläne bleiben nach einem Wechsel in einen Tarif ohne sie gespeichert, laufen aber nicht und sagen, warum. Die lokale API mit API-Schlüssel (und damit Puppeteer, Playwright, Selenium und die SDKs) gibt es ab Solo; den Fenster-Synchronizer in jedem Tarif.
 
 Die Profile einer Ausführung zählen wie alle anderen zur Profilgrenze Ihres Tarifs. Siehe [Tarife und Grenzen](/docs/account/plans).
 

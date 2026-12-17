@@ -55,7 +55,7 @@ Sites may notice that an account now signs in from a different device, as they w
 
 ## Plan room
 
-The whole import has to fit your plan. If it doesn't, the wizard says how many fit and offers to import the first ones only. Free holds 5 profiles, Solo 50, Pro 200; see [Pricing](/pricing). Every plan has every feature, import included.
+The whole import has to fit your plan. If it doesn't, the wizard says how many fit and offers to import the first ones only. Free holds 5 profiles, Solo 50, Pro 200; see [Pricing](/pricing). Import is on every plan.
 
 ## After the import
 

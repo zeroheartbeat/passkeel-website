@@ -35,7 +35,7 @@ Certaines actions sont volontairement restreintes. Seuls les owners et les admin
 
 **Invite people**, dans l’onglet Members, demande une adresse e-mail et un rôle, et le sélecteur de rôle explique ce que chaque rôle permet. La personne reçoit un e-mail et voit l’invitation dans PassKeel ; il lui faut un compte PassKeel pour rejoindre l’équipe. Les invitations expirent au bout de 7 jours.
 
-Un **siège** correspond à une personne. Les sièges sont inclus dans votre formule (Pro 3, Team 10, Scale illimité) et couvrent toutes les personnes de toutes les équipes dont l’owner est propriétaire, owner compris, ainsi que les invitations en attente. Les ordinateurs ne sont pas comptés : chaque personne peut utiliser PassKeel sur autant de ses propres ordinateurs qu’elle le souhaite.
+Un **siège** correspond à une personne. Les sièges sont inclus dans votre formule (Pro 3, Team 10, Scale 30) et couvrent toutes les personnes de toutes les équipes dont l’owner est propriétaire, owner compris, ainsi que les invitations en attente. Les ordinateurs ne sont pas comptés : chaque personne peut utiliser PassKeel sur autant de ses propres ordinateurs qu’elle le souhaite.
 
 ## Partager un profil
 
@@ -52,13 +52,13 @@ Dans les grandes équipes, partager les profils un par un devient vite fastidieu
 
 ## Partager en dehors de l’équipe
 
-Parfois, la personne qui a besoin d’un profil ne fait pas partie de votre équipe : un client qui veut vérifier son propre compte, ou un prestataire pour une semaine. Dans toutes les formules, **Share with any PassKeel account** partage un profil avec toute personne disposant d’un compte PassKeel, quelle que soit sa formule, Free comprise. Le profil reste décompté uniquement de votre formule.
+Parfois, la personne qui a besoin d’un profil ne fait pas partie de votre équipe : un client qui veut vérifier son propre compte, ou un prestataire pour une semaine. Dans toutes les formules avec synchronisation (à partir de Solo), **Share with any PassKeel account** partage un profil avec toute personne disposant d’un compte PassKeel, quelle que soit sa formule, Free comprise. Le profil reste décompté uniquement de votre formule.
 
 ## Transferts
 
 Un partage vous laisse propriétaire du profil. Un **transfert** le cède définitivement : le profil passe à l’autre compte avec toutes ses versions et ses données, il est décompté de sa formule, et vous perdez l’accès dès que le destinataire accepte. C’est le bon outil quand un compte change de mains : un client reprend ses comptes en interne, ou un projet passe à une autre entreprise.
 
-Les transferts sont proposés par adresse e-mail, attendent que le destinataire les accepte (**Accept**) ou les refuse (**Decline**), et expirent au bout de 14 jours. Ils sont disponibles dans toutes les formules.
+Les transferts sont proposés par adresse e-mail, attendent que le destinataire les accepte (**Accept**) ou les refuse (**Decline**), et expirent au bout de 14 jours. Ils sont disponibles dans toutes les formules avec synchronisation (à partir de Solo).
 
 ## Qui a fait quoi
 
@@ -76,4 +76,4 @@ En résumé : partagez avec des personnes de confiance, donnez à chacun le r�
 
 ## Bien démarrer
 
-Une équipe de plusieurs personnes a besoin d’une formule avec des sièges pour chacune : Pro (3 sièges), Team (10, sièges supplémentaires à 2 $ par mois chacun) ou Scale (illimité). Les guides détaillent chaque étape : [espaces de travail, rôles et invitations](/docs/teams/workspaces), [partage, droits et transferts](/docs/teams/sharing) et [journaux d’audit et d’activité](/docs/teams/activity-log).
+Une équipe de plusieurs personnes a besoin d’une formule avec des sièges pour chacune : Pro (3 sièges), Team (10) ou Scale (30). Avec Team et Scale, les sièges supplémentaires coûtent 2 $ par mois chacun, jusqu’à 100 au total ; au-delà, contactez-nous. Les guides détaillent chaque étape : [espaces de travail, rôles et invitations](/docs/teams/workspaces), [partage, droits et transferts](/docs/teams/sharing) et [journaux d’audit et d’activité](/docs/teams/activity-log).

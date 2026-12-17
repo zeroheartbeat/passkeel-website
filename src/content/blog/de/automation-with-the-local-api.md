@@ -37,7 +37,7 @@ curl -H "X-Api-Key: $PASSKEEL_API_KEY" http://127.0.0.1:50325/v1/profiles
 
 Die API beschreibt sich selbst in OpenAPI 3 unter `/openapi.json`. Sie können also in jeder Sprache einen Client erzeugen oder sie in Postman oder Insomnia importieren. Ein WebSocket unter `/v1/events` streamt, was passiert: Profile, die sich öffnen und schließen, Proxy-Prüfungen, Sync-Fortschritt, Fortschritt von Ausführungen, Ressourcenverbrauch.
 
-Die API und die SDKs sind in jedem Tarif enthalten, auch in Free, mit einem Limit von 3.000 Anfragen pro Minute und Schlüssel.
+Die API und die SDKs sind ab Solo in jedem Tarif enthalten, mit einem Limit von 3.000 Anfragen pro Minute und Schlüssel; Rekorder und Zeitpläne gibt es ab Pro.
 
 ## Ein Profil für Ihr Werkzeug öffnen
 

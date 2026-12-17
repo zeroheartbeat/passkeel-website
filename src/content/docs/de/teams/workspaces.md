@@ -2,7 +2,7 @@
 title: 'Workspaces, Rollen und Einladungen'
 nav: 'Workspaces und Rollen'
 slug: teams/workspaces
-description: 'Legen Sie einen Team-Workspace an, laden Sie Personen ein, wählen Sie Rollen (owner, admin, manager, member, viewer), verwalten Sie Plätze, entfernen Sie Mitglieder und übergeben Sie ein Team.'
+description: 'Legen Sie einen Team-Workspace an, laden Sie Personen ein, wählen Sie Rollen (owner, admin, manager, member, viewer), verwalten Sie Mitglieder und Plätze, entfernen Sie Mitglieder und übergeben Sie ein Team.'
 keywords: 'team workspace roles owner admin manager member viewer invite invitation seats remove member leave team make owner security key fingerprint arbeitsbereich rollen einladen einladung plätze mitglied entfernen team verlassen sicherheitsschlüssel'
 ---
 
@@ -13,7 +13,7 @@ PassKeel ordnet Profile in **Workspaces** (Arbeitsbereichen):
 
 Der Workspace-Umschalter bietet außerdem **All profiles** (Alle Profile), das alles, was Sie sehen dürfen, in einer Liste zeigt.
 
-Team-Workspaces gibt es in jedem Tarif. Wie viele Personen Sie einladen können, hängt von den Plätzen Ihres Tarifs ab: Free und Solo haben einen Platz (Sie selbst), Sie können also ein Team anlegen, aber noch niemanden einladen; Pro hat 3, Team 10 und Scale unbegrenzt viele.
+Team-Workspaces laufen über den Sync, es gibt sie also ab Solo. Wie viele Personen Sie einladen können, hängt von den Mitgliedern Ihres Tarifs ab: Solo hat eines (Sie selbst), Sie können also ein Team anlegen, aber noch niemanden einladen; Pro hat 3, Team 10 und Scale 30, und Team und Scale können Mitglieder bis 100 insgesamt hinzufügen.
 
 ## Team anlegen
 
@@ -69,17 +69,19 @@ Die eingeladene Person sieht in PassKeel **Invitations for you** (Einladungen f�
 
 Owner, Admins und Manager, die beitreten, brauchen den Schlüssel des Teams, den der Computer eines Owners oder Admins innerhalb von etwa einer Minute automatisch weitergibt. Bis dahin zeigt ihre Mitgliedschaft „Waiting for key“ (Wartet auf Schlüssel).
 
-## Plätze
+## Mitglieder (Plätze)
 
-Ein **Platz** ist eine Person. Die Plätze eines Tarifs decken alle Personen in allen Teams ab, die dem Owner gehören, den Owner eingeschlossen, dazu offene Einladungen an Personen, die noch keine Mitglieder sind. Der Tab **Members** zeigt „*n* of 10 seats used“ (*n* von 10 Plätzen belegt).
+Ein **Platz** ist ein Mitglied, also eine Person. Die Plätze eines Tarifs decken alle Personen in allen Teams ab, die dem Owner gehören, den Owner eingeschlossen, dazu offene Einladungen an Personen, die noch keine Mitglieder sind. Der Tab **Members** zeigt „*n* of 10 seats used“ (*n* von 10 Plätzen belegt).
 
-| Tarif | Plätze |
+| Tarif | Mitglieder |
 |---|---|
-| Free | 1 |
+| Free | 1 (keine Team-Workspaces: Free hat keinen Sync) |
 | Solo | 1 |
 | Pro | 3 |
-| Team | 10 inklusive; weitere Plätze je 2 $ pro Monat |
-| Scale | Unbegrenzt |
+| Team | 10 inklusive; weitere Mitglieder je 2 $ pro Monat, bis 100 insgesamt |
+| Scale | 30 inklusive; weitere Mitglieder je 2 $ pro Monat, bis 100 insgesamt |
+
+Mehr als 100 Mitglieder? Schreiben Sie an [sales@passkeel.com](mailto:sales@passkeel.com), für einen individuellen Tarif.
 
 Würde eine Einladung die Grenze überschreiten: „The Team plan has 10 seats and 10 are in use (members and pending invitations); upgrade for more“ (Der Tarif Team hat 10 Plätze, und 10 sind belegt; für mehr wechseln Sie in einen größeren Tarif). Ziehen Sie offene Einladungen zurück, die Sie nicht mehr brauchen, um Plätze freizugeben.
 
@@ -103,7 +105,7 @@ Das Entfernen einer Person verhindert, dass sie Team-Profile öffnet und alles l
 
 ## Team übergeben
 
-Der Owner kann bei einem Admin **Make owner…** (Zum Owner machen …) wählen: „You become an admin. Their plan must have room for the team.“ (Sie werden Admin. Der Tarif der Person muss Platz für das Team haben.) Dann gelten die Profil- und Platzgrenzen ihres Tarifs für das Team.
+Der Owner kann bei einem Admin **Make owner…** (Zum Owner machen …) wählen: „You become an admin. Their plan must have room for the team.“ (Sie werden Admin. Der Tarif der Person muss Platz für das Team haben.) Dann gelten die Profil- und Mitgliedergrenzen ihres Tarifs für das Team.
 
 ## Sicherheitsschlüssel
 

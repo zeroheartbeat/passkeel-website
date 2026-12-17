@@ -66,7 +66,7 @@ PassKeel is built for keeping accounts you're allowed to use tidy and separate. 
 
 ## Only on this computer, or everywhere
 
-PassKeel can sync profiles, encrypted, to your account, so they're on your other computers too and come back if your laptop is lost or replaced. For a work/personal split you can choose per profile:
+On Solo and the plans above it, PassKeel can sync profiles, encrypted, to your account, so they're on your other computers too and come back if your laptop is lost or replaced. For a work/personal split you can choose per profile:
 
 - Sync Personal so it follows you to your home desktop.
 - Set Work to **Only on this computer** if your company prefers work data to stay on the work machine. Sync never uploads it.

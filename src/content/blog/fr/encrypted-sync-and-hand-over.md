@@ -63,7 +63,7 @@ Les modifications non synchronisées de l’ordinateur disparu ne sont pas jeté
 
 Les conflits surviennent lorsque le même profil a été modifié à deux endroits sans que l’un voie les modifications de l’autre : après une reprise, ou après que quelqu’un a choisi **Open offline** alors qu’un autre ordinateur détenait le profil. PassKeel ne désigne jamais de gagnant en silence. Le profil affiche **Two versions**, et sa boîte de dialogue Sync indique « This profile was changed on two computers. We kept both » (le profil a été modifié sur deux ordinateurs et les deux versions ont été conservées), avec un bouton pour utiliser l’autre version à la place. Celle que vous ne choisissez pas reste dans la liste des versions.
 
-Par ailleurs, chaque envoi devient une version. Free conserve une version antérieure, les formules payantes en conservent cinq, et toutes les formules conservent en plus jusqu’à cinq versions en conflit. **Restore** fait d’une version antérieure la version actuelle partout, et enregistre d’abord vos modifications non synchronisées comme une version : une restauration peut donc elle-même être annulée.
+Par ailleurs, chaque envoi devient une version. Chaque formule avec synchronisation (à partir de Solo) conserve cinq versions antérieures, plus jusqu’à cinq versions en conflit. **Restore** fait d’une version antérieure la version actuelle partout, et enregistre d’abord vos modifications non synchronisées comme une version : une restauration peut donc elle-même être annulée.
 
 ## Hors ligne
 

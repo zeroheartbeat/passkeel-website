@@ -19,7 +19,7 @@ Aun así, muchas familias comparten un único inicio de sesión de Windows. El r
 
 ## Una cuenta de PassKeel por persona
 
-Todo el que usa PassKeel tiene una cuenta de PassKeel, y el plan Free no pide tarjeta. Incluye hasta **5 perfiles** por cuenta, con sincronización y todas las demás funciones. Para la mayoría de las personas en casa, cinco perfiles separados (banco, correo, compras, trabajo y uno de reserva) son más que suficientes.
+Todo el que usa PassKeel tiene una cuenta de PassKeel, y el plan Free no pide tarjeta. Incluye hasta **5 perfiles** por cuenta, con proxies, extensiones y bloqueo con PIN; la sincronización cifrada empieza con Solo. Para la mayoría de las personas en casa, cinco perfiles separados (banco, correo, compras, trabajo y uno de reserva) son más que suficientes.
 
 Así que la regla es sencilla: **cada persona crea su propia cuenta** en la aplicación, con **Create a free account** en la página de inicio de sesión, y entra con su propio correo electrónico y su propia contraseña.
 
@@ -61,7 +61,7 @@ Todo el mundo deja el ordenador con prisas alguna vez. Un perfil bloqueado que s
 
 ## Compartir algo a propósito
 
-A veces sí quiere que un familiar use uno de sus perfiles, por ejemplo la cuenta de la compañía eléctrica de la casa. En lugar de darle la contraseña, puede compartir el perfil con su cuenta de PassKeel: elija **Share…**, añada su correo electrónico y deje el permiso en **Open**. El perfil tiene que estar sincronizado para poder compartirlo. La otra persona lo abre entonces desde su propia cuenta, y usted puede dejar de compartirlo más adelante.
+A veces sí quiere que un familiar use uno de sus perfiles, por ejemplo la cuenta de la compañía eléctrica de la casa. En lugar de darle la contraseña, puede compartir el perfil con su cuenta de PassKeel: elija **Share…**, añada su correo electrónico y deje el permiso en **Open**. El perfil tiene que estar sincronizado para poder compartirlo, así que hace falta Solo o un plan superior. La otra persona lo abre entonces desde su propia cuenta, y usted puede dejar de compartirlo más adelante.
 
 La aplicación avisa con razón: cualquiera que pueda abrir un perfil puede, con algo de esfuerzo, copiar sus cookies. Comparta solo con personas de confianza. En una familia suele ser así, pero conviene saberlo. La [guía de uso compartido](/docs/teams/sharing) tiene los detalles.
 
@@ -87,4 +87,4 @@ Para saber más sobre estas protecciones, consulte [bloquear, ocultar y cerrar s
 
 ## Primeros pasos
 
-PassKeel es gratis para empezar, y el plan Free incluye todas las funciones. [Descárguelo desde Microsoft Store](/download), cree su cuenta y su primer perfil. Después, enseñe a los demás de la casa a hacer lo mismo, para que cada uno tenga su propio espacio.
+PassKeel es gratis para empezar, y el plan Free incluye 5 perfiles. [Descárguelo desde Microsoft Store](/download), cree su cuenta y su primer perfil. Después, enseñe a los demás de la casa a hacer lo mismo, para que cada uno tenga su propio espacio.

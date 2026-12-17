@@ -22,7 +22,7 @@ Every profile runs in **Keel**, a Chromium-based browser we build ourselves (cur
 - **Teams**: roles, seats, per-profile permissions, sharing with other accounts and transfers.
 - **Automation**: a local API with Python and Node.js SDKs, Puppeteer, Playwright and Selenium connections, a no-code recorder with schedules, and a window synchronizer.
 
-The Free plan includes 5 profiles with every feature. Paid plans start at $5 a month for 50 profiles; see [Pricing](/pricing).
+The Free plan includes 5 profiles with the anti-detect browser, proxies, extensions and Mails. Paid plans start at $7 a month for 50 profiles with encrypted sync and the local API; see [Pricing](/pricing).
 
 ## What we don't promise
 

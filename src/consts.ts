@@ -59,7 +59,9 @@ export const ANALYTICS = {
 };
 export const ANALYTICS_ON = Boolean(ANALYTICS.gtm || ANALYTICS.ga4 || ANALYTICS.clarity);
 
-// Plans. Owner-approved pricing (4 Dec 2026). Every plan has every feature; plans differ only in limits.
+// Plans. Owner-approved pricing v2 (17 Dec 2026): every plan has the anti-detect browser, proxies, extensions and
+// Mails; plans differ in limits, and in the local API (Solo and up), the recorder and schedules (Pro and up), sync
+// (Solo and up) and Outreach (Pro and up).
 // The numbers come from src/data/plans.json, the build-time copy of the server's GET /v1/plans
 // (`npm run sync:plans` refreshes it); /pricing also reads them live in the browser (lib/plans.ts).
 // Checkout is not live yet (billing is a mock): PAID_PLANS_LIVE stays false until it is.
@@ -69,7 +71,7 @@ import { normalizePlans, view, type PlanView } from './lib/plans';
 export type Plan = PlanView & { blurb: string; popular?: boolean };
 
 const BLURBS: Record<string, string> = {
-  free: 'Every feature, for a handful of profiles.',
+  free: 'The browser, proxies and Mails, for a handful of profiles.',
   solo: 'For one person running many accounts.',
   pro: 'For power users and small crews.',
   team: 'For agencies and teams sharing profiles.',
@@ -82,7 +84,9 @@ export const PLANS: Plan[] = normalizePlans(PLAN_DATA)
   .filter((p) => p.public !== false)
   .map((p) => ({ ...view(p), blurb: BLURBS[p.id] ?? '', popular: p.id === POPULAR_PLAN }));
 
-/** Extra seats on the Team plan, US dollars a month each. */
+/** Sales contact: custom plans (more than 100 members). */
+export const SALES_EMAIL = 'sales@passkeel.com';
+/** Extra members on the Team plan, US dollars a month each. */
 export const TEAM_EXTRA_SEAT = PLANS.find((p) => p.id === 'team')?.extraSeat ?? 2;
 /** Date the competitor prices on /pricing were taken from public price pages. */
 // Polar's customer portal. The org slug is fixed by Polar, so customers get passkeel.com/manage

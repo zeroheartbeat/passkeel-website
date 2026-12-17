@@ -8,7 +8,7 @@ keywords: 'cloud sync encrypted encryption end-to-end escrow recovery upload aut
 
 La sincronización en la nube mantiene sus perfiles iguales en todas sus computadoras. Abra un perfil en su computadora de escritorio por la mañana y en su portátil por la noche: las mismas cookies, los mismos inicios de sesión, las mismas pestañas y ajustes, y la misma identidad del dispositivo.
 
-La sincronización está **activada de forma predeterminada** mientras tiene la sesión iniciada, en todos los planes.
+La sincronización está **activada de forma predeterminada** mientras tiene la sesión iniciada, en todos los planes con sincronización (desde Solo). El plan Free no tiene sincronización: los perfiles se quedan en la computadora en la que se crearon, y los ajustes de sincronización indican qué plan la incluye.
 
 ## Qué se sincroniza <span id="what-is-synced"></span>
 
@@ -91,9 +91,9 @@ Los perfiles que solo están en una computadora siguen contando para el límite 
 | | Free | Solo | Pro | Team | Scale |
 |---|---|---|---|---|---|
 | Perfiles por cuenta (sincronizados y locales juntos) | 5 | 50 | 200 | 1000 | 5000 |
-| Tamaño máximo por perfil sincronizado | 200 MB | 200 MB | 500 MB | 500 MB | 500 MB |
-| Almacenamiento de sincronización cifrada | 200 MB | 2 GB | 10 GB | 50 GB | 200 GB |
-| Versiones anteriores conservadas por perfil | 1 | 5 | 5 | 5 | 5 |
+| Tamaño máximo por perfil sincronizado | Sin sincronización | 200 MB | 500 MB | 500 MB | 500 MB |
+| Almacenamiento de sincronización cifrada (total de la cuenta) | Sin sincronización | 2 GB | 10 GB | 50 GB | 200 GB |
+| Versiones anteriores conservadas por perfil | Sin sincronización | 5 | 5 | 5 | 5 |
 
 - **Tamaño del perfil:** si un perfil supera el límite de su plan, primero se omiten los datos opcionales del navegador (como la caché de favicons), empezando por los más grandes: «Other computers rebuild it.» (las demás computadoras los reconstruyen). Si solo los datos esenciales ya son demasiado grandes, el perfil no se sube.
 - **Plan lleno:** los perfiles que no caben muestran **Not synced: plan full** y se quedan en esta computadora. «It uploads by itself when there's room.» (Se sube solo cuando haya espacio.)

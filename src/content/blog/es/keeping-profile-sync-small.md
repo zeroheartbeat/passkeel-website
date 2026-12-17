@@ -23,7 +23,7 @@ Además, las subidas son incrementales: tras la primera subida de un perfil, sol
 
 ## El límite por perfil
 
-Cada perfil sincronizado tiene un límite de tamaño que fija su plan: 200 MB en Free y Solo, 500 MB en Pro y superiores (consulte [planes y límites](/docs/account/plans) para ver la tabla actual, incluido el almacenamiento total). Si un perfil lo supera por poco, primero se dejan fuera los datos opcionales del navegador. Si aun así lo supera, no se sube nada y el estado del perfil pasa a **Sync problem**.
+Cada perfil sincronizado tiene un límite de tamaño que fija su plan: 200 MB en Solo, 500 MB en Pro y superiores (Free no tiene sincronización) (consulte [planes y límites](/docs/account/plans) para ver la tabla actual, incluido el almacenamiento total). Si un perfil lo supera por poco, primero se dejan fuera los datos opcionales del navegador. Si aun así lo supera, no se sube nada y el estado del perfil pasa a **Sync problem**.
 
 ## Elegir qué no sincronizar
 

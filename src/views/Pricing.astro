@@ -10,9 +10,9 @@ import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import KeelMark from '../components/KeelMark.astro';
 import Logo from '../components/Logo.astro';
-import { STORE, POPULAR_PLAN, PRICES_COMPARED_ON } from '../consts';
+import { STORE, POPULAR_PLAN, PRICES_COMPARED_ON, SALES_EMAIL } from '../consts';
 import PLAN_DATA from '../data/plans.json';
-import { normalizePlans, view, cells, money } from '../lib/plans';
+import { normalizePlans, view, cells } from '../lib/plans';
 import { useI18n, pageStrings } from '../i18n';
 import type { PricingStrings } from '../i18n/pages/pricing/en';
 import type { PricingClientStrings } from '../i18n/pages/pricing/client-en';
@@ -31,41 +31,56 @@ const PLANS = normalizePlans(PLAN_DATA)
   .map((p) => ({ ...view(p, PT), blurb: s.blurbs[p.id] ?? '', popular: p.id === POPULAR_PLAN }));
 const TEAM_EXTRA_SEAT = PLANS.find((p) => p.id === 'team')?.extraSeat ?? 2;
 const C = Object.fromEntries(PLANS.map((p) => [p.id, cells(p, PT)]));
-const maxSave = Math.max(...PLANS.filter((p) => p.annual !== null && p.monthly > 0).map((p) => Math.round((1 - (p.annual as number) / p.monthly) * 100)));
+// Yearly saving shown as "about N%": the smallest saving of the paid plans, rounded (30 with the 17 Dec 2026 prices).
+const maxSave = Math.min(...PLANS.filter((p) => p.annual !== null && p.monthly > 0).map((p) => Math.round((1 - (p.annual as number) / p.monthly) * 100)));
+const MAX_MEMBERS = Math.max(...PLANS.map((p) => p.seatMax ?? 0));
 
 type Cell = string | boolean;
 const n = PLANS.length;
 const all = (v: Cell): Cell[] => Array(n).fill(v);
 type Row = { label: string; vals: Cell[]; key?: string };
+/** A row with a tick where the plan has the feature. */
+const has = (label: string, on: (p: (typeof PLANS)[number]) => boolean): Row => ({ label, vals: PLANS.map(on) });
 /** A row whose values come from the plan data (and are refreshed live in the browser). */
 const live = (label: string, key: string): Row => ({ label, key, vals: PLANS.map((p) => C[p.id][key]) });
 const G = s.compare.groups;
 const RW = s.compare.rows;
 const F = s.compare.features;
-const rows: { group: string; items: Row[] }[] = [
+const rows: { group: string; note?: string; items: Row[] }[] = [
   { group: G.price, items: [
     live(RW.monthly, 'monthlyCell'),
     live(RW.annual, 'annualCell'),
+    live(RW.annualTotal, 'annualTotalCell'),
     live(RW.extraSeats, 'extraSeat'),
   ] },
   { group: G.limits, items: [
     live(RW.profiles, 'profiles'),
     live(RW.seats, 'seats'),
+    live(RW.mail, 'mail'),
     live(RW.storage, 'storage'),
     live(RW.profileCap, 'profileCap'),
     live(RW.versions, 'versions'),
     { label: RW.launchLimits, vals: all(RW.none) },
   ] },
   { group: G.profiles, items: F.profiles.map((label) => ({ label, vals: all(true) })) },
-  { group: G.sync, items: F.sync.map((label) => ({ label, vals: all(true) })) },
-  { group: G.automation, items: F.automation.map((label) => ({ label, vals: all(true) })) },
+  { group: G.sync, items: F.sync.map((label) => has(label, (p) => p.sync)) },
+  { group: G.automation, items: [
+    ...F.api.map((label) => has(label, (p) => p.api)),
+    ...F.always.map((label) => ({ label, vals: all(true) })),
+    ...F.recorder.map((label) => has(label, (p) => p.recorder)),
+  ] },
+  { group: G.outreach, note: s.compare.outreachNote, items: [
+    live(RW.leads, 'leads'),
+    live(RW.badge, 'badge'),
+    { label: RW.sendingLimits, vals: all(RW.same) },
+  ] },
 ];
 const popIdx = PLANS.findIndex((p) => p.popular);
 const tops = ['#94a3b8', '#f59e0b', '#155dfc', '#9810fa', '#0f172a'];
 
 const compare = s.others.items;
 
-const faq = s.faq.items.map((f) => ({ q: f.q, a: fill(f.a, { contact: lp('/contact'), save: String(maxSave), seat: String(TEAM_EXTRA_SEAT) }) }));
+const faq = s.faq.items.map((f) => ({ q: f.q, a: fill(f.a, { contact: lp('/contact'), save: String(maxSave), seat: String(TEAM_EXTRA_SEAT), max: String(MAX_MEMBERS) }) }));
 const cur = s.plans.currencyFirst;
 /** Dollar sign after the number: "5 $" (de, fr), "5 US$" (es: a bare "$" reads as pesos in Latin America). */
 const sign = locale === 'es' ? 'US$' : '$';
@@ -109,7 +124,7 @@ const sign = locale === 'es' ? 'US$' : '$';
               <span class="price-m" data-plan={p.id} data-pv="monthlyNote">{C[p.id].monthlyNote}</span><span class="price-a" data-plan={p.id} data-pv="annualNote">{C[p.id].annualNote}</span>
             </p>
             <ul class="mt-5 grid gap-2">
-              {[[s.plans.rows.profiles, 'profiles'], [s.plans.rows.seats, 'seats'], [s.plans.rows.storage, 'storage']].map(([k, key], j) => (
+              {[[s.plans.rows.profiles, 'profiles'], [s.plans.rows.seats, 'seats'], [s.plans.rows.mail, 'mail'], [s.plans.rows.storage, 'storage']].map(([k, key], j) => (
                 <li class:list={['plan-row', j === 0 && p.popular && 'plan-row--on']}><span>{k}</span><b data-plan={p.id} data-pv={key}>{C[p.id][key]}</b></li>
               ))}
             </ul>
@@ -135,7 +150,7 @@ const sign = locale === 'es' ? 'US$' : '$';
                       <p class="choose-err" data-choose-err={p.id} role="alert" hidden></p>
                     </div>
                   </Fragment>}
-              <p class="mt-2.5 min-h-[38px] text-center text-[12.5px] leading-[1.5] text-muted" data-cta-note={p.monthly === 0 ? undefined : p.id}>
+              <p class="mt-2.5 min-h-[38px] text-center text-[12.5px] leading-[1.5] text-muted" data-cta-note={p.monthly === 0 ? undefined : p.id} data-seat-min={p.seatMin ?? undefined}>
                 {p.monthly === 0 ? s.plans.freeNote : s.plans.paidNote}
               </p>
             </div>
@@ -146,7 +161,9 @@ const sign = locale === 'es' ? 'US$' : '$';
         <p>{s.plans.buyNote}</p>
         <p class="mt-1">{s.hero.subscribed} <a href={lp('/account')} class="link" data-portal-link>{s.hero.manage}</a></p>
       </div>
-      <p class="mx-auto mt-4 max-w-[760px] text-center text-[14px] leading-[1.6] text-muted" id="plans-foot">{s.plans.foot}</p>
+      <p class="mx-auto mt-4 max-w-[760px] text-center text-[14px] leading-[1.6] text-muted">{s.plans.everyPlan}</p>
+      <p class="mx-auto mt-2 max-w-[760px] text-center text-[14px] leading-[1.6] text-muted" set:html={fill(s.plans.moreMembers, { max: String(MAX_MEMBERS), sales: `<a class="link" href="mailto:${SALES_EMAIL}">${SALES_EMAIL}</a>` })} />
+      <p class="mx-auto mt-2 max-w-[760px] text-center text-[14px] leading-[1.6] text-muted" id="plans-foot">{s.plans.foot}</p>
     </div>
   </section>
 
@@ -172,7 +189,7 @@ const sign = locale === 'es' ? 'US$' : '$';
           </thead>
           {rows.map((g) => (
             <tbody>
-              <tr><th scope="rowgroup" colspan={n + 1} class="border-t border-line bg-surface-2 px-5 py-3 text-left"><span class="mm-eyebrow-lite">{g.group}</span></th></tr>
+              <tr><th scope="rowgroup" colspan={n + 1} class="border-t border-line bg-surface-2 px-5 py-3 text-left"><span class="mm-eyebrow-lite">{g.group}</span>{g.note && <span class="mt-1 block text-[14px] font-normal leading-[1.5] text-body">{g.note}</span>}</th></tr>
               {g.items.map(({ label, vals, key }) => (
                 <tr class="cmp-row">
                   <th scope="row" class="border-t border-line px-5 py-3.5 font-normal text-text">{label}</th>
@@ -229,7 +246,7 @@ const sign = locale === 'es' ? 'US$' : '$';
         <div class="card flex flex-col p-7">
           <span class="icon-tile tile-violet"><Icon name="users" class="h-5 w-5" /></span>
           <h4 class="mt-5 font-display text-[19px] font-bold text-ink">{s.products.bigTitle}</h4>
-          <p class="mt-2 text-[15px] leading-[1.6] text-body">{s.products.bigText}</p>
+          <p class="mt-2 text-[15px] leading-[1.6] text-body">{fill(s.products.bigText, { max: String(MAX_MEMBERS), sales: SALES_EMAIL })}</p>
           <div class="mt-auto border-t border-line pt-6"><a href={lp('/contact')} class="btn btn-outline">{s.products.contact} <Icon name="arrow" class="btn-arrow h-4 w-4" /></a></div>
         </div>
       </div>
@@ -288,7 +305,7 @@ const sign = locale === 'es' ? 'US$' : '$';
   });
 
   // Live plan numbers from the API; the build-time values stay when it can't be reached.
-  import { normalizePlans, view, cells } from '../lib/plans';
+  import { normalizePlans, isPricingV2, view, cells } from '../lib/plans';
   import { apiBase, portalUrl } from '../lib/apiBase';
   (async () => {
     try {
@@ -301,7 +318,10 @@ const sign = locale === 'es' ? 'US$' : '$';
       // Buy first, the plan follows the e-mail (no sign-in on the site): only a server that
       // takes guest checkouts gets working "Choose" buttons; otherwise the honest text stays.
       if (body && body.checkout === true && body.guestCheckout === true) openCheckout(portalUrl(body));
-      for (const p of normalizePlans(body)) {
+      const livePlans = normalizePlans(body);
+      // Before the server sells pricing v2 its plans are the old ones: keep the published numbers.
+      if (!isPricingV2(livePlans)) return;
+      for (const p of livePlans) {
         const v = view(p, L.plan);
         const c = cells(v, L.plan) as Record<string, string>;
         document.querySelectorAll<HTMLElement>(`[data-plan="${CSS.escape(p.id)}"][data-pv]`).forEach((el) => {
@@ -388,7 +408,7 @@ const sign = locale === 'es' ? 'US$' : '$';
     document.querySelectorAll<HTMLElement>('[data-when="closed"]').forEach((el) => { el.hidden = true; });
     document.querySelectorAll<HTMLElement>('[data-when="open"]').forEach((el) => { el.hidden = false; });
     document.querySelectorAll<HTMLElement>('[data-cta-note]').forEach((el) => {
-      el.textContent = el.dataset.ctaNote === 'team' ? L.noteTeam : L.note;
+      el.textContent = el.dataset.seatMin ? fill(L.noteSeats, { n: el.dataset.seatMin }) : L.note;
     });
     if (portal) document.querySelectorAll<HTMLAnchorElement>('[data-portal-link]').forEach((a) => { a.href = portal; a.rel = 'noopener'; });
     const foot = document.getElementById('plans-foot');
