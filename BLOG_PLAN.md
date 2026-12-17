@@ -8,7 +8,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 ## Rules for every post
 
 - **True to the product.** Every feature, button label and behaviour must match PassKeel as it ships
-  (Microsoft Store version, now 2.1.4). Check names and behaviour in the docs (`src/content/docs`) or the
+  (the version on the Microsoft Store listing). Check names and behaviour in the docs (`src/content/docs`) or the
   app source (`E:\Personal\projects\passkeel-dev`) before writing them. Quote UI labels exactly. If unsure,
   leave it out.
 - **No invented facts.** No made-up statistics, customers, testimonials, quotes or case studies. Say
@@ -40,7 +40,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 - [x] When an employee leaves: transferring their profiles instead of losing the accounts (2026-12-13, when-an-employee-leaves)
 - [x] QA and web testing: locales, time zones and screen sizes in separate profiles, driven by the Local API (2026-12-13, qa-testing-locales-time-zones-screens)
 - [x] PPC and ad operations: checking how ads look from a client's country with a matching proxy (within ad-network rules) (2026-12-15, ppc-checking-ads-from-a-clients-country)
-- [ ] E-commerce brands running separate stores per region or brand, and following each marketplace's account rules
+- [x] E-commerce brands running separate stores per region or brand, and following each marketplace's account rules (2026-12-17, ecommerce-separate-stores-per-brand-or-region)
 - [ ] A security checklist for IT: where profile data lives, what is encrypted, PIN, sign-out, telemetry
 - [ ] Customer support teams that sign in to many client consoles
 - [ ] Market and price research across regions without mixing cookies
@@ -63,6 +63,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 
 (newest first: date, audience, slug)
 
+- 2026-12-17, business, ecommerce-separate-stores-per-brand-or-region
 - 2026-12-16, individual, one-family-pc-separate-profiles
 - 2026-12-15, business, ppc-checking-ads-from-a-clients-country
 - 2026-12-14, individual, browser-fingerprint-in-plain-words
