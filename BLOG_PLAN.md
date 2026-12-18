@@ -54,15 +54,21 @@ it here with the date and slug. Add new topics at the end of the right list when
 - [x] Browser profiles vs Chrome profiles vs Firefox containers: what is actually separated (2026-12-13, profiles-vs-chrome-profiles-vs-firefox-containers)
 - [x] What a browser fingerprint is, in plain words, and what isolation can and can't do for privacy (2026-12-14, browser-fingerprint-in-plain-words)
 - [x] One family PC: lock and hide profiles so each person's accounts stay theirs (2026-12-16, one-family-pc-separate-profiles)
-- [ ] Creators managing several brand channels without signing in and out
+- [x] Creators managing several brand channels without signing in and out (2026-12-18, creators-several-brand-channels)
 - [ ] Lost or replaced laptop: getting every profile back on a new computer
 - [ ] Travelling: keeping your usual logins working without new-device alerts every day
 - [ ] Your first 10 minutes with PassKeel: install from the Store, first profile, first proxy
+- [ ] Helping a parent with their online accounts, with their permission: a shared profile instead of their password
+- [ ] Job hunting: one profile for job sites and applications, kept apart from your current work accounts
+- [ ] Students: university, part-time job and personal accounts in separate profiles
+- [ ] Securing your own PassKeel account: two-step sign-in, recovery codes and signing out old computers
+- [ ] Hobby web developers: checking your own site in another language and time zone without changing your PC
 
 ## Published
 
 (newest first: date, audience, slug)
 
+- 2026-12-18, individual, creators-several-brand-channels
 - 2026-12-17, business, ecommerce-separate-stores-per-brand-or-region
 - 2026-12-16, individual, one-family-pc-separate-profiles
 - 2026-12-15, business, ppc-checking-ads-from-a-clients-country
