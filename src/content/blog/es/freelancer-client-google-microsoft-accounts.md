@@ -24,7 +24,7 @@ Nada de esto es dramático, pero cuesta unos minutos varias veces al día, y lo 
 
 Un **perfil** de PassKeel es un navegador aparte, con sus propias cookies, historial, inicios de sesión guardados, extensiones y proxy. Lo que haga en un perfil nunca aparece en otro. Así que la solución es sencilla: dé a cada cliente un perfil e inicie sesión en sus cuentas solo allí.
 
-Para crear uno, abra **Profiles** y elija **New profile** (o pulse <kbd>N</kbd>). Solo el nombre es obligatorio. Algunas decisiones merecen la pena desde el principio:
+Para crear uno, abra **Browser profiles** y elija **New browser profile** (o pulse <kbd>N</kbd>). Solo el nombre es obligatorio. Algunas decisiones merecen la pena desde el principio:
 
 - **Name**: un nombre fácil de buscar, por ejemplo `Cliente – Acme` o `Acme (M365)`.
 - **Group**: un grupo por cliente va bien si un cliente necesita más de un perfil, por ejemplo uno para su Workspace y otro para el panel de una tienda al que le dieron acceso. Si no, use un grupo `Clientes` y guarde los perfiles personales en otro.
@@ -41,7 +41,7 @@ Después elija **Create and open**, inicie sesión en la cuenta de Google o Micr
 
 **Extensiones por cliente.** Algunos clientes le piden usar su gestor de contraseñas o un control de horas. Añádalo una vez a la biblioteca **Extensions** y asígnelo al perfil o al grupo de ese cliente, para que solo se cargue allí. Así, el gestor de contraseñas de un cliente solo ve los sitios de ese cliente.
 
-**Búsqueda.** En la pantalla Profiles, pulse <kbd>/</kbd> o <kbd>Ctrl</kbd>+<kbd>F</kbd> y escriba parte de un nombre, una nota o una etiqueta. Con quince clientes, es más rápido que desplazarse.
+**Búsqueda.** En la pantalla Browser profiles, pulse <kbd>/</kbd> o <kbd>Ctrl</kbd>+<kbd>F</kbd> y escriba parte de un nombre, una nota o una etiqueta. Con quince clientes, es más rápido que desplazarse.
 
 ## Proteger las cuentas de clientes en su ordenador
 

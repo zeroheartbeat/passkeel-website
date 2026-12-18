@@ -8,7 +8,7 @@ keywords: 'create profile clone duplicate template bulk create import csv excel 
 
 ## Un perfil
 
-**New profile** (nuevo perfil), o <kbd>N</kbd>, crea un perfil. Solo el nombre es obligatorio; todo lo demás se puede definir más tarde. Consulte [Su primer perfil](/docs/getting-started/first-profile).
+**New browser profile** (nuevo perfil de navegador), o <kbd>N</kbd>, crea un perfil. Solo el nombre es obligatorio; todo lo demás se puede definir más tarde. Consulte [Su primer perfil](/docs/getting-started/first-profile).
 
 ## Clonar un perfil
 
@@ -34,7 +34,7 @@ Las plantillas también pueden llevar [extensiones y directivas del navegador](/
 
 ### Crear perfiles a partir de una plantilla
 
-1. Elija **New profile ▾ > From template…** (a partir de una plantilla), o **⋯ > Templates…** (plantillas).
+1. Elija **New browser profile ▾ > From template…** (a partir de una plantilla), o **⋯ > Templates…** (plantillas).
 2. Elija la plantilla.
 3. Indique **How many** (cuántos: de 1 a 1000; 10 de forma predeterminada), con qué empiezan los nombres (**Names start with**; los perfiles se numeran: «Shop 1», «Shop 2»…) y un **Group** (grupo).
 4. Elija **Create *n* profiles** (crear *n* perfiles).
@@ -49,7 +49,7 @@ Si la plantilla tiene un proxy, todos los perfiles creados a partir de ella comp
 
 ## Importar perfiles <span id="import-profiles"></span>
 
-**Import** en la pantalla Profiles abre el asistente **Import profiles** (importar perfiles). Lee lo que exportan otras herramientas y crea un perfil de PassKeel por fila.
+**Import** en la pantalla Browser profiles abre el asistente **Import profiles** (importar perfiles). Lee lo que exportan otras herramientas y crea un perfil de PassKeel por fila.
 
 ### Orígenes
 

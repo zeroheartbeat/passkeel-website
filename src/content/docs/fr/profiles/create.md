@@ -8,7 +8,7 @@ keywords: 'créer un profil cloner dupliquer modèle création en masse importer
 
 ## Un seul profil
 
-**New profile** (nouveau profil), ou <kbd>N</kbd>, crée un profil. Seul le nom est obligatoire ; tout le reste peut être réglé plus tard. Voir [Votre premier profil](/docs/getting-started/first-profile).
+**New browser profile** (nouveau profil de navigateur), ou <kbd>N</kbd>, crée un profil. Seul le nom est obligatoire ; tout le reste peut être réglé plus tard. Voir [Votre premier profil](/docs/getting-started/first-profile).
 
 ## Cloner un profil
 
@@ -34,7 +34,7 @@ Les modèles peuvent aussi porter des [extensions et des stratégies de navigate
 
 ### Créer des profils à partir d’un modèle
 
-1. Choisissez **New profile ▾ > From template…** (à partir d’un modèle), ou **⋯ > Templates…**.
+1. Choisissez **New browser profile ▾ > From template…** (à partir d’un modèle), ou **⋯ > Templates…**.
 2. Choisissez le modèle.
 3. Indiquez **How many** (combien : de 1 à 1 000 ; 10 par défaut), le début des noms avec **Names start with** (les profils sont numérotés : « Shop 1 », « Shop 2 »…) et un **Group** (groupe).
 4. Choisissez **Create *n* profiles** (créer *n* profils).
@@ -49,7 +49,7 @@ Si le modèle a un proxy, tous les profils créés à partir de lui partagent ce
 
 ## Importer des profils
 
-**Import**, sur l’écran Profiles, ouvre l’assistant **Import profiles** (importer des profils). Il lit ce qu’exportent les autres outils et crée un profil PassKeel par ligne.
+**Import**, sur l’écran Browser profiles, ouvre l’assistant **Import profiles** (importer des profils). Il lit ce qu’exportent les autres outils et crée un profil PassKeel par ligne.
 
 ### Sources
 

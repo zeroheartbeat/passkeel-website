@@ -66,7 +66,7 @@ Ein geteiltes Profil trägt in der Liste und in der Kopfzeile des Profils ein Ab
 
 Wenn ein Profil mit Ihnen geteilt wird oder Ihnen jemand eines übertragen möchte, informiert PassKeel Sie:
 
-- **In der App:** eine Zahl bei **Team** in der Seitenleiste und ein Hinweisbanner unter **Profiles**: „*e-mail* shared “*name*” with you — **Open**“ (*E-Mail* hat „*Name*“ mit Ihnen geteilt – Öffnen) oder „*e-mail* wants to transfer a profile (*size*) to you — **Review**“ (*E-Mail* möchte Ihnen ein Profil (*Größe*) übertragen – Ansehen).
+- **In der App:** eine Zahl bei **Team** in der Seitenleiste und ein Hinweisbanner unter **Browser profiles**: „*e-mail* shared “*name*” with you — **Open**“ (*E-Mail* hat „*Name*“ mit Ihnen geteilt – Öffnen) oder „*e-mail* wants to transfer a profile (*size*) to you — **Review**“ (*E-Mail* möchte Ihnen ein Profil (*Größe*) übertragen – Ansehen).
 - **Windows-Benachrichtigung:** eine Benachrichtigung pro Freigabe oder Angebot, solange PassKeel geöffnet ist. Klicken Sie darauf, um zum Profil oder zu **Team > Transfers** zu gelangen.
 - **Per E-Mail:** eine Nachricht an die E-Mail-Adresse Ihres PassKeel-Kontos.
 

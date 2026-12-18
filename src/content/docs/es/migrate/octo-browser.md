@@ -39,11 +39,11 @@ http://203.0.113.23:3128:login:password
 
 ## 2. Importar en PassKeel
 
-1. En **Profiles** (perfiles), elija **Import**, luego **From a file** (desde un archivo), y seleccione la hoja o la lista de proxies.
+1. En **Browser profiles** (perfiles de navegador), elija **Import**, luego **From a file** (desde un archivo), y seleccione la hoja o la lista de proxies.
 2. Elija **Preview**. Para una hoja de Octo, la revisión la identifica como Octo Browser. Revise cómo se importa cada columna (**Imported as**, importado como).
 3. En **Groups** (grupos), elija **From the file (missing groups are created)** (del archivo; se crean los grupos que falten) para convertir las carpetas de Octo en grupos. Elija su opción de **Proxies** y, opcionalmente, **Add a tag to every profile** (añadir una etiqueta a cada perfil; por ejemplo `from-octo`).
 4. Elija **Import**.
-5. Para el archivo de cookies de cada perfil: impórtelo en la pestaña **Cookies** de ese perfil (**Import…**), o impórtelo desde **Profiles › Import** para crear con él un perfil nuevo. Consulte [Cookies](/docs/profiles/cookies).
+5. Para el archivo de cookies de cada perfil: impórtelo en la pestaña **Cookies** de ese perfil (**Import…**), o impórtelo desde **Browser profiles › Import** para crear con él un perfil nuevo. Consulte [Cookies](/docs/profiles/cookies).
 
 ## Qué se traslada
 

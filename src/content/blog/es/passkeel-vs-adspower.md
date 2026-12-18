@@ -41,7 +41,7 @@ Preferimos que elija la herramienta adecuada a que tenga que cambiar dos veces, 
 
 ## Pasar de AdsPower a PassKeel
 
-PassKeel lee la exportación del propio AdsPower: seleccione sus perfiles en AdsPower, elija **Export**, guárdelos como TXT o Excel y, en PassKeel, elija **Profiles › Import**. Se traspasan los nombres, grupos, notas, proxies, cookies y páginas de inicio; cada perfil recibe una huella digital nueva de PassKeel. Paso a paso: [Pasar de AdsPower a PassKeel](/docs/migrate/adspower).
+PassKeel lee la exportación del propio AdsPower: seleccione sus perfiles en AdsPower, elija **Export**, guárdelos como TXT o Excel y, en PassKeel, elija **Browser profiles › Import**. Se traspasan los nombres, grupos, notas, proxies, cookies y páginas de inicio; cada perfil recibe una huella digital nueva de PassKeel. Paso a paso: [Pasar de AdsPower a PassKeel](/docs/migrate/adspower).
 
 Empiece con el plan Free: 5 perfiles, sin tarjeta. [Descargue PassKeel](/download) o consulte [todos los planes](/pricing).
 

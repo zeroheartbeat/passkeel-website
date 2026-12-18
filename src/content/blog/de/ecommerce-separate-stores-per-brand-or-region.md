@@ -25,7 +25,7 @@ Ein PassKeel-Profil ist ein eigener Browser mit eigenen Cookies, eigenem Verlauf
 4. **Startseiten für jedes Profil.** Wählen Sie auf dem Tab **General** unter **When it opens** die Option **Open start pages** und tragen Sie die Admin-Seiten ein, die die jeweilige Person täglich nutzt: Bestellungen, Produkte, Helpdesk. Oder behalten Sie die Voreinstellung **Continue where I left off**, um die Tabs vom Vortag wieder zu öffnen. Siehe [Startseiten und Sitzungen](/de/docs/profiles/start-pages).
 5. **Notizen für den Kontext.** Wenn Sie in der Liste auf den Namen eines Profils zeigen, sehen Sie seine Notizen. Dort passt etwa: „Verantwortlich: die Markenleitung. Vor Änderungen an Zahlungseinstellungen fragen.“
 
-Wenn das erste Profil passt, behält **Save as template** seine Gruppe, Tags, Notizen, den Proxy und die Startseiten. Mit **New profile ▾ > From template…** ist das nächste Profil dann in Sekunden angelegt.
+Wenn das erste Profil passt, behält **Save as template** seine Gruppe, Tags, Notizen, den Proxy und die Startseiten. Mit **New browser profile ▾ > From template…** ist das nächste Profil dann in Sekunden angelegt.
 
 ## Regionale Shops prüfen
 

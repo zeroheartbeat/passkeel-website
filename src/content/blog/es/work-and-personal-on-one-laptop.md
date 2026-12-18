@@ -24,7 +24,7 @@ Un perfil de PassKeel es justo eso: un navegador aparte con sus propias cookies,
 
 ## La configuración sencilla: dos perfiles, quizá tres
 
-Instale PassKeel, elija **New profile** (o pulse <kbd>N</kbd>) y póngale un nombre. Solo hace falta el nombre; lo demás puede esperar.
+Instale PassKeel, elija **New browser profile** (o pulse <kbd>N</kbd>) y póngale un nombre. Solo hace falta el nombre; lo demás puede esperar.
 
 Una configuración que sirve a la mayoría:
 

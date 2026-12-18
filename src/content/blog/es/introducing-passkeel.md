@@ -15,7 +15,7 @@ Cada perfil se ejecuta en **Keel**, un navegador basado en Chromium que compilam
 
 ## Lo que obtiene hoy
 
-- **Perfiles** con grupos, etiquetas, notas, plantillas, acciones en bloque, una papelera de 30 días e importación desde CSV, Excel o la exportación de otra aplicación.
+- **Perfiles de navegador** con grupos, etiquetas, notas, plantillas, acciones en bloque, una papelera de 30 días e importación desde CSV, Excel o la exportación de otra aplicación.
 - **Huellas digitales** generadas como un único dispositivo coherente, acordes con la versión del navegador y estables en cada inicio y en cada computadora.
 - **Proxies**: HTTP, HTTPS y SOCKS5, con nombres, verificaciones (IP de salida, ubicación, ISP, latencia) y una zona horaria, un idioma y una geolocalización que siguen al proxy.
 - **Sincronización cifrada** entre sus computadoras, activada de forma predeterminada mientras tenga la sesión iniciada, con traspaso automático: si abre un perfil en su portátil, primero se guarda y se cierra en su computadora de escritorio.

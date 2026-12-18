@@ -24,7 +24,7 @@ Rien de dramatique, mais cela coûte quelques minutes plusieurs fois par jour, e
 
 Un **profil** PassKeel est un navigateur à part, avec ses propres cookies, son historique, ses connexions enregistrées, ses extensions et son proxy. Ce que vous faites dans un profil n’apparaît jamais dans un autre. La solution est donc simple : donnez un profil à chaque client et connectez-vous à ses comptes uniquement là.
 
-Pour en créer un, ouvrez **Profiles** et choisissez **New profile** (ou appuyez sur <kbd>N</kbd>). Seul le nom est obligatoire. Quelques choix valent la peine dès le départ :
+Pour en créer un, ouvrez **Browser profiles** et choisissez **New browser profile** (ou appuyez sur <kbd>N</kbd>). Seul le nom est obligatoire. Quelques choix valent la peine dès le départ :
 
 - **Name** : un nom facile à rechercher, par exemple `Client – Acme` ou `Acme (M365)`.
 - **Group** : un groupe par client convient bien si un client a besoin de plusieurs profils, par exemple un pour son Workspace et un pour l’interface d’administration d’une boutique. Sinon, utilisez un groupe `Clients` et rangez vos profils personnels dans un autre.
@@ -41,7 +41,7 @@ Choisissez ensuite **Create and open**, connectez-vous au compte Google ou Micro
 
 **Des extensions par client.** Certains clients vous demandent d’utiliser leur gestionnaire de mots de passe ou un outil de suivi du temps. Ajoutez-le une fois à la bibliothèque **Extensions** et attribuez-le au profil ou au groupe de ce client : il ne se charge que là. Le gestionnaire de mots de passe d’un client ne voit alors que les sites de ce client.
 
-**Recherche.** Sur l’écran Profiles, appuyez sur <kbd>/</kbd> ou <kbd>Ctrl</kbd>+<kbd>F</kbd> et tapez une partie d’un nom, d’une note ou d’un tag. Avec quinze clients, c’est plus rapide que de faire défiler.
+**Recherche.** Sur l’écran Browser profiles, appuyez sur <kbd>/</kbd> ou <kbd>Ctrl</kbd>+<kbd>F</kbd> et tapez une partie d’un nom, d’une note ou d’un tag. Avec quinze clients, c’est plus rapide que de faire défiler.
 
 ## Protéger les comptes clients sur votre ordinateur
 

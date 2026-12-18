@@ -20,7 +20,7 @@ Team-Workspaces laufen über den Sync, es gibt sie also ab Solo. Wie viele Perso
 1. Öffnen Sie **Team** (<kbd>Ctrl</kbd>+<kbd>5</kbd>) und wählen Sie **New team** (Neues Team).
 2. Geben Sie ihm einen Namen (1 bis 80 Zeichen).
 
-„A team has its own key, made on this computer and given to each member encrypted to their account.“ (Ein Team hat einen eigenen Schlüssel, der auf diesem Computer erzeugt und jedem Mitglied verschlüsselt für sein Konto übergeben wird.) Profile im Team werden mit dem Schlüssel des Teams verschlüsselt, nicht mit Ihrem. Die Team-Seite hat die Tabs **Members** (Mitglieder), **Profiles** (Profile), **Shared with me** (Mit mir geteilt), **Transfers** (Übertragungen) und **Audit log** (Audit-Protokoll).
+„A team has its own key, made on this computer and given to each member encrypted to their account.“ (Ein Team hat einen eigenen Schlüssel, der auf diesem Computer erzeugt und jedem Mitglied verschlüsselt für sein Konto übergeben wird.) Profile im Team werden mit dem Schlüssel des Teams verschlüsselt, nicht mit Ihrem. Die Team-Seite hat die Tabs **Members** (Mitglieder), **Browser profiles** (Browserprofile), **Shared with me** (Mit mir geteilt), **Transfers** (Übertragungen) und **Audit log** (Audit-Protokoll).
 
 Um bestehende Profile ins Team zu bringen, wählen Sie sie aus und dann **Move to another workspace** (In einen anderen Workspace verschieben); siehe [Profile zwischen Workspaces verschieben](/docs/teams/sharing#move-profiles-between-workspaces).
 

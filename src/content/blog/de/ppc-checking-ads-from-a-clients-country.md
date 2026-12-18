@@ -39,7 +39,7 @@ Eine Aufteilung, die für die meisten Werbeteams funktioniert:
 3. **Legen Sie ein Profil pro Kunde und Markt an.** Zum Beispiel „Kunde A – Spanien" und „Kunde A – Mexiko". Wählen Sie den Proxy im Feld **Proxy**. Zeitzone, Sprachen und Standort folgen ihm.
 4. **Nutzen Sie eine Gruppe pro Kunde** und Tags für Markt oder Kanal (`es`, `search`, `social`). Die Farbe einer Gruppe färbt auch den Rahmen des Browserfensters, was hilft, wenn drei Märkte nebeneinander geöffnet sind.
 5. **Legen Sie Startseiten fest.** Wählen Sie auf dem Reiter **General** unter **When it opens** die Option **Open start pages** und tragen Sie die Landingpages ein, die Sie am häufigsten prüfen. Jedes Öffnen beginnt dann auf denselben Seiten, und Ihre Prüfungen werden wiederholbar.
-6. **Speichern Sie eines als Vorlage.** Wenn das erste Profil so ist, wie Sie es möchten, wählen Sie **Save as template** und legen die anderen Märkte mit **New profile ▾ > From template…** an, jeweils mit eigenem Proxy.
+6. **Speichern Sie eines als Vorlage.** Wenn das erste Profil so ist, wie Sie es möchten, wählen Sie **Save as template** und legen die anderen Märkte mit **New browser profile ▾ > From template…** an, jeweils mit eigenem Proxy.
 
 ## Die Warnungen lesen
 

@@ -15,7 +15,7 @@ Every profile runs in **Keel**, a Chromium-based browser we build ourselves (cur
 
 ## What you get today
 
-- **Profiles** with groups, tags, notes, templates, bulk actions, a 30-day trash, and import from CSV, Excel or another app's export.
+- **Browser profiles** with groups, tags, notes, templates, bulk actions, a 30-day trash, and import from CSV, Excel or another app's export.
 - **Fingerprints** generated as one coherent device, matched to the browser version, and stable on every launch and every computer.
 - **Proxies**: HTTP, HTTPS and SOCKS5, with names, checks (exit IP, location, ISP, latency) and time zone, language and geolocation that follow the proxy.
 - **Encrypted sync** between your computers, on by default while you are signed in, with automatic hand-over: open a profile on your laptop and it is saved and closed on your desktop first.

@@ -32,7 +32,7 @@ Appuyez sur <kbd>?</kbd> n’importe où dans PassKeel pour afficher cette liste
 | <kbd>Ctrl</kbd>+<kbd>A</kbd> | Sélectionner tous les profils qui correspondent aux filtres |
 | <kbd>Enter</kbd> | Modifier le profil |
 | <kbd>O</kbd> | Ouvrir ou fermer le profil |
-| <kbd>N</kbd> | Nouveau profil |
+| <kbd>N</kbd> | Nouveau profil de navigateur |
 | <kbd>Delete</kbd> | Placer les profils sélectionnés dans la corbeille (dans la corbeille : les supprimer définitivement) |
 | Touche Menu ou <kbd>Shift</kbd>+<kbd>F10</kbd> | Menu de la ligne |
 
@@ -41,8 +41,8 @@ Appuyez sur <kbd>?</kbd> n’importe où dans PassKeel pour afficher cette liste
 | Touches | Action |
 |---|---|
 | <kbd>Ctrl</kbd>+<kbd>S</kbd> | Enregistrer le profil dans l’éditeur |
-| <kbd>Enter</kbd> dans **New profile** | **Create and open** (créer et ouvrir) |
-| <kbd>Ctrl</kbd>+<kbd>S</kbd> dans **New profile** | **Create** (créer) sans ouvrir |
+| <kbd>Enter</kbd> dans **New browser profile** | **Create and open** (créer et ouvrir) |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd> dans **New browser profile** | **Create** (créer) sans ouvrir |
 
 ## Palette de commandes
 

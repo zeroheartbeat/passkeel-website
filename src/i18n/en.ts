@@ -329,7 +329,7 @@ const en = {
   'docsNav.Getting started': 'Getting started',
   'docsNav.Guides': 'Guides',
   'docsNav.Moving to PassKeel': 'Moving to PassKeel',
-  'docsNav.Profiles': 'Profiles',
+  'docsNav.Profiles': 'Browser profiles',
   'docsNav.Proxies': 'Proxies',
   'docsNav.Cloud sync': 'Cloud sync',
   'docsNav.Teams & sharing': 'Teams & sharing',

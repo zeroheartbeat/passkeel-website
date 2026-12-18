@@ -8,7 +8,7 @@ keywords: 'create profile clone duplicate template bulk create import csv excel 
 
 ## One profile
 
-**New profile** (or <kbd>N</kbd>) creates one profile. Only the name is required; everything else can be set later. See [Your first profile](/docs/getting-started/first-profile).
+**New browser profile** (or <kbd>N</kbd>) creates one profile. Only the name is required; everything else can be set later. See [Your first profile](/docs/getting-started/first-profile).
 
 ## Clone a profile
 
@@ -34,7 +34,7 @@ Templates can also carry [extensions and browser policies](/docs/profiles/extens
 
 ### Create profiles from a template
 
-1. Choose **New profile ▾ > From template…** (or **⋯ > Templates…**).
+1. Choose **New browser profile ▾ > From template…** (or **⋯ > Templates…**).
 2. Pick the template.
 3. Set **How many** (1 to 1,000; 10 by default), what **Names start with** (profiles are numbered: "Shop 1", "Shop 2"…), and a **Group**.
 4. Choose **Create *n* profiles**.
@@ -49,7 +49,7 @@ If the template has a proxy, every profile made from it shares that proxy. To gi
 
 ## Import profiles
 
-**Import** on the Profiles screen opens the **Import profiles** wizard. It reads what other tools export and creates one PassKeel profile per row.
+**Import** on the Browser profiles screen opens the **Import profiles** wizard. It reads what other tools export and creates one PassKeel profile per row.
 
 ### Sources
 

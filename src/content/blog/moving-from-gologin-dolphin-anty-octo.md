@@ -63,7 +63,7 @@ For all three, you can also paste proxies into a text file, one per line, in the
 
 ## Running the import
 
-On the **Profiles** screen, choose **Import**. The **Import profiles** wizard reads CSV, TSV, XLSX, AdsPower TXT, JSON, cookie files and proxy lists, up to 24 MB and 5,000 rows at a time.
+On the **Browser profiles** screen, choose **Import**. The **Import profiles** wizard reads CSV, TSV, XLSX, AdsPower TXT, JSON, cookie files and proxy lists, up to 24 MB and 5,000 rows at a time.
 
 Choose **Preview** first. Nothing changes yet. The wizard shows the detected format, each column and what it is **Imported as**, and every row with a problem. If a column wasn't recognised, pick its field in the list and the view updates.
 

@@ -13,7 +13,7 @@ Jeder Tarif enthält den Anti-Detect-Browser, Proxys, Erweiterungen und Mails. D
 |---|---|---|---|---|---|
 | **Preis bei monatlicher Abrechnung** | 0 $ | 7 $ / Monat | 19 $ / Monat | 49 $ / Monat | 129 $ / Monat |
 | **Preis bei jährlicher Abrechnung** | 0 $ | 58,80 $ / Jahr (4,90 $ / Monat) | 156 $ / Jahr (13 $ / Monat) | 408 $ / Jahr (34 $ / Monat) | 1.068 $ / Jahr (89 $ / Monat) |
-| **Profile** (pro Konto, synchronisierte und lokale zusammen) | 5 | 50 | 200 | 1.000 | 5.000 |
+| **Browserprofile** (pro Konto, synchronisierte und lokale zusammen) | 5 | 50 | 200 | 1.000 | 5.000 |
 | **Enthaltene Teammitglieder** (Personen in Ihren Team-Workspaces) | 1 | 1 | 3 | 10 | 30 |
 | **Weitere Mitglieder** | — | — | — | je 2 $ / Monat, bis 100 insgesamt | je 2,50 $ / Monat, bis 200 insgesamt |
 | **E-Mail-Konten** in Mails | 2 | 10 | 50 | 200 | 1.000 |

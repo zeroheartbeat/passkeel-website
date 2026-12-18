@@ -320,7 +320,7 @@ const es: Dict = {
   'docsNav.Getting started': 'Primeros pasos',
   'docsNav.Guides': 'Guías',
   'docsNav.Moving to PassKeel': 'Cambiarse a PassKeel',
-  'docsNav.Profiles': 'Perfiles',
+  'docsNav.Profiles': 'Perfiles de navegador',
   'docsNav.Proxies': 'Proxies',
   'docsNav.Cloud sync': 'Sincronización en la nube',
   'docsNav.Teams & sharing': 'Equipos y uso compartido',

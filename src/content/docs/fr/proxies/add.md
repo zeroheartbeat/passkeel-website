@@ -71,7 +71,7 @@ Préférez une **adresse IP** à un nom d’hôte pour l’adresse du proxy. Ave
 
 ## Autres endroits où ajouter des proxys
 
-- **New profile** et le champ **Proxy** de l’éditeur : **Paste a new proxy** (coller un nouveau proxy). Il est ajouté à la bibliothèque et vérifié ; s’il y figure déjà, il est simplement sélectionné.
+- **New browser profile** et le champ **Proxy** de l’éditeur : **Paste a new proxy** (coller un nouveau proxy). Il est ajouté à la bibliothèque et vérifié ; s’il y figure déjà, il est simplement sélectionné.
 - **Proxy** en masse sur des profils sélectionnés : **A pasted list** (une liste collée) ajoute aussi les nouveaux proxys à la bibliothèque.
 - L’[assistant d’import](/docs/profiles/create#importer-des-profils) : les proxys du fichier sont ajoutés à la bibliothèque.
 

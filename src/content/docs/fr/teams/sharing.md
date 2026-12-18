@@ -66,7 +66,7 @@ Un profil partagé porte un badge **Shared · *permission*** (par exemple « S
 
 Lorsqu’un profil est partagé avec vous ou que quelqu’un veut vous en transférer un, PassKeel vous prévient :
 
-- **Dans l’application :** un compteur sur **Team** dans la barre latérale, et un bandeau sur **Profiles** : « *e-mail* shared “*name*” with you — **Open** » (*e-mail* a partagé « *nom* » avec vous) ou « *e-mail* wants to transfer a profile (*size*) to you — **Review** » (*e-mail* veut vous transférer un profil ; **Review** pour l’examiner).
+- **Dans l’application :** un compteur sur **Team** dans la barre latérale, et un bandeau sur **Browser profiles** : « *e-mail* shared “*name*” with you — **Open** » (*e-mail* a partagé « *nom* » avec vous) ou « *e-mail* wants to transfer a profile (*size*) to you — **Review** » (*e-mail* veut vous transférer un profil ; **Review** pour l’examiner).
 - **Notification Windows :** une notification par partage ou par proposition, tant que PassKeel est ouvert. Cliquez dessus pour accéder au profil ou à **Team > Transfers**.
 - **Par e-mail :** un message à l’adresse e-mail de votre compte PassKeel.
 

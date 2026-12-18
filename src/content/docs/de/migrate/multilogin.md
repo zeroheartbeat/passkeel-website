@@ -35,7 +35,7 @@ Importieren Sie nicht den `.zip`-Profilexport von Multilogin: Er ist für Multil
 
 ## 2. In PassKeel importieren
 
-1. Wählen Sie unter **Profiles** (Profile) **Import** und dann **From a file** (Aus einer Datei).
+1. Wählen Sie unter **Browser profiles** (Browserprofile) **Import** und dann **From a file** (Aus einer Datei).
 2. Wählen Sie eine Cookie-Datei: Sie wird zu einem Profil, benannt nach der Datei, mit diesen Cookies. Wiederholen Sie das für jedes Profil. Oder wählen Sie Ihre Tabelle oder Proxy-Liste, um viele Profile auf einmal anzulegen.
 3. Wählen Sie **Preview**, prüfen Sie, was gefunden wurde, und wählen Sie dann **Import**.
 4. Geben Sie jedem Profil seinen Proxy: Öffnen Sie es im Editor, oder wählen Sie mehrere in der Liste aus und weisen Sie mit **Proxy** jedem einen aus der [Proxy-Bibliothek](/docs/proxies/add#assign-proxies-to-profiles) zu.

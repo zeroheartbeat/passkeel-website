@@ -38,7 +38,7 @@ Die eingebauten Proxys von GoLogin lassen sich nicht übernehmen: Ihre Adresse u
 
 ## 2. In PassKeel importieren
 
-1. Wählen Sie unter **Profiles** (Profile) **Import**, dann **From a file** (Aus einer Datei), und wählen Sie die CSV-, JSON-, Cookie- oder Proxy-Datei.
+1. Wählen Sie unter **Browser profiles** (Browserprofile) **Import**, dann **From a file** (Aus einer Datei), und wählen Sie die CSV-, JSON-, Cookie- oder Proxy-Datei.
 2. Wählen Sie **Preview**. Prüfen Sie die Spalten: Jede zeigt, als was sie importiert wird (**Imported as**). Wurde eine GoLogin-Spalte nicht erkannt, wählen Sie ihr Feld in der Liste.
 3. Wählen Sie Ihre Optionen für **Groups** und **Proxies** und optional **Add a tag to every profile** (zum Beispiel `from-gologin`).
 4. Wählen Sie **Import**.

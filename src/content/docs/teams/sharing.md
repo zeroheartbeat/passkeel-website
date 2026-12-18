@@ -66,7 +66,7 @@ A shared profile carries a **Shared · *permission*** badge (for example "Shared
 
 When a profile is shared with you or someone wants to transfer one to you, PassKeel tells you:
 
-- **In the app:** a count on **Team** in the sidebar, and a banner on **Profiles**: "*e-mail* shared “*name*” with you — **Open**" or "*e-mail* wants to transfer a profile (*size*) to you — **Review**".
+- **In the app:** a count on **Team** in the sidebar, and a banner on **Browser profiles**: "*e-mail* shared “*name*” with you — **Open**" or "*e-mail* wants to transfer a profile (*size*) to you — **Review**".
 - **Windows notification:** one notification per share or offer, while PassKeel is open. Click it to go to the profile or to **Team > Transfers**.
 - **By e-mail:** a message to your PassKeel e-mail address.
 

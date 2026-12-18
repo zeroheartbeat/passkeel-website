@@ -32,7 +32,7 @@ Press <kbd>?</kbd> anywhere in PassKeel to see this list in the app.
 | <kbd>Ctrl</kbd>+<kbd>A</kbd> | Select every profile that matches the filters |
 | <kbd>Enter</kbd> | Edit the profile |
 | <kbd>O</kbd> | Open or close the profile |
-| <kbd>N</kbd> | New profile |
+| <kbd>N</kbd> | New browser profile |
 | <kbd>Delete</kbd> | Move the selected profiles to the trash (in the trash: delete them for good) |
 | Menu key or <kbd>Shift</kbd>+<kbd>F10</kbd> | Row menu |
 
@@ -41,8 +41,8 @@ Press <kbd>?</kbd> anywhere in PassKeel to see this list in the app.
 | Keys | Action |
 |---|---|
 | <kbd>Ctrl</kbd>+<kbd>S</kbd> | Save the profile in the editor |
-| <kbd>Enter</kbd> in **New profile** | **Create and open** |
-| <kbd>Ctrl</kbd>+<kbd>S</kbd> in **New profile** | **Create** without opening |
+| <kbd>Enter</kbd> in **New browser profile** | **Create and open** |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd> in **New browser profile** | **Create** without opening |
 
 ## Command palette
 

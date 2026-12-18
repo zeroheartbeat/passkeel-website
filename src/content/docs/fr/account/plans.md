@@ -13,7 +13,7 @@ Chaque formule comprend le navigateur anti-détection, les proxys, les extension
 |---|---|---|---|---|---|
 | **Prix, facturation mensuelle** | 0 $ | 7 $ / mois | 19 $ / mois | 49 $ / mois | 129 $ / mois |
 | **Prix, facturation annuelle** | 0 $ | 58,80 $ / an (4,90 $ / mois) | 156 $ / an (13 $ / mois) | 408 $ / an (34 $ / mois) | 1 068 $ / an (89 $ / mois) |
-| **Profils** (par compte, synchronisés et locaux confondus) | 5 | 50 | 200 | 1 000 | 5 000 |
+| **Profils de navigateur** (par compte, synchronisés et locaux confondus) | 5 | 50 | 200 | 1 000 | 5 000 |
 | **Membres d’équipe inclus** (personnes dans vos espaces de travail d’équipe) | 1 | 1 | 3 | 10 | 30 |
 | **Membres supplémentaires** | — | — | — | 2 $ / mois chacun, jusqu’à 100 au total | 2,50 $ / mois chacun, jusqu’à 200 au total |
 | **Comptes de messagerie** dans Mails | 2 | 10 | 50 | 200 | 1 000 |

@@ -25,7 +25,7 @@ A PassKeel profile is a separate browser with its own cookies, history, saved lo
 4. **Start pages for each profile.** On the **General** tab, under **When it opens**, choose **Open start pages** and list the admin pages that person uses every day: the orders page, the products page, the help desk. Or keep the default, **Continue where I left off**, to reopen yesterday's tabs. See [Start pages and sessions](/docs/profiles/start-pages).
 5. **Notes for the context.** Hover over a profile's name in the list to read its notes. That is a good place for "Store owner: the brand lead. Ask before changing payment settings."
 
-When the first profile is right, **Save as template** keeps its group, tags, notes, proxy and start pages. **New profile ▾ > From template…** then creates the next one in seconds.
+When the first profile is right, **Save as template** keeps its group, tags, notes, proxy and start pages. **New browser profile ▾ > From template…** then creates the next one in seconds.
 
 ## Checking regional storefronts
 

@@ -5,13 +5,13 @@ description: 'Spalten, Status, Filter, Gruppen, Tags, Suche, Sortierung, Auswahl
 keywords: 'profile list columns filter group tag search sort bulk actions select row menu cpu memory status export csv view options density profilliste spalten filter gruppe suche sortieren massenaktionen auswahl zeilenmenü arbeitsspeicher exportieren ansicht'
 ---
 
-Im Bildschirm **Profiles** (Profile) verbringen Sie die meiste Zeit. Er bleibt auch mit Tausenden von Profilen schnell: Die Liste lädt Zeilen beim Scrollen, und die Suche läuft in PassKeels eigener Datenbank.
+Im Bildschirm **Browser profiles** (Browserprofile) verbringen Sie die meiste Zeit. Er bleibt auch mit Tausenden von Profilen schnell: Die Liste lädt Zeilen beim Scrollen, und die Suche läuft in PassKeels eigener Datenbank.
 
 ## Die Kopfzeile
 
-- **Profiles** mit der Anzahl der Profile.
+- **Browser profiles** mit der Anzahl der Profile.
 - **Import** öffnet den [Import-Assistenten](/docs/profiles/create#import-profiles).
-- **New profile** (Neues Profil), mit **▾ From template…** (Aus Vorlage …), um viele Profile aus einer [Vorlage](/docs/profiles/create#templates) anzulegen.
+- **New browser profile** (Neues Browserprofil), mit **▾ From template…** (Aus Vorlage …), um viele Profile aus einer [Vorlage](/docs/profiles/create#templates) anzulegen.
 - **⋯ More actions** (Weitere Aktionen): **Groups…** (Gruppen …), **Templates…** (Vorlagen …), **Export the list as CSV** (Liste als CSV exportieren), **Check for new profiles** (Nach neuen Profilen suchen) und **Sync all** (Alle synchronisieren; wenn Sie angemeldet sind) sowie **Show hidden profiles…** (Ausgeblendete Profile anzeigen …).
 - Summen für geöffnete Profile, zum Beispiel „3 open · 6% CPU · 1.8 GB“, und „Computer: 9.1 GB of 16 GB in use“ (9,1 GB von 16 GB belegt). Wird der Arbeitsspeicher knapp, schlägt ein Hinweisbanner vor, nicht benötigte Profile zu schließen.
 

@@ -33,7 +33,7 @@ Décidez d’abord ce que vous devez vraiment couvrir. Une matrice qui reste pet
 | QA pt-BR bureau | Portugais (Brésil) | America/Sao_Paulo | 1536×864, 125 % |
 | QA en-US grand | Anglais (États-Unis) | America/Los_Angeles | 2560×1440, 150 % |
 
-Créez chacun dans l’application avec **New profile**, ou par script. Ajoutez des tags, par exemple `qa` et `locale`, pour que les scripts les trouvent tous d’une seule requête. Pour beaucoup de profils similaires, un modèle peut en créer jusqu’à 1 000 d’un coup.
+Créez chacun dans l’application avec **New browser profile**, ou par script. Ajoutez des tags, par exemple `qa` et `locale`, pour que les scripts les trouvent tous d’une seule requête. Pour beaucoup de profils similaires, un modèle peut en créer jusqu’à 1 000 d’un coup.
 
 ### Régler le fuseau horaire et la langue
 

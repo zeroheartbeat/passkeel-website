@@ -111,7 +111,7 @@ has no exact equivalent, keep the English term in brackets once.
 ## UI labels (docs-de)
 
 The PassKeel app is English-only, so the docs quote its labels in English, exactly as on screen and in bold:
-**Settings → Sync**, **New profile**. In German docs the first mention of a label on a page gets a German gloss in
+**Settings → Sync**, **New browser profile**. In German docs the first mention of a label on a page gets a German gloss in
 parentheses when it helps the reader, in normal type: **Settings → Sync** (Einstellungen → Sync),
 **Proxies from the library, in turn** (Proxys aus der Bibliothek, der Reihe nach). Later mentions on the same page
 use the English label alone. Self-explanatory labels (**OK**, **Import**, **Export**, **Sync**) get no gloss.
@@ -197,7 +197,7 @@ untranslated and need no span.
 <!-- docs-fr -->
 ## French docs: UI labels and added terms (docs-fr)
 
-**UI labels.** App labels stay in English and in bold, as the app shows them (**Settings**, **New profile**, **Sync now**).
+**UI labels.** App labels stay in English and in bold, as the app shows them (**Settings**, **New browser profile**, **Sync now**).
 The first time a label appears on a page, add a French gloss in parentheses: **Sync now** (synchroniser maintenant).
 Later mentions on the same page carry no gloss. Quoted app messages stay in English, followed by a French gloss in
 parentheses. Team role names (owner, admin, member, viewer) stay in English. Windows and Microsoft Store labels use
@@ -261,7 +261,7 @@ has teams ("equipo"), and "sincronizar entre sus equipos" would be ambiguous, so
   convert to euros or local currencies.
 
 **UI labels.** The PassKeel app is English-only: quote its labels in English, as on screen and in bold
-(**Settings → Sync**, **New profile**). In docs, the first mention on a page may get a Spanish gloss in
+(**Settings → Sync**, **New browser profile**). In docs, the first mention on a page may get a Spanish gloss in
 parentheses: **Sync now** (sincronizar ahora). Role names (owner, admin, manager, member) stay in English.
 Exception kept from German and French: the "Only on this computer" setting is written «Solo en esta computadora».
 

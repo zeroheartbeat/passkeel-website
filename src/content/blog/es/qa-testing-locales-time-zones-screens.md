@@ -33,7 +33,7 @@ Decida primero qué necesita cubrir de verdad. Una matriz pequeña es una matriz
 | QA pt-BR escritorio | Portugués (Brasil) | America/Sao_Paulo | 1536×864, 125 % |
 | QA en-US grande | Inglés (EE. UU.) | America/Los_Angeles | 2560×1440, 150 % |
 
-Cree cada uno en la aplicación con **New profile**, o con un script. Póngales etiquetas, por ejemplo `qa` y `locale`, para que los scripts los encuentren todos con una sola consulta. Si necesita muchos perfiles parecidos, una plantilla puede crear hasta 1000 de una vez.
+Cree cada uno en la aplicación con **New browser profile**, o con un script. Póngales etiquetas, por ejemplo `qa` y `locale`, para que los scripts los encuentren todos con una sola consulta. Si necesita muchos perfiles parecidos, una plantilla puede crear hasta 1000 de una vez.
 
 ### Ajustar la zona horaria y el idioma
 

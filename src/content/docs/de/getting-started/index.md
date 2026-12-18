@@ -44,7 +44,7 @@ Details: [Proxys hinzufügen und verwalten](/docs/proxies/add).
 
 ## 4. Profil anlegen und öffnen
 
-Gehen Sie zurück zu **Profiles** und wählen Sie **New profile** (Neues Profil) oder drücken Sie <kbd>N</kbd>. Nur der Name ist Pflicht. Wählen Sie den Proxy, den Sie gerade hinzugefügt haben, und dann **Create and open** (Anlegen und öffnen) oder drücken Sie <kbd>Enter</kbd>.
+Gehen Sie zurück zu **Browser profiles** und wählen Sie **New browser profile** (Neues Browserprofil) oder drücken Sie <kbd>N</kbd>. Nur der Name ist Pflicht. Wählen Sie den Proxy, den Sie gerade hinzugefügt haben, und dann **Create and open** (Anlegen und öffnen) oder drücken Sie <kbd>Enter</kbd>.
 
 PassKeel erzeugt für das Profil einen vollständigen, stimmigen Fingerprint und stellt Zeitzone, Sprache und Standort passend zum Standort des Proxys ein. Das Profil öffnet sich in einem eigenen Fenster, das den Namen des Profils trägt.
 

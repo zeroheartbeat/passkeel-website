@@ -36,7 +36,7 @@ const pricing = {
     /** true: "$5"; false: "5 $" (the dollar sign after the number). */
     currencyFirst: true,
     perMonth: '/ month',
-    rows: { profiles: 'Profiles', seats: 'Members', mail: 'Mail accounts', storage: 'Sync storage' },
+    rows: { profiles: 'Browser profiles', seats: 'Members', mail: 'Mail accounts', storage: 'Sync storage' },
     startFree: 'Download and start free',
     seats: 'Members',
     seatsHelp: 'You can change members later',
@@ -59,7 +59,7 @@ const pricing = {
     groups: {
       price: 'Price (US dollars)',
       limits: 'Limits',
-      profiles: 'Profiles',
+      profiles: 'Browser profiles',
       sync: 'Sync and teams',
       automation: 'Automation',
       outreach: 'Outreach',
@@ -71,7 +71,7 @@ const pricing = {
       annual: 'Billed yearly, per month',
       annualTotal: 'Billed yearly, once a year',
       extraSeats: 'Extra members',
-      profiles: 'Profiles',
+      profiles: 'Browser profiles',
       seats: 'Team members included',
       mail: 'Mail accounts in Mails',
       storage: 'Encrypted sync storage',

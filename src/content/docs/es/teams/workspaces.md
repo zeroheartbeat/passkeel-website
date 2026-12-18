@@ -20,7 +20,7 @@ Los espacios de trabajo de equipo funcionan mediante la sincronización, así qu
 1. Abra **Team** (equipo, <kbd>Ctrl</kbd>+<kbd>5</kbd>) y elija **New team** (nuevo equipo).
 2. Dele un nombre (de 1 a 80 caracteres).
 
-«A team has its own key, made on this computer and given to each member encrypted to their account.» (Un equipo tiene su propia clave, creada en esta computadora y entregada a cada miembro cifrada para su cuenta.) Los perfiles del equipo se cifran con la clave del equipo, no con la suya. La página del equipo tiene las pestañas **Members** (miembros), **Profiles** (perfiles), **Shared with me** (compartidos conmigo), **Transfers** (transferencias) y **Audit log** (registro de auditoría).
+«A team has its own key, made on this computer and given to each member encrypted to their account.» (Un equipo tiene su propia clave, creada en esta computadora y entregada a cada miembro cifrada para su cuenta.) Los perfiles del equipo se cifran con la clave del equipo, no con la suya. La página del equipo tiene las pestañas **Members** (miembros), **Browser profiles** (perfiles de navegador), **Shared with me** (compartidos conmigo), **Transfers** (transferencias) y **Audit log** (registro de auditoría).
 
 Para poner perfiles existentes en el equipo, selecciónelos y elija **Move to another workspace** (mover a otro espacio de trabajo); consulte [Mover perfiles entre espacios de trabajo](/docs/teams/sharing#move-profiles-between-workspaces).
 

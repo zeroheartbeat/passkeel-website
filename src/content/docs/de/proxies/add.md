@@ -71,7 +71,7 @@ Nutzen Sie für die Adresse des Proxys lieber eine **IP-Adresse** als einen Host
 
 ## Weitere Stellen zum Hinzufügen von Proxys
 
-- **New profile** und das Feld **Proxy** im Editor: **Paste a new proxy** (Neuen Proxy einfügen). Er wird zur Bibliothek hinzugefügt und geprüft; ist er schon vorhanden, wird er einfach ausgewählt.
+- **New browser profile** und das Feld **Proxy** im Editor: **Paste a new proxy** (Neuen Proxy einfügen). Er wird zur Bibliothek hinzugefügt und geprüft; ist er schon vorhanden, wird er einfach ausgewählt.
 - **Proxy** als Massenaktion für ausgewählte Profile: **A pasted list** (Eine eingefügte Liste) fügt die neuen Proxys ebenfalls zur Bibliothek hinzu.
 - Der [Import-Assistent](/docs/profiles/create#import-profiles): Proxys aus der Datei werden zur Bibliothek hinzugefügt.
 

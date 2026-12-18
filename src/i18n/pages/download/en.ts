@@ -40,7 +40,7 @@ const download = {
     ],
     moving: 'Installed PassKeel or Keel with an earlier setup program? See moving to the Microsoft Store version for <a href="{pkMove}" class="link">PassKeel</a> or <a href="{keelMove}" class="link">Keel Browser</a>.',
     guide: 'Getting started guide',
-    shotTitle: 'PassKeel · New profile',
+    shotTitle: 'PassKeel · New browser profile',
   },
   req: {
     eyebrow: 'System requirements',

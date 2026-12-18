@@ -20,7 +20,7 @@ AdsPower lo describe en su centro de ayuda: [Update profiles in bulk](https://he
 
 ## 2. Importar en PassKeel
 
-1. Abra PassKeel, vaya a **Profiles** (perfiles) y elija **Import**.
+1. Abra PassKeel, vaya a **Browser profiles** (perfiles de navegador) y elija **Import**.
 2. En **Import profiles** (importar perfiles), elija **From a file** (desde un archivo) y seleccione el archivo exportado.
 3. Elija **Preview**. PassKeel indica el formato (por ejemplo «AdsPower TXT») y lista cada columna con cómo se importa (**Imported as**, importado como).
 4. En **Groups** (grupos), elija **From the file (missing groups are created)** (del archivo; se crean los grupos que falten) para conservar la agrupación, o ponga todo en un grupo.

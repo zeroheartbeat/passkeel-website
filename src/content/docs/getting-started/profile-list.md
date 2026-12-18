@@ -5,13 +5,13 @@ description: 'Columns, status, filters, groups, tags, search, sorting, selection
 keywords: 'profile list columns filter group tag search sort bulk actions select row menu cpu memory status export csv view options density'
 ---
 
-The **Profiles** screen is where you spend most of your time. It stays fast with thousands of profiles: the list loads rows as you scroll, and search runs inside PassKeel's own database.
+The **Browser profiles** screen is where you spend most of your time. It stays fast with thousands of profiles: the list loads rows as you scroll, and search runs inside PassKeel's own database.
 
 ## The header
 
-- **Profiles** with the number of profiles.
+- **Browser profiles** with the number of profiles.
 - **Import** opens the [import wizard](/docs/profiles/create#import-profiles).
-- **New profile**, with **▾ From template…** to create many profiles from a [template](/docs/profiles/create#templates).
+- **New browser profile**, with **▾ From template…** to create many profiles from a [template](/docs/profiles/create#templates).
 - **⋯ More actions**: **Groups…**, **Templates…**, **Export the list as CSV**, **Check for new profiles** and **Sync all** (when signed in), and **Show hidden profiles…**.
 - Totals for open profiles, for example "3 open · 6% CPU · 1.8 GB", and "Computer: 9.1 GB of 16 GB in use". When memory gets low, a banner suggests closing profiles you don't need.
 

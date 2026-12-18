@@ -20,7 +20,7 @@ Sie haben deutlich mehr Profile? Exportieren Sie sie in Paketen zu 200 (zum Beis
 
 ## 2. In PassKeel importieren
 
-1. Öffnen Sie PassKeel, gehen Sie zu **Profiles** (Profile) und wählen Sie **Import**.
+1. Öffnen Sie PassKeel, gehen Sie zu **Browser profiles** (Browserprofile) und wählen Sie **Import**.
 2. Wählen Sie unter **Import profiles** (Profile importieren) **From a file** (Aus einer Datei) und die exportierte Datei.
 3. Wählen Sie **Preview**. PassKeel nennt das Format (zum Beispiel „AdsPower TXT“) und listet jede Spalte mit dem, als was sie importiert wird (**Imported as**).
 4. Wählen Sie unter **Groups** (Gruppen) **From the file (missing groups are created)** (Aus der Datei, fehlende Gruppen werden angelegt), um die Gruppierung zu behalten, oder legen Sie alles in eine Gruppe.

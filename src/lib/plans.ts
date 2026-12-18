@@ -137,7 +137,7 @@ export const PLAN_TEXT_EN: PlanText = {
   seatOneIncluded: '{n} member included',
   seatManyIncluded: '{n} members included',
   extraSeats: 'Extra members {price} a month each, up to {max} in all',
-  hProfiles: '{n} profiles, {seats}',
+  hProfiles: '{n} browser profiles, {seats}',
   hStorage: '{size} encrypted sync storage',
   hNoSync: 'Profiles stay on this computer (no sync)',
   hMail: '{n} mail accounts in Mails',

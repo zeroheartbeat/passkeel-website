@@ -15,8 +15,8 @@ const products: ProductsStrings = {
     lead: 'PassKeel gestiona perfiles de navegador aislados en Windows. Cada perfil tiene su propio almacenamiento, proxy, cookies, extensiones e identidad de dispositivo coherente, y se ejecuta en Keel, nuestro navegador basado en Chromium.',
     checks: ['Perfiles aislados', 'Huellas digitales coherentes', 'Sincronización cifrada', 'Gratis hasta 5 perfiles'],
     tabs: [
-      { label: 'Perfiles', title: 'Sus perfiles', desc: 'Grupos, etiquetas, estado, proxy y dispositivo de un vistazo.', tag: 'Profiles' },
-      { label: 'Nuevo perfil', title: 'Crear un perfil', desc: 'Un dispositivo completo y coherente en un solo paso.', tag: 'New profile' },
+      { label: 'Perfiles de navegador', title: 'Sus perfiles de navegador', desc: 'Grupos, etiquetas, estado, proxy y dispositivo de un vistazo.', tag: 'Browser profiles' },
+      { label: 'Nuevo perfil de navegador', title: 'Crear un perfil de navegador', desc: 'Un dispositivo completo y coherente en un solo paso.', tag: 'New browser profile' },
       { label: 'Extensiones', title: 'Extensiones por perfil', desc: 'Desde Chrome Web Store, un archivo .crx o una carpeta.', tag: 'Profile editor › Extensions' },
       { label: 'Tema oscuro', title: 'Tema oscuro', desc: 'Claro, oscuro o el mismo que Windows.', tag: 'Settings › Appearance' },
     ],
@@ -35,7 +35,7 @@ const products: ProductsStrings = {
   },
   groups: {
     organise: {
-      title: 'Perfiles',
+      title: 'Perfiles de navegador',
       items: [
         'Cree, edite, clone, elimine y restaure perfiles; los perfiles eliminados permanecen 30 días en la papelera',
         'Nombre, grupo, etiquetas, notas, proxy, páginas de inicio y extensiones por perfil',

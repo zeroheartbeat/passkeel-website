@@ -5,13 +5,13 @@ description: 'Columnas, estado, filtros, grupos, etiquetas, búsqueda, orden, se
 keywords: 'profile list columns filter group tag search sort bulk actions select row menu cpu memory status export csv view options density lista de perfiles columnas filtro grupo etiqueta buscar ordenar acciones en bloque seleccionar menú de fila memoria estado exportar densidad'
 ---
 
-La pantalla **Profiles** (perfiles) es donde pasará la mayor parte del tiempo. Sigue siendo rápida con miles de perfiles: la lista carga las filas a medida que se desplaza, y la búsqueda se ejecuta dentro de la propia base de datos de PassKeel.
+La pantalla **Browser profiles** (perfiles de navegador) es donde pasará la mayor parte del tiempo. Sigue siendo rápida con miles de perfiles: la lista carga las filas a medida que se desplaza, y la búsqueda se ejecuta dentro de la propia base de datos de PassKeel.
 
 ## El encabezado
 
-- **Profiles** con el número de perfiles.
+- **Browser profiles** con el número de perfiles.
 - **Import** abre el [asistente de importación](/docs/profiles/create#import-profiles).
-- **New profile** (nuevo perfil), con **▾ From template…** (a partir de una plantilla) para crear muchos perfiles a partir de una [plantilla](/docs/profiles/create#templates).
+- **New browser profile** (nuevo perfil de navegador), con **▾ From template…** (a partir de una plantilla) para crear muchos perfiles a partir de una [plantilla](/docs/profiles/create#templates).
 - **⋯ More actions** (más acciones): **Groups…** (grupos), **Templates…** (plantillas), **Export the list as CSV** (exportar la lista como CSV), **Check for new profiles** (buscar perfiles nuevos) y **Sync all** (sincronizar todo), cuando tiene la sesión iniciada, y **Show hidden profiles…** (mostrar perfiles ocultos).
 - Totales de los perfiles abiertos, por ejemplo «3 open · 6% CPU · 1.8 GB» (3 abiertos · 6 % de CPU · 1,8 GB), y «Computer: 9.1 GB of 16 GB in use» (computadora: 9,1 GB de 16 GB en uso). Cuando queda poca memoria, un aviso sugiere cerrar los perfiles que no necesita.
 

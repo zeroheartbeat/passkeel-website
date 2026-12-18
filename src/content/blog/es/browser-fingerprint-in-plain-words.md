@@ -92,6 +92,6 @@ Una identidad de dispositivo propia merece la pena cuando sus cuentas pertenecen
 
 ## Para empezar
 
-PassKeel es gratis para 5 perfiles, con proxies y extensiones. Instálelo desde Microsoft Store en la [página de descarga](/es/download), elija **New profile**, póngale un nombre y ábralo. No hay que configurar nada para la huella digital.
+PassKeel es gratis para 5 perfiles, con proxies y extensiones. Instálelo desde Microsoft Store en la [página de descarga](/es/download), elija **New browser profile**, póngale un nombre y ábralo. No hay que configurar nada para la huella digital.
 
 Si tiene curiosidad, abra el editor del perfil y elija **Fingerprint**. La línea superior describe el dispositivo que ese perfil muestra a los sitios web. El significado de cada valor está en [Ajustes de la huella digital](/es/docs/profiles/fingerprint), y [Su primer perfil](/es/docs/getting-started/first-profile) le guía en el resto.

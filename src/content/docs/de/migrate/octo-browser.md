@@ -39,11 +39,11 @@ http://203.0.113.23:3128:login:password
 
 ## 2. In PassKeel importieren
 
-1. Wählen Sie unter **Profiles** (Profile) **Import**, dann **From a file** (Aus einer Datei), und wählen Sie die Tabelle oder die Proxy-Liste.
+1. Wählen Sie unter **Browser profiles** (Browserprofile) **Import**, dann **From a file** (Aus einer Datei), und wählen Sie die Tabelle oder die Proxy-Liste.
 2. Wählen Sie **Preview**. Eine Octo-Tabelle wird in der Prüfansicht als Octo Browser benannt. Prüfen Sie bei jeder Spalte, als was sie importiert wird (**Imported as**).
 3. Wählen Sie unter **Groups** (Gruppen) **From the file (missing groups are created)** (Aus der Datei, fehlende Gruppen werden angelegt), um Octo-Ordner in Gruppen umzuwandeln. Wählen Sie Ihre Option für **Proxies** und optional **Add a tag to every profile** (Jedem Profil einen Tag hinzufügen, zum Beispiel `from-octo`).
 4. Wählen Sie **Import**.
-5. Die Cookie-Datei jedes Profils importieren Sie auf dem Tab **Cookies** dieses Profils (**Import…**), oder Sie importieren sie über **Profiles › Import**, um damit ein neues Profil anzulegen. Siehe [Cookies](/docs/profiles/cookies).
+5. Die Cookie-Datei jedes Profils importieren Sie auf dem Tab **Cookies** dieses Profils (**Import…**), oder Sie importieren sie über **Browser profiles › Import**, um damit ein neues Profil anzulegen. Siehe [Cookies](/docs/profiles/cookies).
 
 ## Was umzieht
 

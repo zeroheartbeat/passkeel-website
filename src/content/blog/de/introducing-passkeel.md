@@ -15,7 +15,7 @@ Jedes Profil läuft in **Keel**, einem Chromium-basierten Browser, den wir selbs
 
 ## Was Sie heute bekommen
 
-- **Profile** mit Gruppen, Tags, Notizen, Vorlagen, Massenaktionen, einem Papierkorb für 30 Tage und Import aus CSV, Excel oder dem Export einer anderen App.
+- **Browserprofile** mit Gruppen, Tags, Notizen, Vorlagen, Massenaktionen, einem Papierkorb für 30 Tage und Import aus CSV, Excel oder dem Export einer anderen App.
 - **Fingerprints**, die als ein zusammenhängendes Gerät erzeugt werden, zur Browserversion passen und bei jedem Start und auf jedem Computer gleich bleiben.
 - **Proxys**: HTTP, HTTPS und SOCKS5, mit Namen, Prüfungen (Ausgangs-IP, Standort, Provider, Latenz) sowie Zeitzone, Sprache und Geoposition, die sich nach dem Proxy richten.
 - **Verschlüsselter Sync** zwischen Ihren Computern, standardmäßig aktiv, solange Sie angemeldet sind, mit automatischer Übergabe: Öffnen Sie ein Profil auf dem Laptop, wird es zuerst auf dem Desktop-PC gespeichert und geschlossen.

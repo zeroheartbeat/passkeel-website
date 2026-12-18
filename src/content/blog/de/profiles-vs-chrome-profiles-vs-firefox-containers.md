@@ -108,6 +108,6 @@ Ein paar ehrliche Grenzen, damit Sie nichts überrascht:
 
 ## Erste Schritte
 
-PassKeel ist für 5 Profile kostenlos, mit Proxys und Erweiterungen. Installieren Sie es über die [Download-Seite](/de/download) aus dem Microsoft Store, wählen Sie **New profile**, geben Sie einen Namen ein und öffnen Sie es. Um das Gerät zu sehen, das ein Profil angibt, öffnen Sie seinen Editor und wählen **Fingerprint**; einen Proxy fügen Sie wie unter [Proxys hinzufügen](/de/docs/proxies/add) beschrieben hinzu.
+PassKeel ist für 5 Profile kostenlos, mit Proxys und Erweiterungen. Installieren Sie es über die [Download-Seite](/de/download) aus dem Microsoft Store, wählen Sie **New browser profile**, geben Sie einen Namen ein und öffnen Sie es. Um das Gerät zu sehen, das ein Profil angibt, öffnen Sie seinen Editor und wählen **Fingerprint**; einen Proxy fügen Sie wie unter [Proxys hinzufügen](/de/docs/proxies/add) beschrieben hinzu.
 
 Wenn Sie schon Chrome-Profile nutzen, müssen Sie sie nicht aufgeben. Viele behalten ihr alltägliches Surfen in Chrome und nutzen PassKeel nur für die Konten, die wirklich getrennt bleiben müssen.

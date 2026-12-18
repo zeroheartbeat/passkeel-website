@@ -92,6 +92,6 @@ Une identité d’appareil distincte vaut la peine quand vos comptes relèvent d
 
 ## Pour commencer
 
-PassKeel est gratuit pour 5 profils, avec les proxys et les extensions. Installez-le depuis le Microsoft Store via la [page de téléchargement](/fr/download), choisissez **New profile**, donnez-lui un nom et ouvrez-le. Il n’y a rien à configurer pour l’empreinte.
+PassKeel est gratuit pour 5 profils, avec les proxys et les extensions. Installez-le depuis le Microsoft Store via la [page de téléchargement](/fr/download), choisissez **New browser profile**, donnez-lui un nom et ouvrez-le. Il n’y a rien à configurer pour l’empreinte.
 
 Si vous êtes curieux, ouvrez l’éditeur du profil et choisissez **Fingerprint**. La ligne du haut décrit l’appareil que ce profil montre aux sites. La signification de chaque valeur se trouve dans les [paramètres d’empreinte](/fr/docs/profiles/fingerprint), et [Votre premier profil](/fr/docs/getting-started/first-profile) vous guide pour le reste.

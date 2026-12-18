@@ -32,7 +32,7 @@ Pulse <kbd>?</kbd> en cualquier parte de PassKeel para ver esta lista en la app.
 | <kbd>Ctrl</kbd>+<kbd>A</kbd> | Seleccionar todos los perfiles que coinciden con los filtros |
 | <kbd>Enter</kbd> | Editar el perfil |
 | <kbd>O</kbd> | Abrir o cerrar el perfil |
-| <kbd>N</kbd> | Nuevo perfil |
+| <kbd>N</kbd> | Nuevo perfil de navegador |
 | <kbd>Delete</kbd> | Mover los perfiles seleccionados a la papelera (en la papelera: eliminarlos definitivamente) |
 | Tecla de menú o <kbd>Shift</kbd>+<kbd>F10</kbd> | Menú de fila |
 
@@ -41,8 +41,8 @@ Pulse <kbd>?</kbd> en cualquier parte de PassKeel para ver esta lista en la app.
 | Teclas | Acción |
 |---|---|
 | <kbd>Ctrl</kbd>+<kbd>S</kbd> | Guardar el perfil en el editor |
-| <kbd>Enter</kbd> en **New profile** (nuevo perfil) | **Create and open** (crear y abrir) |
-| <kbd>Ctrl</kbd>+<kbd>S</kbd> en **New profile** | **Create** (crear) sin abrir |
+| <kbd>Enter</kbd> en **New browser profile** (nuevo perfil de navegador) | **Create and open** (crear y abrir) |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd> en **New browser profile** | **Create** (crear) sin abrir |
 
 ## Paleta de comandos
 

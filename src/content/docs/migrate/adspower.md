@@ -20,7 +20,7 @@ Have many more profiles? Export them in batches of 200 (for example one group at
 
 ## 2. Import in PassKeel
 
-1. Open PassKeel, go to **Profiles** and choose **Import**.
+1. Open PassKeel, go to **Browser profiles** and choose **Import**.
 2. In **Import profiles**, choose **From a file** and pick the exported file.
 3. Choose **Preview**. PassKeel names the format (for example "AdsPower TXT") and lists every column with what it's **Imported as**.
 4. Under **Groups**, choose **From the file (missing groups are created)** to keep the grouping, or put everything in one group.

@@ -13,7 +13,7 @@ Every plan has the anti-detect browser, proxies, extensions and Mails. Plans dif
 |---|---|---|---|---|---|
 | **Price, billed monthly** | $0 | $7 / month | $19 / month | $49 / month | $129 / month |
 | **Price, billed yearly** | $0 | $58.80 / year ($4.90 / month) | $156 / year ($13 / month) | $408 / year ($34 / month) | $1,068 / year ($89 / month) |
-| **Profiles** (per account, synced and local together) | 5 | 50 | 200 | 1,000 | 5,000 |
+| **Browser profiles** (per account, synced and local together) | 5 | 50 | 200 | 1,000 | 5,000 |
 | **Team members included** (people in your team workspaces) | 1 | 1 | 3 | 10 | 30 |
 | **Extra members** | — | — | — | $2 / month each, up to 100 in all | $2.50 / month each, up to 200 in all |
 | **Mail accounts** in Mails | 2 | 10 | 50 | 200 | 1,000 |

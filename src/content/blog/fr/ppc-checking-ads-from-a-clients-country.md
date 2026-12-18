@@ -39,7 +39,7 @@ Une organisation qui convient à la plupart des équipes :
 3. **Créez un profil par client et par marché.** Par exemple « Client A – Espagne » et « Client A – Mexique ». Choisissez le proxy dans le champ **Proxy**. Le fuseau horaire, les langues et l'emplacement suivent.
 4. **Utilisez un groupe par client** et des tags pour le marché ou le canal (`es`, `search`, `social`). La couleur d'un groupe teinte aussi le cadre de la fenêtre du navigateur, ce qui aide quand trois marchés sont ouverts côte à côte.
 5. **Définissez des pages de démarrage.** Dans l'onglet **General**, sous **When it opens**, choisissez **Open start pages** et listez les pages de destination que vous vérifiez le plus. Chaque ouverture commence alors sur les mêmes pages, ce qui rend vos vérifications reproductibles.
-6. **Enregistrez-en un comme modèle.** Quand le premier profil vous convient, choisissez **Save as template**, puis créez les autres marchés avec **New profile ▾ > From template…**, chacun avec son propre proxy.
+6. **Enregistrez-en un comme modèle.** Quand le premier profil vous convient, choisissez **Save as template**, puis créez les autres marchés avec **New browser profile ▾ > From template…**, chacun avec son propre proxy.
 
 ## Lire les avertissements
 

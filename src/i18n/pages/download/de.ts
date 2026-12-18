@@ -39,7 +39,7 @@ const download: DownloadStrings = {
     ],
     moving: 'PassKeel oder Keel mit einem früheren Setup-Programm installiert? So wechseln Sie zur Microsoft-Store-Version: <a href="{pkMove}" class="link">PassKeel</a> oder <a href="{keelMove}" class="link">Keel Browser</a>.',
     guide: 'Anleitung „Erste Schritte“',
-    shotTitle: 'PassKeel · Neues Profil',
+    shotTitle: 'PassKeel · Neues Browserprofil',
   },
   req: {
     eyebrow: 'Systemanforderungen',

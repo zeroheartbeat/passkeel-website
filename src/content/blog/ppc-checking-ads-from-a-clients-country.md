@@ -39,7 +39,7 @@ A layout that works for most ad teams:
 3. **Make one profile per client and market.** For example "Client A – Spain" and "Client A – Mexico". Choose the proxy in the **Proxy** field. The time zone, languages and location follow it.
 4. **Use a group per client** and tags for the market or channel (`es`, `search`, `social`). A group's colour also tints the profile's browser window, which helps when three markets are open side by side.
 5. **Set start pages.** On the **General** tab, under **When it opens**, choose **Open start pages** and list the landing pages you check most. Every open then starts on the same pages, which makes checks repeatable.
-6. **Save one as a template.** When the first profile is the way you like it, **Save as template**, then create the other markets with **New profile ▾ > From template…** and give each its own proxy.
+6. **Save one as a template.** When the first profile is the way you like it, **Save as template**, then create the other markets with **New browser profile ▾ > From template…** and give each its own proxy.
 
 ## Reading the warnings
 

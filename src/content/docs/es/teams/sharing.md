@@ -66,7 +66,7 @@ Un perfil compartido lleva una insignia **Shared · *permission*** (compartido �
 
 Cuando se comparte un perfil con usted o alguien quiere transferirle uno, PassKeel se lo indica:
 
-- **En la app:** un recuento en **Team** en la barra lateral, y un aviso en **Profiles**: «*e-mail* shared “*name*” with you — **Open**» (*correo* ha compartido «*nombre*» con usted) o «*e-mail* wants to transfer a profile (*size*) to you — **Review**» (*correo* quiere transferirle un perfil (*tamaño*); **Review**, revisar).
+- **En la app:** un recuento en **Team** en la barra lateral, y un aviso en **Browser profiles**: «*e-mail* shared “*name*” with you — **Open**» (*correo* ha compartido «*nombre*» con usted) o «*e-mail* wants to transfer a profile (*size*) to you — **Review**» (*correo* quiere transferirle un perfil (*tamaño*); **Review**, revisar).
 - **Notificación de Windows:** una notificación por cada uso compartido u oferta, mientras PassKeel está abierto. Haga clic en ella para ir al perfil o a **Team > Transfers**.
 - **Por correo:** un mensaje a su dirección de correo de PassKeel.
 

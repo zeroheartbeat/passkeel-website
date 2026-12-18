@@ -41,7 +41,7 @@ Uns ist lieber, Sie wählen gleich das richtige Werkzeug, als zweimal zu wechsel
 
 ## Umzug von AdsPower
 
-PassKeel liest den Export von AdsPower direkt: Markieren Sie Ihre Profile in AdsPower, wählen Sie **Export**, speichern Sie als TXT oder Excel und wählen Sie dann in PassKeel **Profiles › Import**. Namen, Gruppen, Notizen, Proxys, Cookies und Startseiten werden übernommen; jedes Profil erhält einen neuen PassKeel-Fingerprint. Schritt für Schritt: [Von AdsPower zu PassKeel wechseln](/docs/migrate/adspower).
+PassKeel liest den Export von AdsPower direkt: Markieren Sie Ihre Profile in AdsPower, wählen Sie **Export**, speichern Sie als TXT oder Excel und wählen Sie dann in PassKeel **Browser profiles › Import**. Namen, Gruppen, Notizen, Proxys, Cookies und Startseiten werden übernommen; jedes Profil erhält einen neuen PassKeel-Fingerprint. Schritt für Schritt: [Von AdsPower zu PassKeel wechseln](/docs/migrate/adspower).
 
 Probieren Sie es zuerst im Tarif Free aus: 5 Profile, keine Karte. [PassKeel herunterladen](/download) oder [alle Tarife](/pricing) ansehen.
 

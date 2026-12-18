@@ -17,7 +17,7 @@ const docsHome = {
   start: {
     eyebrow: 'Start here',
     title: 'Your first profile <span class="grad">in ten minutes</span>',
-    shotTitle: 'New profile',
+    shotTitle: 'New browser profile',
   },
   guides: {
     eyebrow: 'Guides',

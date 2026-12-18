@@ -24,7 +24,7 @@ Un profil PassKeel, c’est exactement cela : un navigateur séparé avec ses pr
 
 ## La configuration simple : deux profils, peut-être trois
 
-Installez PassKeel, choisissez **New profile** (ou appuyez sur <kbd>N</kbd>) et donnez-lui un nom. Seul le nom est requis ; le reste peut attendre.
+Installez PassKeel, choisissez **New browser profile** (ou appuyez sur <kbd>N</kbd>) et donnez-lui un nom. Seul le nom est requis ; le reste peut attendre.
 
 Une configuration qui convient à la plupart des gens :
 

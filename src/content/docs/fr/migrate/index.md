@@ -21,7 +21,7 @@ Choisissez votre outil actuel :
 
 ## L’import, en bref
 
-Sur l’écran **Profiles**, choisissez **Import**. L’assistant **Import profiles** (importer des profils) s’ouvre avec deux sources :
+Sur l’écran **Browser profiles**, choisissez **Import**. L’assistant **Import profiles** (importer des profils) s’ouvre avec deux sources :
 
 - **From a file** (depuis un fichier) : CSV, TSV, XLSX, TXT d’AdsPower, JSON, cookies (JSON ou `cookies.txt` au format Netscape), ou une liste de proxys. Jusqu’à 24 Mo et 5 000 lignes à la fois.
 - **From a Chrome or Chromium folder** (depuis un dossier Chrome ou Chromium) : collez le chemin d’un dossier `User Data` de Chrome ou d’un dossier de profil qu’il contient.

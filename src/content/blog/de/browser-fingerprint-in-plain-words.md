@@ -92,6 +92,6 @@ Eine eigene Geräteidentität lohnt sich, wenn Ihre Konten zu verschiedenen Lebe
 
 ## Erste Schritte
 
-PassKeel ist für 5 Profile kostenlos, mit Proxys und Erweiterungen. Installieren Sie es über die [Download-Seite](/de/download) aus dem Microsoft Store, wählen Sie **New profile**, geben Sie einen Namen ein und öffnen Sie das Profil. Für den Fingerprint müssen Sie nichts einrichten.
+PassKeel ist für 5 Profile kostenlos, mit Proxys und Erweiterungen. Installieren Sie es über die [Download-Seite](/de/download) aus dem Microsoft Store, wählen Sie **New browser profile**, geben Sie einen Namen ein und öffnen Sie das Profil. Für den Fingerprint müssen Sie nichts einrichten.
 
 Wenn Sie neugierig sind, öffnen Sie den Editor des Profils und wählen **Fingerprint**. Die Zeile ganz oben beschreibt das Gerät, das dieses Profil Websites zeigt. Was die einzelnen Werte bedeuten, steht unter [Fingerprint-Einstellungen](/de/docs/profiles/fingerprint); durch den Rest führt Sie [Ihr erstes Profil](/de/docs/getting-started/first-profile).

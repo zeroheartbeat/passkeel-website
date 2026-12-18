@@ -15,8 +15,8 @@ const products = {
     lead: 'PassKeel manages isolated browser profiles on Windows. Each profile has its own storage, proxy, cookies, extensions and consistent device identity, and runs in Keel, our Chromium-based browser.',
     checks: ['Isolated profiles', 'Consistent fingerprints', 'Encrypted sync', 'Free for 5 profiles'],
     tabs: [
-      { label: 'Profiles', title: 'Your profiles', desc: 'Groups, tags, status, proxy and device at a glance.', tag: 'Profiles' },
-      { label: 'New profile', title: 'Create a profile', desc: 'A complete, coherent device in one step.', tag: 'New profile' },
+      { label: 'Browser profiles', title: 'Your browser profiles', desc: 'Groups, tags, status, proxy and device at a glance.', tag: 'Browser profiles' },
+      { label: 'New browser profile', title: 'Create a browser profile', desc: 'A complete, coherent device in one step.', tag: 'New browser profile' },
       { label: 'Extensions', title: 'Extensions per profile', desc: 'From the Chrome Web Store, a .crx file or a folder.', tag: 'Profile editor › Extensions' },
       { label: 'Dark theme', title: 'Dark theme', desc: 'Light, dark, or follow Windows.', tag: 'Settings › Appearance' },
     ],
@@ -35,7 +35,7 @@ const products = {
   },
   groups: {
     organise: {
-      title: 'Profiles',
+      title: 'Browser profiles',
       items: [
         'Create, edit, clone, delete and restore profiles; deleted profiles stay in the trash for 30 days',
         'Name, group, tags, notes, proxy, start pages and extensions per profile',

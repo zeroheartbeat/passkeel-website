@@ -319,7 +319,7 @@ const de: Dict = {
   'docsNav.Getting started': 'Erste Schritte',
   'docsNav.Guides': 'Anleitungen',
   'docsNav.Moving to PassKeel': 'Umstieg auf PassKeel',
-  'docsNav.Profiles': 'Profile',
+  'docsNav.Profiles': 'Browserprofile',
   'docsNav.Proxies': 'Proxys',
   'docsNav.Cloud sync': 'Cloud-Sync',
   'docsNav.Teams & sharing': 'Teams & Freigaben',

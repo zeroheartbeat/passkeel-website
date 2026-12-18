@@ -9,7 +9,7 @@ Un **perfil** es un navegador independiente con sus propias cookies, su historia
 
 ## Crear un perfil
 
-1. En **Profiles** (perfiles), elija **New profile** (nuevo perfil), o pulse <kbd>N</kbd>.
+1. En **Browser profiles** (perfiles de navegador), elija **New browser profile** (nuevo perfil de navegador), o pulse <kbd>N</kbd>.
 2. Rellene el diálogo. Solo el nombre es obligatorio:
 
 | Campo | Qué hace |

@@ -25,7 +25,7 @@ Un profil PassKeel est un navigateur séparé, avec ses propres cookies, son his
 4. **Des pages de démarrage pour chaque profil.** Dans l'onglet **General**, sous **When it opens**, choisissez **Open start pages** et listez les pages d'administration que la personne utilise chaque jour : commandes, produits, support. Ou gardez le réglage par défaut, **Continue where I left off**, pour rouvrir les onglets de la veille. Voir [Pages de démarrage et sessions](/fr/docs/profiles/start-pages).
 5. **Des notes pour le contexte.** Survolez le nom d'un profil dans la liste pour lire ses notes. C'est le bon endroit pour « Responsable : la cheffe de marque. Demander avant de modifier les paiements. »
 
-Quand le premier profil est prêt, **Save as template** garde son groupe, ses tags, ses notes, son proxy et ses pages de démarrage. **New profile ▾ > From template…** crée ensuite le suivant en quelques secondes.
+Quand le premier profil est prêt, **Save as template** garde son groupe, ses tags, ses notes, son proxy et ses pages de démarrage. **New browser profile ▾ > From template…** crée ensuite le suivant en quelques secondes.
 
 ## Vérifier les boutiques régionales
 

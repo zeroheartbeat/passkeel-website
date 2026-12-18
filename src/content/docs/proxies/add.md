@@ -71,7 +71,7 @@ Prefer an **IP address** over a host name for the proxy's address. With a host n
 
 ## Other places to add proxies
 
-- **New profile** and the editor's **Proxy** field: **Paste a new proxy**. It's added to the library and checked; if it's already there, it's simply selected.
+- **New browser profile** and the editor's **Proxy** field: **Paste a new proxy**. It's added to the library and checked; if it's already there, it's simply selected.
 - **Bulk proxy** on selected profiles: **A pasted list** adds the new proxies to the library too.
 - The [import wizard](/docs/profiles/create#import-profiles): proxies from the file are added to the library.
 

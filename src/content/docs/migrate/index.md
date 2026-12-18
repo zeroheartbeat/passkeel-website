@@ -21,7 +21,7 @@ Pick your current tool:
 
 ## The import, in short
 
-On the **Profiles** screen, choose **Import**. The **Import profiles** wizard opens with two sources:
+On the **Browser profiles** screen, choose **Import**. The **Import profiles** wizard opens with two sources:
 
 - **From a file**: CSV, TSV, XLSX, AdsPower TXT, JSON, cookies (JSON or Netscape `cookies.txt`), or a proxy list. Up to 24 MB and 5,000 rows at a time.
 - **From a Chrome or Chromium folder**: paste the path of a Chrome `User Data` folder or of one profile folder in it.

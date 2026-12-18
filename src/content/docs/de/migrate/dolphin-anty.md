@@ -28,11 +28,11 @@ Kopieren Sie Ihre Proxys in eine Textdatei, einen pro Zeile, in einer beliebigen
 
 ## 2. In PassKeel importieren
 
-1. Wählen Sie unter **Profiles** (Profile) **Import**, dann **From a file** (Aus einer Datei), und wählen Sie die Tabelle, die JSON- oder die Proxy-Datei.
+1. Wählen Sie unter **Browser profiles** (Browserprofile) **Import**, dann **From a file** (Aus einer Datei), und wählen Sie die Tabelle, die JSON- oder die Proxy-Datei.
 2. Wählen Sie **Preview**. Prüfen Sie bei jeder Spalte, als was sie importiert wird (**Imported as**); wählen Sie ein Feld für jede Spalte, die nicht erkannt wurde.
 3. Wählen Sie Ihre Optionen für **Groups** (Gruppen) und **Proxies** (Proxys) und optional **Add a tag to every profile** (Jedem Profil einen Tag hinzufügen, zum Beispiel `from-dolphin`).
 4. Wählen Sie **Import**.
-5. Getrennt exportierte Cookies importieren Sie für jedes Profil auf dessen Tab **Cookies** (**Import…**), oder Sie importieren die Cookie-Datei über **Profiles › Import**, um damit ein neues Profil anzulegen. Siehe [Cookies](/docs/profiles/cookies).
+5. Getrennt exportierte Cookies importieren Sie für jedes Profil auf dessen Tab **Cookies** (**Import…**), oder Sie importieren die Cookie-Datei über **Browser profiles › Import**, um damit ein neues Profil anzulegen. Siehe [Cookies](/docs/profiles/cookies).
 
 ## Was umzieht
 

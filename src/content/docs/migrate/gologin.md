@@ -38,7 +38,7 @@ GoLogin's own built-in proxies can't be moved: their address and login stay with
 
 ## 2. Import in PassKeel
 
-1. On **Profiles**, choose **Import**, then **From a file**, and pick the CSV, JSON, cookie or proxy file.
+1. On **Browser profiles**, choose **Import**, then **From a file**, and pick the CSV, JSON, cookie or proxy file.
 2. Choose **Preview**. Check the columns: each shows what it's **Imported as**. If a GoLogin column wasn't recognised, pick its field in the list.
 3. Choose your **Groups** and **Proxies** options, and optionally **Add a tag to every profile** (for example `from-gologin`).
 4. Choose **Import**.

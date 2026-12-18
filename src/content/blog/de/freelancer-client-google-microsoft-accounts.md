@@ -24,7 +24,7 @@ Nichts davon ist dramatisch, aber es kostet mehrmals am Tag ein paar Minuten, un
 
 Ein PassKeel-**Profil** ist ein eigener Browser mit eigenen Cookies, eigenem Verlauf, gespeicherten Anmeldungen, Erweiterungen und Proxy. Was Sie in einem Profil tun, taucht nie in einem anderen auf. Die Lösung ist also einfach: Geben Sie jedem Kunden ein Profil und melden Sie sich nur dort bei dessen Konten an.
 
-Um eines anzulegen, öffnen Sie **Profiles** und wählen **New profile** (oder drücken <kbd>N</kbd>). Nur der Name ist Pflicht. Ein paar Entscheidungen lohnen sich von Anfang an:
+Um eines anzulegen, öffnen Sie **Browser profiles** und wählen **New browser profile** (oder drücken <kbd>N</kbd>). Nur der Name ist Pflicht. Ein paar Entscheidungen lohnen sich von Anfang an:
 
 - **Name**: so, dass Sie ihn suchen können, zum Beispiel `Kunde – Acme` oder `Acme (M365)`.
 - **Group**: Eine Gruppe pro Kunde passt gut, wenn ein Kunde mehr als ein Profil braucht, etwa eines für seinen Workspace und eines für ein Shop-Backend, auf das Sie Zugriff haben. Sonst nutzen Sie eine Gruppe wie `Kunden` und legen private Profile in eine andere.
@@ -41,7 +41,7 @@ Wählen Sie dann **Create and open**, melden Sie sich im neuen Fenster beim Goog
 
 **Erweiterungen pro Kunde.** Manche Kunden bitten Sie, ihren Passwortmanager oder eine Zeiterfassung zu nutzen. Fügen Sie sie einmal zur **Extensions**-Bibliothek hinzu und weisen Sie sie dem Profil oder der Gruppe dieses Kunden zu, damit sie nur dort geladen wird. Der Passwortmanager eines Kunden sieht dann nur die Websites dieses Kunden.
 
-**Suche.** Drücken Sie auf dem Bildschirm Profiles <kbd>/</kbd> oder <kbd>Strg</kbd>+<kbd>F</kbd> und tippen Sie einen Teil eines Namens, einer Notiz oder eines Tags. Bei fünfzehn Kunden ist das schneller als Scrollen.
+**Suche.** Drücken Sie auf dem Bildschirm Browser profiles <kbd>/</kbd> oder <kbd>Strg</kbd>+<kbd>F</kbd> und tippen Sie einen Teil eines Namens, einer Notiz oder eines Tags. Bei fünfzehn Kunden ist das schneller als Scrollen.
 
 ## Kundenkonten auf Ihrem Computer schützen
 

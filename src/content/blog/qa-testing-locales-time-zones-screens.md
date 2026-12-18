@@ -33,7 +33,7 @@ Start by deciding what you actually need to cover. A matrix that stays small is 
 | QA pt-BR desktop | Portuguese (Brazil) | America/Sao_Paulo | 1536×864, 125 % |
 | QA en-US large | English (US) | America/Los_Angeles | 2560×1440, 150 % |
 
-Create each one in the app with **New profile**, or from a script. Tag them, for example `qa` and `locale`, so scripts can find them all with one query. If you need many similar profiles, a template can create up to 1,000 at once.
+Create each one in the app with **New browser profile**, or from a script. Tag them, for example `qa` and `locale`, so scripts can find them all with one query. If you need many similar profiles, a template can create up to 1,000 at once.
 
 ### Setting time zone and language
 

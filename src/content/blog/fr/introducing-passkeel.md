@@ -15,7 +15,7 @@ Chaque profil s’exécute dans **Keel**, un navigateur basé sur Chromium que n
 
 ## Ce que vous obtenez dès aujourd’hui
 
-- **Des profils** avec groupes, étiquettes, notes, modèles, actions groupées, une corbeille de 30 jours et l’import depuis un fichier CSV, Excel ou l’export d’une autre application.
+- **Des profils de navigateur** avec groupes, étiquettes, notes, modèles, actions groupées, une corbeille de 30 jours et l’import depuis un fichier CSV, Excel ou l’export d’une autre application.
 - **Des empreintes** générées comme un seul appareil cohérent, adaptées à la version du navigateur et stables à chaque lancement et sur chaque ordinateur.
 - **Des proxys** : HTTP, HTTPS et SOCKS5, avec noms, vérifications (IP de sortie, localisation, fournisseur d’accès, latence), et un fuseau horaire, une langue et une géolocalisation qui suivent le proxy.
 - **Une synchronisation chiffrée** entre vos ordinateurs, activée par défaut tant que vous êtes connecté, avec passage de relais automatique : ouvrez un profil sur votre portable, et il est d’abord enregistré puis fermé sur votre ordinateur de bureau.

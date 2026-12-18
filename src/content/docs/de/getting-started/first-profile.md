@@ -9,7 +9,7 @@ Ein **Profil** ist ein eigener Browser mit eigenen Cookies, eigenem Verlauf, ges
 
 ## Profil anlegen
 
-1. Wählen Sie unter **Profiles** (Profile) **New profile** (Neues Profil) oder drücken Sie <kbd>N</kbd>.
+1. Wählen Sie unter **Browser profiles** (Browserprofile) **New browser profile** (Neues Browserprofil) oder drücken Sie <kbd>N</kbd>.
 2. Füllen Sie den Dialog aus. Nur der Name ist Pflicht:
 
 | Feld | Funktion |

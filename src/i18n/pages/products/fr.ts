@@ -15,8 +15,8 @@ const products: ProductsStrings = {
     lead: 'PassKeel gère des profils de navigateur isolés sous Windows. Chaque profil a son propre stockage, son proxy, ses cookies, ses extensions et une identité d’appareil cohérente, et s’exécute dans Keel, notre navigateur basé sur Chromium.',
     checks: ['Profils isolés', 'Empreintes cohérentes', 'Synchronisation chiffrée', 'Gratuit jusqu’à 5 profils'],
     tabs: [
-      { label: 'Profils', title: 'Vos profils', desc: 'Groupes, étiquettes, état, proxy et appareil en un coup d’œil.', tag: 'Profiles' },
-      { label: 'Nouveau profil', title: 'Créer un profil', desc: 'Un appareil complet et cohérent en une étape.', tag: 'New profile' },
+      { label: 'Profils de navigateur', title: 'Vos profils de navigateur', desc: 'Groupes, étiquettes, état, proxy et appareil en un coup d’œil.', tag: 'Browser profiles' },
+      { label: 'Nouveau profil de navigateur', title: 'Créer un profil de navigateur', desc: 'Un appareil complet et cohérent en une étape.', tag: 'New browser profile' },
       { label: 'Extensions', title: 'Extensions par profil', desc: 'Depuis le Chrome Web Store, un fichier .crx ou un dossier.', tag: 'Profile editor › Extensions' },
       { label: 'Thème sombre', title: 'Thème sombre', desc: 'Clair, sombre ou comme Windows.', tag: 'Settings › Appearance' },
     ],
@@ -35,7 +35,7 @@ const products: ProductsStrings = {
   },
   groups: {
     organise: {
-      title: 'Profils',
+      title: 'Profils de navigateur',
       items: [
         'Créer, modifier, cloner, supprimer et restaurer des profils ; les profils supprimés restent 30 jours dans la corbeille',
         'Nom, groupe, étiquettes, notes, proxy, pages de démarrage et extensions par profil',

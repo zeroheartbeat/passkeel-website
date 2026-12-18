@@ -9,7 +9,7 @@ A **profile** is a separate browser with its own cookies, history, saved logins,
 
 ## Create a profile
 
-1. In **Profiles**, choose **New profile** (or press <kbd>N</kbd>).
+1. In **Browser profiles**, choose **New browser profile** (or press <kbd>N</kbd>).
 2. Fill in the dialog. Only the name is required:
 
 | Field | What it does |

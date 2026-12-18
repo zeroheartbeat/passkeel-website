@@ -63,7 +63,7 @@ Bei allen drei Tools können Sie Proxys auch in eine Textdatei einfügen, einen 
 
 ## Der Import
 
-Wählen Sie auf dem Bildschirm **Profiles** die Option **Import**. Der Assistent **Import profiles** liest CSV, TSV, XLSX, AdsPower-TXT, JSON, Cookie-Dateien und Proxy-Listen, bis zu 24 MB und 5.000 Zeilen auf einmal.
+Wählen Sie auf dem Bildschirm **Browser profiles** die Option **Import**. Der Assistent **Import profiles** liest CSV, TSV, XLSX, AdsPower-TXT, JSON, Cookie-Dateien und Proxy-Listen, bis zu 24 MB und 5.000 Zeilen auf einmal.
 
 Wählen Sie zuerst **Preview**. Noch ändert sich nichts. Die Vorschau zeigt das erkannte Format, jede Spalte und als was sie übernommen wird (**Imported as**), sowie jede Zeile mit einem Problem. Wurde eine Spalte nicht erkannt, wählen Sie ihr Feld in der Liste, und die Vorschau aktualisiert sich.
 

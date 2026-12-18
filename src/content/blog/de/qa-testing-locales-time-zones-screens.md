@@ -33,7 +33,7 @@ Legen Sie zuerst fest, was Sie wirklich abdecken müssen. Eine kleine Matrix ist
 | QA pt-BR Desktop | Portugiesisch (Brasilien) | America/Sao_Paulo | 1536×864, 125 % |
 | QA en-US groß | Englisch (USA) | America/Los_Angeles | 2560×1440, 150 % |
 
-Legen Sie jedes Profil in der App mit **New profile** an oder per Skript. Versehen Sie sie mit Tags, zum Beispiel `qa` und `locale`, damit Skripte alle mit einer Abfrage finden. Für viele ähnliche Profile kann eine Vorlage bis zu 1.000 auf einmal anlegen.
+Legen Sie jedes Profil in der App mit **New browser profile** an oder per Skript. Versehen Sie sie mit Tags, zum Beispiel `qa` und `locale`, damit Skripte alle mit einer Abfrage finden. Für viele ähnliche Profile kann eine Vorlage bis zu 1.000 auf einmal anlegen.
 
 ### Zeitzone und Sprache festlegen
 

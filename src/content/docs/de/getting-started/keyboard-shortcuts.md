@@ -32,7 +32,7 @@ Drücken Sie in PassKeel an beliebiger Stelle <kbd>?</kbd>, um diese Liste in de
 | <kbd>Ctrl</kbd>+<kbd>A</kbd> | Alle Profile auswählen, die den Filtern entsprechen |
 | <kbd>Enter</kbd> | Profil bearbeiten |
 | <kbd>O</kbd> | Profil öffnen oder schließen |
-| <kbd>N</kbd> | Neues Profil |
+| <kbd>N</kbd> | Neues Browserprofil |
 | <kbd>Delete</kbd> | Ausgewählte Profile in den Papierkorb verschieben (im Papierkorb: endgültig löschen) |
 | Menütaste oder <kbd>Shift</kbd>+<kbd>F10</kbd> | Zeilenmenü |
 
@@ -41,8 +41,8 @@ Drücken Sie in PassKeel an beliebiger Stelle <kbd>?</kbd>, um diese Liste in de
 | Tasten | Aktion |
 |---|---|
 | <kbd>Ctrl</kbd>+<kbd>S</kbd> | Profil im Editor speichern |
-| <kbd>Enter</kbd> in **New profile** (Neues Profil) | **Create and open** (Anlegen und öffnen) |
-| <kbd>Ctrl</kbd>+<kbd>S</kbd> in **New profile** | **Create** (Anlegen), ohne zu öffnen |
+| <kbd>Enter</kbd> in **New browser profile** (Neues Browserprofil) | **Create and open** (Anlegen und öffnen) |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd> in **New browser profile** | **Create** (Anlegen), ohne zu öffnen |
 
 ## Befehlspalette
 

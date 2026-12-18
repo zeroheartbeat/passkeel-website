@@ -13,7 +13,7 @@ Todos los planes incluyen el navegador antidetección, los proxies, las extensio
 |---|---|---|---|---|---|
 | **Precio, facturación mensual** | 0 US$ | 7 US$ / mes | 19 US$ / mes | 49 US$ / mes | 129 US$ / mes |
 | **Precio, facturación anual** | 0 US$ | 58,80 US$ / año (4,90 US$ / mes) | 156 US$ / año (13 US$ / mes) | 408 US$ / año (34 US$ / mes) | 1068 US$ / año (89 US$ / mes) |
-| **Perfiles** (por cuenta, sincronizados y locales juntos) | 5 | 50 | 200 | 1000 | 5000 |
+| **Perfiles de navegador** (por cuenta, sincronizados y locales juntos) | 5 | 50 | 200 | 1000 | 5000 |
 | **Miembros del equipo incluidos** (personas en sus espacios de trabajo de equipo) | 1 | 1 | 3 | 10 | 30 |
 | **Miembros adicionales** | — | — | — | 2 US$ / mes cada uno, hasta 100 en total | 2,50 US$ / mes cada uno, hasta 200 en total |
 | **Cuentas de correo** en Mails | 2 | 10 | 50 | 200 | 1000 |

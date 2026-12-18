@@ -63,7 +63,7 @@ Con las tres herramientas también puede pegar los proxies en un archivo de text
 
 ## La importación
 
-En la pantalla **Profiles**, elija **Import**. El asistente **Import profiles** lee CSV, TSV, XLSX, TXT de AdsPower, JSON, archivos de cookies y listas de proxies, hasta 24 MB y 5.000 filas cada vez.
+En la pantalla **Browser profiles**, elija **Import**. El asistente **Import profiles** lee CSV, TSV, XLSX, TXT de AdsPower, JSON, archivos de cookies y listas de proxies, hasta 24 MB y 5.000 filas cada vez.
 
 Elija primero **Preview**. Todavía no cambia nada. La vista previa muestra el formato detectado, cada columna y como qué se importa (**Imported as**), y cada fila con algún problema. Si una columna no se reconoció, elija su campo en la lista y la vista previa se actualiza.
 

@@ -39,11 +39,11 @@ http://203.0.113.23:3128:login:password
 
 ## 2. Import in PassKeel
 
-1. On **Profiles**, choose **Import**, then **From a file**, and pick the sheet or proxy list.
+1. On **Browser profiles**, choose **Import**, then **From a file**, and pick the sheet or proxy list.
 2. Choose **Preview**. For an Octo sheet, the preview names it as Octo Browser. Check each column's **Imported as**.
 3. Under **Groups**, choose **From the file (missing groups are created)** to turn Octo folders into groups. Choose your **Proxies** option, and optionally **Add a tag to every profile** (for example `from-octo`).
 4. Choose **Import**.
-5. For each profile's cookie file: import it on that profile's **Cookies** tab (**Import…**), or import it from **Profiles › Import** to create a new profile with it. See [Cookies](/docs/profiles/cookies).
+5. For each profile's cookie file: import it on that profile's **Cookies** tab (**Import…**), or import it from **Browser profiles › Import** to create a new profile with it. See [Cookies](/docs/profiles/cookies).
 
 ## What moves
 

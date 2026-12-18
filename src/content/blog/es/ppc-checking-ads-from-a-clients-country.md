@@ -39,7 +39,7 @@ Una organización que funciona para la mayoría de los equipos:
 3. **Crea un perfil por cliente y mercado.** Por ejemplo "Cliente A – España" y "Cliente A – México". Elige el proxy en el campo **Proxy**. La zona horaria, los idiomas y la ubicación lo siguen.
 4. **Usa un grupo por cliente** y etiquetas para el mercado o el canal (`es`, `search`, `social`). El color de un grupo también tiñe el marco de la ventana del navegador, lo que ayuda cuando hay tres mercados abiertos a la vez.
 5. **Define páginas de inicio.** En la pestaña **General**, en **When it opens**, elige **Open start pages** y escribe las landing pages que más revisas. Cada apertura empieza en las mismas páginas, y tus revisiones se pueden repetir.
-6. **Guarda uno como plantilla.** Cuando el primer perfil esté como quieres, elige **Save as template** y crea los demás mercados con **New profile ▾ > From template…**, cada uno con su propio proxy.
+6. **Guarda uno como plantilla.** Cuando el primer perfil esté como quieres, elige **Save as template** y crea los demás mercados con **New browser profile ▾ > From template…**, cada uno con su propio proxy.
 
 ## Leer los avisos
 

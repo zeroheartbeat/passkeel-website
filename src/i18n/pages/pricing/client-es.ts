@@ -14,7 +14,7 @@ const client: PricingClientStrings = {
     seatOneIncluded: '{n} miembro incluido',
     seatManyIncluded: '{n} miembros incluidos',
     extraSeats: 'Miembros adicionales a {price} al mes cada uno, hasta {max} en total',
-    hProfiles: '{n} perfiles, {seats}',
+    hProfiles: '{n} perfiles de navegador, {seats}',
     hStorage: '{size} de almacenamiento de sincronización cifrado',
     hNoSync: 'Los perfiles se quedan en esta computadora (sin sincronización)',
     hMail: '{n} cuentas de correo en Mails',

@@ -24,7 +24,7 @@ None of this is dramatic, but it costs a few minutes many times a day, and the l
 
 A PassKeel **profile** is a separate browser with its own cookies, history, saved logins, extensions and proxy. What you do in one profile never shows up in another. So the fix is plain: give each client a profile and sign in to that client's accounts only there.
 
-To create one, open **Profiles** and choose **New profile** (or press <kbd>N</kbd>). Only the name is required. A few choices are worth making from the start:
+To create one, open **Browser profiles** and choose **New browser profile** (or press <kbd>N</kbd>). Only the name is required. A few choices are worth making from the start:
 
 - **Name** it so you can search it, for example `Client – Acme` or `Acme (M365)`.
 - **Group**: one group per client works well if a client needs more than one profile, for example one for their Workspace and one for a shop back end they gave you. Otherwise use a group such as `Clients` and keep personal profiles in another.
@@ -41,7 +41,7 @@ Then choose **Create and open**, sign in to that client's Google or Microsoft ac
 
 **Extensions per client.** Some clients ask you to use their password manager or a time tracker. Add it to the **Extensions** library once and assign it to that client's profile or group, so it loads there and nowhere else. A client's password manager then only ever sees that client's sites.
 
-**Search.** Press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>F</kbd> on the Profiles screen and type part of a name, note or tag. With fifteen clients, that beats scrolling.
+**Search.** Press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>F</kbd> on the Browser profiles screen and type part of a name, note or tag. With fifteen clients, that beats scrolling.
 
 ## Keeping client accounts safe on your computer
 
