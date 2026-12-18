@@ -44,7 +44,7 @@ Une barre en haut indique « Mirroring *Shop DE 01* to 3 windows » (reprodu
 
 La reproduction s’arrête lorsque vous choisissez **Stop**, lorsque la fenêtre principale se ferme, ou lorsqu’il ne reste plus aucune fenêtre suiveuse. Une fenêtre suiveuse qui se ferme quitte la session (« *name* stopped mirroring (closed) », *nom* a cessé la reproduction, fermée).
 
-![La liste des profils avec une barre de synchroniseur : un profil reproduit vers trois fenêtres, avec pause, texte par fenêtre, réglages et arrêt.](../../../../assets/shots/app/synchronizer-running.webp)
+![La liste « Browser profiles » avec une barre de synchroniseur : un profil reproduit vers trois fenêtres, avec pause, texte par fenêtre, réglages et arrêt.](../../../../assets/shots/app/synchronizer-running.webp)
 
 ## Un texte différent dans chaque fenêtre
 

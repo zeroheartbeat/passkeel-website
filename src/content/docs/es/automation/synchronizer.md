@@ -44,7 +44,7 @@ Una barra en la parte superior indica «Mirroring *Shop DE 01* to 3 windows» (r
 
 El reflejo se detiene cuando elige **Stop**, cuando se cierra la ventana principal o cuando no queda ninguna ventana seguidora. Una ventana seguidora que se cierra abandona la sesión («*name* stopped mirroring (closed)»: *nombre* dejó de reflejar, cerrada).
 
-![La lista de perfiles con una barra del sincronizador: un perfil reflejado en tres ventanas, con pausa, texto por ventana, ajustes y detener.](../../../../assets/shots/app/synchronizer-running.webp)
+![La lista «Browser profiles» con una barra del sincronizador: un perfil reflejado en tres ventanas, con pausa, texto por ventana, ajustes y detener.](../../../../assets/shots/app/synchronizer-running.webp)
 
 ## Un texto distinto en cada ventana
 

@@ -44,7 +44,7 @@ Eine Leiste oben zeigt „Mirroring *Shop DE 01* to 3 windows“ (*Shop DE 01* w
 
 Das Spiegeln endet, wenn Sie **Stop** wählen, wenn das Hauptfenster geschlossen wird oder wenn kein Folgefenster mehr übrig ist. Ein Folgefenster, das geschlossen wird, verlässt die Sitzung („*name* stopped mirroring (closed)“, *Name* spiegelt nicht mehr, geschlossen).
 
-![Die Profilliste mit einer Synchronizer-Leiste: ein Profil wird in drei Fenster gespiegelt, mit Pause, Text pro Fenster, Einstellungen und Beenden.](../../../../assets/shots/app/synchronizer-running.webp)
+![Die Liste „Browser profiles“ mit einer Synchronizer-Leiste: ein Profil wird in drei Fenster gespiegelt, mit Pause, Text pro Fenster, Einstellungen und Beenden.](../../../../assets/shots/app/synchronizer-running.webp)
 
 ## Ein anderer Text in jedem Fenster
 

@@ -44,7 +44,7 @@ A bar at the top says "Mirroring *Shop DE 01* to 3 windows", with the delay from
 
 Mirroring stops when you choose **Stop**, when the main window closes, or when no follower is left. A follower that closes leaves the session ("*name* stopped mirroring (closed)").
 
-![The profile list with a synchronizer bar: one profile mirrored to three windows, with pause, text per window, settings and stop.](../../../assets/shots/app/synchronizer-running.webp)
+![The Browser profiles list with a synchronizer bar: one profile mirrored to three windows, with pause, text per window, settings and stop.](../../../assets/shots/app/synchronizer-running.webp)
 
 ## A different text in each window
 
