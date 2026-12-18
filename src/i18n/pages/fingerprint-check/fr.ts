@@ -4,13 +4,28 @@ import type { FingerprintCheckStrings } from './en';
 const fingerprintCheck: FingerprintCheckStrings = {
   meta: {
     title: 'Test d’empreinte et de fuites du navigateur, gratuit',
-    description: 'Test gratuit d’empreinte et de fuites du navigateur : compare votre IP, votre fuseau horaire et votre langue à votre localisation, détecte les fuites WebRTC, analyse canvas et WebGL, les traces d’automatisation et la cohérence du user agent. S’exécute dans votre navigateur ; rien n’est conservé.',
+    description: 'Test gratuit d’empreinte et de fuites du navigateur : IP, fuseau horaire et langue comparés à votre localisation, fuites WebRTC, canvas, WebGL, audio, polices, WebGPU, traces d’automatisation et cohérence du user agent, avec un ID d’empreinte. S’exécute dans votre navigateur ; rien n’est conservé.',
   },
   hero: {
     eyebrow: 'Outil gratuit',
     title: 'Test d’empreinte <span class="grad">et de fuites du navigateur</span>',
-    lead: 'Voyez ce que voient les sites : votre IP et sa localisation, les incohérences de fuseau horaire et de langue, les fuites WebRTC, canvas et WebGL, les traces d’automatisation et la cohérence du user agent. Les vérifications s’exécutent dans votre navigateur.',
+    lead: 'Voyez ce que voient les sites : votre IP et sa localisation, les incohérences de fuseau horaire et de langue, les fuites WebRTC, canvas, WebGL, audio et polices, les traces d’automatisation et la cohérence du user agent. Chaque vérification s’exécute dans votre navigateur.',
   },
+  /** Avec ?welcome=1 : PassKeel ouvre cette page dans la première fenêtre de chaque nouveau profil de navigateur. */
+  welcome: {
+    h1: 'Test d’empreinte et de fuites du navigateur',
+    title: 'Votre nouveau profil de navigateur est prêt',
+    text: 'Cette page montre ce que les sites voient de ce profil. Avant de vous connecter où que ce soit :',
+    steps: [
+      'Attribuez un proxy au profil dans PassKeel s’il doit naviguer depuis un autre endroit.',
+      'Vérifiez ci-dessous que la localisation, le fuseau horaire et la langue correspondent à cet endroit.',
+      'Ouvrez ensuite vos sites. Ce test reste disponible sur passkeel.com/fr/fingerprint-check.',
+    ],
+    dismiss: 'Fermer',
+  },
+  privacyShort: 'Chaque vérification s’exécute dans votre navigateur. La seule requête vers notre serveur est la recherche d’IP, et rien n’est conservé.',
+  privacyMore: 'En savoir plus sur la confidentialité',
+  jumpTo: 'Sections',
   card: {
     title: 'Vérification d’empreinte et de fuites',
     running: 'En cours…',
@@ -30,7 +45,7 @@ const fingerprintCheck: FingerprintCheckStrings = {
   explain: {
     eyebrow: 'Ce que signifient les vérifications',
     title: 'Chaque vérification, et <span class="grad">comment corriger</span>',
-    lead: '« OK » signifie que tout ressemble à un navigateur ordinaire. « Info » est bon à savoir, sans être un problème. « Alerte » est inhabituel, et certains sites peuvent le remarquer. « Problème » est une fuite manifeste ou une incohérence qu’aucun appareil réel ne présente.',
+    lead: '« OK » signifie que tout ressemble à un navigateur ordinaire. « Info » est bon à savoir, sans être un problème. « Alerte » est inhabituel, et certains sites peuvent le remarquer. « Problème » est une fuite manifeste ou une incohérence qu’aucun appareil réel ne présente. Le score part de 100 et perd des points pour chaque alerte et chaque problème.',
     fixLabel: 'Comment corriger :',
     items: {
       ip: {
@@ -69,6 +84,62 @@ const fingerprintCheck: FingerprintCheckStrings = {
         what: 'Taille d’écran, ratio de pixels, profondeur de couleur, threads de processeur et mémoire de l’appareil. Les navigateurs ne signalent la mémoire qu’entre 0,25 et 32 Go, en puissances de deux : une valeur comme 6 Go ne peut pas venir d’un vrai navigateur.',
         fix: 'Utilisez des combinaisons réalistes : une taille d’écran courante pour l’appareil annoncé, un ratio de pixels assorti et des valeurs plausibles de processeur et de mémoire.',
       },
+      media: {
+        what: 'Toute page peut compter vos caméras, micros et haut-parleurs. Leurs noms restent masqués tant que vous n’autorisez pas l’accès. Cette page n’affiche que le nombre.',
+        fix: 'Rien à faire dans la plupart des cas. N’accordez l’accès à la caméra ou au micro qu’aux sites qui en ont besoin, pour que les autres ne lisent pas les noms des appareils.',
+      },
+      webglx: {
+        what: 'En plus du nom du GPU, WebGL expose des dizaines de limites (tailles de texture, précision des shaders) et une liste d’extensions. Ensemble, elles cernent le GPU et son pilote.',
+        fix: 'Rien à corriger en soi. L’important est que ces valeurs correspondent au GPU annoncé et restent les mêmes pour un profil.',
+      },
+      audio: {
+        what: 'Une page calcule un son court sans le jouer et hache le résultat. De petites différences dans le traitement audio le font varier d’un appareil à l’autre.',
+        fix: 'Gardez-le stable pour un profil. Un bruit qui change à chaque lecture se détecte plus facilement qu’une valeur stable.',
+      },
+      fonts: {
+        what: 'Les pages peuvent tester quelles polices sont installées en mesurant du texte. Une liste de polices qui ne correspond pas au système (pas de Segoe UI sous Windows, par exemple) se remarque.',
+        fix: 'Gardez une liste de polices cohérente avec le système annoncé ; évitez d’installer des polices inhabituelles dans un navigateur utilisé pour des comptes distincts.',
+      },
+      webgpu: {
+        what: 'WebGPU est l’interface graphique plus récente. Elle indique aussi le fabricant et l’architecture du GPU, que les sites peuvent comparer avec WebGL.',
+        fix: 'Si WebGPU et WebGL indiquent des fabricants différents, modifiez les deux ensemble ou désactivez WebGPU dans ce profil.',
+      },
+      voices: {
+        what: 'La liste des voix de synthèse dépend du système et des langues installées. Cette page les compte.',
+        fix: 'En général, rien. Un navigateur Windows ou macOS sans aucune voix est inhabituel.',
+      },
+      plugins: {
+        what: 'Les navigateurs Chromium récents listent cinq entrées PDF fixes dans navigator.plugins lorsque le lecteur PDF intégré est activé. Les anciens navigateurs headless n’en listaient aucune.',
+        fix: 'Gardez la liste des plugins et le réglage du lecteur PDF cohérents avec un navigateur normal.',
+      },
+      headless: {
+        what: 'Les navigateurs headless présentent d’autres traits : des autorisations de notification contradictoires, une fenêtre sans taille, une liste de langues vide ou un client du protocole DevTools qui lit la console.',
+        fix: 'Lancez l’automatisation dans un profil de navigateur complet et visible. Un lecteur de console est attendu si vous avez ouvert les DevTools vous-même.',
+      },
+      display: {
+        what: 'Via CSS, les pages peuvent lire votre gamut de couleurs, la prise en charge du HDR et des préférences comme le mode sombre ou les animations réduites.',
+        fix: 'Rien à corriger. Ce sont des réglages normaux.',
+      },
+      input: {
+        what: 'Les points tactiles et le type de pointeur distinguent un téléphone d’un PC. Un téléphone sans écran tactile est une incohérence manifeste.',
+        fix: 'Si vous changez le type d’appareil, changez aussi la prise en charge du tactile.',
+      },
+      battery: {
+        what: 'Les navigateurs Chromium proposent la Battery API, pas Firefox ni Safari. Sa présence doit correspondre au navigateur indiqué par le user agent.',
+        fix: 'Rien à faire dans la plupart des cas.',
+      },
+      dnt: {
+        what: 'Do Not Track et Global Privacy Control demandent aux sites de ne pas vous pister ni vendre vos données. La plupart des navigateurs n’envoient ni l’un ni l’autre.',
+        fix: 'À vous de choisir. Les activer est raisonnable, mais cela rend votre navigateur un peu plus rare.',
+      },
+      cookies: {
+        what: 'Le navigateur autorise-t-il les cookies ? Cette page lit seulement le réglage et ne dépose aucun cookie.',
+        fix: 'Autorisez les cookies dans un profil utilisé pour des comptes ; beaucoup de sites ne vous connectent pas sans eux.',
+      },
+      storage: {
+        what: 'L’espace de stockage que le navigateur propose aux sites. Les fenêtres privées et invité en proposent bien moins, et les sites s’en servent pour les repérer.',
+        fix: 'Utilisez une fenêtre normale (non privée) pour les comptes que vous voulez garder.',
+      },
     },
   },
   faq: {
@@ -82,6 +153,8 @@ const fingerprintCheck: FingerprintCheckStrings = {
       { q: 'Le test indique que WebRTC n’affiche aucune adresse. Est-ce grave ?', a: 'Non. Cela signifie que WebRTC ne peut pas établir de connexions directes en contournant votre connexion, et ne peut donc pas révéler votre adresse. C’est l’aspect d’un navigateur dont WebRTC est limité au proxy.' },
       { q: 'Pourquoi navigator.webdriver est-il un problème ?', a: 'Les navigateurs le mettent à true quand un logiciel d’automatisation les pilote, et c’est la première chose que lisent les sites. Un navigateur normal renvoie false. Si vous automatisez un navigateur volontairement, utilisez-en un qui le garde à false.' },
       { q: 'Comment corriger une incohérence de fuseau horaire ou de langue ?', a: 'Accordez-les au proxy : le fuseau horaire de sa localisation et les langues qu’on y parle. Les navigateurs anti-détection comme PassKeel règlent les deux pour chaque profil à partir de la localisation de sortie du proxy.' },
+      { q: 'Qu’est-ce que l’ID d’empreinte ?', a: 'Un hash court des éléments que mesure cette page : canvas, WebGL, audio, polices, écran, user agent, fuseau horaire, langues et plus, mais pas votre IP. Ouvrez la page deux fois dans le même profil de navigateur : il doit rester identique ; deux profils doivent afficher des ID différents. Rien n’est conservé, alors notez-le ou copiez-le pour comparer.' },
+      { q: 'Pourquoi cette page s’est-elle ouverte dans mon nouveau profil PassKeel ?', a: 'PassKeel l’ouvre une fois dans chaque nouveau profil de navigateur, pour que vous voyiez ce que voient les sites avant de vous connecter où que ce soit. Fermez-la quand vous voulez ; le profil est prêt dans tous les cas.' },
       { q: 'Réussir toutes les vérifications signifie-t-il que je suis indétectable ?', a: 'Aucun test ne peut le promettre. Les sites examinent aussi le comportement, les cookies, l’historique du compte et de nombreux signaux qu’une seule page ne voit pas. Ce test repère les fuites et incohérences courantes et faciles à détecter.' },
     ],
     credits: 'Localisation IP : <a class="link" href="https://db-ip.com">IP Geolocation by DB-IP</a>, sous licence <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. L’étiquette « réseau d’hébergement » est notre indice, tiré d’une liste de réseaux d’hébergement, cloud et CDN.',

@@ -5,13 +5,28 @@
 const fingerprintCheck = {
   meta: {
     title: 'Browser fingerprint & leak test — free',
-    description: 'Free browser fingerprint and leak test: checks your IP, time zone and language against your location, WebRTC leaks, canvas and WebGL, automation signs and user agent consistency. Runs in your browser; nothing is stored.',
+    description: 'Free browser fingerprint and leak test: IP, time zone and language against your location, WebRTC leaks, canvas, WebGL, audio, fonts, WebGPU, automation signs and user agent consistency, plus a fingerprint ID. Runs in your browser; nothing is stored.',
   },
   hero: {
     eyebrow: 'Free tool',
     title: 'Browser fingerprint <span class="grad">&amp; leak test</span>',
-    lead: 'See what websites see: your IP and its location, time zone and language mismatches, WebRTC leaks, canvas and WebGL, automation signs and user agent consistency. The checks run in your browser.',
+    lead: 'See what websites see: your IP and its location, time zone and language mismatches, WebRTC leaks, canvas, WebGL, audio and fonts, automation signs and user agent consistency. Every check runs in your browser.',
   },
+  /** Shown with ?welcome=1: PassKeel opens this page in every new browser profile's first window. */
+  welcome: {
+    h1: 'Browser fingerprint & leak test',
+    title: 'Your new browser profile is ready',
+    text: 'This page shows what websites see from this profile. Before you sign in anywhere:',
+    steps: [
+      'Give the profile a proxy in PassKeel if it should browse from another place.',
+      'Check below that location, time zone and language match that place.',
+      'Then open your sites. This test stays at passkeel.com/fingerprint-check.',
+    ],
+    dismiss: 'Dismiss',
+  },
+  privacyShort: 'Every check runs in your browser. The only request to our server is the IP lookup, and nothing is stored.',
+  privacyMore: 'More about privacy',
+  jumpTo: 'Sections',
   card: {
     title: 'Fingerprint &amp; leak check',
     running: 'Running…',
@@ -31,7 +46,7 @@ const fingerprintCheck = {
   explain: {
     eyebrow: 'What the checks mean',
     title: 'Each check, and <span class="grad">how to fix it</span>',
-    lead: 'Pass means it looks like an ordinary browser. Info is worth knowing but not a problem. Warning is unusual and some sites may notice. Problem is a clear leak or an inconsistency real devices don’t have.',
+    lead: 'Pass means it looks like an ordinary browser. Info is worth knowing but not a problem. Warning is unusual and some sites may notice. Problem is a clear leak or an inconsistency real devices don’t have. The score starts at 100 and loses points for each warning and problem.',
     fixLabel: 'How to fix it:',
     /** By check id, in the order of the page: what it measures and how to fix it. Titles come from client-<locale>.ts. */
     items: {
@@ -71,6 +86,62 @@ const fingerprintCheck = {
         what: 'Screen size, pixel ratio, colour depth, CPU threads and device memory. Browsers report memory only as 0.25 to 32 GB in powers of two, so a value like 6 GB can’t come from a real browser.',
         fix: 'Use real-world combinations: a common screen size for the claimed device, a matching pixel ratio, and plausible CPU and memory values.',
       },
+      media: {
+        what: 'Any page can count your cameras, microphones and speakers. Their names stay hidden until you allow access. This page shows counts only.',
+        fix: 'Nothing to fix in most cases. Avoid giving camera or microphone permission to sites that don’t need it, so they can’t read device names.',
+      },
+      webglx: {
+        what: 'Besides the GPU name, WebGL exposes dozens of limits (texture sizes, shader precision) and a list of extensions. Together they narrow down the GPU and driver.',
+        fix: 'Nothing to fix by itself. What matters is that these values fit the GPU the browser claims and stay the same for one profile.',
+      },
+      audio: {
+        what: 'A page renders a short sound without playing it and hashes the result. Small differences in audio processing make it differ between devices.',
+        fix: 'Keep it stable for a profile. Noise that changes on every reading is easier to detect than a stable value.',
+      },
+      fonts: {
+        what: 'Pages can test which fonts are installed by measuring text. A font list that doesn’t fit the system (no Segoe UI on Windows, say) stands out.',
+        fix: 'Keep the font list consistent with the operating system the browser claims; avoid installing unusual fonts in a browser you use for separate accounts.',
+      },
+      webgpu: {
+        what: 'WebGPU is the newer graphics API. It also names the GPU maker and architecture, so sites can compare it with WebGL.',
+        fix: 'If WebGPU and WebGL name different GPU makers, change both together or turn WebGPU off in that profile.',
+      },
+      voices: {
+        what: 'The list of text-to-speech voices depends on the operating system and its installed languages. This page counts them.',
+        fix: 'Usually nothing. A Windows or macOS browser with no voices at all is unusual.',
+      },
+      plugins: {
+        what: 'Modern Chromium browsers list five fixed PDF entries in navigator.plugins when the built-in PDF viewer is on. Old headless browsers listed none.',
+        fix: 'Keep the plugin list and the PDF viewer setting consistent with a normal browser.',
+      },
+      headless: {
+        what: 'Headless browsers show other traits: notification permissions that contradict each other, a window without size, an empty language list, or a DevTools protocol client reading the console.',
+        fix: 'Run automation in a full, visible browser profile. A console reader is expected when you have DevTools open yourself.',
+      },
+      display: {
+        what: 'Through CSS, pages can read your colour gamut, HDR support and preferences such as dark mode and reduced motion.',
+        fix: 'Nothing to fix. These are normal settings.',
+      },
+      input: {
+        what: 'Touch points and pointer type tell a phone from a desktop. A phone that reports no touchscreen is a clear inconsistency.',
+        fix: 'If you change the device type, change touch support with it.',
+      },
+      battery: {
+        what: 'Chromium browsers offer the Battery API; Firefox and Safari don’t. Its presence should fit the browser the user agent names.',
+        fix: 'Nothing to fix in most cases.',
+      },
+      dnt: {
+        what: 'Do Not Track and Global Privacy Control ask sites not to track you or sell your data. Most browsers send neither.',
+        fix: 'Your choice. Turning them on is reasonable, but they make your browser slightly rarer.',
+      },
+      cookies: {
+        what: 'Whether the browser allows cookies. This page reads the setting and sets no cookies itself.',
+        fix: 'Allow cookies in a profile you use for accounts; many sites won’t sign you in without them.',
+      },
+      storage: {
+        what: 'The amount of storage the browser offers sites. Private and guest windows offer much less, and sites use that to spot them.',
+        fix: 'Use a normal (not private) window for accounts you want to keep.',
+      },
     },
   },
   faq: {
@@ -84,6 +155,8 @@ const fingerprintCheck = {
       { q: 'The test says WebRTC shows no addresses at all. Is that bad?', a: 'No. It means WebRTC can’t make direct connections around your connection, so it can’t leak your address. That’s what a browser looks like when WebRTC is limited to the proxy.' },
       { q: 'Why is navigator.webdriver a problem?', a: 'Browsers set it to true when automation software controls them, and sites read it first. Normal browsers report false. If you automate a browser on purpose, use one that keeps it false.' },
       { q: 'How do I fix a time zone or language mismatch?', a: 'Match them to the proxy: the time zone of the proxy’s location and the languages people there use. Anti-detect browsers such as PassKeel set both from the proxy’s exit location for each profile.' },
+      { q: 'What is the fingerprint ID?', a: 'A short hash of the surfaces this page measures: canvas, WebGL, audio, fonts, screen, user agent, time zone, languages and more, but not your IP. Open the page twice in one browser profile and it should stay the same; two profiles should show different IDs. Nothing is stored, so write it down or copy it to compare.' },
+      { q: 'Why did this page open in my new PassKeel profile?', a: 'PassKeel opens it once in every new browser profile, so you can see what websites see before you sign in anywhere. Close it whenever you like; the profile is ready either way.' },
       { q: 'Does passing every check mean I can’t be detected?', a: 'No test can promise that. Sites also look at behaviour, cookies, account history and many signals a single page can’t see. This test catches the common, easy-to-spot leaks and inconsistencies.' },
     ],
     credits: 'IP location: <a class="link" href="https://db-ip.com">IP Geolocation by DB-IP</a>, licensed under <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The hosting-network label is our hint from a list of hosting, cloud and CDN networks.',

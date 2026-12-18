@@ -5,13 +5,28 @@ import type { FingerprintCheckStrings } from './en';
 const fingerprintCheck: FingerprintCheckStrings = {
   meta: {
     title: 'Test de huella digital y fugas del navegador — gratis',
-    description: 'Test gratuito de huella digital y fugas del navegador: compara su IP, zona horaria e idioma con su ubicación, y revisa fugas de WebRTC, canvas y WebGL, señales de automatización y la coherencia del user agent. Se ejecuta en su navegador; no se guarda nada.',
+    description: 'Test gratuito de huella digital y fugas del navegador: IP, zona horaria e idioma frente a su ubicación, fugas de WebRTC, canvas, WebGL, audio, fuentes, WebGPU, señales de automatización y coherencia del user agent, más un ID de huella. Se ejecuta en su navegador; no se guarda nada.',
   },
   hero: {
     eyebrow: 'Herramienta gratuita',
     title: 'Test de huella digital <span class="grad">y fugas del navegador</span>',
-    lead: 'Vea lo que ven los sitios web: su IP y su ubicación, discrepancias de zona horaria e idioma, fugas de WebRTC, canvas y WebGL, señales de automatización y la coherencia del user agent. Las comprobaciones se ejecutan en su navegador.',
+    lead: 'Vea lo que ven los sitios web: su IP y su ubicación, discrepancias de zona horaria e idioma, fugas de WebRTC, canvas, WebGL, audio y fuentes, señales de automatización y la coherencia del user agent. Cada comprobación se ejecuta en su navegador.',
   },
+  /** Con ?welcome=1: PassKeel abre esta página en la primera ventana de cada nuevo perfil de navegador. */
+  welcome: {
+    h1: 'Test de huella digital y fugas del navegador',
+    title: 'Su nuevo perfil de navegador está listo',
+    text: 'Esta página muestra lo que los sitios web ven de este perfil. Antes de iniciar sesión en cualquier sitio:',
+    steps: [
+      'Asigne un proxy al perfil en PassKeel si debe navegar desde otro lugar.',
+      'Compruebe abajo que la ubicación, la zona horaria y el idioma encajan con ese lugar.',
+      'Después abra sus sitios. Este test sigue disponible en passkeel.com/es/fingerprint-check.',
+    ],
+    dismiss: 'Cerrar',
+  },
+  privacyShort: 'Todas las comprobaciones se ejecutan en su navegador. La única petición a nuestro servidor es la consulta de la IP, y no se guarda nada.',
+  privacyMore: 'Más sobre privacidad',
+  jumpTo: 'Secciones',
   card: {
     title: 'Comprobación de huella digital y fugas',
     running: 'En curso…',
@@ -31,7 +46,7 @@ const fingerprintCheck: FingerprintCheckStrings = {
   explain: {
     eyebrow: 'Qué significan las comprobaciones',
     title: 'Cada comprobación y <span class="grad">cómo corregirla</span>',
-    lead: 'Correcto significa que parece un navegador corriente. Información es algo que conviene saber, pero no es un problema. Advertencia es algo inusual que algunos sitios pueden notar. Problema es una fuga clara o una incoherencia que los dispositivos reales no tienen.',
+    lead: 'Correcto significa que parece un navegador corriente. Información es algo que conviene saber, pero no es un problema. Advertencia es algo inusual que algunos sitios pueden notar. Problema es una fuga clara o una incoherencia que los dispositivos reales no tienen. La puntuación empieza en 100 y pierde puntos por cada advertencia y cada problema.',
     fixLabel: 'Cómo corregirlo:',
     items: {
       ip: {
@@ -70,6 +85,62 @@ const fingerprintCheck: FingerprintCheckStrings = {
         what: 'Tamaño de pantalla, proporción de píxeles, profundidad de color, hilos de CPU y memoria del dispositivo. Los navegadores solo indican la memoria entre 0,25 y 32 GB en potencias de dos, así que un valor como 6 GB no puede venir de un navegador real.',
         fix: 'Use combinaciones reales: un tamaño de pantalla habitual para el dispositivo declarado, una proporción de píxeles acorde y valores de CPU y memoria verosímiles.',
       },
+      media: {
+        what: 'Cualquier página puede contar sus cámaras, micrófonos y altavoces. Sus nombres quedan ocultos hasta que usted permite el acceso. Esta página solo muestra el número.',
+        fix: 'Casi nunca hay nada que hacer. Dé permiso de cámara o micrófono solo a los sitios que lo necesiten, para que los demás no lean los nombres de los dispositivos.',
+      },
+      webglx: {
+        what: 'Además del nombre de la GPU, WebGL expone decenas de límites (tamaños de textura, precisión de shaders) y una lista de extensiones. Juntos acotan la GPU y su controlador.',
+        fix: 'Nada que corregir por sí solo. Lo importante es que estos valores encajen con la GPU declarada y no cambien para un perfil.',
+      },
+      audio: {
+        what: 'Una página calcula un sonido breve sin reproducirlo y convierte el resultado en hash. Pequeñas diferencias en el procesamiento de audio lo hacen distinto en cada dispositivo.',
+        fix: 'Manténgalo estable para un perfil. El ruido que cambia en cada lectura es más fácil de detectar que un valor estable.',
+      },
+      fonts: {
+        what: 'Las páginas pueden averiguar qué fuentes están instaladas midiendo texto. Una lista de fuentes que no encaja con el sistema (por ejemplo, sin Segoe UI en Windows) llama la atención.',
+        fix: 'Mantenga la lista de fuentes coherente con el sistema declarado; evite instalar fuentes inusuales en un navegador que usa para cuentas separadas.',
+      },
+      webgpu: {
+        what: 'WebGPU es la interfaz gráfica más reciente. También indica el fabricante y la arquitectura de la GPU, que los sitios pueden comparar con WebGL.',
+        fix: 'Si WebGPU y WebGL indican fabricantes distintos, cambie ambos a la vez o desactive WebGPU en ese perfil.',
+      },
+      voices: {
+        what: 'La lista de voces de síntesis depende del sistema operativo y de los idiomas instalados. Esta página las cuenta.',
+        fix: 'Normalmente nada. Un navegador de Windows o macOS sin ninguna voz es inusual.',
+      },
+      plugins: {
+        what: 'Los navegadores Chromium actuales listan cinco entradas fijas de PDF en navigator.plugins cuando el visor de PDF integrado está activado. Los navegadores headless antiguos no listaban ninguna.',
+        fix: 'Mantenga la lista de plugins y el ajuste del visor de PDF coherentes con un navegador normal.',
+      },
+      headless: {
+        what: 'Los navegadores headless muestran otros rasgos: permisos de notificación contradictorios, una ventana sin tamaño, una lista de idiomas vacía o un cliente del protocolo DevTools que lee la consola.',
+        fix: 'Ejecute la automatización en un perfil de navegador completo y visible. Es normal ver un lector de consola si usted tiene DevTools abierto.',
+      },
+      display: {
+        what: 'Mediante CSS, las páginas pueden leer su gama de color, la compatibilidad con HDR y preferencias como el modo oscuro o el movimiento reducido.',
+        fix: 'Nada que corregir. Son ajustes normales.',
+      },
+      input: {
+        what: 'Los puntos táctiles y el tipo de puntero distinguen un teléfono de un equipo de sobremesa. Un teléfono sin pantalla táctil es una incoherencia clara.',
+        fix: 'Si cambia el tipo de dispositivo, cambie también la compatibilidad táctil.',
+      },
+      battery: {
+        what: 'Los navegadores Chromium ofrecen la Battery API; Firefox y Safari no. Su presencia debe encajar con el navegador que indica el user agent.',
+        fix: 'Casi nunca hay nada que hacer.',
+      },
+      dnt: {
+        what: 'Do Not Track y Global Privacy Control piden a los sitios que no le rastreen ni vendan sus datos. La mayoría de navegadores no envía ninguna de las dos.',
+        fix: 'Usted decide. Activarlas es razonable, pero hacen su navegador algo más raro.',
+      },
+      cookies: {
+        what: 'Si el navegador permite cookies. Esta página solo lee el ajuste y no guarda ninguna cookie.',
+        fix: 'Permita las cookies en un perfil que use para cuentas; muchos sitios no le dejan iniciar sesión sin ellas.',
+      },
+      storage: {
+        what: 'El almacenamiento que el navegador ofrece a los sitios. Las ventanas privadas y de invitado ofrecen mucho menos, y los sitios lo usan para detectarlas.',
+        fix: 'Use una ventana normal (no privada) para las cuentas que quiera conservar.',
+      },
     },
   },
   faq: {
@@ -83,6 +154,8 @@ const fingerprintCheck: FingerprintCheckStrings = {
       { q: 'El test dice que WebRTC no muestra ninguna dirección. ¿Es malo?', a: 'No. Significa que WebRTC no puede establecer conexiones directas que esquiven su conexión, así que no puede filtrar su dirección. Así se ve un navegador cuando WebRTC está limitado al proxy.' },
       { q: '¿Por qué navigator.webdriver es un problema?', a: 'Los navegadores lo ponen en true cuando un software de automatización los controla, y los sitios lo leen lo primero. Los navegadores normales devuelven false. Si automatiza un navegador a propósito, use uno que lo mantenga en false.' },
       { q: '¿Cómo corrijo una discrepancia de zona horaria o de idioma?', a: 'Ajústelas al proxy: la zona horaria de la ubicación del proxy y los idiomas que se usan allí. Los navegadores antidetección como PassKeel definen ambas cosas a partir de la ubicación de salida del proxy de cada perfil.' },
+      { q: '¿Qué es el ID de huella?', a: 'Un hash corto de los elementos que mide esta página: canvas, WebGL, audio, fuentes, pantalla, user agent, zona horaria, idiomas y más, pero no su IP. Si abre la página dos veces en el mismo perfil de navegador, debe ser el mismo; dos perfiles deben mostrar ID distintos. No se guarda nada, así que anótelo o cópielo para comparar.' },
+      { q: '¿Por qué se abrió esta página en mi nuevo perfil de PassKeel?', a: 'PassKeel la abre una vez en cada nuevo perfil de navegador, para que vea lo que ven los sitios web antes de iniciar sesión en ningún sitio. Ciérrela cuando quiera; el perfil está listo de todos modos.' },
       { q: '¿Superar todas las comprobaciones significa que no me pueden detectar?', a: 'Ningún test puede prometer eso. Los sitios también se fijan en el comportamiento, las cookies, el historial de la cuenta y muchas señales que una sola página no puede ver. Este test detecta las fugas e incoherencias más comunes y fáciles de ver.' },
     ],
     credits: 'Ubicación de la IP: <a class="link" href="https://db-ip.com">IP Geolocation by DB-IP</a>, con licencia <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. La etiqueta de red de alojamiento es un indicio nuestro basado en una lista de redes de alojamiento, nube y CDN.',

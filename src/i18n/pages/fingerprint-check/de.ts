@@ -4,13 +4,28 @@ import type { FingerprintCheckStrings } from './en';
 const fingerprintCheck: FingerprintCheckStrings = {
   meta: {
     title: 'Browser-Fingerprint- und Leak-Test – kostenlos',
-    description: 'Kostenloser Fingerprint- und Leak-Test für Ihren Browser: prüft IP, Zeitzone und Sprache gegen Ihren Standort, WebRTC-Leaks, Canvas und WebGL, Automatisierungsspuren und die Stimmigkeit des User Agents. Läuft in Ihrem Browser; nichts wird gespeichert.',
+    description: 'Kostenloser Fingerprint- und Leak-Test für Ihren Browser: IP, Zeitzone und Sprache gegen Ihren Standort, WebRTC-Leaks, Canvas, WebGL, Audio, Schriften, WebGPU, Automatisierungsspuren und die Stimmigkeit des User Agents – dazu eine Fingerprint-ID. Läuft in Ihrem Browser; nichts wird gespeichert.',
   },
   hero: {
     eyebrow: 'Kostenloses Werkzeug',
     title: 'Browser-Fingerprint- <span class="grad">&amp; Leak-Test</span>',
-    lead: 'Sehen Sie, was Websites sehen: Ihre IP und ihren Standort, Abweichungen bei Zeitzone und Sprache, WebRTC-Leaks, Canvas und WebGL, Automatisierungsspuren und die Stimmigkeit des User Agents. Die Prüfungen laufen in Ihrem Browser.',
+    lead: 'Sehen Sie, was Websites sehen: Ihre IP und ihren Standort, Abweichungen bei Zeitzone und Sprache, WebRTC-Leaks, Canvas, WebGL, Audio und Schriften, Automatisierungsspuren und die Stimmigkeit des User Agents. Jede Prüfung läuft in Ihrem Browser.',
   },
+  /** Mit ?welcome=1: PassKeel öffnet diese Seite im ersten Fenster jedes neuen Browserprofils. */
+  welcome: {
+    h1: 'Browser-Fingerprint- und Leak-Test',
+    title: 'Ihr neues Browserprofil ist bereit',
+    text: 'Diese Seite zeigt, was Websites von diesem Profil sehen. Bevor Sie sich irgendwo anmelden:',
+    steps: [
+      'Geben Sie dem Profil in PassKeel einen Proxy, wenn es von einem anderen Ort aus surfen soll.',
+      'Prüfen Sie unten, ob Standort, Zeitzone und Sprache zu diesem Ort passen.',
+      'Öffnen Sie dann Ihre Websites. Dieser Test bleibt unter passkeel.com/de/fingerprint-check erreichbar.',
+    ],
+    dismiss: 'Schließen',
+  },
+  privacyShort: 'Jede Prüfung läuft in Ihrem Browser. Die einzige Anfrage an unseren Server ist die IP-Abfrage, und nichts wird gespeichert.',
+  privacyMore: 'Mehr zum Datenschutz',
+  jumpTo: 'Abschnitte',
   card: {
     title: 'Fingerprint- &amp; Leak-Prüfung',
     running: 'Läuft …',
@@ -30,7 +45,7 @@ const fingerprintCheck: FingerprintCheckStrings = {
   explain: {
     eyebrow: 'Was die Prüfungen bedeuten',
     title: 'Jede Prüfung – und <span class="grad">wie Sie das Problem beheben</span>',
-    lead: '„Bestanden“ heißt: wirkt wie ein gewöhnlicher Browser. „Info“ ist wissenswert, aber kein Problem. „Warnung“ ist ungewöhnlich, und manche Websites bemerken es vielleicht. „Problem“ ist ein klares Leak oder ein Widerspruch, den echte Geräte nicht haben.',
+    lead: '„Bestanden“ heißt: wirkt wie ein gewöhnlicher Browser. „Info“ ist wissenswert, aber kein Problem. „Warnung“ ist ungewöhnlich, und manche Websites bemerken es vielleicht. „Problem“ ist ein klares Leak oder ein Widerspruch, den echte Geräte nicht haben. Der Wert startet bei 100 und verliert Punkte für jede Warnung und jedes Problem.',
     fixLabel: 'So beheben Sie es:',
     items: {
       ip: {
@@ -69,6 +84,62 @@ const fingerprintCheck: FingerprintCheckStrings = {
         what: 'Bildschirmgröße, Pixelverhältnis, Farbtiefe, CPU-Threads und Gerätespeicher. Browser melden Speicher nur als 0,25 bis 32 GB in Zweierpotenzen – ein Wert wie 6 GB kann also nicht von einem echten Browser stammen.',
         fix: 'Verwenden Sie realistische Kombinationen: eine gängige Bildschirmgröße für das angegebene Gerät, ein passendes Pixelverhältnis und plausible Werte für CPU und Speicher.',
       },
+      media: {
+        what: 'Jede Seite kann Ihre Kameras, Mikrofone und Lautsprecher zählen. Ihre Namen bleiben verborgen, bis Sie den Zugriff erlauben. Diese Seite zeigt nur die Anzahl.',
+        fix: 'Meist nichts. Geben Sie Kamera- oder Mikrofonzugriff nur Websites, die ihn brauchen, damit andere keine Gerätenamen lesen können.',
+      },
+      webglx: {
+        what: 'Neben dem GPU-Namen gibt WebGL Dutzende Grenzwerte (Texturgrößen, Shader-Genauigkeit) und eine Liste von Erweiterungen preis. Zusammen grenzen sie GPU und Treiber ein.',
+        fix: 'Für sich allein nichts. Wichtig ist, dass die Werte zur angegebenen GPU passen und für ein Profil gleich bleiben.',
+      },
+      audio: {
+        what: 'Eine Seite berechnet einen kurzen Klang, ohne ihn abzuspielen, und hasht das Ergebnis. Kleine Unterschiede in der Audioverarbeitung machen ihn von Gerät zu Gerät verschieden.',
+        fix: 'Halten Sie ihn für ein Profil stabil. Rauschen, das sich bei jedem Lesen ändert, ist leichter zu erkennen als ein stabiler Wert.',
+      },
+      fonts: {
+        what: 'Seiten können durch Ausmessen von Text prüfen, welche Schriften installiert sind. Eine Schriftliste, die nicht zum System passt (etwa kein Segoe UI unter Windows), fällt auf.',
+        fix: 'Halten Sie die Schriftliste stimmig zum angegebenen Betriebssystem; installieren Sie keine ungewöhnlichen Schriften in einem Browser für getrennte Konten.',
+      },
+      webgpu: {
+        what: 'WebGPU ist die neuere Grafik-Schnittstelle. Auch sie nennt GPU-Hersteller und Architektur, sodass Websites sie mit WebGL vergleichen können.',
+        fix: 'Nennen WebGPU und WebGL verschiedene GPU-Hersteller, ändern Sie beides zusammen oder schalten Sie WebGPU in diesem Profil ab.',
+      },
+      voices: {
+        what: 'Die Liste der Sprachausgabe-Stimmen hängt vom Betriebssystem und seinen installierten Sprachen ab. Diese Seite zählt sie.',
+        fix: 'Meist nichts. Ein Windows- oder macOS-Browser ganz ohne Stimmen ist ungewöhnlich.',
+      },
+      plugins: {
+        what: 'Aktuelle Chromium-Browser listen in navigator.plugins fünf feste PDF-Einträge, wenn der integrierte PDF-Viewer an ist. Ältere Headless-Browser listeten keine.',
+        fix: 'Halten Sie Plugin-Liste und PDF-Viewer-Einstellung stimmig zu einem normalen Browser.',
+      },
+      headless: {
+        what: 'Headless-Browser zeigen weitere Merkmale: widersprüchliche Benachrichtigungs-Berechtigungen, ein Fenster ohne Größe, eine leere Sprachliste oder einen Client des DevTools-Protokolls, der die Konsole liest.',
+        fix: 'Führen Sie Automatisierung in einem vollständigen, sichtbaren Browserprofil aus. Ein Konsolen-Leser ist zu erwarten, wenn Sie die DevTools selbst geöffnet haben.',
+      },
+      display: {
+        what: 'Über CSS können Seiten Farbraum, HDR-Unterstützung und Einstellungen wie dunklen Modus und reduzierte Bewegung lesen.',
+        fix: 'Nichts zu beheben. Das sind normale Einstellungen.',
+      },
+      input: {
+        what: 'Touchpunkte und Art des Zeigegeräts unterscheiden ein Smartphone von einem Desktop. Ein Smartphone ohne Touchscreen ist ein klarer Widerspruch.',
+        fix: 'Wenn Sie den Gerätetyp ändern, ändern Sie die Touch-Unterstützung mit.',
+      },
+      battery: {
+        what: 'Chromium-Browser bieten die Battery API, Firefox und Safari nicht. Ihr Vorhandensein sollte zu dem Browser passen, den der User Agent nennt.',
+        fix: 'Meist nichts.',
+      },
+      dnt: {
+        what: 'Do Not Track und Global Privacy Control bitten Websites, Sie nicht zu verfolgen und Ihre Daten nicht zu verkaufen. Die meisten Browser senden keines davon.',
+        fix: 'Ihre Entscheidung. Sie einzuschalten ist vernünftig, macht Ihren Browser aber etwas seltener.',
+      },
+      cookies: {
+        what: 'Ob der Browser Cookies erlaubt. Diese Seite liest nur die Einstellung und setzt selbst keine Cookies.',
+        fix: 'Erlauben Sie Cookies in einem Profil für Konten; viele Websites melden Sie ohne sie nicht an.',
+      },
+      storage: {
+        what: 'Wie viel Speicher der Browser Websites anbietet. Private und Gastfenster bieten viel weniger, und Websites erkennen sie daran.',
+        fix: 'Verwenden Sie für Konten, die Sie behalten möchten, ein normales (kein privates) Fenster.',
+      },
     },
   },
   faq: {
@@ -82,6 +153,8 @@ const fingerprintCheck: FingerprintCheckStrings = {
       { q: 'Der Test sagt, WebRTC zeigt gar keine Adressen. Ist das schlecht?', a: 'Nein. Es bedeutet, dass WebRTC keine direkten Verbindungen an Ihrer Verbindung vorbei aufbauen und Ihre Adresse daher nicht verraten kann. So sieht ein Browser aus, dessen WebRTC auf den Proxy beschränkt ist.' },
       { q: 'Warum ist navigator.webdriver ein Problem?', a: 'Browser setzen den Wert auf true, wenn Automatisierungssoftware sie steuert, und Websites lesen ihn als Erstes. Normale Browser melden false. Automatisieren Sie einen Browser bewusst, nutzen Sie einen, der den Wert auf false hält.' },
       { q: 'Wie behebe ich eine Abweichung bei Zeitzone oder Sprache?', a: 'Passen Sie beides an den Proxy an: die Zeitzone seines Standorts und die Sprachen, die dort gesprochen werden. Anti-Detect-Browser wie PassKeel setzen beides für jedes Profil aus dem Ausgangsstandort des Proxys.' },
+      { q: 'Was ist die Fingerprint-ID?', a: 'Ein kurzer Hash der Merkmale, die diese Seite misst: Canvas, WebGL, Audio, Schriften, Bildschirm, User Agent, Zeitzone, Sprachen und mehr, aber nicht Ihre IP. Öffnen Sie die Seite zweimal im selben Browserprofil, sollte sie gleich bleiben; zwei Profile sollten verschiedene IDs zeigen. Nichts wird gespeichert – notieren oder kopieren Sie sie zum Vergleich.' },
+      { q: 'Warum hat sich diese Seite in meinem neuen PassKeel-Profil geöffnet?', a: 'PassKeel öffnet sie einmal in jedem neuen Browserprofil, damit Sie sehen, was Websites sehen, bevor Sie sich irgendwo anmelden. Schließen Sie sie, wann Sie möchten; das Profil ist so oder so bereit.' },
       { q: 'Heißt jede bestandene Prüfung, dass ich nicht erkannt werden kann?', a: 'Das kann kein Test versprechen. Websites achten auch auf Verhalten, Cookies, Kontoverlauf und viele Signale, die eine einzelne Seite nicht sieht. Dieser Test findet die häufigen, leicht erkennbaren Leaks und Widersprüche.' },
     ],
     credits: 'IP-Standort: <a class="link" href="https://db-ip.com">IP Geolocation by DB-IP</a>, lizenziert unter <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Die Kennzeichnung „Hosting-Netz“ ist unser Hinweis aus einer Liste von Hosting-, Cloud- und CDN-Netzen.',

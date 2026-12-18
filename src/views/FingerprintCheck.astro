@@ -1,14 +1,15 @@
 ---
-// Browser fingerprint & leak check (passkeel-dev DESIGN.md D610), in every language: /fingerprint-check, /de/..., /fr/....
+// Browser fingerprint & leak check (passkeel-dev DESIGN.md D610), in every language: /fingerprint-check, /de/..., /fr/..., /es/....
 // All checks run in the browser (src/lib/fpcheck.ts); the one server call is GET /v1/tools/ip, which keeps nothing.
-// Launch gating: noindex and no nav/footer/sitemap links until the owner has checked a PassKeel profile against it
-// (the follow-up commit removes noindex and adds the links). `quiet`: no analytics on this page, in every language.
-// Words: src/i18n/pages/fingerprint-check/ (en/de/fr.ts for the page, client-<locale>.ts for the live results).
+// PassKeel opens this page with ?welcome=1 in every new browser profile's first window: a dismissible banner then
+// replaces the page hero (the parameter is read in the page only, never sent or stored).
+// Launch gating: noindex and no nav/footer/sitemap links until the owner has checked a PassKeel profile against it.
+// `quiet`: no analytics on this page, in every language.
+// Words: src/i18n/pages/fingerprint-check/ (<locale>.ts for the page, client-<locale>.ts for the live results).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Faq from '../components/Faq.astro';
-import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import { useI18n, pageStrings } from '../i18n';
 import type { FingerprintCheckStrings } from '../i18n/pages/fingerprint-check/en';
@@ -18,12 +19,35 @@ const { locale, lp } = useI18n(Astro);
 const s = pageStrings<FingerprintCheckStrings>(import.meta.glob('../i18n/pages/fingerprint-check/*.ts', { eager: true }), locale);
 const CLIENT = import.meta.glob<{ default: FpClientStrings }>('../i18n/pages/fingerprint-check/client-*.ts', { eager: true });
 const clientFor = (l: string) => Object.entries(CLIENT).find(([path]) => path.endsWith(`/client-${l}.ts`))?.[1].default;
-const TITLES = (clientFor(locale) ?? clientFor('en'))!.check.titles;
+const C = (clientFor(locale) ?? clientFor('en'))!;
+const TITLES = C.check.titles as Record<string, string>;
+const P = C.page;
 
-const IDS = ['ip', 'timezone', 'language', 'webrtc', 'canvas', 'webgl', 'automation', 'useragent', 'hardware'] as const;
-const CHECKS = IDS.map((id) => [id, TITLES[id]]);
-const EXPLAIN = IDS.map((id) => ({ id, title: TITLES[id], ...s.explain.items[id] }));
+/** Groups and their checks, in page order. The script reads the order from the markup. */
+const GROUPS = [
+  { id: 'network', icon: 'globe', tile: 'tile-blue', checks: ['ip', 'timezone', 'language'] },
+  { id: 'leaks', icon: 'eye', tile: 'tile-pink', checks: ['webrtc', 'media'] },
+  { id: 'consistency', icon: 'layers', tile: 'tile-violet', checks: ['useragent', 'webgl', 'webgpu'] },
+  { id: 'surfaces', icon: 'fingerprint', tile: 'tile-sky', checks: ['canvas', 'webglx', 'audio', 'fonts', 'voices', 'plugins'] },
+  { id: 'automation', icon: 'terminal', tile: 'tile-ink', checks: ['automation', 'headless'] },
+  { id: 'hardware', icon: 'monitor', tile: 'tile-teal', checks: ['hardware', 'display', 'input', 'battery'] },
+  { id: 'privacy', icon: 'lock', tile: 'tile-amber', checks: ['dnt', 'cookies', 'storage'] },
+].map((g) => ({ ...g, ...P.groups[g.id] }));
+const TOTAL = GROUPS.reduce((n, g) => n + g.checks.length, 0);
+const EXPLAIN = s.explain.items as Record<string, { what: string; fix: string }>;
+const ID_TILES = ['ip', 'location', 'network', 'connection', 'timezone', 'language', 'system', 'browser', 'screen'];
+const COUNTS = [['pass', '✓'], ['info', 'i'], ['warn', '!'], ['problem', '✕']];
 const FAQ = s.faq.items;
+const RING = 2 * Math.PI * 52;
+
+/** The page's own client strings as a JS literal (functions keep their compiled source), so only one language ships. */
+const lit = (v: unknown): string => {
+  if (typeof v === 'function') return `(${v.toString()})`;
+  if (Array.isArray(v)) return `[${v.map(lit).join(',')}]`;
+  if (v && typeof v === 'object') return `{${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}:${lit(x)}`).join(',')}}`;
+  return JSON.stringify(v);
+};
+const clientJs = `window.__fpT=${lit(C)};`.replace(/<\//g, '<\\/');
 
 const faqLd = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -38,61 +62,135 @@ const faqLd = {
   quiet
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-  <PageHero
-    compact
-    eyebrow={s.hero.eyebrow}
-    title={s.hero.title}
-    lead={s.hero.lead}
-  />
+  <script is:inline set:html={clientJs} />
+  <!-- Welcome mode before anything paints, so nothing moves. Read here only; never sent or stored. -->
+  <script is:inline>if (/[?&]welcome=1(&|$)/.test(location.search)) document.documentElement.classList.add('fp-welcome');</script>
+  <div class="fp-pagehero">
+    <PageHero compact eyebrow={s.hero.eyebrow} title={s.hero.title} lead={s.hero.lead} />
+  </div>
 
-  <section class="fpc-wrap section" aria-labelledby="fp-results-title">
-    <div class="container-narrow">
-      <div id="fp-card" class="fpc" data-state="running">
-        <div class="fpc-head">
-          <div class="flex items-center gap-3">
-            <span class="fpc-logo"><Logo size={28} /></span>
+  <section class="fpc-wrap" aria-labelledby="fp-verdict">
+    <div class="fpc-container">
+      <h1 class="fp-welcome-h1 sr-only">{s.welcome.h1}</h1>
+
+      <aside class="fpw" id="fp-welcome" aria-labelledby="fpw-title">
+        <span class="fpw-ico" aria-hidden="true"><Icon name="check" class="h-5 w-5" /></span>
+        <div class="fpw-body">
+          <h2 class="fpw-title" id="fpw-title">{s.welcome.title}</h2>
+          <p class="fpw-text">{s.welcome.text}</p>
+        </div>
+        <button type="button" class="fpw-close" id="fpw-close" aria-label={s.welcome.dismiss} title={s.welcome.dismiss}><Icon name="close" class="h-4 w-4" /></button>
+        <ol class="fpw-steps">
+          {s.welcome.steps.map((step, i) => <li><span class="fpw-n" aria-hidden="true">{i + 1}</span><span>{step}</span></li>)}
+        </ol>
+      </aside>
+
+      <!-- Results hero -->
+      <div class="fph" id="fp-card" data-state="running">
+        <div class="fph-band">
+          <div class="fph-verdict">
+            <div class="fph-ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120" width="120" height="120">
+                <circle class="ring-track" cx="60" cy="60" r="52" />
+                <circle class="ring-arc" id="fp-arc" cx="60" cy="60" r="52" stroke-dasharray={RING.toFixed(1)} stroke-dashoffset={(RING * 0.75).toFixed(1)} />
+              </svg>
+              <span class="ring-num"><b id="fp-score">··</b><small>{P.score}</small></span>
+            </div>
+            <div class="fph-vtext">
+              <p class="fph-when" id="fp-when">{P.progress(0, TOTAL)}</p>
+              <h2 class="fph-title" id="fp-verdict" aria-live="polite">{P.verdictRunning}</h2>
+              <p class="fph-sub" id="fp-sumtext">{s.card.wait}</p>
+            </div>
           </div>
-          <div class="fpc-headtext">
-            <h2 id="fp-results-title" class="fpc-title" set:html={s.card.title} />
-            <p class="fpc-sub"><span id="fp-when">{s.card.running}</span></p>
+          <ul class="fph-counts" aria-label={s.card.title.replace('&amp;', '&')}>
+            {COUNTS.map(([k, g]) => (
+              <li class="fph-count" data-k={k}>
+                <span class="fph-cico" aria-hidden="true">{g}</span>
+                <b data-count>–</b>
+                <span data-clabel>{P.countLabel[k](2)}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="fph-actions">
+            <button type="button" class="fbtn fbtn-light" id="fp-rerun"><Icon name="refresh" class="h-4 w-4" /> {s.rerun}</button>
+            <button type="button" class="fbtn fbtn-ghost" id="fp-copy"><Icon name="copy" class="h-4 w-4" /> {s.copy}</button>
+            <span class="fph-copied" id="fp-copied" role="status" data-text={s.copied}></span>
           </div>
         </div>
 
-        <div class="fpc-summary" id="fp-summary" aria-live="polite">
-          <span class="fpc-pill fpc-pill-running" id="fp-pill">{s.card.pill}</span>
-          <p class="fpc-sumtext" id="fp-sumtext">{s.card.wait}</p>
-        </div>
-
-        <ul class="fpc-list" id="fp-list">
-          {CHECKS.map(([id, title]) => (
-            <li class="fpc-row" data-check={id} data-status="running">
-              <span class="fpc-badge" data-badge>{s.card.badge}</span>
-              <div class="fpc-body">
-                <p class="fpc-name">{title}</p>
-                <p class="fpc-text" data-summary>…</p>
-                <dl class="fpc-details" data-details></dl>
-                <p class="fpc-fix" data-fix hidden></p>
+        <div class="fph-body">
+          <h3 class="fph-h">{P.whatSitesSee}</h3>
+          <dl class="fph-grid">
+            {ID_TILES.map((k) => (
+              <div class="fph-tile" data-id={k}>
+                <dt>{P.id[k]}</dt>
+                <dd><span class="fph-v" data-v><span class="skel skel-v"></span></span><span class="fph-s" data-s><span class="skel skel-s"></span></span></dd>
               </div>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </dl>
+        </div>
 
-        <div class="fpc-foot">
-          <span>passkeel.com/fingerprint-check</span>
-          <span id="fp-attr"></span>
+        <div class="fph-fp">
+          <div class="fph-fpmain">
+            <span class="fph-fpico" aria-hidden="true"><Icon name="fingerprint" class="h-5 w-5" /></span>
+            <div class="min-w-0">
+              <p class="fph-fplabel">{P.fpId}</p>
+              <p class="fph-fpid"><code id="fp-id"><span class="skel skel-id"></span></code>
+                <button type="button" class="fph-fpcopy" id="fp-copyid">{P.copyId}</button></p>
+            </div>
+          </div>
+          <p class="fph-fpx" id="fp-idx">{P.fpIdExplain(TOTAL)}</p>
         </div>
       </div>
 
-      <div class="fpc-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="fp-copy"><Icon name="copy" class="h-4 w-4" /> {s.copy}</button>
-        <button type="button" class="btn btn-outline btn-sm" id="fp-rerun">{s.rerun}</button>
-        <span class="fpc-copied" id="fp-copied" role="status" hidden>{s.copied}</span>
-      </div>
+      <p class="fpc-privline">
+        <Icon name="shield" class="h-4 w-4 shrink-0" />
+        <span>{s.privacyShort} <a href="#privacy">{s.privacyMore}</a></span>
+      </p>
+
+      <nav class="fpc-jump" aria-label={s.jumpTo}>
+        {GROUPS.map((g) => <a href={`#grp-${g.id}`} data-jump={g.id}><span class="dot" aria-hidden="true"></span>{g.title}</a>)}
+      </nav>
+
+      <!-- Checks, by group -->
+      {GROUPS.map((g) => (
+        <section class="fpg" id={`grp-${g.id}`} data-group={g.id} aria-labelledby={`grp-${g.id}-t`}>
+          <header class="fpg-head">
+            <span class={`icon-tile fpg-ico ${g.tile}`}><Icon name={g.icon} class="h-5 w-5" /></span>
+            <div class="min-w-0 flex-1">
+              <h2 class="fpg-title" id={`grp-${g.id}-t`}>{g.title}</h2>
+              <p class="fpg-desc">{g.desc}</p>
+            </div>
+            <span class="fpg-sum" data-gsum><span class="skel skel-g"></span></span>
+          </header>
+          <ul class="fpg-list">
+            {g.checks.map((id) => (
+              <li class="fpr" data-check={id} data-status="running">
+                <details>
+                  <summary>
+                    <span class="fpb"><span class="fpb-i" aria-hidden="true" data-glyph></span><span data-badge>{s.card.badge}</span></span>
+                    <span class="fpr-main">
+                      <span class="fpr-name">{TITLES[id]}</span>
+                      <span class="fpr-sum" data-summary><span class="skel skel-line"></span></span>
+                    </span>
+                    <svg class="fpr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  </summary>
+                  <div class="fpr-more">
+                    <dl class="fpr-details" data-details></dl>
+                    <p class="fpr-fix" data-fix hidden></p>
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       <p class="fpc-privacy" id="privacy">
         <Icon name="shield" class="h-4 w-4 shrink-0" />
         <span set:html={s.privacy} />
       </p>
+      <p class="fpc-attr"><span>passkeel.com/fingerprint-check</span><span id="fp-attr"></span></p>
 
       <aside class="fpc-cta" id="fp-cta" hidden aria-label="PassKeel">
         <div>
@@ -105,17 +203,22 @@ const faqLd = {
   </section>
 
   <section class="section bg-muted-grad" aria-labelledby="explain">
-    <div class="container-prose">
+    <div class="container-narrow">
       <SectionHead eyebrow={s.explain.eyebrow} title={s.explain.title} id="explain" lead={s.explain.lead} />
-      <div class="mt-10 grid gap-5">
-        {EXPLAIN.map((e) => (
-          <article class="card p-6 sm:p-7" id={`about-${e.id}`}>
-            <h3 class="font-display text-[20px] font-bold text-ink">{e.title}</h3>
-            <p class="mt-2 text-[15.5px] leading-[1.65] text-body">{e.what}</p>
-            <p class="mt-3 text-[15.5px] leading-[1.65] text-body"><b class="font-semibold text-ink">{s.explain.fixLabel}</b> {e.fix}</p>
-          </article>
-        ))}
-      </div>
+      {GROUPS.map((g) => (
+        <div class="fpx-group">
+          <h3 class="fpx-gtitle"><span class={`icon-tile fpx-gico ${g.tile}`}><Icon name={g.icon} class="h-4 w-4" /></span>{g.title}</h3>
+          <div class="fpx-grid">
+            {g.checks.map((id) => (
+              <article class="card fpx-card" id={`about-${id}`}>
+                <h4 class="fpx-title">{TITLES[id]}</h4>
+                <p class="fpx-text">{EXPLAIN[id].what}</p>
+                <p class="fpx-text fpx-fix"><b>{s.explain.fixLabel}</b> {EXPLAIN[id].fix}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -129,170 +232,501 @@ const faqLd = {
 </BaseLayout>
 
 <script>
-  import { lookupIp, checkIp, checkTimezone, checkLanguage, checkWebRtc, checkCanvas, checkWebGl, checkAutomation, checkUserAgent, checkHardware, setFpText, type Check } from '../lib/fpcheck';
-  // Words for this page's language (<html lang>): src/i18n/pages/fingerprint-check/client-<locale>.ts.
-  import EN from '../i18n/pages/fingerprint-check/client-en';
-  import DE from '../i18n/pages/fingerprint-check/client-de';
-  import FR from '../i18n/pages/fingerprint-check/client-fr';
-  import ES from '../i18n/pages/fingerprint-check/client-es';
+  import {
+    lookupIp, checkIp, checkTimezone, checkLanguage, checkWebRtc, checkCanvas, checkWebGl, checkAutomation, checkUserAgent,
+    checkHardware, checkMedia, checkWebGlParams, checkAudio, checkFonts, checkWebGpu, checkVoices, checkPlugins, checkHeadless,
+    checkDisplay, checkInput, checkBattery, checkPrivacySignals, checkCookies, checkStorage, identity, fingerprintId, offsetOf,
+    fmtOffset, osFromUa, setFpText, type Check, type IpInfo, type Identity,
+  } from '../lib/fpcheck';
+  import type { FpClientStrings } from '../i18n/pages/fingerprint-check/client-en';
+  // Words for this page's language, inlined by the page at build time (src/i18n/pages/fingerprint-check/client-<locale>.ts).
   const lang = document.documentElement.lang.slice(0, 2);
-  const T = ({ de: DE, fr: FR, es: ES } as Record<string, typeof EN>)[lang] ?? EN;
+  const T = (window as any).__fpT as FpClientStrings;
   setFpText(T.check);
-
-  const LABEL = T.page.label;
-  const FIX = T.page.fix;
+  const P = T.page;
+  const LABEL = P.label;
+  const GLYPH: Record<string, string> = { pass: '✓', info: 'i', warn: '!', problem: '✕', na: '–', running: '' };
+  const RANK: Record<string, number> = { problem: 4, warn: 3, info: 2, pass: 1, na: 0, running: -1 };
+  const RING = 2 * Math.PI * 52;
+  const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E;
+  const card = $('fp-card');
+  const rows = () => Array.from(document.querySelectorAll<HTMLElement>('[data-check]'));
+  const TOTAL = rows().length;
+  const locale = lang === 'en' ? undefined : lang;
+  const isWindowsOrLinux = ['Windows', 'Linux', 'ChromeOS'].includes(osFromUa(navigator.userAgent));
 
   let results: Check[] = [];
+  let runId = 0;
+  let fpid = '';
+
+  // --- welcome banner -------------------------------------------------------------------------
+  $('fpw-close').addEventListener('click', () => {
+    document.documentElement.classList.add('fp-welcome-closed');
+    // Drop the parameter so a reload shows the plain page (nothing is stored anywhere).
+    try { const u = new URL(location.href); u.searchParams.delete('welcome'); history.replaceState(history.state, '', u.toString()); } catch { /* ignore */ }
+    $('fp-verdict').setAttribute('tabindex', '-1');
+    $('fp-verdict').focus({ preventScroll: true });
+  });
+
+  // --- rendering ------------------------------------------------------------------------------
+  function el(tag: string, text: string, cls?: string) { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; }
 
   function render(c: Check) {
     const row = document.querySelector<HTMLElement>(`[data-check="${c.id}"]`);
     if (!row) return;
     row.dataset.status = c.status;
     row.querySelector<HTMLElement>('[data-badge]')!.textContent = LABEL[c.status];
+    row.querySelector<HTMLElement>('[data-glyph]')!.textContent = GLYPH[c.status];
     row.querySelector<HTMLElement>('[data-summary]')!.textContent = c.summary;
     const dl = row.querySelector<HTMLElement>('[data-details]')!;
     dl.replaceChildren();
     for (const [k, v] of c.details) {
-      const dt = document.createElement('dt'); dt.textContent = k;
-      const dd = document.createElement('dd'); dd.textContent = v;
-      dl.append(dt, dd);
+      const d = document.createElement('div');
+      d.append(el('dt', k), el('dd', v));
+      dl.append(d);
     }
     const fix = row.querySelector<HTMLElement>('[data-fix]')!;
-    const show = (c.status === 'problem' || c.status === 'warn') && FIX[c.id];
-    fix.hidden = !show;
-    if (show) {
+    const bad = c.status === 'problem' || c.status === 'warn';
+    fix.hidden = !bad;
+    if (bad) {
       fix.replaceChildren();
-      const a = document.createElement('a'); a.href = `#about-${c.id}`; a.textContent = T.page.howToFix;
-      fix.append(document.createTextNode(FIX[c.id] + ' '), a);
+      if (P.fix[c.id]) fix.append(document.createTextNode(P.fix[c.id] + ' '));
+      const a = document.createElement('a'); a.href = `#about-${c.id}`; a.textContent = P.howToFix + ' →';
+      fix.append(a);
     }
+    const det = row.querySelector('details')!;
+    if (bad) det.open = true;
+    groupSummary(row.closest<HTMLElement>('[data-group]')!);
+    progress();
+  }
+
+  function countOf(list: Check[]) {
+    const n = (k: string) => list.filter((r) => r.status === k).length;
+    return { pass: n('pass'), info: n('info') + n('na'), warn: n('warn'), problem: n('problem') };
+  }
+
+  function groupSummary(g: HTMLElement) {
+    const ids = Array.from(g.querySelectorAll<HTMLElement>('[data-check]')).map((r) => r.dataset.check);
+    const list = results.filter((r) => ids.includes(r.id));
+    const out = g.querySelector<HTMLElement>('[data-gsum]')!;
+    const jump = document.querySelector<HTMLElement>(`[data-jump="${g.dataset.group}"]`)!;
+    if (list.length < ids.length) { jump.dataset.status = 'running'; return; }
+    const k = countOf(list);
+    const parts = [];
+    if (k.problem) parts.push(P.problems(k.problem));
+    if (k.warn) parts.push(P.warnings(k.warn));
+    if (k.pass) parts.push(P.passed(k.pass));
+    if (k.info) parts.push(P.info(k.info));
+    out.textContent = parts.join(' · ');
+    const worst = list.reduce((w, r) => (RANK[r.status] > RANK[w] ? r.status : w), 'pass' as string);
+    out.dataset.status = worst; jump.dataset.status = worst;
+  }
+
+  function progress() {
+    if (card.dataset.state !== 'running') return;
+    $('fp-when').textContent = P.progress(results.length, TOTAL);
+    const frac = 0.12 + 0.88 * (results.length / TOTAL);
+    $('fp-arc').style.strokeDashoffset = String(RING * (1 - frac));
+  }
+
+  function setTile(k: string, v: string, sub = '', node?: Node) {
+    const t = document.querySelector<HTMLElement>(`[data-id="${k}"]`)!;
+    const vv = t.querySelector<HTMLElement>('[data-v]')!;
+    vv.replaceChildren();
+    if (node) vv.append(node);
+    vv.append(document.createTextNode(v || P.notAvailable));
+    vv.title = v;
+    const ss = t.querySelector<HTMLElement>('[data-s]')!;
+    ss.textContent = sub || ' ';
+    ss.title = sub;
+  }
+
+  function flag(cc: string): Node {
+    const code = cc.toUpperCase();
+    if (!isWindowsOrLinux && /^[A-Z]{2}$/.test(code)) {
+      return el('span', String.fromCodePoint(...[...code].map((ch) => 0x1f1a5 + ch.charCodeAt(0))) + ' ', 'fph-flag');
+    }
+    return el('span', code, 'fph-cc');
+  }
+
+  function localTiles(id: Identity) {
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* none */ }
+    const now = new Date();
+    const time = now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+    setTile('timezone', tz, `${fmtOffset(tz ? offsetOf(tz, now) : -now.getTimezoneOffset())} · ${P.localTime(time)}`);
+    const langs = (navigator.languages && navigator.languages.length ? [...navigator.languages] : [navigator.language]).filter(Boolean);
+    setTile('language', langs[0] || '', langs.length > 1 ? langs.slice(1, 4).join(', ') + (langs.length > 4 ? ` ${P.moreLangs(langs.length - 4)}` : '') : ' ');
+    setTile('system', [id.os, id.osVersion].filter(Boolean).join(' '), id.arch);
+    setTile('browser', [id.browser, id.version].filter(Boolean).join(' '), id.fullVersion);
+    const sc = window.screen;
+    setTile('screen', `${sc.width} × ${sc.height}`, `${Math.round((window.devicePixelRatio || 1) * 100) / 100}× · ${sc.colorDepth}-bit`);
+  }
+
+  function ipTiles(ip: IpInfo | null) {
+    if (!ip) {
+      for (const k of ['ip', 'location', 'network', 'connection']) setTile(k, '', '');
+      return;
+    }
+    setTile('ip', ip.ip, ip.version ? `IPv${ip.version}` : ip.ip.includes(':') ? 'IPv6' : 'IPv4');
+    const country = ip.countryName || ip.country || '';
+    setTile('location', [ip.city, country].filter(Boolean).join(', '), ip.region || '', ip.country ? flag(ip.country) : undefined);
+    setTile('network', ip.org || (ip.asn ? `AS${ip.asn}` : ''), ip.org && ip.asn ? `AS${ip.asn}` : '');
+    const conn = ip.datacenter === true ? P.connHosting : ip.datacenter === false ? P.connHome : P.connUnknown;
+    const tile = document.querySelector<HTMLElement>('[data-id="connection"]')!;
+    tile.dataset.conn = ip.datacenter === true ? 'warn' : ip.datacenter === false ? 'pass' : 'na';
+    setTile('connection', conn, P.connHint, el('span', '', 'fph-dot'));
   }
 
   function summarize() {
-    const n = (s: string) => results.filter((r) => r.status === s).length;
-    const p = n('problem'), w = n('warn'), ok = n('pass') + n('info');
-    const pill = document.getElementById('fp-pill')!;
-    const text = document.getElementById('fp-sumtext')!;
-    const card = document.getElementById('fp-card')!;
-    const parts = [];
-    if (p) parts.push(T.page.problems(p));
-    if (w) parts.push(T.page.warnings(w));
-    parts.push(T.page.passed(ok));
-    pill.textContent = p || w ? parts.join(' · ') : T.page.allClear;
-    pill.className = `fpc-pill ${p ? 'fpc-pill-problem' : w ? 'fpc-pill-warn' : 'fpc-pill-pass'}`;
-    text.textContent = p
-      ? T.page.sumProblem
-      : w
-        ? T.page.sumWarn
-        : T.page.sumPass;
-    card.dataset.state = p ? 'problem' : w ? 'warn' : 'pass';
-    document.getElementById('fp-cta')!.hidden = !(p || w);
-    const d = new Date();
-    document.getElementById('fp-when')!.textContent = T.page.checked(d.toLocaleString(lang === 'en' ? undefined : lang, { dateStyle: 'medium', timeStyle: 'short' }));
+    const k = countOf(results);
+    const p = k.problem, w = k.warn;
+    const score = Math.max(0, 100 - 20 * p - 6 * w);
+    const state = p ? 'problem' : w ? 'warn' : 'pass';
+    card.dataset.state = state;
+    $('fp-score').textContent = String(score);
+    $('fp-arc').style.strokeDashoffset = String(RING * (1 - score / 100));
+    $('fp-arc').setAttribute('aria-label', P.scoreOf(score));
+    $('fp-verdict').textContent = p || w ? P.verdictNotice(p + w) : P.verdictPass;
+    $('fp-sumtext').textContent = p ? P.sumProblem : w ? P.sumWarn : P.sumPass;
+    for (const [key, n] of Object.entries(k)) {
+      const li = document.querySelector<HTMLElement>(`.fph-count[data-k="${key}"]`)!;
+      li.querySelector('[data-count]')!.textContent = String(n);
+      li.querySelector('[data-clabel]')!.textContent = P.countLabel[key](n);
+      li.dataset.zero = String(n === 0);
+    }
+    $('fp-cta').hidden = !(p || w) || document.documentElement.classList.contains('fp-welcome');
+    $('fp-when').textContent = P.checked(new Date().toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' }));
+  }
+
+  function reset() {
+    results = [];
+    card.dataset.state = 'running';
+    $('fp-verdict').textContent = P.verdictRunning;
+    $('fp-sumtext').textContent = $('fp-sumtext').dataset.wait || $('fp-sumtext').textContent || '';
+    $('fp-score').textContent = '··';
+    $('fp-cta').hidden = true;
+    document.querySelectorAll<HTMLElement>('.fph-count [data-count]').forEach((b) => { b.textContent = '–'; });
+    document.querySelectorAll<HTMLElement>('.fph-count').forEach((b) => { delete b.dataset.zero; });
+    for (const r of rows()) {
+      r.dataset.status = 'running';
+      r.querySelector<HTMLElement>('[data-badge]')!.textContent = LABEL.running;
+      r.querySelector<HTMLElement>('[data-glyph]')!.textContent = '';
+    }
+    document.querySelectorAll<HTMLElement>('[data-jump]').forEach((j) => { j.dataset.status = 'running'; });
+    progress();
   }
 
   async function run() {
-    results = [];
-    document.querySelectorAll<HTMLElement>('[data-check]').forEach((r) => { r.dataset.status = 'running'; r.querySelector<HTMLElement>('[data-badge]')!.textContent = LABEL.running; });
-    const pill = document.getElementById('fp-pill')!;
-    pill.className = 'fpc-pill fpc-pill-running'; pill.textContent = T.page.checking;
-    document.getElementById('fp-cta')!.hidden = true;
-    const add = (c: Check) => { results.push(c); render(c); return c; };
-
-    // Local checks first (instant), the network ones as they arrive.
-    add(checkAutomation());
-    add(checkHardware());
-    const ua = checkUserAgent().then(add);
-    const canvas = checkCanvas().then(add);
-    const webgl = checkWebGl().then(add);
+    const me = ++runId;
+    reset();
+    const add = (c: Check) => { if (me !== runId) return c; results.push(c); render(c); return c; };
+    // Local checks first (instant), then the slower ones and the network ones as they arrive.
+    [checkAutomation(), checkHardware(), checkPlugins(), checkDisplay(), checkInput(), checkBattery(), checkPrivacySignals(), checkCookies()].forEach(add);
+    const idp = identity().then((id) => { if (me === runId) localTiles(id); });
+    const jobs: Promise<unknown>[] = [
+      checkUserAgent().then(add), checkCanvas().then(add), checkWebGl().then(add).then(() => checkWebGpu()).then(add),
+      checkWebGlParams().then(add), checkAudio().then(add), checkFonts().then(add), checkVoices().then(add), checkMedia().then(add),
+      checkStorage().then(add), checkHeadless().then(add), idp,
+    ];
     const ip = await lookupIp();
+    if (me !== runId) return;
+    ipTiles(ip);
     add(checkIp(ip));
     add(checkTimezone(ip));
     add(checkLanguage(ip));
-    document.getElementById('fp-attr')!.textContent = ip?.attribution ? T.page.attribution : '';
-    await Promise.all([ua, canvas, webgl, checkWebRtc(ip).then(add)]);
+    $('fp-attr').textContent = ip?.attribution ? P.attribution : '';
+    await Promise.all([...jobs, checkWebRtc(ip).then(add)]);
+    if (me !== runId) return;
     summarize();
+    const f = await fingerprintId(results);
+    fpid = f.id;
+    $('fp-id').textContent = f.id;
+    $('fp-idx').textContent = P.fpIdExplain(f.parts);
   }
 
-  document.getElementById('fp-rerun')!.addEventListener('click', () => { run(); });
-  document.getElementById('fp-copy')!.addEventListener('click', async () => {
-    const order = Array.from(document.querySelectorAll<HTMLElement>('[data-check]')).map((r) => r.dataset.check);
-    const lines = [T.page.copyTitle(document.getElementById('fp-pill')!.textContent || ''), T.page.url, ''];
-    for (const id of order) {
-      const c = results.find((r) => r.id === id);
-      if (!c) continue;
-      lines.push(`[${LABEL[c.status]}] ${c.title}: ${c.summary}`);
-      for (const [k, v] of c.details) lines.push(`    ${k}: ${v}`);
+  // --- actions --------------------------------------------------------------------------------
+  function flash(text: string) {
+    const s = $('fp-copied'); s.textContent = text; s.classList.add('on');
+    setTimeout(() => { s.classList.remove('on'); s.textContent = ''; }, 2000);
+  }
+  async function copy(text: string) {
+    try { await navigator.clipboard.writeText(text); flash($('fp-copied').dataset.text || '✓'); } catch { /* clipboard refused */ }
+  }
+
+  $('fp-rerun').addEventListener('click', () => { run(); });
+  $('fp-copyid').addEventListener('click', () => { if (fpid) copy(fpid); });
+  $('fp-copy').addEventListener('click', () => {
+    const lines = [P.copyTitle($('fp-verdict').textContent || ''), P.url, $('fp-when').textContent || '', ''];
+    lines.push(`${$('fp-score').textContent}/100 · ` + Array.from(document.querySelectorAll<HTMLElement>('.fph-count'))
+      .map((li) => `${li.querySelector('[data-count]')!.textContent} ${li.querySelector('[data-clabel]')!.textContent}`).join(' · '));
+    if (fpid) lines.push(P.fingerprintIdCopy(fpid));
+    lines.push('', `## ${P.whatSitesSee}`);
+    for (const t of document.querySelectorAll<HTMLElement>('.fph-tile')) {
+      const v = t.querySelector('[data-v]')!.textContent?.trim();
+      const sub = t.querySelector('[data-s]')!.textContent?.trim();
+      lines.push(`${t.querySelector('dt')!.textContent}: ${v}${sub ? ` (${sub})` : ''}`);
     }
-    try {
-      await navigator.clipboard.writeText(lines.join('\n'));
-      const s = document.getElementById('fp-copied')!; s.hidden = false; setTimeout(() => { s.hidden = true; }, 2000);
-    } catch { /* clipboard refused */ }
+    for (const g of document.querySelectorAll<HTMLElement>('[data-group]')) {
+      lines.push('', `## ${g.querySelector('h2')!.textContent}`);
+      for (const r of g.querySelectorAll<HTMLElement>('[data-check]')) {
+        const c = results.find((x) => x.id === r.dataset.check);
+        if (!c) continue;
+        lines.push(`[${LABEL[c.status]}] ${c.title}: ${c.summary}`);
+        for (const [k, v] of c.details) lines.push(`    ${k}: ${v}`);
+      }
+    }
+    copy(lines.join('\n'));
   });
+  $('fp-sumtext').dataset.wait = $('fp-sumtext').textContent || '';
   run();
 </script>
 
 <style>
   /* The tool section follows the system's light or dark mode (the rest of the site is light). */
   .fpc-wrap {
-    --fp-bg: linear-gradient(#fff, #f7f9fd); --fp-card: #fff; --fp-line: var(--color-line); --fp-ink: var(--color-ink); --fp-body: var(--color-body);
-    --fp-muted: var(--color-muted); --fp-sunken: #f7f8fa; --fp-pass: #0d7f74; --fp-pass-bg: #e6f6f4; --fp-info: #155dfc; --fp-info-bg: #eef4ff;
+    --fp-bg: linear-gradient(#f5f8ff, #fff 420px); --fp-card: #fff; --fp-line: var(--color-line); --fp-line-2: #eef0f4; --fp-ink: var(--color-ink);
+    --fp-body: var(--color-body); --fp-muted: var(--color-muted); --fp-sunken: #f7f9fc; --fp-tile: #f8fafd; --fp-hover: #f7f9fc;
+    --fp-pass: #0d7f74; --fp-pass-bg: #e6f6f4; --fp-info: #155dfc; --fp-info-bg: #eef4ff;
     --fp-warn: #a15c00; --fp-warn-bg: #fff4e0; --fp-bad: #c0262d; --fp-bad-bg: #fdecec; --fp-na: #6b7280; --fp-na-bg: #f1f3f5;
-    background: var(--fp-bg); padding-top: 40px;
+    --fp-skel: #e9edf3; --fp-skel-hi: #f5f7fa; --fp-shadow: 0 1px 2px #0f172a0d, 0 24px 48px -28px #0f172a33;
+    background: var(--fp-bg); padding: 32px 0 64px;
   }
   @media (prefers-color-scheme: dark) {
     .fpc-wrap {
-      --fp-bg: linear-gradient(#0b1120, #0f172a); --fp-card: #111a2e; --fp-line: #24324a; --fp-ink: #f1f5f9; --fp-body: #c7cfdc;
-      --fp-muted: #9aa4b8; --fp-sunken: #0d1526; --fp-pass: #34d399; --fp-pass-bg: rgba(52,211,153,.12); --fp-info: #7cc4ff; --fp-info-bg: rgba(124,196,255,.12);
+      --fp-bg: linear-gradient(#0b1120, #0f172a); --fp-card: #111a2e; --fp-line: #24324a; --fp-line-2: #1c2840; --fp-ink: #f1f5f9; --fp-body: #c7cfdc;
+      --fp-muted: #9aa4b8; --fp-sunken: #0d1526; --fp-tile: #0e1729; --fp-hover: #14203a;
+      --fp-pass: #34d399; --fp-pass-bg: rgba(52,211,153,.12); --fp-info: #7cc4ff; --fp-info-bg: rgba(124,196,255,.12);
       --fp-warn: #fbbf24; --fp-warn-bg: rgba(251,191,36,.12); --fp-bad: #f87171; --fp-bad-bg: rgba(248,113,113,.13); --fp-na: #9aa4b8; --fp-na-bg: rgba(154,164,184,.12);
+      --fp-skel: #1a2640; --fp-skel-hi: #22314f; --fp-shadow: 0 1px 2px #0006, 0 24px 48px -28px #000c;
     }
     .fpc-wrap :global(.btn-outline) { background: transparent; color: #cfe0ff; border-color: #33415c; }
-    .fpc-logo :global(.text-ink) { color: #fff !important; }
   }
-  .fpc { min-width: 0; background: var(--fp-card); border: 1px solid var(--fp-line); border-radius: 20px; box-shadow: var(--shadow-frame-sm); overflow: hidden; max-width: 880px; margin-inline: auto; }
-  .fpc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--fp-line); }
-  .fpc-headtext { text-align: right; }
-  .fpc-title { font: 800 18px/1.3 var(--font-display); color: var(--fp-ink); letter-spacing: -0.3px; }
-  .fpc-sub { font-size: 13px; color: var(--fp-muted); }
-  .fpc-summary { padding: 20px 24px; border-bottom: 1px solid var(--fp-line); background: var(--fp-sunken); }
-  .fpc-pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 6px 14px; font: 700 16px/1.4 var(--font-display); }
-  .fpc-pill-running { background: var(--fp-na-bg); color: var(--fp-na); }
-  .fpc-pill-pass { background: var(--fp-pass-bg); color: var(--fp-pass); }
-  .fpc-pill-warn { background: var(--fp-warn-bg); color: var(--fp-warn); }
-  .fpc-pill-problem { background: var(--fp-bad-bg); color: var(--fp-bad); }
-  .fpc-sumtext { margin-top: 8px; font-size: 15px; color: var(--fp-body); }
-  .fpc-list { list-style: none; margin: 0; padding: 0; }
-  .fpc-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 16px 24px; border-bottom: 1px solid var(--fp-line); }
-  .fpc-badge { align-self: start; text-align: center; border-radius: 8px; padding: 3px 8px; font: 700 12.5px/1.5 var(--font-sans); letter-spacing: .02em; background: var(--fp-na-bg); color: var(--fp-na); }
-  .fpc-row[data-status='pass'] .fpc-badge { background: var(--fp-pass-bg); color: var(--fp-pass); }
-  .fpc-row[data-status='info'] .fpc-badge { background: var(--fp-info-bg); color: var(--fp-info); }
-  .fpc-row[data-status='warn'] .fpc-badge { background: var(--fp-warn-bg); color: var(--fp-warn); }
-  .fpc-row[data-status='problem'] .fpc-badge { background: var(--fp-bad-bg); color: var(--fp-bad); }
-  .fpc-name { font: 700 16px/1.4 var(--font-display); color: var(--fp-ink); }
-  .fpc-text { margin-top: 2px; font-size: 15px; line-height: 1.55; color: var(--fp-body); }
-  .fpc-details { margin-top: 8px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 12px; font-size: 13px; line-height: 1.5; }
-  .fpc-details:empty { display: none; }
-  .fpc-details :global(dt) { color: var(--fp-muted); }
-  .fpc-details :global(dd) { color: var(--fp-ink); font-family: var(--font-mono); font-size: 12.5px; overflow-wrap: anywhere; min-width: 0; }
-  .fpc-fix { margin-top: 8px; font-size: 13.5px; color: var(--fp-body); border-left: 3px solid var(--color-primary); padding-left: 10px; }
-  .fpc-fix :global(a) { color: var(--fp-info); font-weight: 600; }
-  .fpc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 12px 24px; font-size: 12.5px; color: var(--fp-muted); }
-  .fpc-actions { max-width: 880px; margin: 18px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .fpc-actions :global(.btn) { gap: 6px; }
-  .fpc-copied { font-size: 14px; color: var(--fp-pass); font-weight: 600; }
-  .fpc-privacy { max-width: 880px; margin: 16px auto 0; display: flex; gap: 10px; font-size: 14px; line-height: 1.6; color: var(--fp-body); background: var(--fp-card); border: 1px solid var(--fp-line); border-radius: 14px; padding: 14px 16px; }
+  .fpc-container { width: 100%; max-width: 1040px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
+
+  /* Welcome mode: the banner replaces the page hero. */
+  .fp-welcome-h1, .fpw { display: none; }
+  :global(html.fp-welcome) .fp-pagehero { display: none; }
+  :global(html.fp-welcome) .fp-welcome-h1 { display: block; }
+  :global(html.fp-welcome) .fpw { display: grid; }
+  :global(html.fp-welcome-closed) .fpw { display: none; }
+  .fpw {
+    grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 16px; align-items: start; margin-bottom: 18px; padding: 20px 22px;
+    border-radius: 18px; border: 1px solid transparent; color: var(--fp-body);
+    background: linear-gradient(var(--fp-card), var(--fp-card)) padding-box, linear-gradient(120deg, #34d399, #155dfc 50%, #9810fa) border-box;
+    box-shadow: var(--fp-shadow);
+  }
+  .fpw-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #10b981, #0d9488); box-shadow: 0 8px 18px -8px #0d9488; }
+  .fpw-title { font: 800 19px/1.3 var(--font-display); color: var(--fp-ink); letter-spacing: -.3px; }
+  .fpw-text { margin-top: 3px; font-size: 15px; line-height: 1.55; }
+  .fpw-steps { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fpw-steps li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; background: var(--fp-sunken); border: 1px solid var(--fp-line-2); border-radius: 12px; padding: 10px 12px; }
+  .fpw-n { flex: none; width: 22px; height: 22px; border-radius: 99px; display: grid; place-items: center; font: 700 12px/1 var(--font-display); color: #fff; background: var(--color-primary); margin-top: 1px; }
+  .fpw-close { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--fp-muted); background: transparent; border: 1px solid var(--fp-line); cursor: pointer; }
+  .fpw-close:hover { color: var(--fp-ink); background: var(--fp-hover); }
+
+  /* Results hero */
+  .fph { border-radius: 22px; overflow: hidden; background: var(--fp-card); border: 1px solid var(--fp-line); box-shadow: var(--fp-shadow); }
+  .fph-band {
+    --ring: #7cc4ff; position: relative; color: #e7ecf5; padding: 26px 28px 22px; display: grid; gap: 20px 28px;
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'verdict actions' 'counts counts';
+    background:
+      radial-gradient(520px 260px at 8% -10%, rgba(21, 93, 252, .42), transparent 65%),
+      radial-gradient(460px 260px at 100% 0%, rgba(152, 16, 250, .30), transparent 62%),
+      radial-gradient(400px 200px at 60% 120%, rgba(56, 189, 248, .16), transparent 70%),
+      linear-gradient(135deg, #0b1120, #121a3a 60%, #1a1446);
+  }
+  .fph[data-state='pass'] .fph-band { --ring: #34d399; }
+  .fph[data-state='warn'] .fph-band { --ring: #fbbf24; }
+  .fph[data-state='problem'] .fph-band { --ring: #f87171; }
+  .fph-verdict { grid-area: verdict; display: flex; align-items: center; gap: 22px; min-width: 0; }
+  .fph-ring { position: relative; flex: none; width: 120px; height: 120px; }
+  .fph-ring svg { transform: rotate(-90deg); display: block; }
+  .ring-track { fill: none; stroke: rgba(255, 255, 255, .1); stroke-width: 9; }
+  .ring-arc { fill: none; stroke: var(--ring); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset .9s cubic-bezier(.2, .8, .2, 1), stroke .4s; }
+  .fph[data-state='running'] .fph-ring svg { animation: fp-spin 1.6s linear infinite; }
+  @keyframes fp-spin { to { transform: rotate(270deg); } }
+  .ring-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+  .ring-num b { font: 800 34px/1 var(--font-display); color: #fff; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .ring-num small { margin-top: 5px; font: 600 10.5px/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: #9fb0cc; }
+  .fph-vtext { min-width: 0; }
+  .fph-when { font: 600 12px/1.4 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: #9fb0cc; }
+  .fph-title { margin-top: 6px; font: 800 clamp(23px, 3vw, 31px)/1.15 var(--font-display); letter-spacing: -.7px; color: #fff; outline: none; }
+  .fph-sub { margin-top: 8px; font-size: 15px; line-height: 1.55; color: #c3cde0; max-width: 56ch; min-height: 3.1em; }
+  .fph-actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; justify-content: flex-end; position: relative; }
+  .fbtn { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 8px 16px; font: 600 14.5px/22px var(--font-sans); cursor: pointer; border: 1px solid transparent; white-space: nowrap; transition: background .15s, border-color .15s; }
+  .fbtn-light { background: #fff; color: #0f172a; }
+  .fbtn-light:hover { background: #e8eefc; }
+  .fbtn-ghost { background: rgba(255, 255, 255, .06); color: #fff; border-color: rgba(255, 255, 255, .22); }
+  .fbtn-ghost:hover { background: rgba(255, 255, 255, .12); }
+  .fbtn:focus-visible, .fpw-close:focus-visible, .fph-fpcopy:focus-visible, .fpc-jump a:focus-visible, .fpr summary:focus-visible { outline: 2px solid #7cc4ff; outline-offset: 2px; }
+  .fph-copied { position: absolute; right: 0; top: calc(100% + 6px); font: 600 13px/1 var(--font-sans); color: #6ee7b7; opacity: 0; transition: opacity .2s; }
+  .fph-copied.on { opacity: 1; }
+  .fph-counts { grid-area: counts; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .fph-count { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .09); font-size: 14px; color: #c3cde0; }
+  .fph-count b { font: 800 22px/1 var(--font-display); color: #fff; font-variant-numeric: tabular-nums; }
+  .fph-cico { flex: none; width: 24px; height: 24px; border-radius: 99px; display: grid; place-items: center; font: 800 13px/1 var(--font-sans); }
+  .fph-count[data-k='pass'] .fph-cico { background: rgba(52, 211, 153, .18); color: #34d399; }
+  .fph-count[data-k='info'] .fph-cico { background: rgba(124, 196, 255, .18); color: #7cc4ff; }
+  .fph-count[data-k='warn'] .fph-cico { background: rgba(251, 191, 36, .18); color: #fbbf24; }
+  .fph-count[data-k='problem'] .fph-cico { background: rgba(248, 113, 113, .18); color: #f87171; }
+  .fph-count[data-k='warn'][data-zero='false'] { border-color: rgba(251, 191, 36, .45); background: rgba(251, 191, 36, .08); }
+  .fph-count[data-k='problem'][data-zero='false'] { border-color: rgba(248, 113, 113, .5); background: rgba(248, 113, 113, .09); }
+  .fph-count[data-zero='true'] { opacity: .62; }
+
+  .fph-body { padding: 22px 28px 6px; }
+  .fph-h { font: 600 12px/1.4 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--fp-muted); }
+  .fph-grid { margin: 12px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .fph-tile { min-width: 0; padding: 12px 14px; border-radius: 14px; background: var(--fp-tile); border: 1px solid var(--fp-line-2); }
+  .fph-tile dt { font-size: 12.5px; color: var(--fp-muted); }
+  .fph-tile dd { margin: 3px 0 0; min-width: 0; }
+  .fph-v, .fph-s { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fph-v { font: 700 16px/24px var(--font-display); color: var(--fp-ink); letter-spacing: -.2px; }
+  .fph-tile[data-id='ip'] .fph-v { font: 600 15px/24px var(--font-mono); letter-spacing: 0; }
+  .fph-s { font-size: 12.5px; line-height: 19px; color: var(--fp-muted); }
+  :global(.fph-cc) { display: inline-grid; place-items: center; min-width: 26px; height: 18px; padding: 0 4px; margin-right: 7px; vertical-align: 2px; border-radius: 4px; font: 700 10.5px/1 var(--font-mono); letter-spacing: .04em; color: #fff; background: linear-gradient(135deg, #155dfc, #9810fa); }
+  :global(.fph-flag) { margin-right: 2px; }
+  :global(.fph-dot) { display: inline-block; width: 9px; height: 9px; border-radius: 99px; margin-right: 8px; vertical-align: 1px; background: var(--fp-na); }
+  .fph-tile[data-conn='pass'] :global(.fph-dot) { background: var(--fp-pass); box-shadow: 0 0 0 3px var(--fp-pass-bg); }
+  .fph-tile[data-conn='warn'] :global(.fph-dot) { background: var(--fp-warn); box-shadow: 0 0 0 3px var(--fp-warn-bg); }
+
+  .fph-fp { margin: 16px 28px 24px; padding: 14px 16px; border-radius: 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 22px; align-items: center; border: 1px dashed color-mix(in srgb, var(--color-primary) 40%, var(--fp-line)); background: color-mix(in srgb, var(--fp-info-bg) 60%, var(--fp-card)); }
+  .fph-fpmain { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .fph-fpico { flex: none; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #155dfc, #9810fa); }
+  .fph-fplabel { font-size: 12.5px; color: var(--fp-muted); }
+  .fph-fpid { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .fph-fpid code { font: 700 18px/26px var(--font-mono); letter-spacing: .06em; color: var(--fp-ink); min-width: 19ch; }
+  .fph-fpcopy { font: 600 12.5px/1 var(--font-sans); color: var(--fp-info); background: transparent; border: 1px solid var(--fp-line); border-radius: 99px; padding: 6px 10px; cursor: pointer; }
+  .fph-fpcopy:hover { background: var(--fp-hover); }
+  .fph-fpx { font-size: 13.5px; line-height: 1.5; color: var(--fp-body); }
+
+  /* Skeletons (fixed sizes, so nothing moves when results arrive) */
+  .skel { display: inline-block; vertical-align: middle; border-radius: 6px; background: linear-gradient(90deg, var(--fp-skel), var(--fp-skel-hi), var(--fp-skel)); background-size: 200% 100%; animation: fp-shimmer 1.4s ease-in-out infinite; }
+  .skel-v { width: 62%; height: 14px; }
+  .skel-s { width: 40%; height: 10px; }
+  .skel-id { width: 19ch; height: 16px; }
+  .skel-line { width: min(420px, 80%); height: 11px; }
+  .skel-g { width: 110px; height: 11px; }
+  @keyframes fp-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+  .fpc-privline { margin: 14px 4px 0; display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; color: var(--fp-muted); }
+  .fpc-privline :global(svg) { margin-top: 2px; color: var(--fp-pass); }
+  .fpc-privline a { color: var(--fp-info); font-weight: 600; }
+
+  .fpc-jump { margin: 26px 0 6px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .fpc-jump a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 99px; font: 600 13.5px/20px var(--font-sans); color: var(--fp-ink); background: var(--fp-card); border: 1px solid var(--fp-line); text-decoration: none; white-space: nowrap; }
+  .fpc-jump a:hover { border-color: var(--color-primary); }
+  .dot { width: 8px; height: 8px; border-radius: 99px; background: var(--fp-skel); }
+  [data-status='pass'] > .dot { background: var(--fp-pass); }
+  [data-status='info'] > .dot, [data-status='na'] > .dot { background: var(--fp-info); }
+  [data-status='warn'] > .dot { background: var(--fp-warn); }
+  [data-status='problem'] > .dot { background: var(--fp-bad); }
+
+  /* Groups and rows */
+  .fpg { margin-top: 18px; background: var(--fp-card); border: 1px solid var(--fp-line); border-radius: 18px; box-shadow: var(--fp-shadow); overflow: hidden; scroll-margin-top: 88px; }
+  .fpg-head { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--fp-line); background: var(--fp-sunken); }
+  .fpg-ico { width: 38px; height: 38px; border-radius: 11px; }
+  .fpg-title { font: 800 18px/1.3 var(--font-display); color: var(--fp-ink); letter-spacing: -.3px; }
+  .fpg-desc { margin-top: 1px; font-size: 13.5px; line-height: 1.45; color: var(--fp-muted); }
+  .fpg-sum { flex: none; font: 600 13px/1.4 var(--font-sans); color: var(--fp-muted); text-align: right; }
+  .fpg-sum[data-status='warn'] { color: var(--fp-warn); }
+  .fpg-sum[data-status='problem'] { color: var(--fp-bad); }
+  .fpg-sum[data-status='pass'] { color: var(--fp-pass); }
+  .fpg-list { list-style: none; margin: 0; padding: 0; }
+  .fpr + .fpr { border-top: 1px solid var(--fp-line-2); }
+  .fpr summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 118px minmax(0, 1fr) 20px; gap: 14px; align-items: start; padding: 14px 20px; }
+  .fpr summary::-webkit-details-marker { display: none; }
+  .fpr summary:hover { background: var(--fp-hover); }
+  .fpb { justify-self: start; display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; padding: 3px 10px 3px 4px; font: 700 12.5px/18px var(--font-sans); background: var(--fp-na-bg); color: var(--fp-na); margin-top: 1px; white-space: nowrap; }
+  .fpb-i { width: 18px; height: 18px; border-radius: 99px; display: grid; place-items: center; font: 800 11px/1 var(--font-sans); color: #fff; background: var(--fp-na); }
+  .fpr[data-status='running'] .fpb-i { background: transparent; border: 2px solid var(--fp-skel-hi); border-top-color: var(--fp-info); animation: fp-spin2 .9s linear infinite; }
+  @keyframes fp-spin2 { to { transform: rotate(360deg); } }
+  .fpr[data-status='pass'] .fpb { background: var(--fp-pass-bg); color: var(--fp-pass); }
+  .fpr[data-status='pass'] .fpb-i { background: var(--fp-pass); }
+  .fpr[data-status='info'] .fpb { background: var(--fp-info-bg); color: var(--fp-info); }
+  .fpr[data-status='info'] .fpb-i { background: var(--fp-info); }
+  .fpr[data-status='warn'] .fpb { background: var(--fp-warn-bg); color: var(--fp-warn); }
+  .fpr[data-status='warn'] .fpb-i { background: var(--fp-warn); }
+  .fpr[data-status='problem'] .fpb { background: var(--fp-bad-bg); color: var(--fp-bad); }
+  .fpr[data-status='problem'] .fpb-i { background: var(--fp-bad); }
+  @media (prefers-color-scheme: dark) { .fpb-i { color: #0b1120; } }
+  .fpr-main { min-width: 0; display: flex; flex-direction: column; }
+  .fpr-name { font: 700 15.5px/1.4 var(--font-display); color: var(--fp-ink); }
+  .fpr-sum { margin-top: 2px; font-size: 14.5px; line-height: 1.55; color: var(--fp-body); min-height: 22px; }
+  .fpr-chev { width: 18px; height: 18px; margin-top: 3px; fill: none; stroke: var(--fp-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+  .fpr details[open] .fpr-chev { transform: rotate(180deg); }
+  .fpr-more { padding: 0 20px 16px calc(20px + 118px + 14px); }
+  .fpr-details { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; padding: 12px 14px; border-radius: 12px; background: var(--fp-sunken); border: 1px solid var(--fp-line-2); }
+  .fpr-details:empty { display: none; }
+  .fpr-details :global(div) { min-width: 0; }
+  .fpr-details :global(dt) { font-size: 12px; color: var(--fp-muted); }
+  .fpr-details :global(dd) { margin: 0; color: var(--fp-ink); font: 500 12.5px/1.5 var(--font-mono); overflow-wrap: anywhere; }
+  .fpr-fix { margin-top: 10px; font-size: 13.5px; line-height: 1.55; color: var(--fp-body); border-left: 3px solid var(--color-primary); padding-left: 10px; }
+  .fpr-fix :global(a) { color: var(--fp-info); font-weight: 600; white-space: nowrap; }
+
+  .fpc-privacy { margin: 22px 0 0; display: flex; gap: 10px; font-size: 14px; line-height: 1.6; color: var(--fp-body); background: var(--fp-card); border: 1px solid var(--fp-line); border-radius: 14px; padding: 14px 16px; scroll-margin-top: 88px; }
   .fpc-privacy :global(b) { color: var(--fp-ink); }
-  .fpc-privacy :global(svg) { margin-top: 3px; color: var(--fp-pass); }
-  .fpc-cta { max-width: 880px; margin: 16px auto 0; display: flex; flex-direction: column; gap: 14px; border-radius: 16px; padding: 18px 20px; background: var(--fp-info-bg); border: 1px solid var(--fp-line); }
+  .fpc-privacy :global(svg) { margin-top: 4px; color: var(--fp-pass); }
+  .fpc-attr { margin: 10px 4px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 12.5px; color: var(--fp-muted); }
+  .fpc-cta { margin: 16px 0 0; display: flex; flex-direction: column; gap: 14px; border-radius: 16px; padding: 18px 20px; background: var(--fp-info-bg); border: 1px solid var(--fp-line); }
   .fpc-cta[hidden] { display: none; }
   @media (min-width: 720px) { .fpc-cta { flex-direction: row; align-items: center; justify-content: space-between; } }
   .fpc-cta-title { font: 800 17px/1.35 var(--font-display); color: var(--fp-ink); }
   .fpc-cta-text { margin-top: 4px; font-size: 14.5px; line-height: 1.55; color: var(--fp-body); }
+
+  /* Explanations */
+  .fpx-group { margin-top: 40px; }
+  .fpx-gtitle { display: flex; align-items: center; gap: 10px; font: 800 20px/1.3 var(--font-display); color: var(--color-ink); letter-spacing: -.3px; }
+  .fpx-gico { width: 30px; height: 30px; border-radius: 9px; }
+  .fpx-grid { margin-top: 14px; display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fpx-card { padding: 20px 22px; scroll-margin-top: 88px; }
+  .fpx-title { font: 700 17px/1.35 var(--font-display); color: var(--color-ink); }
+  .fpx-text { margin-top: 8px; font-size: 14.5px; line-height: 1.62; color: var(--color-body); }
+  .fpx-fix b { font-weight: 600; color: var(--color-ink); }
+
+  @media (max-width: 860px) {
+    .fph-band { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'verdict' 'counts' 'actions'; }
+    .fph-actions { justify-content: flex-start; }
+    .fph-copied { left: 0; right: auto; }
+    .fph-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fpw-steps { grid-template-columns: minmax(0, 1fr); }
+    .fpx-grid { grid-template-columns: minmax(0, 1fr); }
+    .fph-fp { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (max-width: 560px) {
-    .fpc-head, .fpc-summary, .fpc-row, .fpc-foot { padding-inline: 16px; }
-    .fpc-headtext { text-align: left; }
-    .fpc-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-    .fpc-badge { justify-self: start; }
-    .fpc-details { grid-template-columns: minmax(0, 1fr); }
-    .fpc-details :global(dt) { margin-top: 4px; }
+    .fpc-wrap { padding-top: 18px; }
+    .fpw { grid-template-columns: minmax(0, 1fr) auto; padding: 16px; }
+    .fpw-ico { display: none; }
+    .fpw-title { font-size: 17px; }
+    .fpw-text { font-size: 14px; }
+    .fpw-steps { gap: 4px; }
+    .fpw-steps li { background: none; border: 0; padding: 4px 0; font-size: 13.5px; }
+    .fph-band { padding: 20px 18px 18px; gap: 16px; }
+    .fph-verdict { gap: 16px; }
+    .fph-ring, .fph-ring svg { width: 92px; height: 92px; }
+    .ring-num b { font-size: 27px; }
+    .ring-num small { font-size: 9.5px; letter-spacing: .1em; }
+    .fph-sub { font-size: 14px; min-height: 0; }
+    .fph-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .fph-count { padding: 8px 12px; }
+    .fph-body { padding: 18px 16px 4px; }
+    .fph-grid { gap: 8px; }
+    .fph-tile { padding: 10px 12px; }
+    .fph-tile[data-id='ip'], .fph-tile[data-id='location'], .fph-tile[data-id='network'], .fph-tile[data-id='connection'], .fph-tile[data-id='screen'] { grid-column: 1 / -1; }
+    .fph-v { font-size: 15px; }
+    .fph-fp { margin: 14px 16px 18px; }
+    .fpc-jump { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 2px 16px 6px; scrollbar-width: none; }
+    .fpg-head { padding: 14px 16px; flex-wrap: wrap; }
+    .fpg-sum { width: 100%; text-align: left; padding-left: 52px; margin-top: -6px; }
+    .fpr summary { grid-template-columns: minmax(0, 1fr) 18px; gap: 6px 10px; padding: 14px 16px; }
+    .fpb { grid-column: 1; }
+    .fpr-chev { grid-column: 2; grid-row: 1; }
+    .fpr-main { grid-column: 1 / -1; }
+    .fpr-more { padding: 0 16px 14px; }
+    .fpr-details { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skel, .fph[data-state='running'] .fph-ring svg, .fpr[data-status='running'] .fpb-i { animation: none; }
+    .ring-arc, .fpr-chev { transition: none; }
   }
 </style>
