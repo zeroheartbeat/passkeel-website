@@ -26,7 +26,7 @@ Ein PassKeel-Profil ist ein eigener Browser mit eigenen Cookies, eigenem Verlauf
 
 Danach hört das An- und Abmelden auf. Öffnen Sie das Profil „Kochkanal“, und jedes Konto dieses Kanals ist schon angemeldet. Öffnen Sie „Shop“, und Sie sind in den Konten des Shops, ohne dass sich Sitzungen vermischen.
 
-Ein Profil ist in wenigen Sekunden angelegt. Wählen Sie unter **Profiles** (Profile) **New profile** (neues Profil) oder drücken Sie <kbd>N</kbd>. Nur der Name ist erforderlich. Wählen Sie **Create and open** (anlegen und öffnen), und ein neues Browserfenster öffnet sich, bereit für Ihre Anmeldung.
+Ein Profil ist in wenigen Sekunden angelegt. Wählen Sie unter **Browser profiles** (Browserprofile) **New browser profile** (Neues Browserprofil) oder drücken Sie <kbd>N</kbd>. Nur der Name ist erforderlich. Wählen Sie **Create and open** (anlegen und öffnen), und ein neues Browserfenster öffnet sich, bereit für Ihre Anmeldung.
 
 ## Das richtige Fenster auf einen Blick
 
@@ -62,7 +62,7 @@ Jedes offene Profil braucht Arbeitsspeicher, wie jeder Browser. Die Doku empfieh
 
 ## Desktop zum Schneiden, Laptop für unterwegs
 
-Viele Creator schneiden am Desktop und posten vom Laptop. Wenn Sie auf beiden bei PassKeel angemeldet sind, werden Ihre Profile verschlüsselt zwischen ihnen synchronisiert, mit Cookies, Anmeldungen und offenen Tabs.
+Viele Creator schneiden am Desktop und posten vom Laptop. Ab Solo, in jedem Tarif: Wenn Sie auf beiden bei PassKeel angemeldet sind, werden Ihre Profile verschlüsselt zwischen ihnen synchronisiert, mit Cookies, Anmeldungen und offenen Tabs. (In Free bleiben Profile auf einem Computer.)
 
 Ein synchronisiertes Profil ist immer nur auf einem Computer offen. Haben Sie „Shop“ am Desktop offen gelassen und öffnen es am Laptop, zeigt PassKeel, dass es auf einem anderen Computer offen ist. Wählen Sie **Ask to close it there** (dort schließen lassen): Ihr Desktop schließt es, speichert es und lädt die Änderungen hoch, und am Laptop öffnet es sich mit allem, was Sie gerade getan haben. Das dauert höchstens etwa eine Minute. Mit **Continue where I left off** bekommen Sie sogar die Tabs zurück, die Sie offen gelassen haben. Einzelheiten stehen in der Doku zur [Übergabe](/docs/sync/hand-over).
 
@@ -72,7 +72,7 @@ Das Profil behält auf beiden Computern dieselbe Geräteidentität. Ihre Konten 
 
 Wenn Ihnen jemand bei einer Marke hilft, prüfen Sie zuerst, ob die Plattform dieser Person eine eigene Rolle geben kann. Das ist meist der beste Weg: Sie meldet sich als sie selbst an, und Sie können sie später wieder entfernen.
 
-Geht das nicht, können Sie das Profil dieser Marke mit ihrem PassKeel-Konto teilen, statt ein Passwort weiterzugeben. Wählen Sie **Share…** (Teilen), fügen Sie ihre E-Mail-Adresse hinzu und belassen Sie das Recht bei **Open** (Öffnen). Das Profil muss synchronisiert sein, um geteilt zu werden, und Sie können die Freigabe jederzeit beenden. Die App nennt die Grenze offen: „Anyone who can open a profile can, with effort, copy its cookies. Share only with people you trust.“ (Wer ein Profil öffnen kann, kann mit etwas Aufwand seine Cookies kopieren. Teilen Sie nur mit Personen, denen Sie vertrauen.)
+Geht das nicht, können Sie das Profil dieser Marke mit ihrem PassKeel-Konto teilen, statt ein Passwort weiterzugeben. Wählen Sie **Share…** (Teilen), fügen Sie ihre E-Mail-Adresse hinzu und belassen Sie das Recht bei **Open** (Öffnen). Das Profil muss synchronisiert sein, um geteilt zu werden; dafür brauchen Sie Solo oder einen höheren Tarif. Sie können die Freigabe jederzeit beenden. Die App nennt die Grenze offen: „Anyone who can open a profile can, with effort, copy its cookies. Share only with people you trust.“ (Wer ein Profil öffnen kann, kann mit etwas Aufwand seine Cookies kopieren. Teilen Sie nur mit Personen, denen Sie vertrauen.)
 
 ## Die Marke schützen, die Geld bringt
 
@@ -93,10 +93,10 @@ Eines Ihrer Profile ist vermutlich wichtiger als die anderen: der Shop mit seine
 4. Legen Sie Startseiten für die Marken fest, die Sie jeden Tag gleich prüfen.
 5. Weisen Sie jeder Marke nur die Erweiterungen zu, die sie braucht.
 6. Schalten Sie **Lock with PIN** für das Profil ein, das mit Geld zu tun hat.
-7. Melden Sie sich auch am Laptop an, damit Ihre Profile Ihnen folgen.
+7. Melden Sie sich ab Solo auch am Laptop an, damit Ihre Profile Ihnen folgen.
 
 Für ähnliche Einrichtungen lesen Sie [Freelancer mit Konten mehrerer Kunden](/blog/freelancer-client-google-microsoft-accounts) und, wenn Sie zu einem Team wachsen, [eine Social-Media-Agentur führen](/blog/social-media-agency-client-profiles).
 
 ## Erste Schritte
 
-PassKeel ist kostenlos für den Einstieg, und der Tarif Free umfasst bis zu 5 Profile mit Sync und allen anderen Funktionen: genug für einen persönlichen Kanal und einige Marken. [Holen Sie es aus dem Microsoft Store](/download), erstellen Sie Ihr Konto und legen Sie ein Profil für Ihre erste Marke an. Melden Sie sich dann einmal an – und hören Sie auf, sich abzumelden.
+PassKeel ist kostenlos für den Einstieg, und der Tarif Free umfasst bis zu 5 Profile mit Proxys, Erweiterungen und PIN-Sperren: genug für einen persönlichen Kanal und einige Marken. Verschlüsselte Synchronisierung zwischen Ihren Computern gibt es ab Solo für 7 $ im Monat; siehe [Preise](/de/pricing). [Holen Sie es aus dem Microsoft Store](/download), erstellen Sie Ihr Konto und legen Sie ein Profil für Ihre erste Marke an. Melden Sie sich dann einmal an – und hören Sie auf, sich abzumelden.

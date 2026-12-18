@@ -26,7 +26,7 @@ Un perfil de PassKeel es un navegador aparte, con sus propias cookies, historial
 
 A partir de ahí, se acabó iniciar y cerrar sesión. Abra el perfil «Canal de cocina» y todas las cuentas de ese canal ya tienen la sesión iniciada. Abra «Tienda» y estará en las cuentas de la tienda, sin sesiones mezcladas.
 
-Crear un perfil lleva unos segundos. En **Profiles** (perfiles), elija **New profile** (nuevo perfil) o pulse <kbd>N</kbd>. Solo el nombre es obligatorio. Elija **Create and open** (crear y abrir) y se abrirá una nueva ventana del navegador, lista para iniciar sesión.
+Crear un perfil lleva unos segundos. En **Browser profiles** (perfiles de navegador), elija **New browser profile** (nuevo perfil de navegador) o pulse <kbd>N</kbd>. Solo el nombre es obligatorio. Elija **Create and open** (crear y abrir) y se abrirá una nueva ventana del navegador, lista para iniciar sesión.
 
 ## Que la ventana correcta salte a la vista
 
@@ -62,7 +62,7 @@ Cada perfil abierto usa memoria, como cualquier navegador. La documentación rec
 
 ## Escritorio para editar, portátil para salir
 
-Muchos creadores editan en una computadora de escritorio y publican desde un portátil. Si ha iniciado sesión en PassKeel en las dos, sus perfiles se sincronizan entre ellas, cifrados, con sus cookies, inicios de sesión y pestañas abiertas.
+Muchos creadores editan en una computadora de escritorio y publican desde un portátil. A partir de Solo, si ha iniciado sesión en PassKeel en las dos, sus perfiles se sincronizan entre ellas, cifrados, con sus cookies, inicios de sesión y pestañas abiertas. (Con Free, los perfiles se quedan en una sola computadora.)
 
 Un perfil sincronizado está abierto en una sola computadora a la vez. Si dejó «Tienda» abierto en el escritorio y lo abre en el portátil, PassKeel le indica que está abierto en otra computadora. Elija **Ask to close it there** (pedir que se cierre allí): la computadora de escritorio lo cierra, lo guarda y sube sus cambios, y se abre en el portátil con todo lo que acaba de hacer. Esto tarda como mucho alrededor de un minuto. Con **Continue where I left off**, incluso recupera las pestañas que dejó abiertas. La documentación sobre el [traspaso](/docs/sync/hand-over) da los detalles.
 
@@ -72,7 +72,7 @@ El perfil mantiene la misma identidad del dispositivo en ambas computadoras, as�
 
 Si alguien le ayuda con una marca, compruebe primero si la plataforma permite darle su propio rol. Suele ser la mejor opción: esa persona inicia sesión con su propia cuenta y usted puede quitarle el acceso más adelante.
 
-Si no es posible, puede compartir el perfil de esa marca con su cuenta de PassKeel en lugar de darle una contraseña. Elija **Share…** (compartir), añada su dirección de correo y deje el permiso en **Open** (abrir). El perfil debe estar sincronizado para poder compartirse, y puede dejar de compartirlo cuando quiera. La aplicación es clara sobre el límite: «Anyone who can open a profile can, with effort, copy its cookies. Share only with people you trust.» (Quien puede abrir un perfil puede, con algo de esfuerzo, copiar sus cookies. Comparta solo con personas de confianza.)
+Si no es posible, puede compartir el perfil de esa marca con su cuenta de PassKeel en lugar de darle una contraseña. Elija **Share…** (compartir), añada su dirección de correo y deje el permiso en **Open** (abrir). El perfil debe estar sincronizado para poder compartirse, así que hace falta Solo o un plan superior, y puede dejar de compartirlo cuando quiera. La aplicación es clara sobre el límite: «Anyone who can open a profile can, with effort, copy its cookies. Share only with people you trust.» (Quien puede abrir un perfil puede, con algo de esfuerzo, copiar sus cookies. Comparta solo con personas de confianza.)
 
 ## Proteger la marca que genera ingresos
 
@@ -93,10 +93,10 @@ Probablemente uno de sus perfiles importa más que los demás: la tienda con sus
 4. Defina páginas de inicio para las marcas que revisa igual todos los días.
 5. Asigne a cada marca solo las extensiones que necesita.
 6. Active **Lock with PIN** en el perfil que maneja dinero.
-7. Inicie sesión también en su portátil, para que sus perfiles le sigan.
+7. A partir de Solo, inicie sesión también en su portátil, para que sus perfiles le sigan.
 
 Para configuraciones parecidas, lea [freelancers con cuentas de varios clientes](/blog/freelancer-client-google-microsoft-accounts) y, si crece hasta formar un equipo, [cómo llevar una agencia de redes sociales](/blog/social-media-agency-client-profiles).
 
 ## Primeros pasos
 
-PassKeel es gratis para empezar, y el plan Free incluye hasta 5 perfiles con sincronización y todas las demás funciones: suficiente para un canal personal y algunas marcas. [Consígalo en Microsoft Store](/download), cree su cuenta y un perfil para su primera marca. Inicie sesión una vez y deje de cerrarla.
+PassKeel es gratis para empezar, y el plan Free incluye hasta 5 perfiles con proxies, extensiones y bloqueo con PIN: suficiente para un canal personal y algunas marcas. La sincronización cifrada entre sus computadoras empieza con Solo, por 7 $ al mes; consulte los [precios](/es/pricing). [Consígalo en Microsoft Store](/download), cree su cuenta y un perfil para su primera marca. Inicie sesión una vez y deje de cerrarla.

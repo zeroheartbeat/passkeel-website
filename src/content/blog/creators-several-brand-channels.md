@@ -26,7 +26,7 @@ A PassKeel profile is a separate browser with its own cookies, history, saved lo
 
 Once that's done, you stop signing in and out. Open the "Cooking channel" profile and every account of that channel is already signed in. Open "Shop", and you're in the shop's accounts, with no sessions mixed between them.
 
-Creating a profile takes a few seconds. In **Profiles**, choose **New profile** (or press <kbd>N</kbd>). Only the name is required. Choose **Create and open**, and a new browser window opens, ready for you to sign in.
+Creating a profile takes a few seconds. In **Browser profiles**, choose **New browser profile** (or press <kbd>N</kbd>). Only the name is required. Choose **Create and open**, and a new browser window opens, ready for you to sign in.
 
 ## Make the right window obvious
 
@@ -62,7 +62,7 @@ Each open profile uses memory, like any browser. The docs suggest planning for a
 
 ## Desktop for editing, laptop on the road
 
-Many creators edit on a desktop and post from a laptop. If you're signed in to PassKeel on both, your profiles sync between them, encrypted, with their cookies, logins and open tabs.
+Many creators edit on a desktop and post from a laptop. On Solo and every plan above it, if you're signed in to PassKeel on both, your profiles sync between them, encrypted, with their cookies, logins and open tabs. (On Free, profiles stay on one computer.)
 
 A synced profile is open on one computer at a time. If you left "Shop" open on your desktop and open it on your laptop, PassKeel shows that it's open on another computer. Choose **Ask to close it there**: your desktop closes it, saves it and uploads its changes, and it opens on the laptop with everything you just did. This takes about a minute at most. With **Continue where I left off**, you even get the tabs you left behind. The [hand-over docs](/docs/sync/hand-over) explain the details.
 
@@ -72,7 +72,7 @@ The profile keeps the same device identity on both computers, so your accounts s
 
 If someone helps you with one brand, first check whether the platform lets you give them their own role. That's usually the best way: they sign in as themselves and you can remove them later.
 
-When that isn't possible, you can share that brand's profile with their PassKeel account instead of handing over a password. Choose **Share…**, add their e-mail address and keep the permission at **Open**. The profile needs to be synced to be shared, and you can stop sharing at any time. The app is honest about the limit: "Anyone who can open a profile can, with effort, copy its cookies. Share only with people you trust."
+When that isn't possible, you can share that brand's profile with their PassKeel account instead of handing over a password. Choose **Share…**, add their e-mail address and keep the permission at **Open**. The profile needs to be synced to be shared, so this takes Solo or a higher plan, and you can stop sharing at any time. The app is honest about the limit: "Anyone who can open a profile can, with effort, copy its cookies. Share only with people you trust."
 
 ## Protect the brand that pays
 
@@ -93,10 +93,10 @@ One of your profiles probably matters more than the others: the shop with its pa
 4. Set start pages for the brands you check the same way every day.
 5. Assign each brand only the extensions it needs.
 6. Turn on **Lock with PIN** for the profile that handles money.
-7. Sign in on your laptop too, so your profiles follow you.
+7. On Solo or above, sign in on your laptop too, so your profiles follow you.
 
 For related setups, see [freelancers with several clients' accounts](/blog/freelancer-client-google-microsoft-accounts) and, if you grow into a team, [running a social media agency](/blog/social-media-agency-client-profiles).
 
 ## Getting started
 
-PassKeel is free to start, and the Free plan includes up to 5 profiles with sync and every other feature: enough for a personal channel and a few brands. [Get it from the Microsoft Store](/download), create your account, and make a profile for your first brand. Then sign in once, and stop signing out.
+PassKeel is free to start, and the Free plan includes up to 5 profiles with proxies, extensions and PIN locks: enough for a personal channel and a few brands. Encrypted sync between your computers starts with Solo, at $7 a month; see [pricing](/pricing). [Get it from the Microsoft Store](/download), create your account, and make a profile for your first brand. Then sign in once, and stop signing out.
