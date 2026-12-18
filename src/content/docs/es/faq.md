@@ -2,15 +2,15 @@
 title: 'Preguntas frecuentes'
 nav: 'Preguntas frecuentes'
 slug: faq
-description: 'Respuestas breves sobre qué es PassKeel, huellas digitales, proxies, sincronización y cifrado, equipos, automatización, planes y plataformas.'
-keywords: 'faq questions antidetect browser multiple accounts fingerprint proxy sync encryption mac linux price free automation selenium puppeteer adspower multilogin gologin import preguntas frecuentes navegador antidetección cuentas múltiples huella digital sincronización cifrado precio gratis automatización importar'
+description: 'Respuestas breves sobre qué es PassKeel, huellas digitales, proxies, Mails, Outreach, sincronización y cifrado, notificaciones, equipos, automatización, planes y plataformas.'
+keywords: 'faq questions mails outreach cold email notifications last used antidetect browser multiple accounts fingerprint proxy sync encryption mac linux price free automation selenium puppeteer adspower multilogin gologin import preguntas frecuentes navegador antidetección cuentas múltiples huella digital sincronización cifrado precio gratis automatización importar correo prospección correo en frío notificaciones usado por última vez'
 ---
 
 ## General
 
 ### ¿Qué es PassKeel?
 
-Una app de escritorio para ejecutar muchos perfiles de navegador independientes. Cada perfil tiene sus propias cookies, su almacenamiento, sus extensiones, su proxy y su identidad del dispositivo (huella digital), así que las cuentas que usa en él se mantienen separadas. Los perfiles se sincronizan entre sus computadoras y se pueden compartir con un equipo. Consulte [Primeros pasos](/docs/getting-started).
+Un espacio de trabajo para personas y equipos que gestionan muchas cuentas, clientes o tiendas. Reúne perfiles de navegador independientes, el correo de todos sus negocios ([Mails](/docs/mails)) y la prospección por correo en frío ([Outreach](/docs/outreach)), con sincronización cifrada de extremo a extremo. Cada perfil de navegador tiene sus propias cookies, su almacenamiento, sus extensiones, su proxy y su identidad del dispositivo (huella digital), así que las cuentas que usa en él se mantienen separadas. Consulte [Primeros pasos](/docs/getting-started).
 
 ### ¿Para qué sirve?
 
@@ -32,6 +32,14 @@ Sí, con 5 perfiles, el navegador antidetección, los proxies, las extensiones y
 
 No. Su cuenta se crea dentro de la app PassKeel; el sitio web no tiene inicio de sesión ni registro. Puede comprar antes un plan en [Precios](/pricing): introduzca en el proceso de pago la dirección de correo que usa (o usará) para PassKeel. El plan sigue a ese correo; si aún no hay ninguna cuenta con él, cree una en la app con el mismo correo y el plan se aplicará en cuanto lo confirme. Consulte [Crear su cuenta](/docs/getting-started/account) y [Comprar un plan](/docs/account/plans#buy-a-plan).
 
+### ¿Qué es Outreach?
+
+Correo en frío dentro de PassKeel, en Pro, Team y Scale. Usted escribe un solo correo; PassKeel envía una copia personal a cada lead desde su cuenta de correo de dominio propio, a un ritmo constante en el horario laboral de cada lead, y se detiene con quien responda o se dé de baja. Las respuestas vuelven a Outreach. Consulte [Outreach](/docs/outreach).
+
+### ¿Dónde veo lo que requiere mi atención?
+
+En el centro de notificaciones, tras la campana de la barra superior: problemas de sincronización, perfiles de navegador que no se abrieron, programaciones fallidas, cuentas de correo en las que hay que volver a iniciar sesión, cambios de plan y de pago, miembros nuevos del equipo e inicios de sesión en una computadora nueva. Lo leído en una computadora queda leído en todas. Consulte [El centro de notificaciones](/docs/account/notifications).
+
 ## Perfiles y huellas digitales
 
 ### ¿Cada perfil recibe una huella digital distinta?
@@ -49,6 +57,10 @@ Sí. Un perfil conserva la tarjeta gráfica que declara en cualquier computadora
 ### ¿Puedo importar perfiles de otra app?
 
 Sí, desde una hoja de cálculo de perfiles y proxies, y cookies en los formatos habituales. Consulte [Crear perfiles](/docs/profiles/create) y [Cookies](/docs/profiles/cookies).
+
+### ¿Por qué un perfil de navegador nuevo abre la comprobación de huella digital?
+
+Para que vea lo que ven los sitios web (el dispositivo, la ubicación, la zona horaria y los idiomas que presenta el perfil) antes de iniciar sesión en ninguna parte. Solo ocurre la primera vez que se abre un perfil nuevo, y solo si no le asignó páginas de inicio. Consulte [Páginas de inicio](/docs/profiles/start-pages#the-first-open-of-a-new-profile).
 
 ## Proxies
 

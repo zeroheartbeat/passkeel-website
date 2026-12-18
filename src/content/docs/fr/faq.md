@@ -2,15 +2,15 @@
 title: 'Questions fréquentes'
 nav: 'FAQ'
 slug: faq
-description: 'Des réponses courtes sur ce qu’est PassKeel, les empreintes, les proxys, la synchronisation et le chiffrement, les équipes, l’automatisation, les formules et les plateformes.'
-keywords: 'faq questions navigateur antidétection comptes multiples empreinte proxy synchronisation chiffrement mac linux prix gratuit automatisation importer faq questions antidetect browser multiple accounts fingerprint proxy sync encryption mac linux price free automation selenium puppeteer adspower multilogin gologin import'
+description: 'Des réponses courtes sur ce qu’est PassKeel, les empreintes, les proxys, Mails, Outreach, la synchronisation et le chiffrement, les notifications, les équipes, l’automatisation, les formules et les plateformes.'
+keywords: 'faq questions mails outreach prospection e-mail à froid notifications dernière utilisation last used navigateur antidétection comptes multiples empreinte proxy synchronisation chiffrement mac linux prix gratuit automatisation importer faq questions antidetect browser multiple accounts fingerprint proxy sync encryption mac linux price free automation selenium puppeteer adspower multilogin gologin import'
 ---
 
 ## Généralités
 
 ### Qu’est-ce que PassKeel ?
 
-Une application de bureau pour exécuter de nombreux profils de navigateur distincts. Chaque profil a ses propres cookies, son stockage, ses extensions, son proxy et son identité d’appareil (empreinte) : les comptes que vous y utilisez restent ainsi séparés. Les profils se synchronisent entre vos ordinateurs et peuvent être partagés avec une équipe. Voir [Bien démarrer](/docs/getting-started).
+Un espace de travail pour les personnes et les équipes qui gèrent de nombreux comptes, clients ou boutiques. Il réunit des profils de navigateur distincts, les e-mails de toutes vos activités ([Mails](/docs/mails)) et la prospection par e-mail ([Outreach](/docs/outreach)), avec une synchronisation chiffrée de bout en bout. Chaque profil de navigateur a ses propres cookies, son stockage, ses extensions, son proxy et son identité d’appareil (empreinte) : les comptes que vous y utilisez restent ainsi séparés. Voir [Bien démarrer](/docs/getting-started).
 
 ### À quoi sert-il ?
 
@@ -32,6 +32,14 @@ Oui, avec 5 profils, le navigateur anti-détection, les proxys, les extensions e
 
 Non. Vous créez votre compte dans l’application PassKeel ; le site web ne propose ni connexion ni inscription. Vous pouvez d’abord acheter une formule sur la page [Tarifs](/pricing) : lors du paiement, saisissez l’adresse e-mail que vous utilisez (ou utiliserez) pour PassKeel. La formule suit cette adresse ; s’il n’existe pas encore de compte associé, créez-en un dans l’application avec la même adresse, et la formule s’applique dès que vous la confirmez. Voir [Créer votre compte](/docs/getting-started/account) et [Acheter une formule](/docs/account/plans#acheter-une-formule).
 
+### Qu’est-ce qu’Outreach ?
+
+La prospection par e-mail intégrée à PassKeel, dans les formules Pro, Team et Scale. Vous rédigez un seul e-mail ; PassKeel envoie une copie personnelle à chaque prospect depuis votre compte de messagerie sur votre propre domaine, à un rythme régulier pendant les heures de travail de chaque prospect, et s’arrête pour toute personne qui répond ou se désinscrit. Les réponses reviennent dans Outreach. Voir [Outreach](/docs/outreach).
+
+### Où voir ce qui demande mon attention ?
+
+Dans le centre de notifications, derrière la cloche de la barre supérieure : problèmes de synchronisation, profils de navigateur qui ne se sont pas ouverts, planifications échouées, comptes de messagerie qui demandent une connexion, changements de formule et de paiement, nouveaux membres de l’équipe et connexions depuis un nouvel ordinateur. Lu sur un ordinateur, lu sur tous. Voir [Le centre de notifications](/docs/account/notifications).
+
 ## Profils et empreintes
 
 ### Chaque profil reçoit-il une empreinte différente ?
@@ -49,6 +57,10 @@ Oui. Un profil conserve sur n’importe quel ordinateur la carte graphique qu’
 ### Puis-je importer des profils depuis une autre application ?
 
 Oui, depuis un tableur de profils et de proxys, ainsi que des cookies dans les formats courants. Voir [Créer des profils](/docs/profiles/create) et [Cookies](/docs/profiles/cookies).
+
+### Pourquoi un nouveau profil de navigateur ouvre-t-il la vérification d’empreinte ?
+
+Pour que vous voyiez ce que voient les sites web (l’appareil, la localisation, le fuseau horaire et les langues que présente le profil) avant de vous connecter où que ce soit. Cela ne se produit qu’à la première ouverture d’un nouveau profil, et seulement si vous ne lui avez pas donné de pages de démarrage. Voir [Pages de démarrage](/docs/profiles/start-pages#the-first-open-of-a-new-profile).
 
 ## Proxys
 

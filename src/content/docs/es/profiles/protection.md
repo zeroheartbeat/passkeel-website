@@ -16,11 +16,12 @@ PassKeel le pide **Create your PIN** (cree su PIN) la primera vez que bloquea u 
 
 El PIN se comprueba en su computadora. Nunca se envía a los servidores de PassKeel, que solo guardan un registro cifrado que no pueden leer ni comprobar.
 
-## Bloquear un perfil con su PIN
+## Bloquear un perfil con su PIN <span id="lock-a-profile-with-your-pin"></span>
 
 Active **Lock with PIN** en la pestaña **Security** del perfil. Sus cookies e inicios de sesión guardados se cifran, y abrirlo requiere su PIN, en todas las computadoras.
 
-- Después de introducir su PIN, PassKeel no vuelve a pedirlo durante **5 minutos** (desde PassKeel 2.1.4): los perfiles bloqueados se abren, los bloqueos se cambian y los perfiles ocultos se muestran sin preguntar. Los 5 minutos cuentan desde su PIN y no se alargan con el uso. Terminan antes si elige **Hide hidden profiles now**, bloquea Windows, cierra sesión o cierra la ventana de PassKeel, y cuando se cambia o restablece el PIN. El PIN nunca se guarda en el disco.
+- Después de introducir su PIN, PassKeel no vuelve a pedirlo durante **5 minutos** (desde PassKeel 2.1.4): los perfiles bloqueados se abren y los bloqueos se cambian sin preguntar. Los 5 minutos cuentan desde su PIN y no se alargan con el uso. Terminan antes si elige **Hide hidden profiles now**, bloquea Windows, cierra sesión o cierra la ventana de PassKeel, y cuando se cambia o restablece el PIN. El PIN nunca se guarda en el disco.
+- Desde PassKeel 2.3, en cuanto ya no queda ningún perfil abierto (después de **Close all** o cuando se cierra el último), el siguiente perfil bloqueado vuelve a pedir el PIN, incluso dentro de los 5 minutos. Mostrar los perfiles ocultos siempre pide el PIN. Las [cuentas de correo](/docs/mails/accounts#lock-and-hide) conservan los 5 minutos.
 - Al abrir varios perfiles bloqueados a la vez, se pide el PIN una vez; los demás se abren después dentro de los 5 minutos. **Cancel** (cancelar) omite uno.
 - Los scripts deben enviar el PIN en cada apertura (`"pin": "123456"` en la [solicitud de apertura](/docs/local-api#open-options)).
 - Quitar el bloqueo requiere el PIN.

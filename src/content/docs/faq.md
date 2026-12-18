@@ -2,15 +2,15 @@
 title: 'Frequently asked questions'
 nav: 'FAQ'
 slug: faq
-description: 'Short answers about what PassKeel is, fingerprints, proxies, sync and encryption, teams, automation, plans and platforms.'
-keywords: 'faq questions antidetect browser multiple accounts fingerprint proxy sync encryption mac linux price free automation selenium puppeteer adspower multilogin gologin import'
+description: 'Short answers about what PassKeel is, fingerprints, proxies, Mails, Outreach, sync and encryption, notifications, teams, automation, plans and platforms.'
+keywords: 'faq questions mails outreach cold email notifications last used antidetect browser multiple accounts fingerprint proxy sync encryption mac linux price free automation selenium puppeteer adspower multilogin gologin import'
 ---
 
 ## General
 
 ### What is PassKeel?
 
-A desktop app for running many separate browser profiles. Each profile has its own cookies, storage, extensions, proxy and device identity (fingerprint), so the accounts you use in it stay apart. Profiles sync between your computers and can be shared with a team. See [Getting started](/docs/getting-started).
+A workspace for people and teams who run many accounts, clients or storefronts. It brings together separate browser profiles, the mail of all your businesses ([Mails](/docs/mails)) and cold email outreach ([Outreach](/docs/outreach)), with end-to-end encrypted sync. Each browser profile has its own cookies, storage, extensions, proxy and device identity (fingerprint), so the accounts you use in it stay apart. See [Getting started](/docs/getting-started).
 
 ### What is it for?
 
@@ -32,6 +32,14 @@ Yes, with 5 profiles, the anti-detect browser, proxies, extensions and Mails, an
 
 No. You create your account inside the PassKeel app; the website has no sign-in or sign-up. You can buy a plan on [Pricing](/pricing) first: enter the e-mail address you use (or will use) for PassKeel at checkout. The plan follows that e-mail; if there is no account with it yet, create one in the app with the same e-mail and the plan is applied once you confirm it. See [Create your account](/docs/getting-started/account) and [Buy a plan](/docs/account/plans#buy-a-plan).
 
+### What is Outreach?
+
+Cold email inside PassKeel, on Pro, Team and Scale. You write one email; PassKeel sends a personal copy to each lead from your own-domain mail account, at a steady pace in each lead's working hours, and stops for anyone who replies or unsubscribes. Replies come back to Outreach. See [Outreach](/docs/outreach).
+
+### Where do I see what needs my attention?
+
+In the notification center behind the bell in the top bar: sync problems, browser profiles that didn't open, failed schedules, mail accounts that need signing in, plan and payment changes, new team members and sign-ins on a new computer. Read on one computer, read on all. See [The notification center](/docs/account/notifications).
+
 ## Profiles and fingerprints
 
 ### Does every profile get a different fingerprint?
@@ -49,6 +57,10 @@ Yes. A profile keeps the graphics card it claims on any computer. See [Use a pro
 ### Can I import profiles from another app?
 
 Yes, from a spreadsheet of profiles and proxies, and cookies in common formats. See [Create profiles](/docs/profiles/create) and [Cookies](/docs/profiles/cookies).
+
+### Why does a new browser profile open the fingerprint check?
+
+So you see what websites see (the device, location, time zone and languages the profile presents) before you sign in anywhere. It happens only on a new profile's first open, and only if you didn't give it start pages. See [Start pages](/docs/profiles/start-pages#the-first-open-of-a-new-profile).
 
 ## Proxies
 

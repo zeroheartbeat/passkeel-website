@@ -36,7 +36,11 @@ const useCases = [
   { id: 'qa', shot: SHOTS.apiPanel, ...U.qa },
 ];
 
-const faq = s.faq.items.map((it) => ({ q: it.q, a: fill(it.a, { keel: '/products/keel-browser', pricing: '/pricing', security: '/security' }) }));
+const faq = s.faq.items.map((it) => ({ q: it.q, a: fill(it.a, { keel: '/products/keel-browser', pricing: '/pricing', security: '/security', mails: '/products/mails', outreach: '/products/outreach' }) }));
+const MC = s.mails.cards;
+const MTONES = ['tile-blue', 'tile-cyan', 'tile-teal', 'tile-violet', 'tile-amber', 'tile-pink'];
+const OC = s.outreach.cards;
+const OTONES = ['tile-violet', 'tile-sky', 'tile-teal', 'tile-amber'];
 const W = s.workspace.cards;
 const SEC = s.security.cards;
 const WHY = s.why.cards;
@@ -46,27 +50,80 @@ const WHY = s.why.cards;
   <section class="bg-hero relative overflow-hidden">
     <HeroBg />
     <div class="container-x relative pb-16 pt-12 text-center sm:pt-[42px]">
-      <p class="badge-pill">{s.hero.badge}</p>
+      <a href={lp('/release-notes')} class="badge-pill no-underline hover:border-primary"><span class="new-dot" aria-hidden="true"></span>{s.hero.badge} <span class="font-semibold text-primary">{s.hero.badgeLink} →</span></a>
       <h1 class="h-hero mx-auto mt-6 max-w-[900px]" set:html={s.hero.title} />
       <p class="lead mx-auto mt-5 max-w-[880px]" set:html={s.hero.lead} />
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <DownloadButton source="home-hero" size="lg" icon={false} label="Download free" />
+        <a href={lp('/products/mails')} class="btn btn-outline btn-lg"><Icon name="mail" class="h-5 w-5" />{s.hero.mails}</a>
       </div>
+      <p class="mt-3 text-[13.5px] text-muted">{s.hero.storeNote}</p>
       <ul class="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px] text-body">
         {s.hero.facts.map((f) => <li set:html={f} />)}
       </ul>
       <div class="relative mx-auto mt-12 max-w-[1160px] text-left">
         <Shot src={SHOTS.profilesLight.src} alt={SHOTS.profilesLight.alt} size="lg" eager title={s.hero.shotTitle} note={s.hero.shotNote} />
         <div class="callout -left-4 top-14 xl:-left-14"><b class="grad-cyan">{s.hero.callout1[0]}</b><span>{s.hero.callout1[1]}</span></div>
-        <div class="callout -bottom-6 -right-4 xl:-right-12"><b class="grad-cyan">{s.hero.callout2[0]}</b><span>{s.hero.callout2[1]}</span></div>
+        <div class="callout -bottom-6 -right-4 xl:-right-12 lg:hidden"><b class="grad-cyan">{s.hero.callout2[0]}</b><span>{s.hero.callout2[1]}</span></div>
+        <div class="hero-mail hidden lg:block"><Shot src={SHOTS.mailAllInboxes.src} alt={SHOTS.mailAllInboxes.alt} size="sm" eager title={s.hero.mailShotTitle} /></div>
       </div>
-      <p class="mt-14 text-[18px] text-body" set:html={s.hero.select} />
+      <p class="mt-14 text-[18px] text-body lg:mt-28" set:html={s.hero.select} />
       <div class="pills mt-4">
+        <a href={lp('/products/mails')} class="chip no-underline hover:border-primary"><Icon name="mail" class="h-4 w-4 text-cyan" />{s.hero.chips.mails}</a>
+        <a href={lp('/products/outreach')} class="chip no-underline hover:border-primary"><Icon name="send" class="h-4 w-4 text-violet" />{s.hero.chips.outreach}</a>
         <a href={lp('/products/fingerprints')} class="chip no-underline hover:border-primary"><Icon name="fingerprint" class="h-4 w-4 text-teal" />{s.hero.chips.fingerprints}</a>
         <a href={lp('/products/proxies')} class="chip no-underline hover:border-primary"><Icon name="globe" class="h-4 w-4 text-primary" />{s.hero.chips.proxies}</a>
         <a href={lp('/products/sync-teams')} class="chip no-underline hover:border-primary"><Icon name="cloud" class="h-4 w-4 text-pink" />{s.hero.chips.sync}</a>
         <a href={lp('/products/automation')} class="chip no-underline hover:border-primary"><Icon name="code" class="h-4 w-4 text-amber" />{s.hero.chips.automation}</a>
         <a href={lp('/products/keel-browser')} class="chip no-underline hover:border-primary"><KeelMark size={16} />Keel Browser</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mails -->
+  <section id="mails" class="section relative overflow-hidden">
+    <div class="blob blob-blue pointer-events-none" style="width:560px;height:560px;left:-220px;top:-120px" aria-hidden="true"></div>
+    <div class="container-x relative">
+      <SectionHead center eyebrow={s.mails.eyebrow} title={s.mails.title} lead={s.mails.lead} />
+      <div class="mt-12 grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+        <div class="relative min-w-0">
+          <Shot src={SHOTS.mailAllInboxes.src} alt={SHOTS.mailAllInboxes.alt} title={s.mails.shotTitle} />
+          <div class="callout -top-6 -left-4"><b class="grad-cyan">{s.mails.callout[0]}</b><span>{s.mails.callout[1]}</span></div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {MC.map(([icon, t, d], i) => (
+            <div class="card p-5"><span class:list={['icon-tile', MTONES[i % MTONES.length]]}><Icon name={icon} class="h-5 w-5" /></span><p class="mt-4 font-display text-[17px] font-bold text-ink">{t}</p><p class="mt-1 text-[14.5px] leading-[1.55] text-body">{d}</p></div>
+          ))}
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col items-center gap-4 text-center">
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <DownloadButton source="home-mails" icon={false} />
+          <a href={lp('/products/mails')} class="btn btn-primary">{s.mails.link} <Icon name="arrow" class="btn-arrow h-4 w-4" /></a>
+        </div>
+        <p class="text-[14px] text-muted">{s.mails.plans} <a href={lp('/pricing')} class="link">{s.mails.pricing}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Outreach -->
+  <section id="outreach" class="section relative overflow-hidden bg-band">
+    <div class="container-x relative">
+      <SectionHead center eyebrow={s.outreach.eyebrow} title={s.outreach.title} lead={s.outreach.lead} />
+      <div class="mt-12 grid items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+        <div class="grid gap-4 sm:grid-cols-2">
+          {OC.map(([icon, t, d], i) => (
+            <div class="card p-5"><span class:list={['icon-tile', OTONES[i % OTONES.length]]}><Icon name={icon} class="h-5 w-5" /></span><p class="mt-4 font-display text-[17px] font-bold text-ink">{t}</p><p class="mt-1 text-[14.5px] leading-[1.55] text-body">{d}</p></div>
+          ))}
+        </div>
+        <div class="relative min-w-0">
+          <Shot src={SHOTS.outreachEmail.src} alt={SHOTS.outreachEmail.alt} title={s.outreach.shotTitle} />
+          <div class="callout -bottom-6 -right-4"><b class="grad-cyan">{s.outreach.callout[0]}</b><span>{s.outreach.callout[1]}</span></div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col items-center gap-4 text-center">
+        <a href={lp('/products/outreach')} class="btn btn-primary">{s.outreach.link} <Icon name="arrow" class="btn-arrow h-4 w-4" /></a>
+        <p class="text-[14px] text-muted">{s.outreach.plans} <a href={lp('/pricing')} class="link">{s.outreach.pricing}</a></p>
       </div>
     </div>
   </section>
@@ -263,3 +320,9 @@ const WHY = s.why.cards;
 
   <CtaBand source="home-cta" />
 </BaseLayout>
+
+<style>
+  .new-dot { display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.18); margin-right: 2px; }
+  .hero-mail { position: absolute; right: -56px; bottom: -64px; width: 44%; transform: rotate(0.4deg); filter: drop-shadow(0 30px 50px rgba(15,23,42,.28)); }
+  @media (max-width: 1279px) { .hero-mail { right: -16px; bottom: -48px; width: 46%; } }
+</style>

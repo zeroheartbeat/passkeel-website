@@ -27,6 +27,8 @@ const {
     <p class="mt-9 text-[17px] text-body" set:html={t('cta.choose')} />
     <div class="pills mt-4">
       <a href={lp('/products')} class="chip no-underline hover:border-primary"><Icon name="layers" class="h-4 w-4 text-violet" />PassKeel</a>
+      <a href={lp('/products/mails')} class="chip no-underline hover:border-primary"><Icon name="mail" class="h-4 w-4 text-cyan" />{t('nav.mails')}</a>
+      <a href={lp('/products/outreach')} class="chip no-underline hover:border-primary"><Icon name="send" class="h-4 w-4 text-violet" />{t('nav.outreach')}</a>
       <a href={lp('/products/fingerprints')} class="chip no-underline hover:border-primary"><Icon name="fingerprint" class="h-4 w-4 text-teal" />{t('nav.fingerprints')}</a>
       <a href={lp('/products/proxies')} class="chip no-underline hover:border-primary"><Icon name="globe" class="h-4 w-4 text-primary" />{t('nav.proxies')}</a>
       <a href={lp('/products/sync-teams')} class="chip no-underline hover:border-primary"><Icon name="cloud" class="h-4 w-4 text-pink" />{t('nav.syncTeams')}</a>

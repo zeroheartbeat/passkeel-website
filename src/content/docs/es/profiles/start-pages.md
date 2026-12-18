@@ -31,6 +31,10 @@ Con **Continue where I left off**, las páginas de inicio que haya introducido s
 
 </div>
 
+## La primera apertura de un perfil nuevo <span id="the-first-open-of-a-new-profile"></span>
+
+Un perfil de navegador nuevo sin páginas de inicio propias abre la primera vez la [comprobación de huella digital de PassKeel](/fingerprint-check), para que vea lo que ven los sitios web (su dispositivo, ubicación, zona horaria e idiomas) antes de iniciar sesión en ninguna parte. A partir de la segunda apertura, el perfil sigue su ajuste **When it opens** (al abrirse) como de costumbre. Las ejecuciones de automatización nunca abren la comprobación.
+
 ## Consejos
 
 - Los perfiles importados conservan las páginas de inicio del archivo de importación.

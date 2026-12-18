@@ -31,8 +31,9 @@ export const SITE = {
 export type StoreSlug = 'passkeel' | 'keel';
 export type StoreApp = { slug: StoreSlug; name: string; productId: string; url: string; version: string };
 export const STORE: Record<StoreSlug, StoreApp> = {
-  // 2.1.4 is live in the Store (11 Dec). 2.1.2 and 2.1.3 never reached it.
-  passkeel: { slug: 'passkeel', name: 'PassKeel', productId: '9NVJFL3XC41F', url: 'https://apps.microsoft.com/detail/9NVJFL3XC41F', version: '2.1.4' },
+  // 2.5.0 is live in the Store (18 Dec). Before: 2.4.1 (17 Dec), 2.4.0 (16 Dec), 2.3.0 (15 Dec), 2.1.4 (11 Dec).
+  // 2.1.2, 2.1.3 and 2.2 never reached the Store.
+  passkeel: { slug: 'passkeel', name: 'PassKeel', productId: '9NVJFL3XC41F', url: 'https://apps.microsoft.com/detail/9NVJFL3XC41F', version: '2.5.0' },
   // The Store serves the package Delta-1Labs.KeelBrowser_160.8180.0.0, i.e. Keel 160.0.8180.0.
   keel: { slug: 'keel', name: 'Keel Browser', productId: '9NKLMVT3PPZK', url: 'https://apps.microsoft.com/detail/9NKLMVT3PPZK', version: '160.0.8180.0' },
 };

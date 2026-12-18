@@ -75,7 +75,25 @@ Les abonnements se gèrent dans le **portail client de Polar** : ouvrez-le ave
 - Mettre à jour votre moyen de paiement, et consulter vos factures et reçus.
 - **Résilier.** Une formule résiliée reste active jusqu’à la fin de la période payée ; le compte passe ensuite à Free. Rien n’est supprimé (voir plus bas).
 
-Si un paiement échoue, la formule reste active pendant que Polar le retente ; mettez à jour votre moyen de paiement dans le portail client.
+Si un paiement échoue, la formule reste active pendant que Polar le retente ; mettez à jour votre moyen de paiement dans le portail client. Le [centre de notifications](/docs/account/notifications) vous prévient, avec **Update payment** (mettre à jour le paiement).
+
+### Ajouter ou retirer des membres <span id="add-or-remove-members"></span>
+
+Avec Team et Scale, vous pouvez changer le nombre de membres depuis l’application. Ouvrez **Account > Plan and billing** (compte > formule et facturation) et choisissez **Add members** (ajouter des membres), ou **Change members** (modifier les membres) une fois que vous avez des membres supplémentaires. La fenêtre **Team members** (membres de l’équipe) affiche :
+
+- ce que comprend votre formule, par exemple « Team includes 10 members. Each extra member is $2 a month, up to 100 in all. » (Team comprend 10 membres ; chaque membre supplémentaire coûte 2 $ par mois, jusqu’à 100 au total ; Scale : 30 inclus, 2,50 $ par mois chacun, jusqu’à 200),
+- **Members in all** (membres au total), avec « Now: *n* members. » (actuellement : *n* membres) en dessous,
+- le nouveau total, par exemple « 12 members (2 extra) » (12 membres, dont 2 supplémentaires), et le nouveau prix par mois (ou par an).
+
+Choisissez **Update members** (mettre à jour les membres). Les membres ajoutés sont facturés tout de suite, pour le reste de la période de facturation ; une baisse du nombre de membres prend effet à votre prochaine facture. La modification est transmise à Polar, et votre formule se met à jour dans l’application en quelques secondes. L’owner de l’équipe peut aussi ouvrir la même fenêtre avec **Add members** dans l’onglet **Members** de l’équipe.
+
+Avec Free, Solo et Pro, **Add members** indique quelles formules permettent d’ajouter des membres, avec **See plans** (voir les formules).
+
+![Account, Plan and billing avec la fenêtre Team members ouverte : Team comprend 10 membres, 12 membres au total dont 2 supplémentaires, et le nouveau prix par mois.](../../../../assets/shots/app/billing-members.webp)
+
+### Gérer l’abonnement
+
+**Manage subscription** (à côté de **Add members**, sur **Account > Plan and billing**) ouvre le portail client de Polar dans votre navigateur : factures, moyen de paiement, changement de période de facturation et résiliation. C’est le même portail que **Manage subscription** sur la page [Gérer l’abonnement](/account) du site web.
 
 Vous avez acheté une formule deux fois, ou payé avec la mauvaise adresse e-mail ? Écrivez à [support@passkeel.com](mailto:support@passkeel.com) : nous remboursons les achats en double et pouvons rattacher une formule au bon compte.
 

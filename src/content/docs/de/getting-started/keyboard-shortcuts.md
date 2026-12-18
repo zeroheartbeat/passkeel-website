@@ -2,7 +2,7 @@
 title: 'Tastenkürzel'
 slug: getting-started/keyboard-shortcuts
 description: 'Alle Tastenkürzel der PassKeel-App und die Befehlspalette.'
-keywords: 'keyboard shortcuts keys hotkeys command palette ctrl k tastenkürzel tastenkombinationen tasten befehlspalette'
+keywords: 'keyboard shortcuts keys hotkeys command palette ctrl k ctrl 6 mails tastenkürzel tastenkombinationen tasten befehlspalette'
 ---
 
 Drücken Sie in PassKeel an beliebiger Stelle <kbd>?</kbd>, um diese Liste in der App zu sehen.
@@ -11,11 +11,13 @@ Drücken Sie in PassKeel an beliebiger Stelle <kbd>?</kbd>, um diese Liste in de
 
 | Tasten | Aktion |
 |---|---|
-| <kbd>Ctrl</kbd>+<kbd>1</kbd> | Profiles (Profile) |
+| <kbd>Ctrl</kbd>+<kbd>1</kbd> | Browser profiles (Browserprofile) |
 | <kbd>Ctrl</kbd>+<kbd>2</kbd> | Proxies (Proxys) |
 | <kbd>Ctrl</kbd>+<kbd>3</kbd> | Extensions (Erweiterungen) |
 | <kbd>Ctrl</kbd>+<kbd>4</kbd> | Automation (Automatisierung) |
 | <kbd>Ctrl</kbd>+<kbd>5</kbd> | Team |
+| <kbd>Ctrl</kbd>+<kbd>6</kbd> | Mails |
+| <kbd>Ctrl</kbd>+<kbd>7</kbd> | Outreach |
 | <kbd>Ctrl</kbd>+<kbd>,</kbd> | Settings (Einstellungen) |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd> | Befehlspalette |
 | <kbd>?</kbd> | Tastenkürzel anzeigen |
@@ -43,6 +45,10 @@ Drücken Sie in PassKeel an beliebiger Stelle <kbd>?</kbd>, um diese Liste in de
 | <kbd>Ctrl</kbd>+<kbd>S</kbd> | Profil im Editor speichern |
 | <kbd>Enter</kbd> in **New browser profile** (Neues Browserprofil) | **Create and open** (Anlegen und öffnen) |
 | <kbd>Ctrl</kbd>+<kbd>S</kbd> in **New browser profile** | **Create** (Anlegen), ohne zu öffnen |
+
+## Mails
+
+In Mails können Sie die Tasten von PassKeel nutzen oder Tasten wie in Gmail oder Outlook (**Settings › General › Keyboard shortcuts in Mails**, Einstellungen › Allgemein › Tastenkürzel in Mails). Siehe die [Liste der Tastenkürzel in Mails](/docs/mails/reading-writing#keyboard-shortcuts).
 
 ## Befehlspalette
 

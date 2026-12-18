@@ -14,6 +14,8 @@ const SEARCH_PAGES: [id: string, href: string, section: string][] = [
   ['home', '/', 'passkeel'],
   ['products', '/products', 'passkeel'],
   ['fingerprints', '/products/fingerprints', 'passkeel'],
+  ['mails', '/products/mails', 'passkeel'],
+  ['outreach', '/products/outreach', 'passkeel'],
   ['proxies', '/products/proxies', 'passkeel'],
   ['proxyChecker', '/proxy-checker', 'passkeel'],
   ['syncTeams', '/products/sync-teams', 'passkeel'],
@@ -51,6 +53,8 @@ export function getNav(locale: Locale) {
   const PASSKEEL_MENU: { lead: Link; areas: Link[]; more: Link[] } = {
     lead: { label: 'PassKeel', href: lp('/products'), desc: t('nav.pk.desc') },
     areas: [
+      link('nav.mails', '/products/mails', 'nav.mails.desc'),
+      link('nav.outreach', '/products/outreach', 'nav.outreach.desc'),
       link('nav.fingerprints', '/products/fingerprints', 'nav.fingerprints.desc'),
       link('nav.proxies', '/products/proxies', 'nav.proxies.desc'),
       link('nav.syncTeams', '/products/sync-teams', 'nav.syncTeams.desc'),
@@ -107,6 +111,8 @@ export function getNav(locale: Locale) {
       heading: t('nav.products'),
       items: [
         { label: 'PassKeel', href: lp('/products') },
+        link('nav.mails', '/products/mails'),
+        link('nav.outreach', '/products/outreach'),
         link('nav.fingerprints', '/products/fingerprints'),
         link('nav.proxies', '/products/proxies'),
         link('nav.proxyChecker', '/proxy-checker'),

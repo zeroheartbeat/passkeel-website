@@ -5,14 +5,14 @@
 const products = {
   meta: {
     title: 'Features',
-    description: 'Everything PassKeel does: isolated browser profiles with consistent fingerprints, a proxy library, encrypted sync, teams, automation and a local API.',
+    description: 'Everything PassKeel does: isolated browser profiles with consistent fingerprints, Mails with a proxy per mail account, Outreach from your own domain, a proxy library, end-to-end encrypted sync, teams, automation and a local API.',
   },
   crumbProducts: 'Products',
   tabsLabel: 'Screens',
   hero: {
     area: 'Features',
     title: 'Everything you need to run <br class="hidden sm:block" /><span class="grad">many accounts, in one app</span>',
-    lead: 'PassKeel manages isolated browser profiles on Windows. Each profile has its own storage, proxy, cookies, extensions and consistent device identity, and runs in Keel, our Chromium-based browser.',
+    lead: 'PassKeel is a workspace for people and teams who run many accounts, clients or storefronts. Each browser profile has its own storage, proxy, cookies, extensions and consistent device identity, and runs in Keel, our Chromium-based browser. Each mail account connects through its own proxy or its profile’s network, and Outreach writes to your leads from your own domain.',
     checks: ['Isolated profiles', 'Consistent fingerprints', 'Encrypted sync', 'Free for 5 profiles'],
     tabs: [
       { label: 'Browser profiles', title: 'Your browser profiles', desc: 'Groups, tags, status, proxy and device at a glance.', tag: 'Browser profiles' },
@@ -24,6 +24,18 @@ const products = {
   },
   explore: {
     title: 'Explore <span class="grad">by area</span>',
+    mails: {
+      badge: 'Every plan',
+      title: 'Mails',
+      text: 'A full mail client inside PassKeel. Every mail account goes through its own proxy or its profile’s network; all inboxes in one list, sign-in codes in one place, alias views, rules, a screener and team mail.',
+      link: 'Explore Mails',
+    },
+    outreach: {
+      badge: 'Pro and up',
+      title: 'Outreach',
+      text: 'Personal cold emails from your own-domain mail accounts, at a steady pace in each lead’s working hours. Stops for anyone who replies or unsubscribes; the replies stay next to the campaign.',
+      link: 'Explore Outreach',
+    },
     cards: {
       fingerprints: ['Fingerprints', 'One consistent device per profile, generated from real-device rules and kept stable on every computer.'],
       proxies: ['Proxies', 'HTTP, HTTPS and SOCKS5 proxies with names, checks, location lookup and a strict no-direct-fallback rule.'],
@@ -42,6 +54,9 @@ const products = {
         'Templates: save a profile’s setup and create many profiles from it',
         'Bulk actions: create from a template, edit fields, move to a group, assign proxies, open, close, export',
         'Search, filter, sort and choose columns; a command palette (Ctrl+K) to jump anywhere',
+        'Last used shows when each profile was last open on this computer; sort by Recently used',
+        'A new browser profile opens the PassKeel fingerprint check first, so you see what websites see',
+        'Open and Close on every profile row, and Close all to close every open profile with one click',
         'Profiles continue where they left off, with their tabs restored',
         'Close a profile automatically after a period without input',
         'Memory and CPU use of every open profile in the list',
@@ -65,6 +80,7 @@ const products = {
         'Keep any profile “Only on this computer” so it never uploads',
         'Activity log of every change, open, import and export on this computer',
         'Two-step sign-in (TOTP) for your account',
+        'A notification center behind the bell: sync problems, profiles that didn’t open, failed schedules, mail sign-in issues, plan changes and new sign-ins, read on one computer, read on all',
       ],
     },
     diagnostics: {

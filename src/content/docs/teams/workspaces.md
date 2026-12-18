@@ -83,6 +83,8 @@ A **member** (the app calls it a seat) is a person. The members of a plan cover 
 
 Need more members than that (100 on Team, 200 on Scale)? Write to [sales@passkeel.com](mailto:sales@passkeel.com) for a custom plan.
 
+On Team and Scale, the team's owner adds or removes members in the app: **Add members** on the **Members** tab (or in the **Invite people** dialog when the team is full) opens the **Team members** dialog. See [Add or remove members](/docs/account/plans#add-or-remove-members). On other plans the dialog says which plans can add members, with **See plans**.
+
 If an invitation would go over the limit: "The Team plan has 10 seats and 10 are in use (members and pending invitations); upgrade for more". Cancel pending invitations you no longer need to free seats.
 
 Computers aren't limited: each person can use PassKeel on as many of their computers as they like.

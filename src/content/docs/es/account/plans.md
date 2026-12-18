@@ -75,7 +75,25 @@ Las suscripciones se gestionan en el **portal del cliente de Polar**: ábralo co
 - Actualizar su método de pago y ver facturas y recibos.
 - **Cancelar.** Un plan cancelado se mantiene hasta el final del período pagado; después la cuenta pasa a Free. No se elimina nada (vea más abajo).
 
-Si un pago falla, el plan se mantiene mientras Polar lo reintenta; actualice su método de pago en el portal del cliente.
+Si un pago falla, el plan se mantiene mientras Polar lo reintenta; actualice su método de pago en el portal del cliente. El [centro de notificaciones](/docs/account/notifications) se lo indica, con **Update payment** (actualizar el pago).
+
+### Añadir o quitar miembros <span id="add-or-remove-members"></span>
+
+En Team y Scale puede cambiar el número de miembros desde la app. Abra **Account > Plan and billing** (cuenta > plan y facturación) y elija **Add members** (añadir miembros), o **Change members** (cambiar miembros) cuando ya tenga miembros adicionales. El cuadro de diálogo **Team members** (miembros del equipo) muestra:
+
+- lo que incluye su plan, por ejemplo «Team includes 10 members. Each extra member is $2 a month, up to 100 in all.» (Team incluye 10 miembros; cada miembro adicional cuesta 2 US$ al mes, hasta 100 en total; en Scale: 30 incluidos, 2,50 US$ al mes cada uno, hasta 200),
+- **Members in all** (miembros en total), con «Now: *n* members.» (ahora: *n* miembros) debajo,
+- el nuevo total, por ejemplo «12 members (2 extra)» (12 miembros, 2 adicionales), y el nuevo precio al mes (o al año).
+
+Elija **Update members** (actualizar miembros). Los miembros añadidos se cobran en ese momento, por el resto del período de facturación; la reducción de miembros se aplica a partir de su próxima factura. El cambio se envía a Polar, y su plan se actualiza en la app en pocos segundos. El owner del equipo también puede abrir el mismo cuadro de diálogo con **Add members** en la pestaña **Members** (miembros) del equipo.
+
+En Free, Solo y Pro, **Add members** indica qué planes permiten añadir miembros, con **See plans** (ver planes).
+
+![Account, Plan and billing con el cuadro de diálogo Team members abierto: Team incluye 10 miembros, 12 miembros en total con 2 adicionales y el nuevo precio al mes.](../../../../assets/shots/app/billing-members.webp)
+
+### Gestionar la suscripción <span id="manage-subscription"></span>
+
+**Manage subscription** (gestionar suscripción), junto a **Add members** en **Account > Plan and billing**, abre en su navegador el portal del cliente de Polar: facturas, método de pago, cambio del período de facturación y cancelación. Es el mismo portal que abre **Manage subscription** en la página [Gestionar plan](/account) del sitio web.
 
 ¿Ha comprado un plan dos veces o ha pagado con una dirección de correo equivocada? Escriba a [support@passkeel.com](mailto:support@passkeel.com): reembolsamos las compras duplicadas y podemos mover un plan a la cuenta correcta.
 

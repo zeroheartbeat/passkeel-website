@@ -1,8 +1,8 @@
 ---
 title: 'La lista de perfiles'
 slug: getting-started/profile-list
-description: 'Columnas, estado, filtros, grupos, etiquetas, búsqueda, orden, selección y acciones en bloque en la lista de perfiles de PassKeel.'
-keywords: 'profile list columns filter group tag search sort bulk actions select row menu cpu memory status export csv view options density lista de perfiles columnas filtro grupo etiqueta buscar ordenar acciones en bloque seleccionar menú de fila memoria estado exportar densidad'
+description: 'Columnas (incluida Last used), estado, filtros, grupos, etiquetas, búsqueda, orden, selección y acciones en bloque en la lista de perfiles de navegador de PassKeel.'
+keywords: 'last used recently used usado por última vez usados recientemente close all open close every profile one click cerrar todo abrir cerrar todos los perfiles un clic profile list columns filter group tag search sort bulk actions select row menu cpu memory status export csv view options density lista de perfiles columnas filtro grupo etiqueta buscar ordenar acciones en bloque seleccionar menú de fila memoria estado exportar densidad'
 ---
 
 La pantalla **Browser profiles** (perfiles de navegador) es donde pasará la mayor parte del tiempo. Sigue siendo rápida con miles de perfiles: la lista carga las filas a medida que se desplaza, y la búsqueda se ejecuta dentro de la propia base de datos de PassKeel.
@@ -15,6 +15,12 @@ La pantalla **Browser profiles** (perfiles de navegador) es donde pasará la may
 - **⋯ More actions** (más acciones): **Groups…** (grupos), **Templates…** (plantillas), **Export the list as CSV** (exportar la lista como CSV), **Check for new profiles** (buscar perfiles nuevos) y **Sync all** (sincronizar todo), cuando tiene la sesión iniciada, y **Show hidden profiles…** (mostrar perfiles ocultos).
 - Totales de los perfiles abiertos, por ejemplo «3 open · 6% CPU · 1.8 GB» (3 abiertos · 6 % de CPU · 1,8 GB), y «Computer: 9.1 GB of 16 GB in use» (computadora: 9,1 GB de 16 GB en uso). Cuando queda poca memoria, un aviso sugiere cerrar los perfiles que no necesita.
 
+## Abrir, cerrar y Close all
+
+Cada fila de perfil tiene un botón **Open** (abrir) o **Close** (cerrar) siempre visible, así que no hace falta pasar el puntero por encima ni abrir un menú.
+
+Mientras haya algún perfil abierto, la barra lateral muestra «*n* profiles open» (*n* perfiles abiertos) con **Close all** (cerrar todo) debajo. **Close all** cierra todos los perfiles abiertos a la vez; cada uno se guarda (y se sube, si se sincroniza) al cerrarse. Después, el siguiente perfil bloqueado vuelve a pedir su PIN (consulte [Bloquear y ocultar](/docs/profiles/protection#lock-a-profile-with-your-pin)).
+
 ## Columnas
 
 | Columna | Muestra |
@@ -23,9 +29,10 @@ La pantalla **Browser profiles** (perfiles de navegador) es donde pasará la may
 | **Group** (grupo) | El grupo y su color. |
 | **Status** (estado) | **Closed** (cerrado), **Opening…** (abriendo), **Open · 12 min** (abierto · 12 min), **Closing…** (cerrando), **Not responding** (no responde) u **Open outside PassKeel** (abierto fuera de PassKeel), con la memoria y la CPU mientras está abierto, además del [estado de sincronización](/docs/sync/how-it-works#sync-status). Una insignia roja **Didn't open** (no se abrió) muestra el motivo. |
 | **CPU and memory** (CPU y memoria) | Opcional: el uso del perfil abierto. La CPU es una parte del total de la computadora, como la muestra el Administrador de tareas. |
-| **Proxy** | País, nombre del proxy o ciudad, y dirección. Una marca roja significa que el proxy falló su última comprobación; «No proxy» (sin proxy) significa que el perfil usa su propia conexión. |
+| **Location and proxy** (ubicación y proxy) | País, nombre del proxy o ciudad, y dirección. Una marca roja significa que el proxy falló su última comprobación; «Direct connection» (conexión directa) significa que el perfil usa su propia conexión. |
+| **Mail** (correo) | Opcional: el correo no leído de las [cuentas de correo](/docs/mails/accounts#network-and-time-zone) que usan la conexión de este perfil. |
 | **Computer** (computadora) | Opcional: el dispositivo que presenta el perfil (icono de Windows o macOS). Pase el puntero por encima para ver sus gráficos y la versión del navegador. |
-| **Changed** (modificado) | Cuándo se modificó el perfil por última vez. En la papelera pasa a ser **Deleted** (eliminado). |
+| **Last used** (usado por última vez) | Cuándo estuvo abierto el perfil por última vez en esta computadora, por ejemplo «2 h ago» (hace 2 h). Un perfil que nunca se abrió aquí muestra cuándo cambiaron sus ajustes por última vez. Pase el puntero por encima para ver ambos: «Last used …» y «Settings changed …» (ajustes modificados). En la papelera, la columna pasa a ser **Deleted** (eliminado). |
 
 Las ventanas estrechas ocultan primero las columnas menos importantes. Elija **View options** (opciones de vista) para definir la **Row height** (altura de fila: Comfortable o Compact, cómoda o compacta) y qué **Columns** (columnas) opcionales mostrar.
 
@@ -38,7 +45,9 @@ Las ventanas estrechas ocultan primero las columnas menos importantes. Elija **V
 
 **Search profiles** (buscar perfiles; pulse <kbd>/</kbd> o <kbd>Ctrl</kbd>+<kbd>F</kbd>) encuentra perfiles por nombre, notas o etiquetas mientras escribe. Pulse <kbd>↓</kbd> para pasar del cuadro de búsqueda a los resultados.
 
-Ordene con el menú de orden: **Newest** (más recientes; el predeterminado, **Best match**, mejor coincidencia, mientras busca), **Oldest** (más antiguos), **Recently changed** (modificados recientemente), **Name A–Z**, **Name Z–A** o **Status (open first)** (estado, abiertos primero).
+Ordene con el menú de orden: **Newest** (más recientes; el predeterminado, **Best match**, mejor coincidencia, mientras busca), **Oldest** (más antiguos), **Recently used** (usados recientemente), **Name A–Z**, **Name Z–A** o **Status (open first)** (estado, abiertos primero). También puede hacer clic en el encabezado de la columna **Name** o **Last used**; haga clic de nuevo para invertir el orden.
+
+**Recently used** pone arriba los perfiles con los que trabajó por última vez. Cuándo se usó un perfil por última vez se guarda en cada computadora y no se sincroniza, así que un perfil que usa en su portátil sube en la lista del portátil, no en la de su computadora de escritorio.
 
 ## Grupos y etiquetas
 

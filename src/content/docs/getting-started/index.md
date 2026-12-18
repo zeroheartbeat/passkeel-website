@@ -5,7 +5,7 @@ description: 'From download to your first open profile in about ten minutes. Ins
 keywords: 'quick start install sign up first profile proxy setup begin tutorial'
 ---
 
-PassKeel runs many separate browser profiles side by side on Windows. Each profile has its own cookies, storage, extensions, proxy and a consistent device identity (its *fingerprint*), and it opens in its own window of Keel, our Chromium-based browser.
+PassKeel runs many separate browser profiles side by side on Windows. Each profile has its own cookies, storage, extensions, proxy and a consistent device identity (its *fingerprint*), and it opens in its own window of Keel, our Chromium-based browser. Next to your browser profiles, [Mails](/docs/mails) reads the mail of all your businesses, each account through its own network, and [Outreach](/docs/outreach) (Pro and up) writes to your leads from your own domain.
 
 This page is the short version. Each step links to a page with the details.
 

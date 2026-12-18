@@ -10,6 +10,8 @@ keywords: 'créer un profil cloner dupliquer modèle création en masse importer
 
 **New browser profile** (nouveau profil de navigateur), ou <kbd>N</kbd>, crée un profil. Seul le nom est obligatoire ; tout le reste peut être réglé plus tard. Voir [Votre premier profil](/docs/getting-started/first-profile).
 
+À sa première ouverture, un nouveau profil affiche la [vérification d’empreinte de PassKeel](/fingerprint-check) (sauf si vous lui avez donné des pages de démarrage), pour que vous voyiez ce que voient les sites web avant de vous connecter où que ce soit. Voir [La première ouverture d’un nouveau profil](/docs/profiles/start-pages#the-first-open-of-a-new-profile).
+
 ## Cloner un profil
 
 Sélectionnez un profil et choisissez **Clone** (cloner) dans le menu de sa ligne ou dans le menu **⋯** des actions groupées, ou **Duplicate** (dupliquer) dans le menu **⋯** de l’éditeur. La copie est nommée « *nom* (copy) ».

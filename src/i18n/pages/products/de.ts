@@ -5,14 +5,14 @@ import type { ProductsStrings } from './en';
 const products: ProductsStrings = {
   meta: {
     title: 'Funktionen',
-    description: 'Alles, was PassKeel kann: isolierte Browserprofile mit stimmigen Fingerprints, eine Proxy-Bibliothek, verschlüsselter Sync, Teams, Automatisierung und eine lokale API.',
+    description: 'Alles, was PassKeel kann: isolierte Browserprofile mit stimmigen Fingerprints, Mails mit einem Proxy pro E-Mail-Konto, Outreach von Ihrer eigenen Domain, eine Proxy-Bibliothek, Ende-zu-Ende-verschlüsselter Sync, Teams, Automatisierung und eine lokale API.',
   },
   crumbProducts: 'Produkte',
   tabsLabel: 'Bildschirme',
   hero: {
     area: 'Funktionen',
     title: 'Alles, was Sie für <br class="hidden sm:block" /><span class="grad">viele Konten in einer App</span> brauchen',
-    lead: 'PassKeel verwaltet isolierte Browserprofile unter Windows. Jedes Profil hat eigenen Speicher, eigenen Proxy, eigene Cookies, Erweiterungen und eine stimmige Geräteidentität – und läuft in Keel, unserem Chromium-basierten Browser.',
+    lead: 'PassKeel ist ein Arbeitsplatz für Menschen und Teams, die viele Konten, Kunden oder Shops betreuen. Jedes Browserprofil hat eigenen Speicher, eigenen Proxy, eigene Cookies, Erweiterungen und eine stimmige Geräteidentität – und läuft in Keel, unserem Chromium-basierten Browser. Jedes E-Mail-Konto verbindet sich über seinen eigenen Proxy oder das Netzwerk seines Profils, und Outreach schreibt Ihren Leads von Ihrer eigenen Domain.',
     checks: ['Isolierte Profile', 'Stimmige Fingerprints', 'Verschlüsselter Sync', 'Kostenlos für 5 Profile'],
     tabs: [
       { label: 'Browserprofile', title: 'Ihre Browserprofile', desc: 'Gruppen, Tags, Status, Proxy und Gerät auf einen Blick.', tag: 'Browser profiles' },
@@ -24,6 +24,18 @@ const products: ProductsStrings = {
   },
   explore: {
     title: 'Nach <span class="grad">Bereich</span> entdecken',
+    mails: {
+      badge: 'Jeder Tarif',
+      title: 'Mails',
+      text: 'Ein vollständiges E-Mail-Programm in PassKeel. Jedes E-Mail-Konto läuft über seinen eigenen Proxy oder das Netzwerk seines Profils; alle Posteingänge in einer Liste, Anmeldecodes an einem Ort, Alias-Ansichten, Regeln, eine Prüfung neuer Absender und E-Mail im Team.',
+      link: 'Mails entdecken',
+    },
+    outreach: {
+      badge: 'Ab Pro',
+      title: 'Outreach',
+      text: 'Persönliche Kaltakquise-E-Mails von E-Mail-Konten auf Ihrer eigenen Domain, in ruhigem Tempo zu den Arbeitszeiten jedes Leads. Stoppt bei jedem, der antwortet oder sich abmeldet; die Antworten bleiben direkt bei der Kampagne.',
+      link: 'Outreach entdecken',
+    },
     cards: {
       fingerprints: ['Fingerprints', 'Ein stimmiges Gerät pro Profil, erzeugt nach Regeln echter Geräte und auf jedem Computer stabil.'],
       proxies: ['Proxys', 'HTTP-, HTTPS- und SOCKS5-Proxys mit Namen, Prüfungen, Standortabfrage und der strikten Regel: kein Rückfall auf die direkte Verbindung.'],
@@ -42,6 +54,9 @@ const products: ProductsStrings = {
         'Vorlagen: die Einrichtung eines Profils speichern und viele Profile daraus anlegen',
         'Massenaktionen: aus einer Vorlage anlegen, Felder bearbeiten, in eine Gruppe verschieben, Proxys zuweisen, öffnen, schließen, exportieren',
         'Suchen, filtern, sortieren und Spalten wählen; eine Befehlspalette (Strg+K), um überallhin zu springen',
+        'Last used zeigt, wann jedes Profil zuletzt auf diesem Computer geöffnet war; sortieren Sie mit Recently used danach',
+        'Ein neues Browserprofil öffnet zuerst den Fingerprint-Test von PassKeel, damit Sie sehen, was Websites sehen',
+        'Open und Close in jeder Profilzeile, dazu Close all, um alle geöffneten Profile mit einem Klick zu schließen',
         'Profile machen dort weiter, wo sie aufgehört haben, mit wiederhergestellten Tabs',
         'Ein Profil nach einer Zeit ohne Eingabe automatisch schließen',
         'Speicher- und CPU-Verbrauch jedes geöffneten Profils in der Liste',
@@ -65,6 +80,7 @@ const products: ProductsStrings = {
         'Jedes Profil auf „Nur auf diesem Computer“ setzen, damit es nie hochgeladen wird',
         'Aktivitätsprotokoll jeder Änderung, jedes Öffnens, Imports und Exports auf diesem Computer',
         'Anmeldung in zwei Schritten (TOTP) für Ihr Konto',
+        'Eine Benachrichtigungszentrale hinter der Glocke: Sync-Probleme, Profile, die sich nicht geöffnet haben, fehlgeschlagene Zeitpläne, Anmeldeprobleme bei E-Mail-Konten, Tarifänderungen und neue Anmeldungen – auf einem Computer gelesen, auf allen gelesen',
       ],
     },
     diagnostics: {

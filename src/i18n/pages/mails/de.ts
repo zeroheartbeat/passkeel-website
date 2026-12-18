@@ -1,0 +1,162 @@
+// Mails product page strings, German (formal "Sie"). Same shape as en.ts. PassKeel app labels (English only) are
+// quoted as the app shows them.
+import type { MailsStrings } from './en';
+
+const mails: MailsStrings = {
+  meta: {
+    title: 'Mails',
+    description: 'Mails in PassKeel: jedes E-Mail-Konto über seinen eigenen Proxy oder das Netzwerk seines Profils, alle Posteingänge in einer Liste, Anmeldecodes an einem Ort, Alias-Ansichten, Regeln, eine Prüfung neuer Absender und E-Mail im Team. Verschlüsselter Sync. 2 E-Mail-Konten kostenlos.',
+  },
+  hero: {
+    area: 'Mails',
+    badge: 'In jedem Tarif',
+    title: 'Jeder Posteingang an einem Ort.<br class="hidden sm:block" /> <span class="grad">Jeder über sein eigenes Netzwerk.</span>',
+    lead: 'Lesen und schreiben Sie die E-Mails all Ihrer Unternehmen, Marken und Kunden direkt in PassKeel. Jedes E-Mail-Konto verbindet sich über <b class="font-semibold text-ink">seinen eigenen Proxy oder das Netzwerk seines Profils</b>. So sieht der Mailserver denselben Ort wie das Browserprofil, das das Konto nutzt.',
+    checks: ['Ein Proxy pro E-Mail-Konto', 'Alle Posteingänge in einer Liste', 'Tracker blockiert', 'E-Mail im Team, ohne Passwörter zu teilen'],
+    tabs: [
+      { label: 'Alle Posteingänge', title: 'Jeder Posteingang, eine Liste', desc: 'Konten und Ordner links, alle neuen E-Mails in der Mitte, die Unterhaltung rechts.', tag: 'Mails › All inboxes' },
+      { label: 'Antworten', title: 'Antworten von der richtigen Adresse', desc: 'Antworten Sie von support@, und die Support-Signatur wird automatisch eingefügt.', tag: 'Mails › Reply' },
+      { label: 'Viele hinzufügen', title: 'Viele Konten auf einmal hinzufügen', desc: 'Ein Konto pro Zeile; PassKeel findet die Mailserver.', tag: 'Mails › Add many' },
+      { label: 'Dunkles Design', title: 'Mails im dunklen Design', desc: 'Dieselben Bildschirme im dunklen Design der App.', tag: 'Settings › Appearance' },
+    ],
+    stats: ['<b class="text-ink">2</b> E-Mail-Konten kostenlos', '<b class="text-ink">1.000</b> im Scale-Tarif', '<b class="text-ink">0</b> E-Mails auf unseren Servern', '<b class="text-ink">Bis zu 30 s</b>, um das Senden rückgängig zu machen'],
+    guide: 'Zur Anleitung für Mails',
+  },
+  why: {
+    eyebrow: 'Warum E-Mail in PassKeel',
+    title: 'Ihre E-Mails sollten zur <span class="grad">Identität passen, die sie nutzt</span>',
+    lead: 'Geht das Browserprofil eines Shops über Berlin hinaus, sein Postfach wird aber über Ihre eigene Verbindung gelesen, passen die beiden nicht zusammen. Mails gibt jedem Konto dieselben Netzwerkregeln wie Ihren Profilen.',
+    network: ['Ein eigenes Netzwerk', 'Lesen, Senden, Anmelden und Bilder laufen alle über den Proxy des Kontos. Fällt der Proxy aus, weicht nichts auf Ihre Verbindung aus.'],
+    inbox: ['Ein Ort für jeden Posteingang', 'Zwei Konten oder tausend: alle Posteingänge in einer Liste, Anmeldecodes an einem Ort, Gruppen, Tags und gespeicherte Ansichten.'],
+    team: ['Für Teams gebaut', 'Ein E-Mail-Konto teilen, ohne sein Passwort zu teilen, Unterhaltungen zuweisen, interne Notizen schreiben und sehen, wer schon antwortet.'],
+  },
+  network: {
+    eyebrow: 'Netzwerk pro Konto',
+    title: 'Der Mailserver sieht <span class="grad">den Proxy, nicht Sie</span>',
+    lead: 'Wählen Sie für jedes E-Mail-Konto einen Proxy aus Ihrer Proxy-Bibliothek oder „The same proxy as a profile“ (derselbe Proxy wie ein Profil). PassKeel leitet alles, was das Konto tut, darüber.',
+    bullets: [
+      'Lesen, Senden, das Finden der Mailserver und die Anmeldung mit Microsoft laufen über das Netzwerk des Kontos',
+      'Externe Bilder bleiben blockiert, bis Sie sie anzeigen; dann laden sie über denselben Proxy, sodass der Absender die Adresse des Proxys sieht',
+      'Tracking-Pixel und verfolgte Links werden erkannt und blockiert, auch wenn Sie Bilder anzeigen',
+      'Funktioniert der Proxy nicht, wartet das Konto und sagt, warum: kein Ausweichen auf Ihre eigene Verbindung',
+      'Gesendete E-Mails tragen die Zeitzone des Kontos, und PassKeel fügt ihnen nicht seinen eigenen Namen hinzu',
+    ],
+    link: 'Netzwerk und Zeitzone',
+    shotTitle: 'Profil-Editor · Proxy',
+  },
+  accounts: {
+    eyebrow: 'Konten hinzufügen',
+    title: 'Ein Konto oder <span class="grad">hundert auf einmal</span>',
+    lead: 'Geben Sie eine Adresse und ein Passwort ein: PassKeel findet die Mailserver selbst, mit Vorlagen für Gmail, Yahoo, iCloud, Zoho und andere. Oder fügen Sie eine ganze Liste ein.',
+    bullets: [
+      '<b>Add mail account</b> für ein Konto, <b>Add many</b> für eine Liste oder eine CSV-Datei: Adresse, Passwort und auf Wunsch ein Name und ein Proxy',
+      'Anmeldung mit Microsoft für Outlook.com und Microsoft 365, in einem Browser im eigenen Netzwerk des Kontos',
+      'App-Passwörter für Gmail, Yahoo, iCloud und andere; jeder IMAP- und SMTP-Server von Hand',
+      'Gruppen und Tags wie bei Ihren Profilen, mit „All inboxes“ (Alle Posteingänge) für jede Gruppe und jedes Tag',
+      'Eine Statusliste zeigt, welche Konten Aufmerksamkeit brauchen, und erinnert Sie an Konten, die länger niemand geöffnet hat',
+    ],
+    link: 'E-Mail-Konten hinzufügen',
+    shotTitle: 'Viele E-Mail-Konten hinzufügen',
+  },
+  inbox: {
+    eyebrow: 'Ein vollständiges E-Mail-Programm',
+    title: 'Alles, was Sie erwarten, <span class="grad">und was Sie sich gewünscht haben</span>',
+    lead: 'Drei Bereiche, ein umfangreicher Editor, Anhänge, Entwürfe, Ordner und Suche. Dazu die Werkzeuge, mit denen sich viele Posteingänge bewältigen lassen.',
+    items: [
+      ['mail', 'Alle Posteingänge', 'Der Posteingang jedes Kontos in einer Liste, die neuesten zuerst, mit dem Konto an jeder Nachricht, dazu eine Ansicht „Unread“ über alle Konten.'],
+      ['layers', 'Unterhaltungen', 'Antworten zu einer Unterhaltung gruppiert oder eine Nachricht pro Zeile: Sie entscheiden.'],
+      ['search', 'Suche', 'Nach Absender, Betreff und Text, mit Filtern für ungelesen, markiert und Anhänge.'],
+      ['key', 'Anmeldecodes', 'Codes aus den E-Mails der letzten Stunde aus jedem Konto in einer Liste, bereit zum Kopieren.'],
+      ['clock', 'Später antworten', 'Setzen Sie eine Nachricht auf Ihre Erinnerungsliste, oder lassen Sie sich erinnern, wenn eine erwartete Antwort ausbleibt.'],
+      ['send', 'Senden rückgängig machen und später senden', 'Bis zu 30 Sekunden rückgängig machen; eine Nachricht bis zu einem Jahr im Voraus planen.'],
+      ['shield', 'Sicher lesen', 'Skripte und Formulare entfernt, Bilder blockiert, bis Sie sie erlauben, Absender mit ähnlich aussehenden Adressen markiert.'],
+      ['terminal', 'Vertraute Tasten', 'Tastenkürzel wie in Gmail oder wie in Outlook, oder die von PassKeel.'],
+    ] as [string, string, string][],
+    shotTitle: 'Mails · Anmeldecodes',
+  },
+  aliases: {
+    eyebrow: 'Aliasse und Ansichten',
+    title: 'sales@, support@, billing@: <span class="grad">jeder in seiner eigenen Ansicht</span>',
+    lead: 'Aliasse, die in ein Postfach zustellen, erhalten eigene Ansichten. E-Mails an support@ erscheinen unter Support, bleiben aber auf dem Server im Postfach.',
+    bullets: [
+      'Antworten aus einer Ansicht gehen von diesem Alias aus, mit eigenem Namen und eigener Signatur',
+      'Neue E-Mails, die Sie in einer Ansicht schreiben, beginnen mit der Adresse der Ansicht',
+      'E-Mails, die schon im Postfach liegen, werden einsortiert, sobald Sie eine Ansicht hinzufügen',
+      'PassKeel schlägt eine Ansicht vor, wenn eine Adresse Ihrer Domain immer wieder E-Mails erhält',
+      'Optional: die einsortierten E-Mails einmalig in Ordner auf dem Server verschieben, damit Ihr Smartphone sie ebenfalls zeigt',
+    ],
+    link: 'Aliasse, Ansichten und Signaturen',
+    shotTitle: 'Mails · Alias-Ansichten',
+  },
+  focus: {
+    eyebrow: 'Fokus',
+    title: 'Ein kleinerer Posteingang, <span class="grad">ohne etwas zu verlieren</span>',
+    lead: 'Werkzeuge, die im Posteingang nur lassen, was Sie braucht – ermittelt auf Ihrem Computer aus den E-Mails, die Sie schon haben.',
+    items: [
+      ['users', 'Absenderprüfung', 'E-Mails von Personen, die das Konto nicht kennt, warten unter „New senders“ (Neue Absender), bis Sie sie zulassen oder blockieren.'],
+      ['zap', 'Angeheftet und zurückgelegt', 'Heften Sie eine Unterhaltung oben an, oder legen Sie sie in einer Ablage zurück, bis Sie so weit sind.'],
+      ['book', 'Newsletter', 'Jede Liste, die Ihnen schreibt, mit Abmelden per Klick und „Archive all“ (Alle archivieren).'],
+      ['file', 'Dateien', 'Jeder Anhang an einem Ort, nach Art, Absender oder Name.'],
+    ] as [string, string, string][],
+    shotTitle: 'Mails · Neue Absender',
+  },
+  rules: {
+    eyebrow: 'Regeln',
+    title: 'Regeln, <span class="grad">direkt per Rechtsklick</span>',
+    lead: 'Klicken Sie mit der rechten Maustaste auf eine Nachricht und wählen Sie „Rules“ (Regeln), wie in Outlook: E-Mails von diesem Absender immer verschieben, oder aus der Nachricht eine Regel erstellen, mit Absender, Adresse und Betreff schon ausgefüllt.',
+    bullets: [
+      'Bedingungen für Absender, Empfänger, Betreff, Text, Anhänge und Größe',
+      'Verschieben, kopieren, markieren, als gelesen markieren, löschen oder weiterleiten',
+      'Absender oder ganze Domains blockieren; ihre neuen E-Mails landen im Junk-Ordner',
+      'Wo der Mailserver es unterstützt, laufen Regeln und eine automatische Antwort auch, wenn PassKeel geschlossen ist',
+    ],
+    link: 'Regeln und Kontakte',
+    shotTitle: 'Mails · Regeln',
+  },
+  team: {
+    eyebrow: 'E-Mail im Team',
+    title: 'Ein gemeinsames Postfach zusammen beantworten. <span class="grad-cyan">Nie doppelt.</span>',
+    lead: 'Teilen Sie ein E-Mail-Konto mit Ihrem Team so, wie Sie Profile teilen, und bearbeiten Sie seine E-Mails dann gemeinsam.',
+    items: [
+      'Ein E-Mail-Konto teilen, ohne sein Passwort zu teilen: Mit „Their own sign-in“ (eigene Anmeldung) meldet sich jede Person mit ihrem eigenen Passwort an',
+      'Vier einfache Stufen: Their own sign-in, Can open, Can edit, Full access',
+      'Eine Unterhaltung einer Teamkollegin oder einem Teamkollegen zuweisen; sie steht dann unter „Assigned to me“ (Mir zugewiesen)',
+      'Interne Notizen neben einer Unterhaltung, mit @-Erwähnungen. Sie werden nie mit der E-Mail gesendet',
+      '„Anna is replying“ (Anna antwortet gerade), bevor Sie dieselbe Antwort beginnen, dazu geteilte Entwürfe und Vorlagen',
+      'Interne Notizen und geteilte Entwürfe sind Ende-zu-Ende-verschlüsselt: Der Server von PassKeel kann sie nicht lesen',
+    ],
+    link: 'E-Mail im Team',
+    shotTitle: 'Mails · E-Mail im Team',
+  },
+  security: {
+    eyebrow: 'Privat durch Konstruktion',
+    title: 'Ihre E-Mails bleiben <span class="grad">zwischen Ihnen und Ihrem Anbieter</span>',
+    cards: [
+      ['cloud', 'Verschlüsselter Sync', 'Die Einstellungen, die Anmeldung und der Proxy jedes E-Mail-Kontos werden mit Ihren anderen Computern synchronisiert, vorher auf diesem Computer verschlüsselt.'],
+      ['lock', 'E-Mail-Konten mit PIN-Sperre', 'Sperren Sie ein E-Mail-Konto mit Ihrer PIN, oder blenden Sie es aus. Gesperrte Konten erscheinen erst nach der PIN in „All inboxes“ und bei den Anmeldecodes.'],
+      ['shield', 'Verschlüsselt auf der Festplatte', 'Die Offline-Kopie der E-Mails jedes Kontos ist mit einem eigenen Schlüssel verschlüsselt und lässt sich jederzeit vom Server neu aufbauen.'],
+      ['eye', 'Keine E-Mails auf unseren Servern', 'E-Mails gehen direkt zwischen PassKeel und Ihrem E-Mail-Anbieter hin und her. Die Server von PassKeel erhalten sie nie.'],
+    ] as [string, string, string][],
+  },
+  plans: {
+    eyebrow: 'E-Mail-Konten in jedem Tarif',
+    title: 'E-Mail-Konten zählen <span class="grad">getrennt von Profilen</span>',
+    lead: 'Jeder Tarif enthält alle Funktionen von Mails. Die Tarife unterscheiden sich nur darin, wie viele E-Mail-Konten Sie hinzufügen können.',
+    items: [['Free', '2'], ['Solo', '10'], ['Pro', '50'], ['Team', '200'], ['Scale', '1.000']] as [string, string][],
+    unit: 'E-Mail-Konten',
+    link: 'Tarife vergleichen',
+  },
+  faq: {
+    title: 'Fragen zu Mails',
+    items: [
+      { q: 'Welche E-Mail-Anbieter funktionieren?', a: 'Jeder Anbieter mit IMAP und SMTP. Vorlagen decken Gmail, Yahoo, iCloud, Zoho und andere ab, sodass Adresse und Passwort genügen. Outlook.com und Microsoft 365 nutzen die Anmeldung mit Microsoft. Gmail, Yahoo und iCloud brauchen ein App-Passwort, das Sie in den Sicherheitseinstellungen des Anbieters erstellen. Für jeden anderen Server können Sie die Einstellungen selbst eingeben.' },
+      { q: 'Laufen meine E-Mails über die Server von PassKeel?', a: 'Nein. PassKeel spricht direkt mit Ihrem E-Mail-Anbieter, über das Netzwerk des Kontos. Unsere Server bewahren nur die Einstellungen jedes Kontos auf, vor dem Hochladen auf Ihrem Computer verschlüsselt, damit sie Ihre anderen Computer erreichen. Jeder Computer liest die E-Mails selbst vom Mailserver.' },
+      { q: 'Kann ein E-Mail-Konto denselben Proxy wie ein Browserprofil nutzen?', a: 'Ja. Wählen Sie auf dem Tab „Network“ (Netzwerk) des Kontos „The same proxy as a profile“ (derselbe Proxy wie ein Profil), und das Konto nutzt den Proxy dieses Profils. Die Anmeldung mit Microsoft öffnet sich dann ebenfalls in diesem Profil.' },
+      { q: 'Wie viele E-Mail-Konten kann ich hinzufügen?', a: 'Free 2, Solo 10, Pro 50, Team 200 und Scale 1.000. Sie zählen getrennt von Profilen. <a class="link" href="{pricing}">Tarife vergleichen</a>.' },
+      { q: 'Kann ich damit Massen-E-Mails senden?', a: 'Nicht mit Mails. Mails ist für Postfächer gedacht, die Sie nutzen dürfen; für persönliche Kaltakquise-E-Mails an Ihre Leads nutzen Sie <a class="link" href="{outreach}">Outreach</a> (ab Pro), das in ruhigem Tempo sendet und bei jedem aufhört, der antwortet. In Mails kann jedes E-Mail-Konto höchstens 200 Nachrichten pro Stunde und 100 Empfänger pro Nachricht senden, dazu 500 Empfänger in 24 Stunden (100 im Free-Tarif). Siehe die <a class="link" href="{aup}">Nutzungsrichtlinie</a>.' },
+      { q: 'Was bietet Mails nicht?', a: 'Kalender, POP3, reine Exchange-Konten (EWS) und Verschlüsselung mit S/MIME oder PGP gehören nicht zu Mails.' },
+    ],
+  },
+};
+
+export default mails;

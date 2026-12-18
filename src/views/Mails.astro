@@ -1,0 +1,159 @@
+---
+// The Mails product page (/products/mails), in every language. Words: src/i18n/pages/mails/.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductHero from '../components/ProductHero.astro';
+import Split from '../components/Split.astro';
+import Shot from '../components/Shot.astro';
+import SectionHead from '../components/SectionHead.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { useI18n, pageStrings } from '../i18n';
+import { shotsFor } from '../i18n/shots';
+import type { MailsStrings } from '../i18n/pages/mails/en';
+import type { ProductsStrings } from '../i18n/pages/products/en';
+
+const { locale, lp } = useI18n(Astro);
+const s = pageStrings<MailsStrings>(import.meta.glob('../i18n/pages/mails/*.ts', { eager: true }), locale);
+const P = pageStrings<ProductsStrings>(import.meta.glob('../i18n/pages/products/*.ts', { eager: true }), locale);
+const SHOTS = shotsFor(locale);
+const T = s.hero.tabs;
+const W = s.why;
+const fill = (str: string, links: Record<string, string>) => Object.entries(links).reduce((acc, [k, v]) => acc.split(`{${k}}`).join(lp(v)), str);
+const faq = s.faq.items.map((f) => ({ q: f.q, a: fill(f.a, { pricing: '/pricing', aup: '/aup', outreach: '/products/outreach' }) }));
+const TONES = ['tile-blue', 'tile-violet', 'tile-teal', 'tile-amber', 'tile-pink', 'tile-sky', 'tile-cyan', 'tile-ink'];
+---
+<BaseLayout title={s.meta.title} description={s.meta.description} image="/og-mails.png">
+  <ProductHero
+    id="mail-hero" area={s.hero.area} tabsLabel={P.tabsLabel}
+    crumbs={[{ label: P.crumbProducts, href: lp('/products') }, { label: s.hero.area, href: lp('/products/mails') }]}
+    title={s.hero.title}
+    lead={s.hero.lead}
+    checks={s.hero.checks}
+    tabs={[
+      { ...T[0], src: SHOTS.mailAllInboxes.src, alt: SHOTS.mailAllInboxes.alt },
+      { ...T[1], src: SHOTS.mailCompose.src, alt: SHOTS.mailCompose.alt },
+      { ...T[2], src: SHOTS.mailAddMany.src, alt: SHOTS.mailAddMany.alt },
+      { ...T[3], src: SHOTS.mailDark.src, alt: SHOTS.mailDark.alt, dark: true },
+    ]}
+    stats={s.hero.stats}
+  >
+    <DownloadButton source="mails-hero" size="lg" icon={false} />
+    <a href={lp('/docs/mails')} class="btn btn-outline btn-lg">{s.hero.guide}</a>
+  </ProductHero>
+
+  <section class="section bg-muted-grad">
+    <div class="container-x">
+      <SectionHead center eyebrow={W.eyebrow} title={W.title} lead={W.lead} />
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <FeatureCard icon="globe" tone="blue" title={W.network[0]} href="#network">{W.network[1]}</FeatureCard>
+        <FeatureCard icon="mail" tone="cyan" title={W.inbox[0]} href="#inbox">{W.inbox[1]}</FeatureCard>
+        <FeatureCard icon="users" tone="violet" title={W.team[0]} href="#team">{W.team[1]}</FeatureCard>
+      </div>
+    </div>
+  </section>
+
+  <Split id="network" eyebrow={s.network.eyebrow} title={s.network.title} lead={s.network.lead} bullets={s.network.bullets} href={lp('/docs/mails/accounts#network-and-time-zone')} linkLabel={s.network.link}>
+    <Shot slot="visual" src={SHOTS.mailNetwork.src} alt={SHOTS.mailNetwork.alt} title={s.network.shotTitle} />
+  </Split>
+
+  <Split id="accounts" reverse tint="band" eyebrow={s.accounts.eyebrow} title={s.accounts.title} lead={s.accounts.lead} bullets={s.accounts.bullets} href={lp('/docs/mails/accounts')} linkLabel={s.accounts.link}>
+    <Shot slot="visual" src={SHOTS.mailAddMany.src} alt={SHOTS.mailAddMany.alt} title={s.accounts.shotTitle} />
+  </Split>
+
+  <section id="inbox" class="section">
+    <div class="container-x">
+      <SectionHead center eyebrow={s.inbox.eyebrow} title={s.inbox.title} lead={s.inbox.lead} />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {s.inbox.items.map(([icon, t, d], i) => (
+          <div class="card p-6"><span class:list={['icon-tile', TONES[i % TONES.length]]}><Icon name={icon} class="h-5 w-5" /></span><p class="mt-5 font-display text-[18px] font-bold text-ink">{t}</p><p class="mt-1.5 text-[15px] leading-[1.55] text-body">{d}</p></div>
+        ))}
+      </div>
+      <div class="mx-auto mt-12 max-w-[1000px]"><Shot src={SHOTS.mailCodes.src} alt={SHOTS.mailCodes.alt} title={s.inbox.shotTitle} size="lg" /></div>
+    </div>
+  </section>
+
+  <Split id="aliases" tint="band" eyebrow={s.aliases.eyebrow} title={s.aliases.title} lead={s.aliases.lead} bullets={s.aliases.bullets} href={lp('/docs/mails/aliases')} linkLabel={s.aliases.link}>
+    <Shot slot="visual" src={SHOTS.mailAliasViews.src} alt={SHOTS.mailAliasViews.alt} title={s.aliases.shotTitle} />
+  </Split>
+
+  <section id="focus" class="section">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div class="min-w-0">
+        <SectionHead eyebrow={s.focus.eyebrow} title={s.focus.title} lead={s.focus.lead} />
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+          {s.focus.items.map(([icon, t, d], i) => (
+            <div class="card p-5"><span class:list={['icon-tile', TONES[(i + 2) % TONES.length]]}><Icon name={icon} class="h-5 w-5" /></span><p class="mt-4 font-display text-[17px] font-bold text-ink">{t}</p><p class="mt-1 text-[14.5px] leading-[1.55] text-body">{d}</p></div>
+          ))}
+        </div>
+      </div>
+      <div class="min-w-0"><Shot src={SHOTS.mailScreener.src} alt={SHOTS.mailScreener.alt} title={s.focus.shotTitle} /></div>
+    </div>
+  </section>
+
+  <Split id="rules" reverse tint="band" eyebrow={s.rules.eyebrow} title={s.rules.title} lead={s.rules.lead} bullets={s.rules.bullets} href={lp('/docs/mails/rules-contacts')} linkLabel={s.rules.link}>
+    <Shot slot="visual" src={SHOTS.mailRules.src} alt={SHOTS.mailRules.alt} title={s.rules.shotTitle} />
+  </Split>
+
+  <section id="team" class="section">
+    <div class="container-x">
+      <div class="relative overflow-hidden rounded-[24px] bg-navy p-8 shadow-[var(--shadow-panel)] md:p-12">
+        <div class="blob blob-violet" style="width:520px;height:520px;right:-200px;top:-220px" aria-hidden="true"></div>
+        <div class="blob blob-blue" style="width:420px;height:420px;left:-180px;bottom:-220px" aria-hidden="true"></div>
+        <div class="relative grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <p class="eyebrow" style="color:#7cc4ff">{s.team.eyebrow}</p>
+            <h2 class="mt-3 font-display text-[clamp(28px,3.6vw,38px)] font-extrabold leading-[1.1] tracking-[-0.9px] text-white" set:html={s.team.title} />
+            <p class="mt-4 text-[17px] leading-[1.6] text-[#c7cfdc]">{s.team.lead}</p>
+            <ul class="mt-7 space-y-3.5">
+              {s.team.items.map((t) => <li class="flex gap-3 text-[15.5px] leading-[1.55] text-[#d5dbe5]"><span class="mt-0.5 inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#155dfc] text-white"><Icon name="check" class="h-3.5 w-3.5" /></span><span>{t}</span></li>)}
+            </ul>
+            <a href={lp('/docs/mails/team')} class="link-arrow mt-7 !text-[#7cc4ff]">{s.team.link} <Icon name="arrow" class="h-4 w-4" /></a>
+          </div>
+          <div class="min-w-0"><Shot src={SHOTS.mailTeam.src} alt={SHOTS.mailTeam.alt} title={s.team.shotTitle} dark /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="security" class="section bg-muted-grad">
+    <div class="container-x">
+      <SectionHead center eyebrow={s.security.eyebrow} title={s.security.title} />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {s.security.cards.map(([icon, t, d], i) => (
+          <FeatureCard compact icon={icon} tone={(['sky', 'violet', 'teal', 'blue'] as const)[i % 4]} title={t}>{d}</FeatureCard>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" class="section">
+    <div class="container-x">
+      <SectionHead center eyebrow={s.plans.eyebrow} title={s.plans.title} lead={s.plans.lead} />
+      <ul class="mx-auto mt-10 grid max-w-[980px] grid-cols-2 gap-4 sm:grid-cols-5">
+        {s.plans.items.map(([plan, n]) => (
+          <li class="card p-5 text-center">
+            <span class="block text-[12px] font-semibold tracking-[.14em] text-muted uppercase">{plan}</span>
+            <span class="grad mt-2 block font-display text-[34px] font-extrabold tracking-[-1px]">{n}</span>
+            <span class="block text-[13.5px] text-body">{s.plans.unit}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <DownloadButton source="mails-plans" icon={false} />
+        <a href={lp('/pricing')} class="link-arrow">{s.plans.link} <Icon name="arrow" class="h-4 w-4" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section bg-band">
+    <div class="container-prose">
+      <SectionHead center title={s.faq.title} />
+      <div class="mt-10"><Faq items={faq} id="mails-faq" /></div>
+    </div>
+  </section>
+
+  <CtaBand source="mails-cta" />
+</BaseLayout>

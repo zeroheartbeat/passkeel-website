@@ -31,6 +31,10 @@ With **Continue where I left off**, start pages you've entered are still used on
 
 </div>
 
+## The first open of a new profile
+
+A new browser profile with no start pages of its own opens the [PassKeel fingerprint check](/fingerprint-check) the first time, so you see what websites see (its device, location, time zone and languages) before you sign in anywhere. From the second open on, the profile follows its **When it opens** setting as usual. Automation runs never open the check.
+
 ## Tips
 
 - Imported profiles keep the start pages from the import file.

@@ -5,14 +5,14 @@ import type { ProductsStrings } from './en';
 const products: ProductsStrings = {
   meta: {
     title: 'Fonctionnalités',
-    description: 'Tout ce que fait PassKeel : des profils de navigateur isolés aux empreintes cohérentes, une bibliothèque de proxys, la synchronisation chiffrée, les équipes, l’automatisation et une API locale.',
+    description: 'Tout ce que fait PassKeel : des profils de navigateur isolés aux empreintes cohérentes, Mails avec un proxy par compte de messagerie, Outreach depuis votre propre domaine, une bibliothèque de proxys, la synchronisation chiffrée de bout en bout, les équipes, l’automatisation et une API locale.',
   },
   crumbProducts: 'Produits',
   tabsLabel: 'Écrans',
   hero: {
     area: 'Fonctionnalités',
     title: 'Tout ce qu’il faut pour gérer <br class="hidden sm:block" /><span class="grad">de nombreux comptes, dans une seule application</span>',
-    lead: 'PassKeel gère des profils de navigateur isolés sous Windows. Chaque profil a son propre stockage, son proxy, ses cookies, ses extensions et une identité d’appareil cohérente, et s’exécute dans Keel, notre navigateur basé sur Chromium.',
+    lead: 'PassKeel est un espace de travail pour les personnes et les équipes qui gèrent de nombreux comptes, clients ou boutiques. Chaque profil de navigateur a son propre stockage, son proxy, ses cookies, ses extensions et une identité d’appareil cohérente, et s’exécute dans Keel, notre navigateur basé sur Chromium. Chaque compte de messagerie se connecte par son propre proxy ou par le réseau de son profil, et Outreach écrit à vos prospects depuis votre propre domaine.',
     checks: ['Profils isolés', 'Empreintes cohérentes', 'Synchronisation chiffrée', 'Gratuit jusqu’à 5 profils'],
     tabs: [
       { label: 'Profils de navigateur', title: 'Vos profils de navigateur', desc: 'Groupes, étiquettes, état, proxy et appareil en un coup d’œil.', tag: 'Browser profiles' },
@@ -24,6 +24,18 @@ const products: ProductsStrings = {
   },
   explore: {
     title: 'Explorer <span class="grad">par domaine</span>',
+    mails: {
+      badge: 'Toutes les formules',
+      title: 'Mails',
+      text: 'Un client de messagerie complet intégré à PassKeel. Chaque compte de messagerie passe par son propre proxy ou par le réseau de son profil ; toutes les boîtes de réception dans une seule liste, les codes de connexion réunis au même endroit, des vues par alias, des règles, un filtre pour les nouveaux expéditeurs et la messagerie d’équipe.',
+      link: 'Découvrir Mails',
+    },
+    outreach: {
+      badge: 'Pro et au-delà',
+      title: 'Outreach',
+      text: 'Des e-mails de prospection personnels depuis vos comptes de messagerie sur votre propre domaine, à un rythme régulier pendant les heures de travail de chaque prospect. L’envoi s’arrête pour toute personne qui répond ou se désinscrit ; les réponses restent à côté de la campagne.',
+      link: 'Découvrir Outreach',
+    },
     cards: {
       fingerprints: ['Empreintes', 'Un appareil cohérent par profil, généré à partir de règles d’appareils réels et stable sur chaque ordinateur.'],
       proxies: ['Proxys', 'Proxys HTTP, HTTPS et SOCKS5 avec noms, vérifications, localisation et une règle stricte : jamais de repli vers la connexion directe.'],
@@ -42,6 +54,9 @@ const products: ProductsStrings = {
         'Modèles : enregistrer la configuration d’un profil et en créer de nombreux à partir d’elle',
         'Actions groupées : créer depuis un modèle, modifier des champs, déplacer dans un groupe, attribuer des proxys, ouvrir, fermer, exporter',
         'Rechercher, filtrer, trier et choisir les colonnes ; une palette de commandes (Ctrl+K) pour aller n’importe où',
+        'Last used indique quand chaque profil a été ouvert pour la dernière fois sur cet ordinateur ; triez par Recently used',
+        'Un nouveau profil de navigateur ouvre d’abord la vérification d’empreinte de PassKeel, pour que vous voyiez ce que voient les sites web',
+        'Open et Close sur chaque ligne de profil, et Close all pour fermer tous les profils ouverts en un clic',
         'Les profils reprennent là où ils s’étaient arrêtés, avec leurs onglets restaurés',
         'Fermer automatiquement un profil après une période sans saisie',
         'Mémoire et processeur utilisés par chaque profil ouvert, dans la liste',
@@ -65,6 +80,7 @@ const products: ProductsStrings = {
         'Régler n’importe quel profil sur « Uniquement sur cet ordinateur » pour qu’il ne soit jamais envoyé',
         'Journal d’activité de chaque modification, ouverture, import et export sur cet ordinateur',
         'Connexion en deux étapes (TOTP) pour votre compte',
+        'Un centre de notifications derrière la cloche : problèmes de synchronisation, profils qui ne se sont pas ouverts, planifications en échec, problèmes de connexion à la messagerie, changements de formule et nouvelles connexions ; lu sur un ordinateur, lu sur tous',
       ],
     },
     diagnostics: {

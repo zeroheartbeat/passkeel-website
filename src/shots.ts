@@ -59,8 +59,40 @@ import keelMenu from './assets/shots/keel/keel-app-menu.webp';
 import keelAbout from './assets/shots/keel/keel-about.webp';
 import keelVersion from './assets/shots/keel/keel-version-detail.webp';
 import keelToolbar from './assets/shots/keel/keel-toolbar.webp';
+// PassKeel 2.3 (Mails): HD marketing screenshots (site/ and dark/ sets, made-up demo data;
+// passkeel-dev branch marketing-shots, app/tests/marketing/shots.spec.ts). There is no mail Network-tab shot, so
+// mailNetwork shows the profile Proxy tab (a mail account can use "The same proxy as a profile").
+import mailAllInboxes from './assets/shots/app/mail-all-inboxes.webp';
+import mailDark from './assets/shots/app/mail-all-inboxes-dark.webp';
+import mailNetwork from './assets/shots/app/profile-proxy-23.webp';
+import mailCompose from './assets/shots/app/mail-compose-alias.webp';
+import mailAddMany from './assets/shots/app/mail-add-many.webp';
+import mailAliasViews from './assets/shots/app/mail-alias-views.webp';
+import mailCodes from './assets/shots/app/mail-codes.webp';
+import mailScreener from './assets/shots/app/mail-screener.webp';
+import mailRules from './assets/shots/app/mail-create-rule.webp';
+import mailTeam from './assets/shots/app/mail-team.webp';
+import profilesCloseAll from './assets/shots/app/profiles-close-all.webp';
+// PassKeel 2.5.0: Outreach, the notification center and extra members (passkeel-dev branch site-shots-250,
+// app/tests/marketing/site-shots.spec.ts; made-up data).
+import outreachCampaigns from './assets/shots/app/outreach-campaigns.webp';
+import outreachEmail from './assets/shots/app/outreach-new-email.webp';
+import outreachStart from './assets/shots/app/outreach-new-start.webp';
+import outreachSender from './assets/shots/app/outreach-sender-dropdown.webp';
+import outreachLeads from './assets/shots/app/outreach-leads.webp';
+import outreachReplies from './assets/shots/app/outreach-replies.webp';
+import notificationCenter from './assets/shots/app/notification-center.webp';
+import billingMembers from './assets/shots/app/billing-members.webp';
 
 export const SHOTS = {
+  outreachCampaigns: { src: outreachCampaigns, alt: "The Outreach screen listing campaigns with their status, sender, progress, replies and next email." },
+  outreachEmail: { src: outreachEmail, alt: "The Email step of a new Outreach campaign: one compose card with From, To and Subject, a formatting toolbar, the message with a highlighted part to fill in, the signature and the locked footer, and the Before you start checklist beside it." },
+  outreachStart: { src: outreachStart, alt: "The Start step of a new Outreach campaign: Ready to start with Who, From, Email, Link tracking and Pace rows and Change links, the When card with a timeline of the first emails in each lead’s own time, and the confirmation." },
+  outreachSender: { src: outreachSender, alt: "The From list of a new Outreach campaign, open, with own-domain senders marked Verified or Not verified yet and a search box." },
+  outreachLeads: { src: outreachLeads, alt: "The Leads tab in Outreach listing leads with their company, country, status and where they were found." },
+  outreachReplies: { src: outreachReplies, alt: "A reply to an Outreach campaign open as a conversation, with the campaign email, the lead’s answer, labels and a box to write the answer." },
+  notificationCenter: { src: notificationCenter, alt: "The notification center open under the bell, with notifications for a sync problem, a browser profile that didn’t open, a failed schedule, a mail account that needs signing in, a plan change and a new team member." },
+  billingMembers: { src: billingMembers, alt: "Account, Plan and billing with the Team members dialog open, showing the members included, the number of members in all and the new price." },
   profilesLight: { src: profilesLight, alt: "The Browser profiles list in PassKeel showing two dozen browser profiles grouped into E-commerce, Social, Ads and QA, with tags, open or closed status, cloud sync state and each profile’s proxy location." },
   profilesDark: { src: profilesDark, alt: "The Browser profiles list in PassKeel in dark theme with grouped profiles, tags, status, sync state and proxy locations." },
   profilesGroupDark: { src: profilesGroupDark, alt: "PassKeel’s Browser profiles list in dark theme showing only the E-commerce group’s profiles, selected in the sidebar." },
@@ -119,4 +151,15 @@ export const SHOTS = {
   keelAbout: { src: keelAbout, alt: "Keel About page showing version 160.0.8180.0" },
   keelVersion: { src: keelVersion, alt: "Keel version details: Keel 160.0.8180.0 on Windows 11 with V8 16.0.107" },
   keelToolbar: { src: keelToolbar, alt: "Keel tab strip and toolbar with a Keel chip in the address bar" },
+  mailAllInboxes: { src: mailAllInboxes, alt: "PassKeel Mails showing All inboxes across seven mail accounts, with a shared team conversation open, assigned to a teammate, with two internal notes." },
+  mailDark: { src: mailDark, alt: "PassKeel Mails in the dark theme: All inboxes across seven mail accounts and an open team conversation." },
+  mailNetwork: { src: mailNetwork, alt: "The profile editor’s Proxy tab: a working New York proxy with its IP address, location, network and speed. A mail account can use the same proxy as a profile." },
+  mailCompose: { src: mailCompose, alt: "A reply written from the support@ alias, with the Support signature added automatically." },
+  mailAddMany: { src: mailAddMany, alt: "The Add many mail accounts dialog: three of six accounts added, one signing in and two waiting, at Gmail, Outlook and own domains." },
+  mailAliasViews: { src: mailAliasViews, alt: "A shop’s Support alias view in PassKeel Mails with a customer’s message open; replies go out from support@." },
+  mailCodes: { src: mailCodes, alt: "Sign-in codes from the last hour across four mail accounts, each with a Copy button." },
+  mailScreener: { src: mailScreener, alt: "The New senders list: four first-time senders waiting, each with Let in and Block." },
+  mailRules: { src: mailRules, alt: "The right-click menu on a message, open on Rules with Always move, Create rule and Manage rules." },
+  mailTeam: { src: mailTeam, alt: "A shared team inbox: a conversation assigned to a teammate, with two internal notes and an @mention." },
+  profilesCloseAll: { src: profilesCloseAll, alt: "The profile list filtered to the eight open profiles, with the sidebar’s Close all button." },
 } satisfies Record<string, { src: ImageMetadata; alt: string }>;

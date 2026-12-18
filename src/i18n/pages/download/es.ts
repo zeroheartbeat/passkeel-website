@@ -9,13 +9,13 @@ const download: DownloadStrings = {
   hero: {
     eyebrow: 'Descargas',
     title: 'Descargue <span class="grad">PassKeel y Keel</span>',
-    lead: 'Dos productos para Windows de Vanguard Systems Group LLC: el gestor de perfiles PassKeel y Keel, el navegador basado en Chromium sobre el que funciona. Ambos son gratis y ambos se obtienen en Microsoft Store, que los instala y los mantiene actualizados.',
+    lead: 'Dos productos para Windows de Vanguard Systems Group LLC: PassKeel, el espacio de trabajo para perfiles de navegador, correo y prospección, y Keel, el navegador basado en Chromium sobre el que funciona. Ambos son gratis y ambos se obtienen en Microsoft Store, que los instala y los mantiene actualizados.',
     crumb: 'Descarga',
   },
   passkeel: {
-    chip: 'Gestor de perfiles',
-    blurb: 'El gestor de perfiles de navegador. Una sola instalación desde Microsoft Store le da la aplicación, su servicio en segundo plano y el motor Keel.',
-    facts: ['Gratis hasta 5 perfiles, con proxies, extensiones y Mails; la cuenta se crea en la aplicación', 'Desde Microsoft Store: firmado por Microsoft, las actualizaciones llegan solas', 'Incluye su propia copia del motor Keel'],
+    chip: 'Perfiles, correo, prospección',
+    blurb: 'Perfiles de navegador separados, el correo de todos sus negocios y la prospección por correo en frío, en una sola aplicación con sincronización cifrada de extremo a extremo. Una sola instalación desde Microsoft Store le da la aplicación, Mails, Outreach, su servicio en segundo plano y el motor Keel.',
+    facts: ['Gratis hasta 5 perfiles de navegador y 2 cuentas de correo, con proxies, extensiones y Mails; la cuenta se crea en la aplicación', 'Desde Microsoft Store: firmado por Microsoft, las actualizaciones llegan solas', 'Incluye su propia copia del motor Keel'],
   },
   keel: {
     chip: 'Navegador',

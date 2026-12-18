@@ -73,7 +73,7 @@ Les owners, admins et managers qui rejoignent l’équipe ont besoin de la clé 
 
 ## Membres (sièges)
 
-Un **siège** correspond à un membre, c’est-à-dire une personne. Les sièges d’une formule couvrent toutes les personnes de toutes les équipes dont l’owner est propriétaire, owner compris, plus les invitations en attente adressées à des personnes qui ne sont pas encore membres. L’onglet **Members** affiche « *n* of 10 seats used » (*n* sièges utilisés sur 10).
+Un **membre** (l’application parle de siège, « seat ») est une personne. Les membres d’une formule couvrent toutes les personnes de toutes les équipes dont l’owner est propriétaire, owner compris, plus les invitations en attente adressées à des personnes qui ne sont pas encore membres. L’onglet **Members** affiche « *n* of 10 seats used » (*n* sièges utilisés sur 10).
 
 | Formule | Membres |
 |---|---|
@@ -84,6 +84,8 @@ Un **siège** correspond à un membre, c’est-à-dire une personne. Les sièges
 | Scale | 30 inclus ; membres supplémentaires à 2,50 $ par mois chacun, jusqu’à 200 au total |
 
 Besoin de plus de membres (au-delà de 100 sur Team, de 200 sur Scale) ? Écrivez à [sales@passkeel.com](mailto:sales@passkeel.com) pour une formule sur mesure.
+
+Avec Team et Scale, l’owner de l’équipe ajoute ou retire des membres dans l’application : **Add members** (ajouter des membres) dans l’onglet **Members**, ou dans la fenêtre **Invite people** (inviter des personnes) quand l’équipe est pleine, ouvre la fenêtre **Team members** (membres de l’équipe). Voir [Ajouter ou retirer des membres](/docs/account/plans#add-or-remove-members). Avec les autres formules, la fenêtre indique quelles formules permettent d’ajouter des membres, avec **See plans** (voir les formules).
 
 Si une invitation dépasse la limite : « The Team plan has 10 seats and 10 are in use (members and pending invitations); upgrade for more » (la formule Team a 10 sièges, tous utilisés ; passez à une formule supérieure pour en avoir plus). Annulez les invitations en attente dont vous n’avez plus besoin pour libérer des sièges.
 

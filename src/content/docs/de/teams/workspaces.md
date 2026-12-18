@@ -71,7 +71,7 @@ Owner, Admins und Manager, die beitreten, brauchen den Schlüssel des Teams, den
 
 ## Mitglieder (Plätze)
 
-Ein **Platz** ist ein Mitglied, also eine Person. Die Plätze eines Tarifs decken alle Personen in allen Teams ab, die dem Owner gehören, den Owner eingeschlossen, dazu offene Einladungen an Personen, die noch keine Mitglieder sind. Der Tab **Members** zeigt „*n* of 10 seats used“ (*n* von 10 Plätzen belegt).
+Ein **Mitglied** (die App nennt es „seat“, Platz) ist eine Person. Die Mitglieder eines Tarifs decken alle Personen in allen Teams ab, die dem Owner gehören, den Owner eingeschlossen, dazu offene Einladungen an Personen, die noch keine Mitglieder sind. Der Tab **Members** zeigt „*n* of 10 seats used“ (*n* von 10 Plätzen belegt).
 
 | Tarif | Mitglieder |
 |---|---|
@@ -82,6 +82,8 @@ Ein **Platz** ist ein Mitglied, also eine Person. Die Plätze eines Tarifs decke
 | Scale | 30 inklusive; weitere Mitglieder je 2,50 $ pro Monat, bis 200 insgesamt |
 
 Sie brauchen mehr Mitglieder (über 100 in Team, über 200 in Scale)? Schreiben Sie an [sales@passkeel.com](mailto:sales@passkeel.com), für einen individuellen Tarif.
+
+In Team und Scale fügt der Owner des Teams Mitglieder in der App hinzu oder entfernt sie: **Add members** (Mitglieder hinzufügen) auf dem Tab **Members** (oder im Dialog **Invite people**, Personen einladen, wenn das Team voll ist) öffnet den Dialog **Team members** (Teammitglieder). Siehe [Mitglieder hinzufügen oder entfernen](/docs/account/plans#add-or-remove-members). In anderen Tarifen sagt der Dialog, in welchen Tarifen sich Mitglieder hinzufügen lassen, mit **See plans** (Tarife ansehen).
 
 Würde eine Einladung die Grenze überschreiten: „The Team plan has 10 seats and 10 are in use (members and pending invitations); upgrade for more“ (Der Tarif Team hat 10 Plätze, und 10 sind belegt; für mehr wechseln Sie in einen größeren Tarif). Ziehen Sie offene Einladungen zurück, die Sie nicht mehr brauchen, um Plätze freizugeben.
 

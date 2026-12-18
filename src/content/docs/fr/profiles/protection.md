@@ -16,11 +16,12 @@ PassKeel vous demande de créer votre PIN (**Create your PIN**) la première foi
 
 Le PIN est vérifié sur votre ordinateur. Il n’est jamais envoyé aux serveurs de PassKeel, qui ne stockent qu’un enregistrement chiffré qu’ils ne peuvent ni lire ni tester.
 
-## Verrouiller un profil par votre PIN
+## Verrouiller un profil par votre PIN <span id="lock-a-profile-with-your-pin"></span>
 
 Activez **Lock with PIN** dans l’onglet **Security** du profil. Ses cookies et identifiants enregistrés sont chiffrés, et son ouverture demande votre PIN, sur chaque ordinateur.
 
-- Après la saisie de votre PIN, PassKeel ne le redemande pas pendant **5 minutes** (depuis PassKeel 2.1.4) : les profils verrouillés s’ouvrent, les verrous se modifient et les profils masqués s’affichent sans nouvelle demande. Les 5 minutes partent de votre PIN et ne sont pas prolongées par l’utilisation. Elles prennent fin plus tôt si vous choisissez **Hide hidden profiles now**, verrouillez Windows, vous déconnectez ou fermez la fenêtre de PassKeel, et quand le PIN est modifié ou réinitialisé. Le PIN n’est jamais enregistré sur le disque.
+- Après la saisie de votre PIN, PassKeel ne le redemande pas pendant **5 minutes** (depuis PassKeel 2.1.4) : les profils verrouillés s’ouvrent et les verrous se modifient sans nouvelle demande. Les 5 minutes partent de votre PIN et ne sont pas prolongées par l’utilisation. Elles prennent fin plus tôt si vous choisissez **Hide hidden profiles now**, verrouillez Windows, vous déconnectez ou fermez la fenêtre de PassKeel, et quand le PIN est modifié ou réinitialisé. Le PIN n’est jamais enregistré sur le disque.
+- Depuis PassKeel 2.3, dès qu’aucun profil n’est plus ouvert (après **Close all**, ou quand le dernier se ferme), le prochain profil verrouillé redemande le PIN, même pendant les 5 minutes. Afficher les profils masqués demande toujours le PIN. Les [comptes de messagerie](/docs/mails/accounts#lock-and-hide) conservent les 5 minutes.
 - Ouvrir plusieurs profils verrouillés à la fois demande le PIN une seule fois ; les autres s’ouvrent ensuite pendant les 5 minutes. **Cancel** (annuler) en ignore un.
 - Les scripts doivent envoyer le PIN à chaque ouverture (`"pin": "123456"` dans la [requête d’ouverture](/docs/local-api#options-douverture)).
 - Retirer le verrou nécessite le PIN.

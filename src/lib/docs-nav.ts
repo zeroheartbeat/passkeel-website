@@ -59,6 +59,28 @@ export const DOCS_NAV: DocsSection[] = [
         ],
       },
       {
+        heading: 'Mails',
+        items: [
+          { slug: 'mails' },
+          { slug: 'mails/accounts' },
+          { slug: 'mails/reading-writing' },
+          { slug: 'mails/aliases' },
+          { slug: 'mails/focus' },
+          { slug: 'mails/rules-contacts' },
+          { slug: 'mails/team' },
+        ],
+      },
+      {
+        heading: 'Outreach',
+        items: [
+          { slug: 'outreach' },
+          { slug: 'outreach/senders' },
+          { slug: 'outreach/leads' },
+          { slug: 'outreach/campaigns' },
+          { slug: 'outreach/replies' },
+        ],
+      },
+      {
         heading: 'Cloud sync',
         items: [
           { slug: 'sync/how-it-works' },
@@ -86,6 +108,7 @@ export const DOCS_NAV: DocsSection[] = [
         heading: 'Account & plans',
         items: [
           { slug: 'account/plans' },
+          { slug: 'account/notifications' },
           { slug: 'account/security' },
           { slug: 'account/privacy' },
         ],

@@ -1,8 +1,8 @@
 ---
 title: 'The profile list'
 slug: getting-started/profile-list
-description: 'Columns, status, filters, groups, tags, search, sorting, selection and bulk actions in PassKeel''s profile list.'
-keywords: 'profile list columns filter group tag search sort bulk actions select row menu cpu memory status export csv view options density'
+description: 'Columns (including Last used), status, filters, groups, tags, search, sorting, selection and bulk actions in PassKeel''s browser profiles list.'
+keywords: 'last used recently used close all open close every profile one click profile list columns filter group tag search sort bulk actions select row menu cpu memory status export csv view options density'
 ---
 
 The **Browser profiles** screen is where you spend most of your time. It stays fast with thousands of profiles: the list loads rows as you scroll, and search runs inside PassKeel's own database.
@@ -15,6 +15,12 @@ The **Browser profiles** screen is where you spend most of your time. It stays f
 - **⋯ More actions**: **Groups…**, **Templates…**, **Export the list as CSV**, **Check for new profiles** and **Sync all** (when signed in), and **Show hidden profiles…**.
 - Totals for open profiles, for example "3 open · 6% CPU · 1.8 GB", and "Computer: 9.1 GB of 16 GB in use". When memory gets low, a banner suggests closing profiles you don't need.
 
+## Open, close and Close all
+
+Every profile row has an **Open** or **Close** button that is always visible, so you don't need to hover or open a menu.
+
+While any profile is open, the sidebar shows "*n* profiles open" with **Close all** under it. **Close all** closes every open profile at once; each one is saved (and uploaded, if it syncs) as it closes. After that, the next locked profile asks for your PIN again (see [Lock and hide](/docs/profiles/protection#lock-a-profile-with-your-pin)).
+
 ## Columns
 
 | Column | Shows |
@@ -23,9 +29,10 @@ The **Browser profiles** screen is where you spend most of your time. It stays f
 | **Group** | The group and its colour. |
 | **Status** | **Closed**, **Opening…**, **Open · 12 min**, **Closing…**, **Not responding** or **Open outside PassKeel**, with memory and CPU while open, plus the [sync status](/docs/sync/how-it-works#sync-status). A red **Didn't open** badge opens the reason. |
 | **CPU and memory** | Optional: the open profile's use. CPU is a share of the whole computer, as Task Manager shows it. |
-| **Proxy** | Country, proxy name or city and address. A red mark means the proxy failed its last check; "No proxy" means the profile uses your own connection. |
+| **Location and proxy** | Country, proxy name or city and address. A red mark means the proxy failed its last check; "Direct connection" means the profile uses your own connection. |
+| **Mail** | Optional: the unread mail of [mail accounts](/docs/mails/accounts#network-and-time-zone) that use this profile's connection. |
 | **Computer** | Optional: the device the profile presents (Windows or macOS icon). Hover for its graphics and browser version. |
-| **Changed** | When the profile was last changed. In the trash it becomes **Deleted**. |
+| **Last used** | When the profile was last open on this computer, for example "2 h ago". A profile never opened here shows when its settings last changed. Hover for both: "Last used …" and "Settings changed …". In the trash the column becomes **Deleted**. |
 
 Narrow windows hide the less important columns first. Choose **View options** to set the **Row height** (Comfortable or Compact) and which optional **Columns** to show.
 
@@ -38,7 +45,9 @@ Narrow windows hide the less important columns first. Choose **View options** to
 
 **Search profiles** (press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>F</kbd>) finds profiles by name, notes or tags as you type. Press <kbd>↓</kbd> to move from the search box into the results.
 
-Sort with the sort menu: **Newest** (the default; **Best match** while searching), **Oldest**, **Recently changed**, **Name A–Z**, **Name Z–A** or **Status (open first)**.
+Sort with the sort menu: **Newest** (the default; **Best match** while searching), **Oldest**, **Recently used**, **Name A–Z**, **Name Z–A** or **Status (open first)**. You can also click the **Name** or **Last used** column heading; click again to reverse the order.
+
+**Recently used** puts the profiles you worked in last at the top. When a profile was last used is kept on each computer and isn't synced, so a profile you use on your laptop moves up on the laptop's list, not on your desktop's.
 
 ## Groups and tags
 

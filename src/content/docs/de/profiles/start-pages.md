@@ -31,6 +31,10 @@ Mit **Continue where I left off** werden eingetragene Startseiten trotzdem einma
 
 </div>
 
+## Das erste Öffnen eines neuen Profils <span id="the-first-open-of-a-new-profile"></span>
+
+Ein neues Browserprofil ohne eigene Startseiten öffnet beim ersten Mal den [Fingerprint-Test von PassKeel](/fingerprint-check). So sehen Sie, was Websites sehen (sein Gerät, seinen Standort, seine Zeitzone und Sprachen), bevor Sie sich irgendwo anmelden. Ab dem zweiten Öffnen folgt das Profil wie gewohnt seiner Einstellung **When it opens**. Automatisierungsläufe öffnen den Test nie.
+
 ## Tipps
 
 - Importierte Profile behalten die Startseiten aus der Importdatei.

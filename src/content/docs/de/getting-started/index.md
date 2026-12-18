@@ -5,7 +5,7 @@ description: 'Vom Download bis zum ersten geöffneten Profil in etwa zehn Minute
 keywords: 'quick start install sign up first profile proxy setup begin tutorial schnellstart installieren registrieren erstes profil proxy einrichten anleitung erste schritte'
 ---
 
-PassKeel betreibt unter Windows viele getrennte Browserprofile nebeneinander. Jedes Profil hat eigene Cookies, eigenen Speicher, eigene Erweiterungen, einen eigenen Proxy und eine stimmige Geräteidentität (seinen *Fingerprint*). Es öffnet sich in einem eigenen Fenster von Keel, unserem Chromium-basierten Browser.
+PassKeel betreibt unter Windows viele getrennte Browserprofile nebeneinander. Jedes Profil hat eigene Cookies, eigenen Speicher, eigene Erweiterungen, einen eigenen Proxy und eine stimmige Geräteidentität (seinen *Fingerprint*). Es öffnet sich in einem eigenen Fenster von Keel, unserem Chromium-basierten Browser. Neben Ihren Browserprofilen liest [Mails](/docs/mails) die E-Mails all Ihrer Unternehmen, jedes Konto über sein eigenes Netzwerk, und [Outreach](/docs/outreach) (ab Pro) schreibt Ihren Leads von Ihrer eigenen Domain.
 
 Diese Seite ist die Kurzfassung. Jeder Schritt verweist auf eine Seite mit den Details.
 

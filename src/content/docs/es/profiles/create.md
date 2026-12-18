@@ -10,6 +10,8 @@ keywords: 'create profile clone duplicate template bulk create import csv excel 
 
 **New browser profile** (nuevo perfil de navegador), o <kbd>N</kbd>, crea un perfil. Solo el nombre es obligatorio; todo lo demás se puede definir más tarde. Consulte [Su primer perfil](/docs/getting-started/first-profile).
 
+La primera vez que se abre un perfil nuevo, muestra la [comprobación de huella digital de PassKeel](/fingerprint-check) (salvo que le haya asignado páginas de inicio), para que pueda ver lo que ven los sitios web antes de iniciar sesión en ninguna parte. Consulte [La primera apertura de un perfil nuevo](/docs/profiles/start-pages#the-first-open-of-a-new-profile).
+
 ## Clonar un perfil
 
 Seleccione un perfil y elija **Clone** (clonar) en su menú de fila o en el menú **⋯** de acciones en bloque, o **Duplicate** (duplicar) en el menú **⋯** del editor. La copia se llama «*name* (copy)» (*nombre* (copia)).

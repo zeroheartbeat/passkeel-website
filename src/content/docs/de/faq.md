@@ -2,15 +2,15 @@
 title: 'Häufig gestellte Fragen'
 nav: 'FAQ'
 slug: faq
-description: 'Kurze Antworten dazu, was PassKeel ist, zu Fingerprints, Proxys, Sync und Verschlüsselung, Teams, Automatisierung, Tarifen und Plattformen.'
-keywords: 'faq questions antidetect browser multiple accounts fingerprint proxy sync encryption mac linux price free automation selenium puppeteer adspower multilogin gologin import häufige fragen mehrere konten verschlüsselung preis kostenlos automatisierung importieren'
+description: 'Kurze Antworten dazu, was PassKeel ist, zu Fingerprints, Proxys, Mails, Outreach, Sync und Verschlüsselung, Benachrichtigungen, Teams, Automatisierung, Tarifen und Plattformen.'
+keywords: 'faq questions mails outreach cold email notifications last used antidetect browser multiple accounts fingerprint proxy sync encryption mac linux price free automation selenium puppeteer adspower multilogin gologin import häufige fragen mehrere konten verschlüsselung preis kostenlos automatisierung importieren kaltakquise benachrichtigungen zuletzt verwendet'
 ---
 
 ## Allgemein
 
 ### Was ist PassKeel?
 
-Eine Desktop-App, mit der Sie viele getrennte Browserprofile betreiben. Jedes Profil hat eigene Cookies, eigenen Speicher, eigene Erweiterungen, einen eigenen Proxy und eine eigene Geräteidentität (Fingerprint), sodass die Konten, die Sie darin nutzen, getrennt bleiben. Profile werden zwischen Ihren Computern synchronisiert und können mit einem Team geteilt werden. Siehe [Erste Schritte](/docs/getting-started).
+Ein Arbeitsplatz für Menschen und Teams, die viele Konten, Kunden oder Shops betreuen. Er vereint getrennte Browserprofile, die E-Mails all Ihrer Unternehmen ([Mails](/docs/mails)) und Kaltakquise per E-Mail ([Outreach](/docs/outreach)), mit Ende-zu-Ende-verschlüsseltem Sync. Jedes Browserprofil hat eigene Cookies, eigenen Speicher, eigene Erweiterungen, einen eigenen Proxy und eine eigene Geräteidentität (Fingerprint), sodass die Konten, die Sie darin nutzen, getrennt bleiben. Siehe [Erste Schritte](/docs/getting-started).
 
 ### Wofür ist es gedacht?
 
@@ -32,6 +32,14 @@ Ja, mit 5 Profilen, dem Anti-Detect-Browser, Proxys, Erweiterungen und Mails, oh
 
 Nein. Sie legen Ihr Konto in der PassKeel-App an; auf der Website gibt es weder Anmeldung noch Registrierung. Sie können zuerst einen Tarif unter [Preise](/pricing) kaufen: Geben Sie beim Bezahlen die E-Mail-Adresse ein, die Sie für PassKeel nutzen (oder nutzen werden). Der Tarif folgt dieser E-Mail-Adresse; gibt es noch kein Konto damit, legen Sie in der App eines mit derselben Adresse an, und der Tarif wird angewendet, sobald Sie sie bestätigen. Siehe [Konto anlegen](/docs/getting-started/account) und [Tarif kaufen](/docs/account/plans#buy-a-plan).
 
+### Was ist Outreach?
+
+Kaltakquise per E-Mail in PassKeel, in Pro, Team und Scale. Sie schreiben eine E-Mail; PassKeel sendet jedem Lead eine persönliche Kopie von Ihrem E-Mail-Konto auf Ihrer eigenen Domain, in ruhigem Tempo zu seinen Arbeitszeiten, und hört bei jedem auf, der antwortet oder sich abmeldet. Antworten kommen zu Outreach zurück. Siehe [Outreach](/docs/outreach).
+
+### Wo sehe ich, was meine Aufmerksamkeit braucht?
+
+In der Benachrichtigungszentrale hinter der Glocke in der oberen Leiste: Sync-Probleme, Browserprofile, die sich nicht geöffnet haben, fehlgeschlagene Zeitpläne, E-Mail-Konten, die eine neue Anmeldung brauchen, Tarif- und Zahlungsänderungen, neue Teammitglieder und Anmeldungen auf einem neuen Computer. Auf einem Computer gelesen, auf allen gelesen. Siehe [Die Benachrichtigungszentrale](/docs/account/notifications).
+
 ## Profile und Fingerprints
 
 ### Bekommt jedes Profil einen anderen Fingerprint?
@@ -49,6 +57,10 @@ Ja. Ein Profil behält auf jedem Computer die Grafikkarte, die es angibt. Siehe 
 ### Kann ich Profile aus einer anderen App importieren?
 
 Ja, aus einer Tabelle mit Profilen und Proxys sowie Cookies in gängigen Formaten. Siehe [Profile anlegen](/docs/profiles/create) und [Cookies](/docs/profiles/cookies).
+
+### Warum öffnet ein neues Browserprofil den Fingerprint-Test?
+
+Damit Sie sehen, was Websites sehen (Gerät, Standort, Zeitzone und Sprachen, die das Profil zeigt), bevor Sie sich irgendwo anmelden. Das geschieht nur beim ersten Öffnen eines neuen Profils und nur, wenn Sie ihm keine Startseiten gegeben haben. Siehe [Startseiten](/docs/profiles/start-pages#the-first-open-of-a-new-profile).
 
 ## Proxys
 

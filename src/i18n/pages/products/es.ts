@@ -5,14 +5,14 @@ import type { ProductsStrings } from './en';
 const products: ProductsStrings = {
   meta: {
     title: 'Funciones',
-    description: 'Todo lo que hace PassKeel: perfiles de navegador aislados con huellas digitales coherentes, una biblioteca de proxies, sincronización cifrada, equipos, automatización y una API local.',
+    description: 'Todo lo que hace PassKeel: perfiles de navegador aislados con huellas digitales coherentes, Mails con un proxy por cuenta de correo, Outreach desde su propio dominio, una biblioteca de proxies, sincronización cifrada de extremo a extremo, equipos, automatización y una API local.',
   },
   crumbProducts: 'Productos',
   tabsLabel: 'Pantallas',
   hero: {
     area: 'Funciones',
     title: 'Todo lo que necesita para gestionar <br class="hidden sm:block" /><span class="grad">muchas cuentas en una sola aplicación</span>',
-    lead: 'PassKeel gestiona perfiles de navegador aislados en Windows. Cada perfil tiene su propio almacenamiento, proxy, cookies, extensiones e identidad de dispositivo coherente, y se ejecuta en Keel, nuestro navegador basado en Chromium.',
+    lead: 'PassKeel es un espacio de trabajo para personas y equipos que gestionan muchas cuentas, clientes o tiendas. Cada perfil de navegador tiene su propio almacenamiento, proxy, cookies, extensiones e identidad de dispositivo coherente, y se ejecuta en Keel, nuestro navegador basado en Chromium. Cada cuenta de correo se conecta a través de su propio proxy o de la red de su perfil, y Outreach escribe a sus leads desde su propio dominio.',
     checks: ['Perfiles aislados', 'Huellas digitales coherentes', 'Sincronización cifrada', 'Gratis hasta 5 perfiles'],
     tabs: [
       { label: 'Perfiles de navegador', title: 'Sus perfiles de navegador', desc: 'Grupos, etiquetas, estado, proxy y dispositivo de un vistazo.', tag: 'Browser profiles' },
@@ -24,6 +24,18 @@ const products: ProductsStrings = {
   },
   explore: {
     title: 'Explore <span class="grad">por área</span>',
+    mails: {
+      badge: 'Todos los planes',
+      title: 'Mails',
+      text: 'Un cliente de correo completo dentro de PassKeel. Cada cuenta de correo pasa por su propio proxy o por la red de su perfil; todas las bandejas de entrada en una sola lista, los códigos de inicio de sesión en un solo lugar, vistas de alias, reglas, un filtro de remitentes nuevos y correo en equipo.',
+      link: 'Descubrir Mails',
+    },
+    outreach: {
+      badge: 'Pro y superiores',
+      title: 'Outreach',
+      text: 'Correos en frío personales desde sus cuentas de correo de dominio propio, a un ritmo constante en el horario laboral de cada lead. Se detiene con quien responda o se dé de baja; las respuestas quedan junto a la campaña.',
+      link: 'Descubrir Outreach',
+    },
     cards: {
       fingerprints: ['Huellas digitales', 'Un dispositivo coherente por perfil, generado a partir de reglas de dispositivos reales y estable en todas sus computadoras.'],
       proxies: ['Proxies', 'Proxies HTTP, HTTPS y SOCKS5 con nombres, verificaciones, localización y una regla estricta: nunca hay conexión directa de reserva.'],
@@ -42,6 +54,9 @@ const products: ProductsStrings = {
         'Plantillas: guarde la configuración de un perfil y cree muchos perfiles a partir de ella',
         'Acciones en bloque: crear desde una plantilla, editar campos, mover a un grupo, asignar proxies, abrir, cerrar, exportar',
         'Busque, filtre, ordene y elija columnas; una paleta de comandos (Ctrl+K) para ir a cualquier sitio',
+        '«Last used» muestra cuándo se abrió cada perfil por última vez en esta computadora; ordene por «Recently used» (usados recientemente)',
+        'Un perfil de navegador nuevo abre primero la comprobación de huella digital de PassKeel, para que vea lo que ven los sitios web',
+        'Open y Close en cada fila de perfil, y Close all para cerrar todos los perfiles abiertos con un clic',
         'Los perfiles continúan donde se quedaron, con sus pestañas restauradas',
         'Cierre un perfil automáticamente tras un tiempo sin actividad',
         'Uso de memoria y CPU de cada perfil abierto, en la propia lista',
@@ -65,6 +80,7 @@ const products: ProductsStrings = {
         'Mantenga cualquier perfil «Solo en esta computadora» para que nunca se suba',
         'Registro de actividad de cada cambio, apertura, importación y exportación en esta computadora',
         'Inicio de sesión en dos pasos (TOTP) para su cuenta',
+        'Un centro de notificaciones tras la campana: problemas de sincronización, perfiles que no se abrieron, programaciones fallidas, problemas de inicio de sesión del correo, cambios de plan e inicios de sesión nuevos; lo leído en una computadora queda leído en todas',
       ],
     },
     diagnostics: {

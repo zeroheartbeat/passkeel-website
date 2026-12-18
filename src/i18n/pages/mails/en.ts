@@ -1,0 +1,163 @@
+// Mails product page strings, English (the original). Markup: src/views/Mails.astro. de.ts / fr.ts / es.ts have
+// the same shape (type MailsStrings). Facts: passkeel-dev release-2.3.0 to 2.5.0, docs/MAIL_DESIGN.md, MAIL_ALIAS_VIEWS.md,
+// DESIGN.md D631-D645 and the app's strings. Links inside text use {name} paths that the view passes through lp().
+
+const mails = {
+  meta: {
+    title: 'Mails',
+    description: 'Mails in PassKeel: every mail account through its own proxy or its profile’s network, all inboxes in one list, sign-in codes in one place, alias views, rules, a screener and team mail. Encrypted sync. 2 mail accounts free.',
+  },
+  hero: {
+    area: 'Mails',
+    badge: 'On every plan',
+    title: 'Every inbox in one place.<br class="hidden sm:block" /> <span class="grad">Each through its own network.</span>',
+    lead: 'Read and write the mail of all your businesses, brands and clients inside PassKeel. Every mail account connects through <b class="font-semibold text-ink">its own proxy or its profile’s network</b>, so the mail server sees the same place as the browser profile that uses it.',
+    checks: ['A proxy per mail account', 'All inboxes in one list', 'Trackers blocked', 'Team mail without sharing passwords'],
+    tabs: [
+      { label: 'All inboxes', title: 'Every inbox, one list', desc: 'Accounts and folders on the left, all your new mail in the middle, the conversation on the right.', tag: 'Mails › All inboxes' },
+      { label: 'Replies', title: 'Replies from the right address', desc: 'Answer from support@ and the Support signature is added for you.', tag: 'Mails › Reply' },
+      { label: 'Add many', title: 'Add many accounts at once', desc: 'One account per line; PassKeel finds the mail servers.', tag: 'Mails › Add many' },
+      { label: 'Dark theme', title: 'Mails, dark theme', desc: 'The same screens with the app’s dark theme.', tag: 'Settings › Appearance' },
+    ],
+    stats: ['<b class="text-ink">2</b> mail accounts free', '<b class="text-ink">1,000</b> on Scale', '<b class="text-ink">0</b> mail stored on our servers', '<b class="text-ink">Up to 30 s</b> to undo a send'],
+    guide: 'Read the Mails guide',
+  },
+  why: {
+    eyebrow: 'Why mail in PassKeel',
+    title: 'Your mail should match <span class="grad">the identity that uses it</span>',
+    lead: 'If a shop’s browser profile goes out through Berlin but its mailbox is read from your own connection, the two don’t match. Mails gives every account the same network rules as your profiles.',
+    network: ['Its own network', 'Reading, sending, sign-in and images all go through the account’s proxy. If the proxy fails, nothing falls back to your connection.'],
+    inbox: ['One place for every inbox', 'Two accounts or a thousand: all inboxes in one list, sign-in codes in one place, groups, tags and saved views.'],
+    team: ['Built for teams', 'Share a mail account without its password, assign conversations, write internal notes and see who is already replying.'],
+  },
+  network: {
+    eyebrow: 'Network per account',
+    title: 'The mail server sees <span class="grad">the proxy, not you</span>',
+    lead: 'Choose a proxy from your proxy library, or “The same proxy as a profile”, for each mail account. PassKeel sends everything the account does through it.',
+    bullets: [
+      'Reading, sending, finding the mail servers and Sign in with Microsoft go through the account’s network',
+      'Remote images are blocked until you show them, then load through the same proxy, so the sender sees the proxy’s address',
+      'Tracking pictures and tracked links are found and blocked, even when you show images',
+      'If the proxy doesn’t work, the account waits and says why: no fallback to your own connection',
+      'Sent mail carries the account’s time zone, and PassKeel doesn’t add its own name to it',
+    ],
+    link: 'Network and time zone',
+    shotTitle: 'Profile editor · Proxy',
+  },
+  accounts: {
+    eyebrow: 'Adding accounts',
+    title: 'One account or <span class="grad">a hundred at once</span>',
+    lead: 'Type an address and a password: PassKeel finds the mail servers itself, with presets for Gmail, Yahoo, iCloud, Zoho and others. Or paste a whole list.',
+    bullets: [
+      '<b>Add mail account</b> for one, <b>Add many</b> for a list or a CSV file: address, password, and if you like a name and a proxy',
+      'Sign in with Microsoft for Outlook.com and Microsoft 365, in a browser on the account’s own network',
+      'App passwords for Gmail, Yahoo, iCloud and others; any IMAP and SMTP server by hand',
+      'Groups and tags, the same as your profiles, with an “All inboxes” for each group or tag',
+      'A health list shows which accounts need attention, and reminds you about accounts nobody opened for a while',
+    ],
+    link: 'Add mail accounts',
+    shotTitle: 'Add many mail accounts',
+  },
+  inbox: {
+    eyebrow: 'A complete mail client',
+    title: 'Everything you expect, <span class="grad">and the things you wished for</span>',
+    lead: 'Three panes, a rich editor, attachments, drafts, folders and search. Plus the tools that make many inboxes manageable.',
+    items: [
+      ['mail', 'All inboxes', 'Every account’s inbox in one list, newest first, with the account on each message, plus an Unread view across all of them.'],
+      ['layers', 'Conversations', 'Replies grouped into one conversation, or one message per line: your choice.'],
+      ['search', 'Search', 'By sender, subject and text, with filters for unread, flagged and attachments.'],
+      ['key', 'Sign-in codes', 'Codes from the last hour’s mail of every account in one list, ready to copy.'],
+      ['clock', 'Reply later', 'Put a message on your reminder list, or hear back when an answer you wait for doesn’t come.'],
+      ['send', 'Undo send and send later', 'Undo for up to 30 seconds; schedule a message up to a year ahead.'],
+      ['shield', 'Safe reading', 'Scripts and forms removed, images blocked until you allow them, look-alike senders flagged.'],
+      ['terminal', 'Keys you know', 'Keyboard shortcuts like Gmail or like Outlook, or PassKeel’s own.'],
+    ] as [string, string, string][],
+    shotTitle: 'Mails · Sign-in codes',
+  },
+  aliases: {
+    eyebrow: 'Aliases and views',
+    title: 'sales@, support@, billing@: <span class="grad">each in its own view</span>',
+    lead: 'Aliases that deliver into one mailbox get views of their own. Mail sent to support@ shows under Support, while it stays in the mailbox on the server.',
+    bullets: [
+      'Replies from a view go out from that alias, with its own name and signature',
+      'New mail written in a view starts from the view’s address',
+      'Mail already in the mailbox is sorted as soon as you add a view',
+      'PassKeel suggests a view when an address of your domain keeps getting mail',
+      'Optional: move the sorted mail into folders on the server once, so your phone shows them too',
+    ],
+    link: 'Aliases, views and signatures',
+    shotTitle: 'Mails · Alias views',
+  },
+  focus: {
+    eyebrow: 'Focus',
+    title: 'A smaller inbox, <span class="grad">without losing anything</span>',
+    lead: 'Tools that keep the inbox to what needs you, worked out on your computer from the mail you already have.',
+    items: [
+      ['users', 'Screener', 'Mail from people the account doesn’t know waits under New senders until you let them in or block them.'],
+      ['zap', 'Pinned and set aside', 'Pin a conversation to the top, or set it aside in a tray until you are ready.'],
+      ['book', 'Newsletters', 'Every list that writes to you, with one-click unsubscribe and Archive all.'],
+      ['file', 'Files', 'Every attachment in one place, by kind, sender or name.'],
+    ] as [string, string, string][],
+    shotTitle: 'Mails · New senders',
+  },
+  rules: {
+    eyebrow: 'Rules',
+    title: 'Rules, <span class="grad">straight from a right-click</span>',
+    lead: 'Right-click a message and choose Rules, as in Outlook: always move mail from this sender, or create a rule from the message with its sender, address and subject filled in.',
+    bullets: [
+      'Conditions on sender, recipients, subject, text, attachments and size',
+      'Move, copy, flag, mark as read, delete or forward',
+      'Block senders or whole domains; their new mail goes to Junk',
+      'Where the mail server supports it, rules and an automatic reply also run while PassKeel is closed',
+    ],
+    link: 'Rules and contacts',
+    shotTitle: 'Mails · Rules',
+  },
+  team: {
+    eyebrow: 'Team mail',
+    title: 'Answer a shared inbox together. <span class="grad-cyan">Never twice.</span>',
+    lead: 'Share a mail account with your team the way you share profiles, then work its mail together.',
+    items: [
+      'Share a mail account without its password: with “Their own sign-in”, each person signs in with their own password',
+      'Four plain levels: Their own sign-in, Can open, Can edit, Full access',
+      'Assign a conversation to a teammate; they find it under Assigned to me',
+      'Internal notes beside a conversation, with @mentions. They are never sent with the mail',
+      '“Anna is replying” before you start the same answer, and shared drafts and templates',
+      'Internal notes and shared drafts are end-to-end encrypted: PassKeel’s server can’t read them',
+    ],
+    link: 'Team mail',
+    shotTitle: 'Mails · Team mail',
+  },
+  security: {
+    eyebrow: 'Private by design',
+    title: 'Your mail stays <span class="grad">between you and your provider</span>',
+    cards: [
+      ['cloud', 'Encrypted sync', 'Each mail account’s settings, sign-in and proxy sync to your other computers, encrypted on this computer first.'],
+      ['lock', 'PIN-locked accounts', 'Lock a mail account with your PIN, or hide it. Locked accounts join All inboxes and sign-in codes only after the PIN.'],
+      ['shield', 'Encrypted on disk', 'The offline copy of each account’s mail is encrypted with a key of its own, and can be rebuilt from the server at any time.'],
+      ['eye', 'No mail on our servers', 'Mail goes straight between PassKeel and your mail provider. PassKeel’s servers never receive it.'],
+    ] as [string, string, string][],
+  },
+  plans: {
+    eyebrow: 'Mail accounts on every plan',
+    title: 'Mail accounts count <span class="grad">separately from profiles</span>',
+    lead: 'Every plan has every Mails feature. Plans differ only in how many mail accounts you can add.',
+    items: [['Free', '2'], ['Solo', '10'], ['Pro', '50'], ['Team', '200'], ['Scale', '1,000']] as [string, string][],
+    unit: 'mail accounts',
+    link: 'Compare plans',
+  },
+  faq: {
+    title: 'Mails questions',
+    items: [
+      { q: 'Which mail providers work?', a: 'Any provider with IMAP and SMTP. Presets cover Gmail, Yahoo, iCloud, Zoho and others, so the address and a password are enough. Outlook.com and Microsoft 365 use Sign in with Microsoft. Gmail, Yahoo and iCloud need an app password, made in the provider’s security settings. For any other server you can type the settings yourself.' },
+      { q: 'Does my mail go through PassKeel’s servers?', a: 'No. PassKeel talks to your mail provider directly, through the account’s network. Our servers only keep each account’s settings, encrypted on your computer before upload, so they reach your other computers. Each computer reads the mail from the mail server itself.' },
+      { q: 'Can a mail account use the same proxy as a browser profile?', a: 'Yes. Choose “The same proxy as a profile” on the account’s Network tab and the account uses that profile’s proxy. Sign in with Microsoft then opens in that profile too.' },
+      { q: 'How many mail accounts can I add?', a: 'Free 2, Solo 10, Pro 50, Team 200 and Scale 1,000. They count separately from profiles. <a class="link" href="{pricing}">Compare plans</a>.' },
+      { q: 'Can I send bulk mail with it?', a: 'Not from Mails. Mails is for mailboxes you are entitled to use; for personal cold emails to your leads, use <a class="link" href="{outreach}">Outreach</a> (Pro and up), which sends at a steady pace and stops for anyone who replies. In Mails, each mail account can send at most 200 messages an hour and 100 recipients per message, and 500 recipients in 24 hours (100 on Free). See the <a class="link" href="{aup}">acceptable use policy</a>.' },
+      { q: 'What isn’t in Mails?', a: 'Calendars, POP3, Exchange-only (EWS) accounts and S/MIME or PGP encryption are not part of Mails.' },
+    ],
+  },
+};
+
+export type MailsStrings = typeof mails;
+export default mails;

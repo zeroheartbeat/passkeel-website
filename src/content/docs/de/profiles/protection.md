@@ -16,11 +16,12 @@ PassKeel bittet Sie, Ihre PIN anzulegen (**Create your PIN**), wenn Sie zum erst
 
 Die PIN wird auf Ihrem Computer geprüft. Sie wird nie an die Server von PassKeel gesendet; diese speichern nur einen verschlüsselten Datensatz, den sie weder lesen noch prüfen können.
 
-## Profil mit Ihrer PIN sperren
+## Profil mit Ihrer PIN sperren <span id="lock-a-profile-with-your-pin"></span>
 
 Schalten Sie auf dem Tab **Security** des Profils **Lock with PIN** ein. Seine Cookies und gespeicherten Anmeldungen werden verschlüsselt, und zum Öffnen ist Ihre PIN nötig, auf jedem Computer.
 
-- Nachdem Sie Ihre PIN eingegeben haben, fragt PassKeel **5 Minuten** lang nicht erneut danach (ab PassKeel 2.1.4): Gesperrte Profile öffnen sich, Sperren lassen sich ändern und ausgeblendete Profile werden ohne Nachfrage angezeigt. Die 5 Minuten zählen ab Ihrer PIN und verlängern sich nicht durch Nutzung. Sie enden vorzeitig, wenn Sie **Hide hidden profiles now** wählen, Windows sperren, sich abmelden oder das PassKeel-Fenster schließen, und wenn die PIN geändert oder zurückgesetzt wird. Die PIN wird nie auf der Festplatte gespeichert.
+- Nachdem Sie Ihre PIN eingegeben haben, fragt PassKeel **5 Minuten** lang nicht erneut danach (ab PassKeel 2.1.4): Gesperrte Profile öffnen sich und Sperren lassen sich ohne Nachfrage ändern. Die 5 Minuten zählen ab Ihrer PIN und verlängern sich nicht durch Nutzung. Sie enden vorzeitig, wenn Sie **Hide hidden profiles now** wählen, Windows sperren, sich abmelden oder das PassKeel-Fenster schließen, und wenn die PIN geändert oder zurückgesetzt wird. Die PIN wird nie auf der Festplatte gespeichert.
+- Ab PassKeel 2.3 gilt: Sobald kein Profil mehr geöffnet ist (nach **Close all** oder wenn das letzte geschlossen wird), fragt das nächste gesperrte Profil wieder nach der PIN, auch innerhalb der 5 Minuten. Das Anzeigen ausgeblendeter Profile fragt immer nach der PIN. Für [E-Mail-Konten](/docs/mails/accounts#lock-and-hide) gelten die 5 Minuten weiterhin.
 - Öffnen Sie mehrere gesperrte Profile auf einmal, wird die PIN einmal abgefragt; die übrigen öffnen sich dann innerhalb der 5 Minuten. **Cancel** (Abbrechen) überspringt ein Profil.
 - Skripte müssen die PIN bei jedem Öffnen mitsenden (`"pin": "123456"` in der [Anfrage zum Öffnen](/docs/local-api#open-options)).
 - Zum Entfernen der Sperre ist die PIN nötig.

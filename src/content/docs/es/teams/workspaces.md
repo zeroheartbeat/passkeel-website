@@ -2,8 +2,8 @@
 title: 'Espacios de trabajo, roles e invitaciones'
 nav: 'Espacios de trabajo y roles'
 slug: teams/workspaces
-description: 'Cree un espacio de trabajo de equipo, invite a personas, elija roles (owner, admin, manager, member, viewer), gestione los miembros y los puestos, quite miembros y traspase un equipo.'
-keywords: 'team workspace roles owner admin manager member viewer invite invitation seats remove member leave team make owner security key fingerprint equipo espacio de trabajo roles invitar invitación puestos quitar miembro abandonar el equipo clave de seguridad'
+description: 'Cree un espacio de trabajo de equipo, invite a personas, elija roles (owner, admin, manager, member, viewer), gestione los miembros, quite miembros y traspase un equipo.'
+keywords: 'team workspace roles owner admin manager member viewer invite invitation seats members remove member leave team make owner security key fingerprint equipo espacio de trabajo roles invitar invitación puestos quitar miembro abandonar el equipo clave de seguridad'
 ---
 
 PassKeel organiza los perfiles en **espacios de trabajo**:
@@ -71,7 +71,7 @@ Los owners, admins y managers que se unen necesitan la clave del equipo, que la 
 
 ## Miembros (puestos)
 
-Un **puesto** es un miembro, es decir, una persona. Los puestos de un plan cubren a todas las personas de todos los equipos de los que es propietario el owner, incluido el propio owner, más las invitaciones pendientes a personas que aún no son miembros. La pestaña **Members** muestra «*n* of 10 seats used» (*n* de 10 puestos usados).
+Un **miembro** (la app lo llama *seat*, puesto) es una persona. Los miembros de un plan cubren a todas las personas de todos los equipos de los que es propietario el owner, incluido el propio owner, más las invitaciones pendientes a personas que aún no son miembros. La pestaña **Members** muestra «*n* of 10 seats used» (*n* de 10 puestos usados).
 
 | Plan | Miembros |
 |---|---|
@@ -82,6 +82,8 @@ Un **puesto** es un miembro, es decir, una persona. Los puestos de un plan cubre
 | Scale | 30 incluidos; miembros adicionales a 2,50 US$ al mes cada uno, hasta 200 en total |
 
 ¿Necesita más miembros (más de 100 en Team, más de 200 en Scale)? Escriba a [sales@passkeel.com](mailto:sales@passkeel.com) para un plan a medida.
+
+En Team y Scale, el owner del equipo añade o quita miembros en la app: **Add members** (añadir miembros) en la pestaña **Members** (o en el cuadro de diálogo **Invite people**, invitar a personas, cuando el equipo está completo) abre el cuadro de diálogo **Team members** (miembros del equipo). Consulte [Añadir o quitar miembros](/docs/account/plans#add-or-remove-members). En los demás planes, el cuadro de diálogo indica qué planes permiten añadir miembros, con **See plans** (ver planes).
 
 Si una invitación superara el límite: «The Team plan has 10 seats and 10 are in use (members and pending invitations); upgrade for more» (el plan Team tiene 10 puestos y los 10 están en uso, contando miembros e invitaciones pendientes; mejore el plan para tener más). Cancele las invitaciones pendientes que ya no necesite para liberar puestos.
 

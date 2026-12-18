@@ -1,0 +1,162 @@
+// Mails product page strings, Spanish (formal "usted"). Same shape as en.ts; see GLOSSARY.md.
+// App labels in `tag` and screenshot titles stay in English, as on screen. Icon names (first item of each tuple) are unchanged.
+import type { MailsStrings } from './en';
+
+const mails: MailsStrings = {
+  meta: {
+    title: 'Mails',
+    description: 'Mails en PassKeel: cada cuenta de correo por su propio proxy o por la red de su perfil, todas las bandejas de entrada en una sola lista, los códigos de inicio de sesión en un solo lugar, vistas de alias, reglas, un filtro de remitentes nuevos y correo en equipo. Sincronización cifrada. 2 cuentas de correo gratis.',
+  },
+  hero: {
+    area: 'Mails',
+    badge: 'En todos los planes',
+    title: 'Todas las bandejas en un solo lugar.<br class="hidden sm:block" /> <span class="grad">Cada una por su propia red.</span>',
+    lead: 'Lea y escriba el correo de todos sus negocios, marcas y clientes dentro de PassKeel. Cada cuenta de correo se conecta a través de <b class="font-semibold text-ink">su propio proxy o la red de su perfil</b>, de modo que el servidor de correo ve el mismo lugar que el perfil de navegador que la usa.',
+    checks: ['Un proxy por cuenta de correo', 'Todas las bandejas en una lista', 'Rastreadores bloqueados', 'Correo en equipo sin compartir contraseñas'],
+    tabs: [
+      { label: 'Todas las bandejas', title: 'Todas las bandejas, una sola lista', desc: 'Las cuentas y carpetas a la izquierda, todo su correo nuevo en el centro y la conversación a la derecha.', tag: 'Mails › All inboxes' },
+      { label: 'Respuestas', title: 'Responda desde la dirección correcta', desc: 'Responda desde support@ y la firma de Support se añade por usted.', tag: 'Mails › Reply' },
+      { label: 'Añadir muchas', title: 'Añada muchas cuentas a la vez', desc: 'Una cuenta por línea; PassKeel encuentra los servidores de correo.', tag: 'Mails › Add many' },
+      { label: 'Tema oscuro', title: 'Mails, tema oscuro', desc: 'Las mismas pantallas con el tema oscuro de la aplicación.', tag: 'Settings › Appearance' },
+    ],
+    stats: ['<b class="text-ink">2</b> cuentas de correo gratis', '<b class="text-ink">1000</b> con Scale', '<b class="text-ink">0</b> correos guardados en nuestros servidores', '<b class="text-ink">Hasta 30 s</b> para deshacer un envío'],
+    guide: 'Leer la guía de Mails',
+  },
+  why: {
+    eyebrow: 'Por qué el correo en PassKeel',
+    title: 'Su correo debe coincidir con <span class="grad">la identidad que lo usa</span>',
+    lead: 'Si el perfil de navegador de una tienda sale por Berlín pero su buzón se lee desde su propia conexión, las dos cosas no coinciden. Mails da a cada cuenta las mismas reglas de red que a sus perfiles.',
+    network: ['Su propia red', 'Leer, enviar, iniciar sesión y cargar imágenes: todo pasa por el proxy de la cuenta. Si el proxy falla, nada recurre a su conexión.'],
+    inbox: ['Un solo lugar para todas las bandejas', 'Dos cuentas o mil: todas las bandejas de entrada en una lista, los códigos de inicio de sesión en un solo lugar, grupos, etiquetas y vistas guardadas.'],
+    team: ['Hecho para equipos', 'Comparta una cuenta de correo sin su contraseña, asigne conversaciones, escriba notas internas y vea quién está respondiendo ya.'],
+  },
+  network: {
+    eyebrow: 'Red por cuenta',
+    title: 'El servidor de correo ve <span class="grad">el proxy, no a usted</span>',
+    lead: 'Elija para cada cuenta de correo un proxy de su biblioteca de proxies, o «The same proxy as a profile» (el mismo proxy que un perfil). PassKeel envía a través de él todo lo que hace la cuenta.',
+    bullets: [
+      'Leer, enviar, encontrar los servidores de correo e iniciar sesión con Microsoft pasan por la red de la cuenta',
+      'Las imágenes remotas se bloquean hasta que usted las muestra, y entonces se cargan por el mismo proxy, así que el remitente ve la dirección del proxy',
+      'Las imágenes de seguimiento y los enlaces rastreados se detectan y se bloquean, incluso cuando muestra las imágenes',
+      'Si el proxy no funciona, la cuenta espera e indica por qué: no se recurre a su propia conexión',
+      'El correo enviado lleva la zona horaria de la cuenta, y PassKeel no le añade su propio nombre',
+    ],
+    link: 'Red y zona horaria',
+    shotTitle: 'Editor de perfil · Proxy',
+  },
+  accounts: {
+    eyebrow: 'Añadir cuentas',
+    title: 'Una cuenta o <span class="grad">cien a la vez</span>',
+    lead: 'Escriba una dirección y una contraseña: PassKeel encuentra solo los servidores de correo, con ajustes listos para Gmail, Yahoo, iCloud, Zoho y otros. O pegue una lista entera.',
+    bullets: [
+      '<b>Add mail account</b> para una, <b>Add many</b> para una lista o un archivo CSV: dirección, contraseña y, si quiere, un nombre y un proxy',
+      'Inicio de sesión con Microsoft para Outlook.com y Microsoft 365, en un navegador que usa la red de la propia cuenta',
+      'Contraseñas de aplicación para Gmail, Yahoo, iCloud y otros; cualquier servidor IMAP y SMTP, a mano',
+      'Grupos y etiquetas, los mismos que los de sus perfiles, con un «All inboxes» para cada grupo o etiqueta',
+      'Una lista de estado muestra qué cuentas necesitan atención y le recuerda las cuentas que nadie ha abierto desde hace tiempo',
+    ],
+    link: 'Añadir cuentas de correo',
+    shotTitle: 'Add many mail accounts',
+  },
+  inbox: {
+    eyebrow: 'Un cliente de correo completo',
+    title: 'Todo lo que espera, <span class="grad">y lo que siempre quiso tener</span>',
+    lead: 'Tres paneles, un editor completo, adjuntos, borradores, carpetas y búsqueda. Además, las herramientas que hacen manejables muchas bandejas de entrada.',
+    items: [
+      ['mail', 'Todas las bandejas', 'La bandeja de entrada de cada cuenta en una sola lista, primero lo más reciente, con la cuenta indicada en cada mensaje, y una vista «Unread» (no leídos) de todas ellas.'],
+      ['layers', 'Conversaciones', 'Las respuestas agrupadas en una conversación, o un mensaje por línea: usted elige.'],
+      ['search', 'Búsqueda', 'Por remitente, asunto y texto, con filtros para no leídos, marcados y con adjuntos.'],
+      ['key', 'Códigos de inicio de sesión', 'Los códigos del correo de la última hora de todas las cuentas en una sola lista, listos para copiar.'],
+      ['clock', 'Responder más tarde', 'Ponga un mensaje en su lista de recordatorios, o reciba un aviso cuando no llegue una respuesta que espera.'],
+      ['send', 'Deshacer el envío y enviar más tarde', 'Deshaga un envío durante hasta 30 segundos; programe un mensaje con hasta un año de antelación.'],
+      ['shield', 'Lectura segura', 'Scripts y formularios eliminados, imágenes bloqueadas hasta que las permita, remitentes que imitan a otros señalados.'],
+      ['terminal', 'Teclas que ya conoce', 'Atajos de teclado como los de Gmail o los de Outlook, o los propios de PassKeel.'],
+    ],
+    shotTitle: 'Mails · Sign-in codes',
+  },
+  aliases: {
+    eyebrow: 'Alias y vistas',
+    title: 'sales@, support@, billing@: <span class="grad">cada uno en su propia vista</span>',
+    lead: 'Los alias que entregan en un mismo buzón tienen vistas propias. El correo enviado a support@ aparece en Support, mientras sigue en el buzón del servidor.',
+    bullets: [
+      'Las respuestas desde una vista salen desde ese alias, con su propio nombre y su propia firma',
+      'Un correo nuevo escrito en una vista empieza con la dirección de esa vista',
+      'El correo que ya está en el buzón se ordena en cuanto añade una vista',
+      'PassKeel propone una vista cuando una dirección de su dominio recibe correo una y otra vez',
+      'Opcional: mueva una vez el correo ordenado a carpetas del servidor, para que su teléfono también las muestre',
+    ],
+    link: 'Alias, vistas y firmas',
+    shotTitle: 'Mails · Alias views',
+  },
+  focus: {
+    eyebrow: 'Concentración',
+    title: 'Una bandeja más pequeña, <span class="grad">sin perder nada</span>',
+    lead: 'Herramientas que dejan en la bandeja solo lo que le necesita a usted, calculadas en su computadora a partir del correo que ya tiene.',
+    items: [
+      ['users', 'Filtro de remitentes nuevos', 'El correo de personas que la cuenta no conoce espera en New senders hasta que usted las deja pasar o las bloquea.'],
+      ['zap', 'Fijado y apartado', 'Fije una conversación arriba, o apártela en una bandeja hasta que esté listo.'],
+      ['book', 'Boletines', 'Todas las listas que le escriben, con baja en un clic y Archive all.'],
+      ['file', 'Archivos', 'Todos los adjuntos en un solo lugar, por tipo, remitente o nombre.'],
+    ],
+    shotTitle: 'Mails · New senders',
+  },
+  rules: {
+    eyebrow: 'Reglas',
+    title: 'Reglas, <span class="grad">directamente desde el clic derecho</span>',
+    lead: 'Haga clic derecho en un mensaje y elija Rules, como en Outlook: mover siempre el correo de este remitente, o crear una regla a partir del mensaje con su remitente, su dirección y su asunto ya rellenados.',
+    bullets: [
+      'Condiciones sobre remitente, destinatarios, asunto, texto, adjuntos y tamaño',
+      'Mover, copiar, marcar, marcar como leído, eliminar o reenviar',
+      'Bloquee remitentes o dominios completos; su correo nuevo va a Junk',
+      'Si el servidor de correo lo admite, las reglas y una respuesta automática también funcionan con PassKeel cerrado',
+    ],
+    link: 'Reglas y contactos',
+    shotTitle: 'Mails · Rules',
+  },
+  team: {
+    eyebrow: 'Correo en equipo',
+    title: 'Responda juntos a una bandeja compartida. <span class="grad-cyan">Nunca dos veces.</span>',
+    lead: 'Comparta una cuenta de correo con su equipo igual que comparte perfiles, y trabajen juntos en su correo.',
+    items: [
+      'Comparta una cuenta de correo sin su contraseña: con «Their own sign-in», cada persona inicia sesión con su propia contraseña',
+      'Cuatro niveles sencillos: Their own sign-in, Can open, Can edit, Full access',
+      'Asigne una conversación a un compañero; la encontrará en Assigned to me',
+      'Notas internas junto a una conversación, con @menciones. Nunca se envían con el correo',
+      '«Anna is replying» (Anna está respondiendo) antes de que empiece la misma respuesta, y borradores y plantillas compartidos',
+      'Las notas internas y los borradores compartidos tienen cifrado de extremo a extremo: el servidor de PassKeel no puede leerlos',
+    ],
+    link: 'Correo en equipo',
+    shotTitle: 'Mails · Team mail',
+  },
+  security: {
+    eyebrow: 'Privado por diseño',
+    title: 'Su correo queda <span class="grad">entre usted y su proveedor</span>',
+    cards: [
+      ['cloud', 'Sincronización cifrada', 'Los ajustes, el inicio de sesión y el proxy de cada cuenta de correo se sincronizan con sus otras computadoras, cifrados antes en esta computadora.'],
+      ['lock', 'Cuentas bloqueadas con PIN', 'Bloquee una cuenta de correo con su PIN, u ocúltela. Las cuentas bloqueadas solo se suman a All inboxes y a los códigos de inicio de sesión después del PIN.'],
+      ['shield', 'Cifrado en el disco', 'La copia sin conexión del correo de cada cuenta se cifra con una clave propia, y puede reconstruirse desde el servidor en cualquier momento.'],
+      ['eye', 'Ningún correo en nuestros servidores', 'El correo va directamente entre PassKeel y su proveedor de correo. Los servidores de PassKeel nunca lo reciben.'],
+    ],
+  },
+  plans: {
+    eyebrow: 'Cuentas de correo en todos los planes',
+    title: 'Las cuentas de correo se cuentan <span class="grad">aparte de los perfiles</span>',
+    lead: 'Todos los planes incluyen todas las funciones de Mails. Los planes solo se diferencian en cuántas cuentas de correo puede añadir.',
+    items: [['Free', '2'], ['Solo', '10'], ['Pro', '50'], ['Team', '200'], ['Scale', '1000']],
+    unit: 'cuentas de correo',
+    link: 'Comparar planes',
+  },
+  faq: {
+    title: 'Preguntas sobre Mails',
+    items: [
+      { q: '¿Qué proveedores de correo funcionan?', a: 'Cualquier proveedor con IMAP y SMTP. Hay ajustes listos para Gmail, Yahoo, iCloud, Zoho y otros, así que basta con la dirección y una contraseña. Outlook.com y Microsoft 365 usan el inicio de sesión con Microsoft. Gmail, Yahoo e iCloud necesitan una contraseña de aplicación, creada en los ajustes de seguridad del proveedor. Para cualquier otro servidor puede escribir los ajustes usted mismo.' },
+      { q: '¿Mi correo pasa por los servidores de PassKeel?', a: 'No. PassKeel se comunica directamente con su proveedor de correo, a través de la red de la cuenta. Nuestros servidores solo guardan los ajustes de cada cuenta, cifrados en su computadora antes de la subida, para que lleguen a sus otras computadoras. Cada computadora lee el correo del propio servidor de correo.' },
+      { q: '¿Puede una cuenta de correo usar el mismo proxy que un perfil de navegador?', a: 'Sí. Elija «The same proxy as a profile» en la pestaña Network de la cuenta, y la cuenta usará el proxy de ese perfil. El inicio de sesión con Microsoft se abre entonces también en ese perfil.' },
+      { q: '¿Cuántas cuentas de correo puedo añadir?', a: 'Free 2, Solo 10, Pro 50, Team 200 y Scale 1000. Se cuentan aparte de los perfiles. <a class="link" href="{pricing}">Comparar planes</a>.' },
+      { q: '¿Puedo enviar correo masivo con Mails?', a: 'Desde Mails, no. Mails es para buzones que usted tiene derecho a usar; para enviar correos en frío personales a sus leads, use <a class="link" href="{outreach}">Outreach</a> (Pro y superiores), que envía a un ritmo constante y se detiene con quien responda. En Mails, cada cuenta de correo puede enviar como máximo 200 mensajes por hora y 100 destinatarios por mensaje, y 500 destinatarios en 24 horas (100 en Free). Consulte la <a class="link" href="{aup}">política de uso aceptable</a>.' },
+      { q: '¿Qué no incluye Mails?', a: 'Los calendarios, POP3, las cuentas solo de Exchange (EWS) y el cifrado S/MIME o PGP no forman parte de Mails.' },
+    ],
+  },
+};
+
+export default mails;

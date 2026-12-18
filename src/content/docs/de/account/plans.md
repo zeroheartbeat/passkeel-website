@@ -75,7 +75,25 @@ Abonnements verwalten Sie im **Kundenportal von Polar**: Öffnen Sie es mit **Ma
 - Ihre Zahlungsmethode aktualisieren und Rechnungen und Quittungen einsehen,
 - **kündigen.** Ein gekündigter Tarif bleibt bis zum Ende des bezahlten Zeitraums bestehen; danach wechselt das Konto zu Free. Nichts wird gelöscht (siehe unten).
 
-Schlägt eine Zahlung fehl, bleibt der Tarif bestehen, während Polar es erneut versucht; aktualisieren Sie Ihre Zahlungsmethode im Kundenportal.
+Schlägt eine Zahlung fehl, bleibt der Tarif bestehen, während Polar es erneut versucht; aktualisieren Sie Ihre Zahlungsmethode im Kundenportal. Die [Benachrichtigungszentrale](/docs/account/notifications) meldet es Ihnen, mit **Update payment** (Zahlung aktualisieren).
+
+### Mitglieder hinzufügen oder entfernen <span id="add-or-remove-members"></span>
+
+In Team und Scale können Sie die Zahl der Mitglieder in der App ändern. Öffnen Sie **Account > Plan and billing** (Konto > Tarif und Abrechnung) und wählen Sie **Add members** (Mitglieder hinzufügen) – oder **Change members** (Mitglieder ändern), sobald Sie zusätzliche Mitglieder haben. Der Dialog **Team members** (Teammitglieder) zeigt:
+
+- was Ihr Tarif enthält, zum Beispiel „Team includes 10 members. Each extra member is $2 a month, up to 100 in all.“ (Team enthält 10 Mitglieder. Jedes zusätzliche Mitglied kostet 2 $ im Monat, bis zu 100 insgesamt.) – in Scale 30 enthalten, je 2,50 $ im Monat, bis zu 200,
+- **Members in all** (Mitglieder insgesamt), darunter „Now: *n* members.“ (Jetzt: *n* Mitglieder.),
+- die neue Gesamtzahl, zum Beispiel „12 members (2 extra)“ (12 Mitglieder, 2 zusätzlich), und den neuen Preis pro Monat (oder Jahr).
+
+Wählen Sie **Update members** (Mitglieder aktualisieren). Zusätzliche Mitglieder werden sofort für den Rest des Abrechnungszeitraums berechnet; weniger Mitglieder gelten ab Ihrer nächsten Rechnung. Die Änderung geht an Polar, und Ihr Tarif wird in der App innerhalb weniger Sekunden aktualisiert. Der Eigentümer des Teams kann denselben Dialog auch mit **Add members** auf der Registerkarte **Members** (Mitglieder) des Teams öffnen.
+
+In Free, Solo und Pro sagt **Add members**, in welchen Tarifen sich Mitglieder hinzufügen lassen, mit **See plans** (Tarife ansehen).
+
+![„Account > Plan and billing“ mit geöffnetem Dialog „Team members“: Team enthält 10 Mitglieder, 12 Mitglieder insgesamt mit 2 zusätzlichen und der neue Preis pro Monat.](../../../../assets/shots/app/billing-members.webp)
+
+### Abonnement verwalten
+
+**Manage subscription** (Abonnement verwalten; neben **Add members** unter **Account > Plan and billing**) öffnet das Kundenportal von Polar in Ihrem Browser: Rechnungen, Zahlungsmethode, Wechsel des Abrechnungszeitraums und Kündigung. Es ist dasselbe Portal wie **Manage subscription** auf der Seite [Tarif verwalten](/account) der Website.
 
 Einen Tarif zweimal gekauft oder mit der falschen E-Mail-Adresse bezahlt? Schreiben Sie an [support@passkeel.com](mailto:support@passkeel.com): Wir erstatten doppelte Käufe und können einen Tarif auf das richtige Konto übertragen.
 

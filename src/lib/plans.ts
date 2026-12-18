@@ -17,6 +17,8 @@ export type ApiPlan = {
   extra_seat_cents: number | null;
   max_extra_seats?: number;
   max_profiles: number;
+  /** Mail accounts in Mails (2.3, server plans.rs `maxMailAccounts`); older servers leave it out. */
+  max_mail_accounts?: number;
   max_seats: number | null;
   /** 0: no sync on this plan. */
   storage_bytes: number;
@@ -191,6 +193,8 @@ export type PlanView = {
   /** Members included in the plan (the checkout minimum of a plan that sells extra members). */
   seatMin: number | null;
   profiles: string;
+  /** Mail accounts, or '' when the plan data has no number for them. */
+  mailAccounts: string;
   seats: string;
   /** The plan has sync (storage above 0). */
   sync: boolean;
@@ -240,6 +244,7 @@ export function view(p: ApiPlan, T: PlanText = PLAN_TEXT_EN): PlanView {
     seatMin: extraSeat ? seatsN : null,
     seatMax,
     profiles: count(p.max_profiles, T),
+    mailAccounts: typeof p.max_mail_accounts === 'number' ? count(p.max_mail_accounts, T) : '',
     seats,
     sync,
     storage: sync ? size(p.storage_bytes, T) : T.noSync,
@@ -266,6 +271,8 @@ export function cells(v: PlanView, T: PlanText = PLAN_TEXT_EN): Record<string, s
     annualNote: v.monthly === 0 ? T.freeNote : v.annualTotal ? fill(T.annualNote, { price: money(v.annualTotal, T) }) : T.monthlyOnly,
     extraSeat: v.extraSeat && v.seatMax ? fill(T.extraSeatCell, { price: money(v.extraSeat, T), max: count(v.seatMax, T) }) : T.none,
     profiles: v.profiles,
+    // Left out when unknown, so a live refresh from an older server keeps the published number.
+    ...(v.mailAccounts ? { mailAccounts: v.mailAccounts } : {}),
     seats: v.seats,
     storage: v.storage,
     profileCap: v.profileCap,

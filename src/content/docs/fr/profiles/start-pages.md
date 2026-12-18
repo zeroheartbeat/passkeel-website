@@ -31,6 +31,10 @@ Avec **Continue where I left off**, les pages de démarrage que vous avez saisie
 
 </div>
 
+## La première ouverture d’un nouveau profil <span id="the-first-open-of-a-new-profile"></span>
+
+Un nouveau profil de navigateur sans pages de démarrage propres ouvre la première fois la [vérification d’empreinte de PassKeel](/fingerprint-check), pour que vous voyiez ce que voient les sites web (son appareil, sa localisation, son fuseau horaire et ses langues) avant de vous connecter où que ce soit. À partir de la deuxième ouverture, le profil suit comme d’habitude son réglage **When it opens** (à l’ouverture). Les exécutions d’automatisation n’ouvrent jamais cette vérification.
+
 ## Conseils
 
 - Les profils importés conservent les pages de démarrage du fichier d’import.

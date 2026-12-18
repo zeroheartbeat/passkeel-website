@@ -2,7 +2,7 @@
 title: 'Keyboard shortcuts'
 slug: getting-started/keyboard-shortcuts
 description: 'Every keyboard shortcut in the PassKeel app, and the command palette.'
-keywords: 'keyboard shortcuts keys hotkeys command palette ctrl k'
+keywords: 'keyboard shortcuts keys hotkeys command palette ctrl k ctrl 6 mails'
 ---
 
 Press <kbd>?</kbd> anywhere in PassKeel to see this list in the app.
@@ -11,11 +11,13 @@ Press <kbd>?</kbd> anywhere in PassKeel to see this list in the app.
 
 | Keys | Action |
 |---|---|
-| <kbd>Ctrl</kbd>+<kbd>1</kbd> | Profiles |
+| <kbd>Ctrl</kbd>+<kbd>1</kbd> | Browser profiles |
 | <kbd>Ctrl</kbd>+<kbd>2</kbd> | Proxies |
 | <kbd>Ctrl</kbd>+<kbd>3</kbd> | Extensions |
 | <kbd>Ctrl</kbd>+<kbd>4</kbd> | Automation |
 | <kbd>Ctrl</kbd>+<kbd>5</kbd> | Team |
+| <kbd>Ctrl</kbd>+<kbd>6</kbd> | Mails |
+| <kbd>Ctrl</kbd>+<kbd>7</kbd> | Outreach |
 | <kbd>Ctrl</kbd>+<kbd>,</kbd> | Settings |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd> | Command palette |
 | <kbd>?</kbd> | Show the keyboard shortcuts |
@@ -43,6 +45,10 @@ Press <kbd>?</kbd> anywhere in PassKeel to see this list in the app.
 | <kbd>Ctrl</kbd>+<kbd>S</kbd> | Save the profile in the editor |
 | <kbd>Enter</kbd> in **New browser profile** | **Create and open** |
 | <kbd>Ctrl</kbd>+<kbd>S</kbd> in **New browser profile** | **Create** without opening |
+
+## Mails
+
+In Mails you can use PassKeel's own keys, or keys like Gmail or Outlook (**Settings › General › Keyboard shortcuts in Mails**). See the [list of Mails shortcuts](/docs/mails/reading-writing#keyboard-shortcuts).
 
 ## Command palette
 

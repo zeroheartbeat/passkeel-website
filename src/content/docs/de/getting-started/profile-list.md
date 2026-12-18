@@ -1,8 +1,8 @@
 ---
 title: 'Die Profilliste'
 slug: getting-started/profile-list
-description: 'Spalten, Status, Filter, Gruppen, Tags, Suche, Sortierung, Auswahl und Massenaktionen in der Profilliste von PassKeel.'
-keywords: 'profile list columns filter group tag search sort bulk actions select row menu cpu memory status export csv view options density profilliste spalten filter gruppe suche sortieren massenaktionen auswahl zeilenmenü arbeitsspeicher exportieren ansicht'
+description: 'Spalten (darunter Last used), Status, Filter, Gruppen, Tags, Suche, Sortierung, Auswahl und Massenaktionen in der Liste der Browserprofile von PassKeel.'
+keywords: 'last used recently used close all open close every profile one click profile list columns filter group tag search sort bulk actions select row menu cpu memory status export csv view options density profilliste spalten filter gruppe suche sortieren massenaktionen auswahl zeilenmenü arbeitsspeicher exportieren ansicht alle schließen öffnen schließen jedes profil ein klick zuletzt verwendet zuletzt genutzt'
 ---
 
 Im Bildschirm **Browser profiles** (Browserprofile) verbringen Sie die meiste Zeit. Er bleibt auch mit Tausenden von Profilen schnell: Die Liste lädt Zeilen beim Scrollen, und die Suche läuft in PassKeels eigener Datenbank.
@@ -15,6 +15,12 @@ Im Bildschirm **Browser profiles** (Browserprofile) verbringen Sie die meiste Ze
 - **⋯ More actions** (Weitere Aktionen): **Groups…** (Gruppen …), **Templates…** (Vorlagen …), **Export the list as CSV** (Liste als CSV exportieren), **Check for new profiles** (Nach neuen Profilen suchen) und **Sync all** (Alle synchronisieren; wenn Sie angemeldet sind) sowie **Show hidden profiles…** (Ausgeblendete Profile anzeigen …).
 - Summen für geöffnete Profile, zum Beispiel „3 open · 6% CPU · 1.8 GB“, und „Computer: 9.1 GB of 16 GB in use“ (9,1 GB von 16 GB belegt). Wird der Arbeitsspeicher knapp, schlägt ein Hinweisbanner vor, nicht benötigte Profile zu schließen.
 
+## Öffnen, Schließen und Close all
+
+Jede Profilzeile hat eine Schaltfläche **Open** (Öffnen) oder **Close** (Schließen), die immer sichtbar ist. Sie müssen also weder mit der Maus darüberfahren noch ein Menü öffnen.
+
+Solange ein Profil geöffnet ist, zeigt die Seitenleiste „*n* profiles open“ (*n* Profile geöffnet) und darunter **Close all** (Alle schließen). **Close all** schließt alle geöffneten Profile auf einmal; jedes wird beim Schließen gespeichert (und hochgeladen, wenn es synchronisiert wird). Danach fragt das nächste gesperrte Profil wieder nach Ihrer PIN (siehe [Sperren und ausblenden](/docs/profiles/protection#lock-a-profile-with-your-pin)).
+
 ## Spalten
 
 | Spalte | Zeigt |
@@ -23,9 +29,10 @@ Im Bildschirm **Browser profiles** (Browserprofile) verbringen Sie die meiste Ze
 | **Group** (Gruppe) | Die Gruppe und ihre Farbe. |
 | **Status** | **Closed** (Geschlossen), **Opening…** (Wird geöffnet …), **Open · 12 min** (Geöffnet · 12 Min.), **Closing…** (Wird geschlossen …), **Not responding** (Reagiert nicht) oder **Open outside PassKeel** (Außerhalb von PassKeel geöffnet), bei geöffneten Profilen mit Arbeitsspeicher und CPU, dazu der [Sync-Status](/docs/sync/how-it-works#sync-status). Ein rotes Abzeichen **Didn't open** (Nicht geöffnet) zeigt den Grund. |
 | **CPU and memory** (CPU und Arbeitsspeicher) | Optional: der Verbrauch des geöffneten Profils. Die CPU ist ein Anteil am gesamten Computer, wie der Task-Manager sie anzeigt. |
-| **Proxy** | Land, Name oder Stadt des Proxys und Adresse. Eine rote Markierung bedeutet, dass der Proxy seine letzte Prüfung nicht bestanden hat; „No proxy“ (Kein Proxy) bedeutet, dass das Profil Ihre eigene Verbindung nutzt. |
+| **Location and proxy** (Standort und Proxy) | Land, Name oder Stadt des Proxys und Adresse. Eine rote Markierung bedeutet, dass der Proxy seine letzte Prüfung nicht bestanden hat; „Direct connection“ (Direkte Verbindung) bedeutet, dass das Profil Ihre eigene Verbindung nutzt. |
+| **Mail** | Optional: die ungelesenen E-Mails der [E-Mail-Konten](/docs/mails/accounts#network-and-time-zone), die die Verbindung dieses Profils nutzen. |
 | **Computer** | Optional: das Gerät, als das sich das Profil ausgibt (Windows- oder macOS-Symbol). Fahren Sie mit der Maus darüber, um Grafik und Browserversion zu sehen. |
-| **Changed** (Geändert) | Wann das Profil zuletzt geändert wurde. Im Papierkorb heißt die Spalte **Deleted** (Gelöscht). |
+| **Last used** (Zuletzt verwendet) | Wann das Profil zuletzt auf diesem Computer geöffnet war, zum Beispiel „2 h ago“ (vor 2 Std.). Ein Profil, das hier nie geöffnet wurde, zeigt, wann sich seine Einstellungen zuletzt geändert haben. Fahren Sie mit der Maus darüber, um beides zu sehen: „Last used …“ und „Settings changed …“ (Einstellungen geändert …). Im Papierkorb heißt die Spalte **Deleted** (Gelöscht). |
 
 In schmalen Fenstern werden die weniger wichtigen Spalten zuerst ausgeblendet. Unter **View options** (Ansichtsoptionen) legen Sie die **Row height** (Zeilenhöhe: Comfortable oder Compact) fest und welche optionalen **Columns** (Spalten) angezeigt werden.
 
@@ -38,7 +45,9 @@ In schmalen Fenstern werden die weniger wichtigen Spalten zuerst ausgeblendet. U
 
 **Search profiles** (Profile durchsuchen; drücken Sie <kbd>/</kbd> oder <kbd>Ctrl</kbd>+<kbd>F</kbd>) findet Profile während der Eingabe nach Name, Notizen oder Tags. Drücken Sie <kbd>↓</kbd>, um vom Suchfeld in die Ergebnisse zu wechseln.
 
-Sortieren Sie mit dem Sortiermenü: **Newest** (Neueste; Standard, bei einer Suche **Best match**, Beste Übereinstimmung), **Oldest** (Älteste), **Recently changed** (Zuletzt geändert), **Name A–Z**, **Name Z–A** oder **Status (open first)** (Status, geöffnete zuerst).
+Sortieren Sie mit dem Sortiermenü: **Newest** (Neueste; Standard, bei einer Suche **Best match**, Beste Übereinstimmung), **Oldest** (Älteste), **Recently used** (Zuletzt verwendet), **Name A–Z**, **Name Z–A** oder **Status (open first)** (Status, geöffnete zuerst). Sie können auch auf die Spaltenüberschrift **Name** oder **Last used** klicken; ein weiterer Klick kehrt die Reihenfolge um.
+
+**Recently used** stellt die Profile, in denen Sie zuletzt gearbeitet haben, nach oben. Wann ein Profil zuletzt verwendet wurde, wird auf jedem Computer einzeln festgehalten und nicht synchronisiert: Ein Profil, das Sie auf Ihrem Laptop nutzen, rückt in der Liste des Laptops nach oben, nicht in der Ihres Desktop-PCs.
 
 ## Gruppen und Tags
 

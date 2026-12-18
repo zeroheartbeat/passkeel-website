@@ -19,7 +19,7 @@ const docs = new Map((await getDocs(DEFAULT_LOCALE)).map((d) => [d.id, d]));
 const local = locale === DEFAULT_LOCALE ? docs : new Map((await getDocs(locale)).map((d) => [d.id, d]));
 const guides = DOCS_NAV.find((s) => s.heading === 'Guides')!;
 const STYLE: Record<string, { icon: string; tone: 'blue' | 'sky' | 'violet' | 'teal' | 'pink' | 'amber' | 'cyan' | 'ink' }> = {
-  Profiles: { icon: 'layers', tone: 'blue' }, Proxies: { icon: 'globe', tone: 'teal' }, 'Cloud sync': { icon: 'cloud', tone: 'sky' },
+  Profiles: { icon: 'layers', tone: 'blue' }, Proxies: { icon: 'globe', tone: 'teal' }, Mails: { icon: 'mail', tone: 'cyan' }, Outreach: { icon: 'send', tone: 'violet' }, 'Cloud sync': { icon: 'cloud', tone: 'sky' },
   'Teams & sharing': { icon: 'users', tone: 'violet' }, Automation: { icon: 'refresh', tone: 'amber' }, 'Account & plans': { icon: 'key', tone: 'pink' },
   'Keel Browser': { icon: 'monitor', tone: 'ink' }, 'Moving to PassKeel': { icon: 'download', tone: 'cyan' },
 };

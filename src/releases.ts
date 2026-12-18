@@ -6,6 +6,55 @@ export type Release = { version: string; tag: string; date: string; notes: strin
 
 export const RELEASES: Release[] = [
   {
+    version: '2.5.0', tag: 'v2.5.0', date: '2026-12-18',
+    notes: [
+      'A notification center behind the bell: sync problems, browser profiles that didn’t open, failed schedules, mail accounts that need signing in, plan and payment changes, new team members and sign-ins on a new computer, all in one place, each with a button to act on it. Read on one computer, read on all. Messages from PassKeel show there too.',
+      'Profiles are now called Browser profiles.',
+      'The browser profiles list shows when each one was Last used on this computer (hover for when its settings last changed) and sorts by it with Recently used.',
+      'A new browser profile without start pages of its own opens the PassKeel fingerprint check first, so you see what websites see before you sign in anywhere.',
+      'Account › Plan and billing: on Team and Scale, add or remove team members (Team $2 and Scale $2.50 a month per extra member), and Manage subscription opens the payment provider’s page for invoices, the payment method and cancelling.',
+      'The new plans: Free (5 browser profiles, 2 mail accounts), Solo ($7 a month: 50 profiles, 10 mail accounts, sync and the local API), Pro ($19: 200 profiles, 50 mail accounts, 3 members, the recorder and schedules, and Outreach), Team ($49: 1,000 profiles, 200 mail accounts, 10 members) and Scale ($129: 5,000 profiles, 1,000 mail accounts, 30 members). About 30% off when billed yearly.',
+      'Outreach (Pro and up): personal cold emails and broadcasts to your leads from your own-domain mail accounts, at a steady pace in each lead’s working hours, stopping for anyone who replies or unsubscribes, with the replies inside PassKeel.',
+      'A clearer new campaign. The Email step is one compose card, like a mail app: a searchable From list of your senders, To, Subject, a toolbar (Bold, Italic, Link, List, Insert field, Templates), Write and Preview as a lead, highlighted parts to fill in, your signature and the footer every email gets, a Before you start checklist and Send me a test.',
+      'The Start step shows a Ready to start summary with Change links, Start now or Schedule… with a timeline of when the first emails go out in each lead’s own time, a shorter confirmation, and that the campaign sends from this computer while PassKeel is open. While something needs fixing, the reason is shown in red next to Start campaign.',
+    ],
+  },
+  {
+    version: '2.4.1', tag: 'v2.4.1', date: '2026-12-17',
+    notes: [
+      'A new look: a new PassKeel icon and logo; the title bar is part of the app, and every screen sits on its own rounded panel. Windows 11 Snap Layouts still open from the maximise button.',
+      'A top bar with search (Ctrl+K), your sync status and a bell for shares, transfers and mentions.',
+      'The navigation is grouped into Workspace and Setup, with your account, plan and settings at the bottom.',
+      'Mails: new mail shows as a small red dot on the PassKeel taskbar icon (turn it off in Settings › Notifications › Taskbar badge). Links in emails open in your browser again, and web addresses in plain-text emails are clickable.',
+      'If PassKeel’s background service stops responding, a Restart PassKeel button gets you going again.',
+    ],
+  },
+  {
+    version: '2.4.0', tag: 'v2.4.0', date: '2026-12-16',
+    notes: [
+      'Mails: unread counts are red on every folder, alias and view; the taskbar icon shows when new mail arrives; a new Unread view lists every unread message from all your accounts; a More menu keeps the sidebar short (account health, contacts, newsletters, files and trackers); a message that sits in several folders shows once.',
+      'Hidden and PIN-locked profiles can be shared. The person you share with sees and opens them normally. A profile that was shared while locked needs to be shared again once.',
+      'A shared profile opens even when it uses a font that isn’t on the other computer.',
+      'The Team tabs show a badge where something new is waiting, such as a profile shared with you.',
+      'The start screen shows the right version.',
+    ],
+  },
+  {
+    version: '2.3.0', tag: 'v2.3.0', date: '2026-12-15',
+    notes: [
+      'New: Mails. Read and write the mail of all your businesses inside PassKeel. Each mail account connects through its own proxy or its profile’s proxy; images load the same way, and trackers are blocked.',
+      'Add mail accounts one at a time or many at once, with presets for Gmail, Yahoo, iCloud, Zoho and others, and Sign in with Microsoft for Outlook.com and Microsoft 365.',
+      'All inboxes in one list, conversations, search, sign-in codes in one place, reply later, undo send and send later.',
+      'Rules, also from a right-click on any message, as in Outlook. Blocked senders go to Junk.',
+      'Aliases: see mail sent to sales@ or support@ in views of their own, reply from that address, and give each alias its own signature.',
+      'Focus tools: a screener for new senders, pinned and set-aside mail, and newsletters and files views.',
+      'Team mail: share a mail account without sharing its password, assign conversations, leave internal notes and see who is replying.',
+      'Mail accounts sync, encrypted, to all your computers, and can be locked with your PIN or hidden. Plans include 2 (Free), 10 (Solo), 50 (Pro), 200 (Team) or 1,000 (Scale) mail accounts.',
+      'Also new: close every open profile with one click (Close all), the updated Keel browser (Chromium 160), a start screen with the version, Open and Close always visible on profile rows, and a cleaner look.',
+      'Fixed: PassKeel starts even when Windows has reserved its port. Automation schedules can use set times.',
+    ],
+  },
+  {
     version: '2.1.4', tag: 'v2.1.4', date: '2026-12-11',
     notes: [
       'After you enter your PIN, PassKeel doesn’t ask for it again for 5 minutes: locked profiles open, locks change and hidden profiles show without asking. Locking Windows, Hide hidden profiles now and closing PassKeel end those 5 minutes early. Automation and the API still pass the PIN with each request.',

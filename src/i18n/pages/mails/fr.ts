@@ -1,0 +1,162 @@
+// Mails product page strings, French ("vous"). Same shape as en.ts. Screen tags and app labels name the PassKeel
+// app's own (English) labels.
+import type { MailsStrings } from './en';
+
+const mails: MailsStrings = {
+  meta: {
+    title: 'Mails',
+    description: 'Mails dans PassKeel : chaque compte de messagerie par son propre proxy ou par le réseau de son profil, toutes les boîtes de réception dans une seule liste, les codes de connexion au même endroit, des vues par alias, des règles, un filtre pour les nouveaux expéditeurs et la messagerie d’équipe. Synchronisation chiffrée. 2 comptes de messagerie gratuits.',
+  },
+  hero: {
+    area: 'Mails',
+    badge: 'Dans toutes les formules',
+    title: 'Toutes vos boîtes de réception au même endroit.<br class="hidden sm:block" /> <span class="grad">Chacune par son propre réseau.</span>',
+    lead: 'Lisez et écrivez les e-mails de toutes vos entreprises, marques et clients dans PassKeel. Chaque compte de messagerie se connecte par <b class="font-semibold text-ink">son propre proxy ou le réseau de son profil</b> : le serveur de messagerie voit donc le même endroit que le profil de navigateur qui l’utilise.',
+    checks: ['Un proxy par compte de messagerie', 'Toutes les boîtes dans une seule liste', 'Traqueurs bloqués', 'Messagerie d’équipe sans partager de mots de passe'],
+    tabs: [
+      { label: 'Toutes les boîtes', title: 'Chaque boîte de réception, une seule liste', desc: 'Les comptes et dossiers à gauche, tous vos nouveaux e-mails au milieu, la conversation à droite.', tag: 'Mails › All inboxes' },
+      { label: 'Réponses', title: 'Répondre depuis la bonne adresse', desc: 'Répondez depuis support@ : la signature Support est ajoutée pour vous.', tag: 'Mails › Reply' },
+      { label: 'Ajout en masse', title: 'Ajouter de nombreux comptes à la fois', desc: 'Un compte par ligne ; PassKeel trouve les serveurs de messagerie.', tag: 'Mails › Add many' },
+      { label: 'Thème sombre', title: 'Mails, thème sombre', desc: 'Les mêmes écrans avec le thème sombre de l’application.', tag: 'Settings › Appearance' },
+    ],
+    stats: ['<b class="text-ink">2</b> comptes de messagerie gratuits', '<b class="text-ink">1 000</b> avec Scale', '<b class="text-ink">0</b> e-mail stocké sur nos serveurs', '<b class="text-ink">Jusqu’à 30 s</b> pour annuler un envoi'],
+    guide: 'Lire le guide de Mails',
+  },
+  why: {
+    eyebrow: 'Pourquoi vos e-mails dans PassKeel',
+    title: 'Vos e-mails doivent correspondre <span class="grad">à l’identité qui les utilise</span>',
+    lead: 'Si le profil de navigateur d’une boutique sort par Berlin mais que sa boîte mail est lue depuis votre propre connexion, les deux ne concordent pas. Mails applique à chaque compte les mêmes règles de réseau qu’à vos profils.',
+    network: ['Son propre réseau', 'La lecture, l’envoi, la connexion et les images passent tous par le proxy du compte. Si le proxy échoue, rien ne se rabat sur votre connexion.'],
+    inbox: ['Un seul endroit pour chaque boîte', 'Deux comptes ou mille : toutes les boîtes de réception dans une seule liste, les codes de connexion au même endroit, des groupes, des étiquettes et des vues enregistrées.'],
+    team: ['Conçu pour les équipes', 'Partagez un compte de messagerie sans son mot de passe, attribuez des conversations, rédigez des notes internes et voyez qui est déjà en train de répondre.'],
+  },
+  network: {
+    eyebrow: 'Un réseau par compte',
+    title: 'Le serveur de messagerie voit <span class="grad">le proxy, pas vous</span>',
+    lead: 'Choisissez pour chaque compte de messagerie un proxy de votre bibliothèque de proxys, ou « The same proxy as a profile » (le même proxy qu’un profil). PassKeel fait passer par lui tout ce que fait le compte.',
+    bullets: [
+      'La lecture, l’envoi, la recherche des serveurs de messagerie et Sign in with Microsoft passent par le réseau du compte',
+      'Les images distantes sont bloquées jusqu’à ce que vous les affichiez, puis se chargent par le même proxy : l’expéditeur voit l’adresse du proxy',
+      'Les pixels de suivi et les liens traqués sont détectés et bloqués, même quand vous affichez les images',
+      'Si le proxy ne fonctionne pas, le compte attend et indique pourquoi : aucun repli vers votre propre connexion',
+      'Les e-mails envoyés portent le fuseau horaire du compte, et PassKeel n’y ajoute pas son propre nom',
+    ],
+    link: 'Réseau et fuseau horaire',
+    shotTitle: 'Éditeur de profil · Proxy',
+  },
+  accounts: {
+    eyebrow: 'Ajouter des comptes',
+    title: 'Un compte ou <span class="grad">cent à la fois</span>',
+    lead: 'Saisissez une adresse et un mot de passe : PassKeel trouve lui-même les serveurs de messagerie, avec des préréglages pour Gmail, Yahoo, iCloud, Zoho et d’autres. Ou collez toute une liste.',
+    bullets: [
+      '<b>Add mail account</b> pour un compte, <b>Add many</b> pour une liste ou un fichier CSV : adresse, mot de passe et, si vous le souhaitez, un nom et un proxy',
+      'Sign in with Microsoft pour Outlook.com et Microsoft 365, dans un navigateur qui passe par le réseau du compte',
+      'Des mots de passe d’application pour Gmail, Yahoo, iCloud et d’autres ; n’importe quel serveur IMAP et SMTP à la main',
+      'Des groupes et des étiquettes, les mêmes que pour vos profils, avec une vue « All inboxes » pour chaque groupe ou étiquette',
+      'Une liste d’état indique les comptes qui demandent votre attention, et vous rappelle ceux que personne n’a ouverts depuis un moment',
+    ],
+    link: 'Ajouter des comptes de messagerie',
+    shotTitle: 'Add many mail accounts',
+  },
+  inbox: {
+    eyebrow: 'Un client de messagerie complet',
+    title: 'Tout ce que vous attendez, <span class="grad">et ce dont vous rêviez</span>',
+    lead: 'Trois volets, un éditeur riche, les pièces jointes, les brouillons, les dossiers et la recherche. Plus les outils qui rendent de nombreuses boîtes gérables.',
+    items: [
+      ['mail', 'Toutes les boîtes', 'La boîte de réception de chaque compte dans une seule liste, les plus récents en premier, avec le compte sur chaque message, plus une vue Unread qui les réunit tous.'],
+      ['layers', 'Conversations', 'Les réponses regroupées en une conversation, ou un message par ligne : à vous de choisir.'],
+      ['search', 'Recherche', 'Par expéditeur, objet et texte, avec des filtres pour les non-lus, les messages marqués et les pièces jointes.'],
+      ['key', 'Codes de connexion', 'Les codes des e-mails de la dernière heure, de tous les comptes, dans une seule liste, prêts à copier.'],
+      ['clock', 'Répondre plus tard', 'Placez un message dans votre liste de rappels, ou soyez prévenu quand une réponse attendue n’arrive pas.'],
+      ['send', 'Annuler et différer l’envoi', 'Annulation possible jusqu’à 30 secondes ; programmez un message jusqu’à un an à l’avance.'],
+      ['shield', 'Lecture sûre', 'Scripts et formulaires supprimés, images bloquées jusqu’à votre accord, expéditeurs sosies signalés.'],
+      ['terminal', 'Des touches familières', 'Des raccourcis clavier comme dans Gmail ou comme dans Outlook, ou ceux de PassKeel.'],
+    ] as [string, string, string][],
+    shotTitle: 'Mails · Sign-in codes',
+  },
+  aliases: {
+    eyebrow: 'Alias et vues',
+    title: 'sales@, support@, billing@ : <span class="grad">chacun dans sa propre vue</span>',
+    lead: 'Les alias qui arrivent dans une même boîte mail ont leurs propres vues. Les e-mails envoyés à support@ s’affichent sous Support, tout en restant dans la boîte mail sur le serveur.',
+    bullets: [
+      'Les réponses depuis une vue partent de cet alias, avec son propre nom et sa propre signature',
+      'Un nouvel e-mail rédigé dans une vue part de l’adresse de la vue',
+      'Les e-mails déjà présents dans la boîte sont triés dès que vous ajoutez une vue',
+      'PassKeel suggère une vue quand une adresse de votre domaine reçoit régulièrement des e-mails',
+      'En option : déplacez une fois les e-mails triés dans des dossiers sur le serveur, pour que votre téléphone les affiche aussi',
+    ],
+    link: 'Alias, vues et signatures',
+    shotTitle: 'Mails · Alias views',
+  },
+  focus: {
+    eyebrow: 'Concentration',
+    title: 'Une boîte de réception allégée, <span class="grad">sans rien perdre</span>',
+    lead: 'Des outils qui réduisent la boîte de réception à ce qui vous concerne, calculés sur votre ordinateur à partir des e-mails que vous avez déjà.',
+    items: [
+      ['users', 'Filtrage des nouveaux expéditeurs', 'Les e-mails de personnes que le compte ne connaît pas attendent sous New senders jusqu’à ce que vous les acceptiez ou les bloquiez.'],
+      ['zap', 'Épinglés et mis de côté', 'Épinglez une conversation en haut, ou mettez-la de côté dans un bac jusqu’à ce que vous soyez prêt.'],
+      ['book', 'Newsletters', 'Chaque liste qui vous écrit, avec désabonnement en un clic et Archive all (tout archiver).'],
+      ['file', 'Fichiers', 'Toutes les pièces jointes au même endroit, par type, expéditeur ou nom.'],
+    ] as [string, string, string][],
+    shotTitle: 'Mails · New senders',
+  },
+  rules: {
+    eyebrow: 'Règles',
+    title: 'Des règles, <span class="grad">directement depuis un clic droit</span>',
+    lead: 'Faites un clic droit sur un message et choisissez Rules, comme dans Outlook : déplacer toujours les e-mails de cet expéditeur, ou créer une règle à partir du message, avec son expéditeur, son adresse et son objet déjà remplis.',
+    bullets: [
+      'Des conditions sur l’expéditeur, les destinataires, l’objet, le texte, les pièces jointes et la taille',
+      'Déplacer, copier, marquer d’un drapeau, marquer comme lu, supprimer ou transférer',
+      'Bloquez des expéditeurs ou des domaines entiers ; leurs nouveaux e-mails vont dans Junk (indésirables)',
+      'Là où le serveur de messagerie le permet, les règles et une réponse automatique fonctionnent aussi quand PassKeel est fermé',
+    ],
+    link: 'Règles et contacts',
+    shotTitle: 'Mails · Rules',
+  },
+  team: {
+    eyebrow: 'Messagerie d’équipe',
+    title: 'Répondez ensemble à une boîte partagée. <span class="grad-cyan">Jamais deux fois.</span>',
+    lead: 'Partagez un compte de messagerie avec votre équipe comme vous partagez des profils, puis traitez ses e-mails ensemble.',
+    items: [
+      'Partagez un compte de messagerie sans son mot de passe : avec « Their own sign-in », chaque personne se connecte avec son propre mot de passe',
+      'Quatre niveaux simples : Their own sign-in, Can open, Can edit, Full access',
+      'Attribuez une conversation à un coéquipier ; il la retrouve sous Assigned to me',
+      'Des notes internes à côté d’une conversation, avec des @mentions. Elles ne sont jamais envoyées avec l’e-mail',
+      '« Anna is replying » (Anna est en train de répondre) avant que vous ne commenciez la même réponse, et des brouillons et modèles partagés',
+      'Les notes internes et les brouillons partagés sont chiffrés de bout en bout : le serveur de PassKeel ne peut pas les lire',
+    ],
+    link: 'Messagerie d’équipe',
+    shotTitle: 'Mails · Team mail',
+  },
+  security: {
+    eyebrow: 'Confidentiel par conception',
+    title: 'Vos e-mails restent <span class="grad">entre vous et votre fournisseur</span>',
+    cards: [
+      ['cloud', 'Synchronisation chiffrée', 'Les réglages, la connexion et le proxy de chaque compte de messagerie se synchronisent avec vos autres ordinateurs, chiffrés d’abord sur cet ordinateur.'],
+      ['lock', 'Comptes verrouillés par PIN', 'Verrouillez un compte de messagerie par votre PIN, ou masquez-le. Les comptes verrouillés n’entrent dans All inboxes et dans les codes de connexion qu’après la saisie du PIN.'],
+      ['shield', 'Chiffré sur le disque', 'La copie hors ligne des e-mails de chaque compte est chiffrée avec sa propre clé, et peut être reconstruite à tout moment depuis le serveur.'],
+      ['eye', 'Aucun e-mail sur nos serveurs', 'Les e-mails circulent directement entre PassKeel et votre fournisseur de messagerie. Les serveurs de PassKeel ne les reçoivent jamais.'],
+    ] as [string, string, string][],
+  },
+  plans: {
+    eyebrow: 'Des comptes de messagerie dans chaque formule',
+    title: 'Les comptes de messagerie sont comptés <span class="grad">à part des profils</span>',
+    lead: 'Chaque formule offre toutes les fonctionnalités de Mails. Les formules ne diffèrent que par le nombre de comptes de messagerie que vous pouvez ajouter.',
+    items: [['Free', '2'], ['Solo', '10'], ['Pro', '50'], ['Team', '200'], ['Scale', '1 000']] as [string, string][],
+    unit: 'comptes de messagerie',
+    link: 'Comparer les formules',
+  },
+  faq: {
+    title: 'Questions sur Mails',
+    items: [
+      { q: 'Quels fournisseurs de messagerie fonctionnent ?', a: 'Tout fournisseur qui propose IMAP et SMTP. Des préréglages couvrent Gmail, Yahoo, iCloud, Zoho et d’autres : l’adresse et un mot de passe suffisent. Outlook.com et Microsoft 365 utilisent Sign in with Microsoft. Gmail, Yahoo et iCloud demandent un mot de passe d’application, créé dans les réglages de sécurité du fournisseur. Pour tout autre serveur, vous pouvez saisir les réglages vous-même.' },
+      { q: 'Mes e-mails passent-ils par les serveurs de PassKeel ?', a: 'Non. PassKeel communique directement avec votre fournisseur de messagerie, par le réseau du compte. Nos serveurs ne conservent que les réglages de chaque compte, chiffrés sur votre ordinateur avant l’envoi, pour qu’ils arrivent sur vos autres ordinateurs. Chaque ordinateur lit lui-même les e-mails sur le serveur de messagerie.' },
+      { q: 'Un compte de messagerie peut-il utiliser le même proxy qu’un profil de navigateur ?', a: 'Oui. Choisissez « The same proxy as a profile » dans l’onglet Network du compte, et le compte utilise le proxy de ce profil. Sign in with Microsoft s’ouvre alors aussi dans ce profil.' },
+      { q: 'Combien de comptes de messagerie puis-je ajouter ?', a: 'Free 2, Solo 10, Pro 50, Team 200 et Scale 1 000. Ils sont comptés à part des profils. <a class="link" href="{pricing}">Comparer les formules</a>.' },
+      { q: 'Puis-je m’en servir pour envoyer des e-mails en masse ?', a: 'Pas depuis Mails. Mails est destiné aux boîtes mail que vous êtes autorisé à utiliser ; pour des e-mails de prospection personnels à vos prospects, utilisez <a class="link" href="{outreach}">Outreach</a> (Pro et au-delà), qui envoie à un rythme régulier et s’arrête pour toute personne qui répond. Dans Mails, chaque compte de messagerie peut envoyer au plus 200 messages par heure et 100 destinataires par message, et 500 destinataires sur 24 heures (100 avec Free). Voir la <a class="link" href="{aup}">politique d’utilisation acceptable</a>.' },
+      { q: 'Qu’est-ce qui ne fait pas partie de Mails ?', a: 'Les calendriers, POP3, les comptes uniquement Exchange (EWS) et le chiffrement S/MIME ou PGP ne font pas partie de Mails.' },
+    ],
+  },
+};
+
+export default mails;

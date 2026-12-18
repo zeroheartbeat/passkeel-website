@@ -75,7 +75,25 @@ Subscriptions are managed in **Polar's customer portal**: open it with **Manage 
 - Update your payment method, and see invoices and receipts.
 - **Cancel.** A cancelled plan stays until the end of the period you paid for; then the account moves to Free. Nothing is deleted (see below).
 
-If a payment fails, the plan stays while Polar retries it; update your payment method in the customer portal.
+If a payment fails, the plan stays while Polar retries it; update your payment method in the customer portal. The [notification center](/docs/account/notifications) tells you, with **Update payment**.
+
+### Add or remove members
+
+On Team and Scale you can change the number of members from the app. Open **Account > Plan and billing** and choose **Add members** (or **Change members** once you have extra members). The **Team members** dialog shows:
+
+- what your plan includes, for example "Team includes 10 members. Each extra member is $2 a month, up to 100 in all." (Scale: 30 included, $2.50 a month each, up to 200),
+- **Members in all**, with "Now: *n* members." under it,
+- the new total, for example "12 members (2 extra)" and the new price a month (or a year).
+
+Choose **Update members**. More members are charged now, for the rest of the billing period; fewer members take effect from your next bill. The change goes to Polar, and your plan updates in the app within a few seconds. The team's owner can also open the same dialog with **Add members** on the team's **Members** tab.
+
+On Free, Solo and Pro, **Add members** says which plans can add members, with **See plans**.
+
+![Account, Plan and billing with the Team members dialog open: Team includes 10 members, 12 members in all with 2 extra, and the new price a month.](../../../assets/shots/app/billing-members.webp)
+
+### Manage subscription
+
+**Manage subscription** (next to **Add members** on **Account > Plan and billing**) opens Polar's customer portal in your browser: invoices, the payment method, changing the billing period and cancelling. It's the same portal as **Manage subscription** on the website's [Manage plan](/account) page.
 
 Bought a plan twice, or paid with the wrong e-mail address? Write to [support@passkeel.com](mailto:support@passkeel.com): we refund duplicate purchases and can move a plan to the right account.
 

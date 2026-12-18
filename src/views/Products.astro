@@ -46,7 +46,23 @@ const E = s.explore.cards;
   <section class="section bg-muted-grad">
     <div class="container-x">
       <SectionHead center title={s.explore.title} />
-      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <a href={lp('/products/mails')} class="card card-hover mt-12 flex flex-col gap-5 p-7 no-underline sm:flex-row sm:items-center">
+        <span class="icon-tile tile-cyan shrink-0"><Icon name="mail" class="h-5 w-5" /></span>
+        <span class="min-w-0 flex-1">
+          <span class="flex flex-wrap items-center gap-2"><span class="font-display text-[20px] font-bold text-ink">{s.explore.mails.title}</span><span class="chip chip-sm">{s.explore.mails.badge}</span></span>
+          <span class="mt-1.5 block text-[15.5px] leading-[1.6] text-body">{s.explore.mails.text}</span>
+        </span>
+        <span class="link-arrow shrink-0">{s.explore.mails.link} <Icon name="arrow" class="h-4 w-4" /></span>
+      </a>
+      <a href={lp('/products/outreach')} class="card card-hover mt-6 flex flex-col gap-5 p-7 no-underline sm:flex-row sm:items-center">
+        <span class="icon-tile tile-violet shrink-0"><Icon name="send" class="h-5 w-5" /></span>
+        <span class="min-w-0 flex-1">
+          <span class="flex flex-wrap items-center gap-2"><span class="font-display text-[20px] font-bold text-ink">{s.explore.outreach.title}</span><span class="chip chip-sm">{s.explore.outreach.badge}</span></span>
+          <span class="mt-1.5 block text-[15.5px] leading-[1.6] text-body">{s.explore.outreach.text}</span>
+        </span>
+        <span class="link-arrow shrink-0">{s.explore.outreach.link} <Icon name="arrow" class="h-4 w-4" /></span>
+      </a>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <FeatureCard icon="fingerprint" tone="teal" title={E.fingerprints[0]} href={lp('/products/fingerprints')}>{E.fingerprints[1]}</FeatureCard>
         <FeatureCard icon="globe" tone="blue" title={E.proxies[0]} href={lp('/products/proxies')}>{E.proxies[1]}</FeatureCard>
         <FeatureCard icon="cloud" tone="sky" title={E.sync[0]} href={lp('/products/sync-teams')}>{E.sync[1]}</FeatureCard>

@@ -41,8 +41,9 @@ for (const f of translated) {
     if (md && fence) return;
     if (md && /^#+ [A-Z]+ \/\S*$/.test(line)) return; // endpoint headings in the API reference, e.g. "### POST /v1/import/preview"
     if (md) line = line.replace(/`[^`]*`/g, '');
-    // The app's import button is literally labelled "Preview" (English-only app); docs quote it as **Preview**.
-    if (md) line = line.replace(/\*\*Preview\*\*/g, '');
+    // The app's import button is literally labelled "Preview", and Outreach's toolbar "Preview as" (English-only
+    // app); docs quote them as **Preview** and **Preview as**.
+    if (md) line = line.replace(/\*\*Preview( as)?\*\*/g, '');
     for (const m of line.matchAll(BANNED)) { console.log(`BANNED  ${f.replace(/\\/g, '/')}:${i + 1}: "${m[0]}"`); problems++; }
   });
 }
