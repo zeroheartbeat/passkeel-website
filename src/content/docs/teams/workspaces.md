@@ -20,7 +20,7 @@ Team workspaces go through sync, so they are on Solo and up. How many people you
 1. Open **Team** (<kbd>Ctrl</kbd>+<kbd>5</kbd>) and choose **New team**.
 2. Give it a name (1 to 80 characters).
 
-"A team has its own key, made on this computer and given to each member encrypted to their account." Profiles in the team are encrypted with the team's key, not yours. The team page has the tabs **Members**, **Profiles**, **Shared with me**, **Transfers** and **Audit log**.
+"A team has its own key, made on this computer and given to each member encrypted to their account." Profiles in the team are encrypted with the team's key, not yours. The team page has the tabs **Members**, **Browser profiles**, **Shared with me**, **Transfers** and **Audit log**.
 
 To put existing profiles into the team, select them and choose **Move to another workspace**; see [Move profiles between workspaces](/docs/teams/sharing#move-profiles-between-workspaces).
 

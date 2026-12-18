@@ -44,7 +44,7 @@ La plupart des opérateurs peuvent être **members**, avec seulement les profils
 
 ### 1. Voir à quoi la personne avait accès
 
-Les owners et admins peuvent ouvrir **Team > Audit log**. On y trouve les partages et changements de permissions, les transferts, les profils entrés dans l’équipe ou sortis, les changements de rôle et les arrivées et départs, chacun avec l’ordinateur et l’heure. **Export as CSV** vous en donne une copie pour vos archives. L’onglet **Profiles** de l’équipe et l’onglet **Access** de chaque profil montrent qui a accès à quoi.
+Les owners et admins peuvent ouvrir **Team > Audit log**. On y trouve les partages et changements de permissions, les transferts, les profils entrés dans l’équipe ou sortis, les changements de rôle et les arrivées et départs, chacun avec l’ordinateur et l’heure. **Export as CSV** vous en donne une copie pour vos archives. L’onglet **Browser profiles** de l’équipe et l’onglet **Access** de chaque profil montrent qui a accès à quoi.
 
 ### 2. Récupérer les profils de travail de l’espace personnel, s’il y en a
 

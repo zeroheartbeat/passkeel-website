@@ -44,7 +44,7 @@ Most operators can be **members** with only the profiles they need shared to the
 
 ### 1. Look at what they had
 
-Owners and admins can open **Team > Audit log**. It records shares and permission changes, transfers, profiles moved in or out of the team, role changes and members joining or leaving, each with the computer and the time. **Export as CSV** if you want a copy for your records. The team's **Profiles** tab and each profile's **Access** tab show who has access to what.
+Owners and admins can open **Team > Audit log**. It records shares and permission changes, transfers, profiles moved in or out of the team, role changes and members joining or leaving, each with the computer and the time. **Export as CSV** if you want a copy for your records. The team's **Browser profiles** tab and each profile's **Access** tab show who has access to what.
 
 ### 2. Bring personal-workspace work profiles across, if there are any
 

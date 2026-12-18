@@ -20,7 +20,7 @@ Les espaces de travail d’équipe passent par la synchronisation : ils sont d
 1. Ouvrez **Team** (<kbd>Ctrl</kbd>+<kbd>5</kbd>) et choisissez **New team** (nouvelle équipe).
 2. Donnez-lui un nom (de 1 à 80 caractères).
 
-« A team has its own key, made on this computer and given to each member encrypted to their account. » (une équipe a sa propre clé, créée sur cet ordinateur et remise à chaque membre, chiffrée pour son compte). Les profils de l’équipe sont chiffrés avec la clé de l’équipe, et non avec la vôtre. La page de l’équipe comporte les onglets **Members** (membres), **Profiles** (profils), **Shared with me** (partagés avec moi), **Transfers** (transferts) et **Audit log** (journal d’audit).
+« A team has its own key, made on this computer and given to each member encrypted to their account. » (une équipe a sa propre clé, créée sur cet ordinateur et remise à chaque membre, chiffrée pour son compte). Les profils de l’équipe sont chiffrés avec la clé de l’équipe, et non avec la vôtre. La page de l’équipe comporte les onglets **Members** (membres), **Browser profiles** (profils de navigateur), **Shared with me** (partagés avec moi), **Transfers** (transferts) et **Audit log** (journal d’audit).
 
 Pour placer des profils existants dans l’équipe, sélectionnez-les et choisissez **Move to another workspace** (déplacer vers un autre espace de travail) ; voir [Déplacer des profils entre espaces de travail](/docs/teams/sharing#déplacer-des-profils-entre-espaces-de-travail).
 

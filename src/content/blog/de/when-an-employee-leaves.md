@@ -44,7 +44,7 @@ Die meisten Mitarbeitenden im operativen Geschäft können **Member** sein, mit 
 
 ### 1. Prüfen, worauf die Person Zugriff hatte
 
-Owner und Admins können **Team > Audit log** öffnen. Dort stehen Freigaben und Berechtigungsänderungen, Übertragungen, Profile, die ins Team oder aus ihm heraus verschoben wurden, Rollenänderungen sowie Beitritte und Austritte, jeweils mit Computer und Zeitpunkt. Mit **Export as CSV** erhalten Sie eine Kopie für Ihre Unterlagen. Der Tab **Profiles** des Teams und der Tab **Access** jedes Profils zeigen, wer worauf Zugriff hat.
+Owner und Admins können **Team > Audit log** öffnen. Dort stehen Freigaben und Berechtigungsänderungen, Übertragungen, Profile, die ins Team oder aus ihm heraus verschoben wurden, Rollenänderungen sowie Beitritte und Austritte, jeweils mit Computer und Zeitpunkt. Mit **Export as CSV** erhalten Sie eine Kopie für Ihre Unterlagen. Der Tab **Browser profiles** des Teams und der Tab **Access** jedes Profils zeigen, wer worauf Zugriff hat.
 
 ### 2. Arbeitsprofile aus dem persönlichen Arbeitsbereich herüberholen
 

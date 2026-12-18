@@ -44,7 +44,7 @@ La mayoría del personal operativo puede ser **member**, con solo los perfiles q
 
 ### 1. Ver a qué tenía acceso
 
-Los owners y admins pueden abrir **Team > Audit log**. Registra comparticiones y cambios de permisos, transferencias, perfiles que entraron o salieron del equipo, cambios de rol y altas y bajas, cada uno con el ordenador y la hora. Con **Export as CSV** obtiene una copia para sus registros. La pestaña **Profiles** del equipo y la pestaña **Access** de cada perfil muestran quién tiene acceso a qué.
+Los owners y admins pueden abrir **Team > Audit log**. Registra comparticiones y cambios de permisos, transferencias, perfiles que entraron o salieron del equipo, cambios de rol y altas y bajas, cada uno con el ordenador y la hora. Con **Export as CSV** obtiene una copia para sus registros. La pestaña **Browser profiles** del equipo y la pestaña **Access** de cada perfil muestran quién tiene acceso a qué.
 
 ### 2. Traer los perfiles de trabajo de su espacio personal, si los hay
 
