@@ -90,7 +90,7 @@ Cuando un cliente pregunte «¿quién tuvo acceso a nuestra cuenta en marzo?», 
 
 ## Qué plan
 
-Los espacios de equipo están en todos los planes con sincronización; la diferencia son los puestos. Solo tiene un puesto (usted), Pro tiene 3, Team 10 y Scale 30 (en Team y Scale, los puestos adicionales cuestan 2 US$ al mes cada uno, hasta 100 en total). Los puestos cuentan personas, no computadoras: cada persona puede usar PassKeel en tantas computadoras propias como quiera. Los planes y precios actuales están en la [página de precios](/es/pricing).
+Los espacios de equipo están en todos los planes con sincronización; la diferencia son los puestos. Solo tiene un puesto (usted), Pro tiene 3, Team 10 y Scale 30 (los puestos adicionales cuestan 2 US$ al mes cada uno en Team, hasta 100 en total, y 2,50 US$ al mes cada uno en Scale, hasta 200 en total). Los puestos cuentan personas, no computadoras: cada persona puede usar PassKeel en tantas computadoras propias como quiera. Los planes y precios actuales están en la [página de precios](/es/pricing).
 
 ## Para empezar
 

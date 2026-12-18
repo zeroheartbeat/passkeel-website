@@ -15,7 +15,7 @@ Todos los planes incluyen el navegador antidetección, los proxies, las extensio
 | **Precio, facturación anual** | 0 US$ | 58,80 US$ / año (4,90 US$ / mes) | 156 US$ / año (13 US$ / mes) | 408 US$ / año (34 US$ / mes) | 1068 US$ / año (89 US$ / mes) |
 | **Perfiles** (por cuenta, sincronizados y locales juntos) | 5 | 50 | 200 | 1000 | 5000 |
 | **Miembros del equipo incluidos** (personas en sus espacios de trabajo de equipo) | 1 | 1 | 3 | 10 | 30 |
-| **Miembros adicionales** | — | — | — | 2 US$ / mes cada uno, hasta 100 en total | 2 US$ / mes cada uno, hasta 100 en total |
+| **Miembros adicionales** | — | — | — | 2 US$ / mes cada uno, hasta 100 en total | 2,50 US$ / mes cada uno, hasta 200 en total |
 | **Cuentas de correo** en Mails | 2 | 10 | 50 | 200 | 1000 |
 | **Almacenamiento de sincronización cifrada** (total de la cuenta) | Ninguno (sin sincronización) | 2 GB | 10 GB | 50 GB | 200 GB |
 | **Tamaño máximo por perfil sincronizado** | — | 200 MB | 500 MB | 500 MB | 500 MB |
@@ -27,7 +27,7 @@ Todos los planes incluyen el navegador antidetección, los proxies, las extensio
 | **Línea «Sent with PassKeel»** en el correo de Outreach | — | — | Visible | Se puede quitar | Se puede quitar |
 | **Límites diarios de apertura** | Ninguno | Ninguno | Ninguno | Ninguno | Ninguno |
 
-¿Más de 100 miembros? Escriba a [sales@passkeel.com](mailto:sales@passkeel.com) para un plan a medida.
+¿Necesita más miembros (más de 100 en Team, más de 200 en Scale)? Escriba a [sales@passkeel.com](mailto:sales@passkeel.com) para un plan a medida.
 
 Incluido en todos los planes, también en Free:
 
@@ -60,7 +60,7 @@ Cuando el proceso de pago esté abierto, los planes de pago se compran en la [p�
 
 ### Comprar un plan <span id="buy-a-plan"></span>
 
-1. En [Precios](/pricing), elija facturación mensual o anual y escoja un plan. Para Team y Scale, indique primero el número de miembros (al menos los incluidos, 10 o 30, y hasta 100; cada miembro por encima se factura como miembro adicional a 2 US$ al mes; el proceso de pago de Polar también permite cambiarlo).
+1. En [Precios](/pricing), elija facturación mensual o anual y escoja un plan. Para Team y Scale, indique primero el número de miembros (al menos los incluidos, 10 o 30, y hasta 100 en Team o 200 en Scale; cada miembro por encima de los incluidos se factura como miembro adicional a 2 US$ al mes en Team o 2,50 US$ en Scale; el proceso de pago de Polar también permite cambiarlo).
 2. Se abre el proceso de pago seguro de Polar. **Polar** es nuestro proveedor de pagos y vendedor registrado (merchant of record): cobra el pago, calcula el impuesto sobre las ventas o el IVA que corresponda y le envía por correo el recibo y las facturas.
 3. En el proceso de pago, introduzca la **dirección de correo electrónico de su cuenta de PassKeel** (o aquella con la que la va a crear).
 4. Tras el pago verá **Payment received** (pago recibido) y le enviaremos por correo lo que ocurre a continuación:

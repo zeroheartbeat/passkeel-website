@@ -17,8 +17,8 @@ GoLogin est un navigateur multiprofil répandu, avec des options cloud et mobile
 | Première formule payante | **Solo** : 50 profils, 7 $ par mois | **Professional** : 10 profils, 9 $ par mois (paliers Professional plus grands jusqu’à 100 profils) |
 | Environ 200 à 300 profils | **Pro** : 200 profils et 3 sièges, 19 $ par mois | **Business** : 300 profils, 99 $ par mois |
 | Environ 1 000 profils | **Team** : 1 000 profils et 10 sièges, 49 $ par mois (sièges supplémentaires à 2 $ chacun) | **Enterprise** : 1 000 profils, 179 $ par mois |
-| Jusqu’à 5 000 profils | **Scale** : 5 000 profils et 30 sièges, 129 $ par mois (sièges supplémentaires à 2 $ chacun, jusqu’à 100 au total) | Formules sur mesure à partir de 2 000 profils (279 $ par mois) |
-| Membres de l’équipe | Inclus dans la formule (1, 1, 3, 10, 30) ; davantage sur Team et Scale à 2 $ chacun par mois | Les membres supplémentaires sont des options payantes (10 $ par membre et par mois en facturation mensuelle) |
+| Jusqu’à 5 000 profils | **Scale** : 5 000 profils et 30 sièges, 129 $ par mois (sièges supplémentaires à 2,50 $ chacun, jusqu’à 200 au total) | Formules sur mesure à partir de 2 000 profils (279 $ par mois) |
+| Membres de l’équipe | Inclus dans la formule (1, 1, 3, 10, 30) ; davantage à 2 $ chacun par mois sur Team et à 2,50 $ chacun sur Scale | Les membres supplémentaires sont des options payantes (10 $ par membre et par mois en facturation mensuelle) |
 | Facturation annuelle | Environ 30 % moins chère que la mensuelle (par exemple Solo à 58,80 $ par an) | −50 % sur le prix mensuel (par exemple Professional 10 à 4,50 $ par mois) |
 | Fonctionnalités selon la formule | Synchronisation et API locale dès Solo ; enregistreur, planifications et Outreach dès Pro | Partages de profils, lancements dans le cloud et limites de l’API augmentent avec la formule |
 

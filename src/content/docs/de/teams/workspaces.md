@@ -13,7 +13,7 @@ PassKeel ordnet Profile in **Workspaces** (Arbeitsbereichen):
 
 Der Workspace-Umschalter bietet außerdem **All profiles** (Alle Profile), das alles, was Sie sehen dürfen, in einer Liste zeigt.
 
-Team-Workspaces laufen über den Sync, es gibt sie also ab Solo. Wie viele Personen Sie einladen können, hängt von den Mitgliedern Ihres Tarifs ab: Solo hat eines (Sie selbst), Sie können also ein Team anlegen, aber noch niemanden einladen; Pro hat 3, Team 10 und Scale 30, und Team und Scale können Mitglieder bis 100 insgesamt hinzufügen.
+Team-Workspaces laufen über den Sync, es gibt sie also ab Solo. Wie viele Personen Sie einladen können, hängt von den Mitgliedern Ihres Tarifs ab: Solo hat eines (Sie selbst), Sie können also ein Team anlegen, aber noch niemanden einladen; Pro hat 3, Team 10 und Scale 30, und Sie können in Team Mitglieder bis 100 insgesamt hinzufügen, in Scale bis 200 insgesamt.
 
 ## Team anlegen
 
@@ -79,9 +79,9 @@ Ein **Platz** ist ein Mitglied, also eine Person. Die Plätze eines Tarifs decke
 | Solo | 1 |
 | Pro | 3 |
 | Team | 10 inklusive; weitere Mitglieder je 2 $ pro Monat, bis 100 insgesamt |
-| Scale | 30 inklusive; weitere Mitglieder je 2 $ pro Monat, bis 100 insgesamt |
+| Scale | 30 inklusive; weitere Mitglieder je 2,50 $ pro Monat, bis 200 insgesamt |
 
-Mehr als 100 Mitglieder? Schreiben Sie an [sales@passkeel.com](mailto:sales@passkeel.com), für einen individuellen Tarif.
+Sie brauchen mehr Mitglieder (über 100 in Team, über 200 in Scale)? Schreiben Sie an [sales@passkeel.com](mailto:sales@passkeel.com), für einen individuellen Tarif.
 
 Würde eine Einladung die Grenze überschreiten: „The Team plan has 10 seats and 10 are in use (members and pending invitations); upgrade for more“ (Der Tarif Team hat 10 Plätze, und 10 sind belegt; für mehr wechseln Sie in einen größeren Tarif). Ziehen Sie offene Einladungen zurück, die Sie nicht mehr brauchen, um Plätze freizugeben.
 

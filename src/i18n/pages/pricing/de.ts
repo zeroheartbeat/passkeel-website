@@ -43,7 +43,7 @@ const pricing: PricingStrings = {
     paidNote: 'Der Kauf ist bald möglich. Frühe Kunden sichern sich die Einführungspreise.',
     buyNote: 'Ihre E-Mail-Adresse geben Sie beim Bezahlen ein. Verwenden Sie die Adresse, die Sie für PassKeel nutzen (oder nutzen werden).',
     everyPlan: 'Jeder Tarif enthält den Anti-Detect-Browser, Proxys, Erweiterungen und Mails. Die Sendelimits von Outreach sind in jedem Tarif gleich.',
-    moreMembers: 'Mehr als {max} Mitglieder? Schreiben Sie uns an {sales} für einen individuellen Tarif.',
+    moreMembers: 'Mehr Mitglieder, als Ihr Tarif erlaubt ({teamMax} in Team, {scaleMax} in Scale)? Schreiben Sie uns an {sales} für einen individuellen Tarif.',
     foot: 'Preise in US-Dollar, zuzüglich etwaiger Steuern. Der Kauf ist noch nicht möglich: Starten Sie heute mit Free und wechseln Sie in der App den Tarif, sobald die kostenpflichtigen Tarife erhältlich sind. Frühe Kunden behalten diese Einführungspreise dauerhaft.',
   },
   compare: {
@@ -129,7 +129,7 @@ const pricing: PricingStrings = {
       { q: 'Begrenzt der Free-Tarif, wie oft ich Profile öffnen kann?', a: 'Nein. Free hat keine täglichen Startlimits. Öffnen Sie Ihre 5 Profile, so oft Sie möchten.' },
       { q: 'Brauche ich für den Free-Tarif ein Konto?', a: 'Ja. Jeder Nutzer, auch bei Free, hat ein Konto: Sie legen es in der PassKeel-App an. Erst damit funktionieren Sync, Freigaben und die Tariflimits. Eine Kreditkarte ist nicht nötig.' },
       { q: 'Was zählt als Profil?', a: 'Jedes Profil, das Sie behalten – synchronisiert oder nur auf einem Computer –, zählt für Ihren Tarif. Profile im Papierkorb lassen sich 30 Tage lang wiederherstellen und zählen weiterhin mit.' },
-      { q: 'Was ist ein Team-Mitglied?', a: 'Eine Person in Ihren Team-Workspaces, den Owner eingeschlossen. Free und Solo sind für eine Person, Pro enthält 3 Mitglieder, Team 10 und Scale 30. In Team und Scale können Sie Mitglieder für je {seat} $ im Monat hinzufügen, bis zu {max} insgesamt; für mehr <a class="link" href="{contact}">schreiben Sie uns</a> wegen eines individuellen Tarifs. Computer werden nicht gezählt.' },
+      { q: 'Was ist ein Team-Mitglied?', a: 'Eine Person in Ihren Team-Workspaces, den Owner eingeschlossen. Free und Solo sind für eine Person, Pro enthält 3 Mitglieder, Team 10 und Scale 30. In Team können Sie Mitglieder für je {teamSeat} im Monat hinzufügen, bis zu {teamMax} insgesamt, in Scale für je {scaleSeat} im Monat, bis zu {scaleMax} insgesamt; für mehr <a class="link" href="{contact}">schreiben Sie uns</a> wegen eines individuellen Tarifs. Computer werden nicht gezählt.' },
       { q: 'Was passiert, wenn ich ein Limit überschreite?', a: 'Die Limits prüft unser Server. Mehr Profile anzulegen, als Ihr Tarif erlaubt, wird abgelehnt, und PassKeel sagt Ihnen, welches Limit Sie erreicht haben und was Sie nutzen. Es wird nichts gelöscht.' },
       { q: 'Ist der Keel-Browser kostenlos?', a: 'Ja. Der eigenständige Keel-Browser ist für Windows kostenlos. Er braucht kein Konto und keinen Tarif. PassKeel bringt seine eigene Kopie von Keel mit, Sie müssen ihn also nicht separat installieren.' },
     ],

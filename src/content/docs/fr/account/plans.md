@@ -15,7 +15,7 @@ Chaque formule comprend le navigateur anti-détection, les proxys, les extension
 | **Prix, facturation annuelle** | 0 $ | 58,80 $ / an (4,90 $ / mois) | 156 $ / an (13 $ / mois) | 408 $ / an (34 $ / mois) | 1 068 $ / an (89 $ / mois) |
 | **Profils** (par compte, synchronisés et locaux confondus) | 5 | 50 | 200 | 1 000 | 5 000 |
 | **Membres d’équipe inclus** (personnes dans vos espaces de travail d’équipe) | 1 | 1 | 3 | 10 | 30 |
-| **Membres supplémentaires** | — | — | — | 2 $ / mois chacun, jusqu’à 100 au total | 2 $ / mois chacun, jusqu’à 100 au total |
+| **Membres supplémentaires** | — | — | — | 2 $ / mois chacun, jusqu’à 100 au total | 2,50 $ / mois chacun, jusqu’à 200 au total |
 | **Comptes de messagerie** dans Mails | 2 | 10 | 50 | 200 | 1 000 |
 | **Stockage de synchronisation chiffrée** (total du compte) | Aucun (pas de synchronisation) | 2 Go | 10 Go | 50 Go | 200 Go |
 | **Taille maximale par profil synchronisé** | — | 200 Mo | 500 Mo | 500 Mo | 500 Mo |
@@ -27,7 +27,7 @@ Chaque formule comprend le navigateur anti-détection, les proxys, les extension
 | **Ligne « Sent with PassKeel »** dans les e-mails Outreach | — | — | Affichée | Supprimable | Supprimable |
 | **Limites quotidiennes de lancement** | Aucune | Aucune | Aucune | Aucune | Aucune |
 
-Plus de 100 membres ? Écrivez à [sales@passkeel.com](mailto:sales@passkeel.com) pour une formule sur mesure.
+Besoin de plus de membres (au-delà de 100 sur Team, de 200 sur Scale) ? Écrivez à [sales@passkeel.com](mailto:sales@passkeel.com) pour une formule sur mesure.
 
 Inclus dans chaque formule, Free compris :
 
@@ -60,7 +60,7 @@ Une fois le paiement ouvert, les formules payantes s’achètent sur la [page de
 
 ### Acheter une formule
 
-1. Sur la page [Tarifs](/pricing), choisissez la facturation mensuelle ou annuelle, puis une formule. Pour Team et Scale, indiquez d’abord le nombre de membres (au moins les membres inclus, 10 ou 30, et jusqu’à 100 ; chaque membre au-delà est facturé comme membre supplémentaire à 2 $ par mois ; le paiement Polar permet aussi de le modifier).
+1. Sur la page [Tarifs](/pricing), choisissez la facturation mensuelle ou annuelle, puis une formule. Pour Team et Scale, indiquez d’abord le nombre de membres (au moins les membres inclus, 10 ou 30, et jusqu’à 100 sur Team ou 200 sur Scale ; chaque membre au-delà des membres inclus est facturé comme membre supplémentaire à 2 $ par mois sur Team ou 2,50 $ sur Scale ; le paiement Polar permet aussi de le modifier).
 2. Le paiement sécurisé de Polar s’ouvre. **Polar** est notre prestataire de paiement et le vendeur officiel (merchant of record) : il encaisse le paiement, calcule la taxe de vente ou la TVA éventuelle, et vous envoie par e-mail votre reçu et vos factures.
 3. Lors du paiement, saisissez l’**adresse e-mail de votre compte PassKeel** (ou celle avec laquelle vous le créerez).
 4. Après le paiement, vous voyez **Payment received** (paiement reçu) et nous vous envoyons par e-mail la suite des opérations :

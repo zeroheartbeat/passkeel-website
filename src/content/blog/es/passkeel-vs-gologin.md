@@ -17,7 +17,7 @@ GoLogin es un navegador multiperfil popular con opciones en la nube y para móvi
 | Primer plan de pago | **Solo**: 50 perfiles, 7 US$ al mes | **Professional**: 10 perfiles, 9 US$ al mes (niveles Professional mayores, hasta 100 perfiles) |
 | Unos 200–300 perfiles | **Pro**: 200 perfiles y 3 puestos, 19 US$ al mes | **Business**: 300 perfiles, 99 US$ al mes |
 | Unos 1000 perfiles | **Team**: 1000 perfiles y 10 puestos, 49 US$ al mes (puestos adicionales a 2 US$ cada uno) | **Enterprise**: 1000 perfiles, 179 US$ al mes |
-| Hasta 5000 perfiles | **Scale**: 5000 perfiles y 30 puestos, 129 US$ al mes (puestos adicionales a 2 US$ cada uno, hasta 100 en total) | Planes a medida desde 2000 perfiles (279 US$ al mes) |
+| Hasta 5000 perfiles | **Scale**: 5000 perfiles y 30 puestos, 129 US$ al mes (puestos adicionales a 2,50 US$ cada uno, hasta 200 en total) | Planes a medida desde 2000 perfiles (279 US$ al mes) |
 | Miembros del equipo | Incluidos en el plan (1, 1, 3, 10, 30); más en Team y Scale a 2 US$ cada uno al mes | Los miembros adicionales son complementos de pago (10 US$ por miembro al mes con facturación mensual) |
 | Facturación anual | Aproximadamente un 30 % más barata que la mensual (por ejemplo, Solo por 58,80 US$ al año) | 50 % de descuento sobre la mensual (por ejemplo, Professional 10 a 4,50 US$ al mes) |
 | Funciones según el plan | Sincronización y API local desde Solo; grabadora, programaciones y Outreach desde Pro | El uso compartido de perfiles, los inicios en la nube y los límites de la API crecen con el plan |

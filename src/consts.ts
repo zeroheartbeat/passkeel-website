@@ -84,10 +84,12 @@ export const PLANS: Plan[] = normalizePlans(PLAN_DATA)
   .filter((p) => p.public !== false)
   .map((p) => ({ ...view(p), blurb: BLURBS[p.id] ?? '', popular: p.id === POPULAR_PLAN }));
 
-/** Sales contact: custom plans (more than 100 members). */
+/** Sales contact: custom plans (more members than a plan allows: 100 on Team, 200 on Scale). */
 export const SALES_EMAIL = 'sales@passkeel.com';
-/** Extra members on the Team plan, US dollars a month each. */
-export const TEAM_EXTRA_SEAT = PLANS.find((p) => p.id === 'team')?.extraSeat ?? 2;
+/** Extra members per plan, from each plan's own data: US dollars a month each, and the member cap in all. */
+export const EXTRA_SEATS: Record<string, { price: number; max: number }> = Object.fromEntries(
+  PLANS.filter((p) => p.extraSeat && p.seatMax).map((p) => [p.id, { price: p.extraSeat as number, max: p.seatMax as number }]),
+);
 /** Date the competitor prices on /pricing were taken from public price pages. */
 // Polar's customer portal. The org slug is fixed by Polar, so customers get passkeel.com/manage
 // (server PK_POLAR_PORTAL_URL) and this page forwards them here. Change only this line if the slug changes.

@@ -13,7 +13,7 @@ PassKeel organise les profils en **espaces de travail** :
 
 Le sélecteur d’espace de travail propose aussi **All profiles** (tous les profils), qui affiche dans une seule liste tout ce que vous pouvez voir.
 
-Les espaces de travail d’équipe passent par la synchronisation : ils sont donc disponibles à partir de Solo. Le nombre de personnes que vous pouvez inviter dépend des membres de votre formule : Solo en a un (vous) ; vous pouvez donc créer une équipe, mais pas encore inviter qui que ce soit ; Pro en a 3, Team 10 et Scale 30, et Team et Scale peuvent ajouter des membres jusqu’à 100 au total.
+Les espaces de travail d’équipe passent par la synchronisation : ils sont donc disponibles à partir de Solo. Le nombre de personnes que vous pouvez inviter dépend des membres de votre formule : Solo en a un (vous) ; vous pouvez donc créer une équipe, mais pas encore inviter qui que ce soit ; Pro en a 3, Team 10 et Scale 30, et vous pouvez ajouter des membres jusqu’à 100 au total sur Team et jusqu’à 200 au total sur Scale.
 
 ## Créer une équipe
 
@@ -81,9 +81,9 @@ Un **siège** correspond à un membre, c’est-à-dire une personne. Les sièges
 | Solo | 1 |
 | Pro | 3 |
 | Team | 10 inclus ; membres supplémentaires à 2 $ par mois chacun, jusqu’à 100 au total |
-| Scale | 30 inclus ; membres supplémentaires à 2 $ par mois chacun, jusqu’à 100 au total |
+| Scale | 30 inclus ; membres supplémentaires à 2,50 $ par mois chacun, jusqu’à 200 au total |
 
-Plus de 100 membres ? Écrivez à [sales@passkeel.com](mailto:sales@passkeel.com) pour une formule sur mesure.
+Besoin de plus de membres (au-delà de 100 sur Team, de 200 sur Scale) ? Écrivez à [sales@passkeel.com](mailto:sales@passkeel.com) pour une formule sur mesure.
 
 Si une invitation dépasse la limite : « The Team plan has 10 seats and 10 are in use (members and pending invitations); upgrade for more » (la formule Team a 10 sièges, tous utilisés ; passez à une formule supérieure pour en avoir plus). Annulez les invitations en attente dont vous n’avez plus besoin pour libérer des sièges.
 

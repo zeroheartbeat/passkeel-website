@@ -15,7 +15,7 @@ Jeder Tarif enthält den Anti-Detect-Browser, Proxys, Erweiterungen und Mails. D
 | **Preis bei jährlicher Abrechnung** | 0 $ | 58,80 $ / Jahr (4,90 $ / Monat) | 156 $ / Jahr (13 $ / Monat) | 408 $ / Jahr (34 $ / Monat) | 1.068 $ / Jahr (89 $ / Monat) |
 | **Profile** (pro Konto, synchronisierte und lokale zusammen) | 5 | 50 | 200 | 1.000 | 5.000 |
 | **Enthaltene Teammitglieder** (Personen in Ihren Team-Workspaces) | 1 | 1 | 3 | 10 | 30 |
-| **Weitere Mitglieder** | — | — | — | je 2 $ / Monat, bis 100 insgesamt | je 2 $ / Monat, bis 100 insgesamt |
+| **Weitere Mitglieder** | — | — | — | je 2 $ / Monat, bis 100 insgesamt | je 2,50 $ / Monat, bis 200 insgesamt |
 | **E-Mail-Konten** in Mails | 2 | 10 | 50 | 200 | 1.000 |
 | **Verschlüsselter Sync-Speicher** (Konto gesamt) | Keiner (kein Sync) | 2 GB | 10 GB | 50 GB | 200 GB |
 | **Größengrenze pro synchronisiertem Profil** | — | 200 MB | 500 MB | 500 MB | 500 MB |
@@ -27,7 +27,7 @@ Jeder Tarif enthält den Anti-Detect-Browser, Proxys, Erweiterungen und Mails. D
 | **Zeile „Sent with PassKeel“** in Outreach-Mails | — | — | Sichtbar | Entfernbar | Entfernbar |
 | **Tägliche Startgrenzen** | Keine | Keine | Keine | Keine | Keine |
 
-Mehr als 100 Mitglieder? Schreiben Sie an [sales@passkeel.com](mailto:sales@passkeel.com), für einen individuellen Tarif.
+Sie brauchen mehr Mitglieder (über 100 in Team, über 200 in Scale)? Schreiben Sie an [sales@passkeel.com](mailto:sales@passkeel.com), für einen individuellen Tarif.
 
 In jedem Tarif enthalten, auch in Free:
 
@@ -60,7 +60,7 @@ Sobald der Bezahlvorgang geöffnet ist, kaufen Sie kostenpflichtige Tarife auf d
 
 ### Tarif kaufen <span id="buy-a-plan"></span>
 
-1. Wählen Sie unter [Preise](/pricing) monatliche oder jährliche Abrechnung und einen Tarif. Legen Sie bei Team und Scale zuerst die Anzahl der Mitglieder fest (mindestens die enthaltenen, 10 oder 30, und bis 100; jedes Mitglied darüber wird als weiteres Mitglied mit 2 $ im Monat abgerechnet; auch im Bezahlvorgang von Polar lässt sich die Zahl ändern).
+1. Wählen Sie unter [Preise](/pricing) monatliche oder jährliche Abrechnung und einen Tarif. Legen Sie bei Team und Scale zuerst die Anzahl der Mitglieder fest (mindestens die enthaltenen, 10 oder 30, und bis 100 in Team oder 200 in Scale; jedes Mitglied über die enthaltenen hinaus wird als weiteres Mitglied mit 2 $ im Monat in Team oder 2,50 $ in Scale abgerechnet; auch im Bezahlvorgang von Polar lässt sich die Zahl ändern).
 2. Der sichere Bezahlvorgang von Polar öffnet sich. **Polar** ist unser Zahlungsanbieter und Verkäufer im eigenen Namen (Merchant of Record): Polar nimmt die Zahlung entgegen, berechnet etwaige Umsatz- oder Mehrwertsteuer und sendet Ihnen Quittung und Rechnungen per E-Mail.
 3. Geben Sie beim Bezahlen die **E-Mail-Adresse Ihres PassKeel-Kontos** ein (oder die Adresse, mit der Sie es anlegen werden).
 4. Nach der Zahlung sehen Sie **Payment received** (Zahlung erhalten), und wir schreiben Ihnen per E-Mail, wie es weitergeht:

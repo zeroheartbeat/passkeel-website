@@ -76,4 +76,4 @@ Por tanto: comparta con personas de confianza, asigne a cada una el rol y los pe
 
 ## Primeros pasos
 
-Los equipos de más de una persona necesitan un plan con puestos para todos: Pro (3 puestos), Team (10) o Scale (30). En Team y Scale, los puestos adicionales cuestan 2 US$ al mes cada uno, hasta 100 en total; para más, contáctenos. Las guías lo explican paso a paso: [espacios de trabajo, roles e invitaciones](/docs/teams/workspaces), [uso compartido, permisos y transferencias](/docs/teams/sharing) y [los registros de auditoría y de actividad](/docs/teams/activity-log).
+Los equipos de más de una persona necesitan un plan con puestos para todos: Pro (3 puestos), Team (10) o Scale (30). Los puestos adicionales cuestan 2 US$ al mes cada uno en Team, hasta 100 en total, y 2,50 US$ al mes cada uno en Scale, hasta 200 en total; para más, contáctenos. Las guías lo explican paso a paso: [espacios de trabajo, roles e invitaciones](/docs/teams/workspaces), [uso compartido, permisos y transferencias](/docs/teams/sharing) y [los registros de auditoría y de actividad](/docs/teams/activity-log).

@@ -16,8 +16,8 @@ AdsPower is one of the best-known multi-profile browsers, and many PassKeel user
 | Free plan | 5 profiles with proxies, extensions and Mails, no card; no sync or local API | 2 profiles, no team members; cloud sync, sharing, batch tools and the Local API are not on the free plan |
 | Around 50 profiles | **Solo**: 50 profiles, $7 a month | **Professional** plan, priced by profile count on its page (10 to 100 profiles) |
 | Around 200 profiles | **Pro**: 200 profiles and 3 seats, $19 a month | **Business**: $61 a month for 200 profiles, AdsPower's own worked example ($0.90 each for the first 10, $0.30 for the next 90, $0.25 for the next 100) |
-| Larger teams | **Team**: 1,000 profiles and 10 seats, $49 a month; **Scale**: 5,000 profiles and 30 seats, $129 a month (extra seats on both $2 each, up to 100 in all) | Business up to 5,000 profiles, Enterprise beyond, price on request |
-| Team members | Included in the plan (1, 1, 3, 10, 30); more on Team and Scale at $2 each a month | One super-administrator free on every plan; members $5 each a month |
+| Larger teams | **Team**: 1,000 profiles and 10 seats, $49 a month; **Scale**: 5,000 profiles and 30 seats, $129 a month (extra seats $2 each on Team, up to 100 in all, and $2.50 each on Scale, up to 200 in all) | Business up to 5,000 profiles, Enterprise beyond, price on request |
+| Team members | Included in the plan (1, 1, 3, 10, 30); more at $2 each a month on Team and $2.50 each on Scale | One super-administrator free on every plan; members $5 each a month |
 | Longer billing | Yearly costs about 30% less (for example Solo $58.80 a year) | 90-, 360- and 540-day plans at 15%, 50% and 60% off |
 | Feature gating | Every plan has the browser, proxies, extensions and Mails; sync and the local API start with Solo, the recorder, schedules and Outreach with Pro | Several features depend on the plan (see AdsPower's comparison table) |
 

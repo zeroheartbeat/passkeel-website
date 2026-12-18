@@ -12,7 +12,7 @@ import KeelMark from '../components/KeelMark.astro';
 import Logo from '../components/Logo.astro';
 import { STORE, POPULAR_PLAN, PRICES_COMPARED_ON, SALES_EMAIL } from '../consts';
 import PLAN_DATA from '../data/plans.json';
-import { normalizePlans, view, cells } from '../lib/plans';
+import { normalizePlans, view, cells, money, count } from '../lib/plans';
 import { useI18n, pageStrings } from '../i18n';
 import type { PricingStrings } from '../i18n/pages/pricing/en';
 import type { PricingClientStrings } from '../i18n/pages/pricing/client-en';
@@ -29,7 +29,14 @@ const fill = (str: string, vars: Record<string, string>) => Object.entries(vars)
 const PLANS = normalizePlans(PLAN_DATA)
   .filter((p) => p.public !== false)
   .map((p) => ({ ...view(p, PT), blurb: s.blurbs[p.id] ?? '', popular: p.id === POPULAR_PLAN }));
-const TEAM_EXTRA_SEAT = PLANS.find((p) => p.id === 'team')?.extraSeat ?? 2;
+// Each plan's own extra-member price and member cap (Team $2 up to 100, Scale $2.50 up to 200 since 18 Dec 2026).
+const seatVars = (id: string) => {
+  const p = PLANS.find((x) => x.id === id);
+  return { seat: p?.extraSeat ? money(p.extraSeat, PT) : '', max: p?.seatMax ? count(p.seatMax, PT) : '' };
+};
+const TEAM_SEATS = seatVars('team');
+const SCALE_SEATS = seatVars('scale');
+const SEAT_VARS = { teamSeat: TEAM_SEATS.seat, teamMax: TEAM_SEATS.max, scaleSeat: SCALE_SEATS.seat, scaleMax: SCALE_SEATS.max };
 const C = Object.fromEntries(PLANS.map((p) => [p.id, cells(p, PT)]));
 // Yearly saving shown as "about N%": the smallest saving of the paid plans, rounded (30 with the 17 Dec 2026 prices).
 const maxSave = Math.min(...PLANS.filter((p) => p.annual !== null && p.monthly > 0).map((p) => Math.round((1 - (p.annual as number) / p.monthly) * 100)));
@@ -80,7 +87,7 @@ const tops = ['#94a3b8', '#f59e0b', '#155dfc', '#9810fa', '#0f172a'];
 
 const compare = s.others.items;
 
-const faq = s.faq.items.map((f) => ({ q: f.q, a: fill(f.a, { contact: lp('/contact'), save: String(maxSave), seat: String(TEAM_EXTRA_SEAT), max: String(MAX_MEMBERS) }) }));
+const faq = s.faq.items.map((f) => ({ q: f.q, a: fill(f.a, { contact: lp('/contact'), save: String(maxSave), ...SEAT_VARS, max: String(MAX_MEMBERS) }) }));
 const cur = s.plans.currencyFirst;
 /** Dollar sign after the number: "5 $" (de, fr), "5 US$" (es: a bare "$" reads as pesos in Latin America). */
 const sign = locale === 'es' ? 'US$' : '$';
@@ -162,7 +169,7 @@ const sign = locale === 'es' ? 'US$' : '$';
         <p class="mt-1">{s.hero.subscribed} <a href={lp('/account')} class="link" data-portal-link>{s.hero.manage}</a></p>
       </div>
       <p class="mx-auto mt-4 max-w-[760px] text-center text-[14px] leading-[1.6] text-muted">{s.plans.everyPlan}</p>
-      <p class="mx-auto mt-2 max-w-[760px] text-center text-[14px] leading-[1.6] text-muted" set:html={fill(s.plans.moreMembers, { max: String(MAX_MEMBERS), sales: `<a class="link" href="mailto:${SALES_EMAIL}">${SALES_EMAIL}</a>` })} />
+      <p class="mx-auto mt-2 max-w-[760px] text-center text-[14px] leading-[1.6] text-muted" set:html={fill(s.plans.moreMembers, { ...SEAT_VARS, max: String(MAX_MEMBERS), sales: `<a class="link" href="mailto:${SALES_EMAIL}">${SALES_EMAIL}</a>` })} />
       <p class="mx-auto mt-2 max-w-[760px] text-center text-[14px] leading-[1.6] text-muted" id="plans-foot">{s.plans.foot}</p>
     </div>
   </section>

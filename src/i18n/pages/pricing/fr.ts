@@ -43,7 +43,7 @@ const pricing: PricingStrings = {
     paidNote: 'Le paiement ouvre bientôt. Les prix de lancement sont garantis aux premiers clients.',
     buyNote: 'Vous saisirez votre e-mail au moment du paiement. Utilisez celui que vous utilisez (ou utiliserez) pour PassKeel.',
     everyPlan: 'Chaque formule comprend le navigateur anti-détection, les proxys, les extensions et Mails. Les limites d’envoi d’Outreach sont les mêmes dans chaque formule.',
-    moreMembers: 'Plus de {max} membres ? Écrivez-nous à {sales} pour une formule sur mesure.',
+    moreMembers: 'Besoin de plus de membres que votre formule n’en permet ({teamMax} sur Team, {scaleMax} sur Scale) ? Écrivez-nous à {sales} pour une formule sur mesure.',
     foot: 'Prix en dollars américains, hors taxes. Le paiement n’est pas encore ouvert : commencez aujourd’hui avec Free, puis changez de formule dans l’application quand les formules payantes seront en vente. Les premiers clients conservent ces prix de lancement à vie.',
   },
   compare: {
@@ -129,7 +129,7 @@ const pricing: PricingStrings = {
       { q: 'La formule Free limite-t-elle le nombre d’ouvertures de profils ?', a: 'Non. Free n’a aucune limite quotidienne de lancement. Ouvrez vos 5 profils aussi souvent que vous le souhaitez.' },
       { q: 'Faut-il un compte pour la formule Free ?', a: 'Oui. Chaque utilisateur, Free compris, a un compte : créez-le dans l’application PassKeel. C’est lui qui fait fonctionner la synchronisation, le partage et les limites de formule. Aucune carte bancaire n’est demandée.' },
       { q: 'Qu’est-ce qui compte comme un profil ?', a: 'Chaque profil que vous conservez, synchronisé ou gardé sur un seul ordinateur, compte dans votre formule. Les profils dans la corbeille restent restaurables pendant 30 jours et comptent toujours.' },
-      { q: 'Qu’est-ce qu’un membre d’équipe ?', a: 'Une personne de vos espaces de travail d’équipe, propriétaire compris. Free et Solo sont pour une personne, Pro inclut 3 membres, Team 10 et Scale 30. Avec Team et Scale, vous pouvez ajouter des membres à {seat} $ par mois chacun, jusqu’à {max} au total ; au-delà, <a class="link" href="{contact}">contactez-nous</a> pour une formule sur mesure. Les ordinateurs ne sont pas comptés.' },
+      { q: 'Qu’est-ce qu’un membre d’équipe ?', a: 'Une personne de vos espaces de travail d’équipe, propriétaire compris. Free et Solo sont pour une personne, Pro inclut 3 membres, Team 10 et Scale 30. Vous pouvez ajouter des membres sur Team à {teamSeat} par mois chacun, jusqu’à {teamMax} au total, et sur Scale à {scaleSeat} par mois chacun, jusqu’à {scaleMax} au total ; au-delà, <a class="link" href="{contact}">contactez-nous</a> pour une formule sur mesure. Les ordinateurs ne sont pas comptés.' },
       { q: 'Que se passe-t-il si je dépasse une limite ?', a: 'Les limites sont contrôlées par notre serveur. La création de profils au-delà de ce que permet votre formule est refusée, et PassKeel vous indique la limite atteinte et votre utilisation. Rien n’est supprimé.' },
       { q: 'Le navigateur Keel est-il gratuit ?', a: 'Oui. Le navigateur Keel autonome est gratuit pour Windows. Il ne nécessite ni compte ni formule. PassKeel inclut sa propre copie de Keel : inutile de l’installer séparément.' },
     ],

@@ -90,7 +90,7 @@ Quand un client demande « qui avait accès à notre compte en mars ? », vous r
 
 ## Quelle offre
 
-Les espaces d’équipe existent dans toutes les offres avec synchronisation ; la différence, ce sont les places. Solo a une place (vous), Pro en a 3, Team 10 et Scale 30 (avec Team et Scale, les places supplémentaires coûtent 2 $ par mois chacune, jusqu’à 100 au total). Les places comptent des personnes, pas des ordinateurs : chacun peut utiliser PassKeel sur autant de ses ordinateurs qu’il le souhaite. Les offres et les prix actuels sont sur la [page des tarifs](/fr/pricing).
+Les espaces d’équipe existent dans toutes les offres avec synchronisation ; la différence, ce sont les places. Solo a une place (vous), Pro en a 3, Team 10 et Scale 30 (les places supplémentaires coûtent 2 $ par mois chacune sur Team, jusqu’à 100 au total, et 2,50 $ par mois chacune sur Scale, jusqu’à 200 au total). Les places comptent des personnes, pas des ordinateurs : chacun peut utiliser PassKeel sur autant de ses ordinateurs qu’il le souhaite. Les offres et les prix actuels sont sur la [page des tarifs](/fr/pricing).
 
 ## Pour commencer
 

@@ -76,4 +76,4 @@ En résumé : partagez avec des personnes de confiance, donnez à chacun le r�
 
 ## Bien démarrer
 
-Une équipe de plusieurs personnes a besoin d’une formule avec des sièges pour chacune : Pro (3 sièges), Team (10) ou Scale (30). Avec Team et Scale, les sièges supplémentaires coûtent 2 $ par mois chacun, jusqu’à 100 au total ; au-delà, contactez-nous. Les guides détaillent chaque étape : [espaces de travail, rôles et invitations](/docs/teams/workspaces), [partage, droits et transferts](/docs/teams/sharing) et [journaux d’audit et d’activité](/docs/teams/activity-log).
+Une équipe de plusieurs personnes a besoin d’une formule avec des sièges pour chacune : Pro (3 sièges), Team (10) ou Scale (30). Les sièges supplémentaires coûtent 2 $ par mois chacun sur Team, jusqu’à 100 au total, et 2,50 $ par mois chacun sur Scale, jusqu’à 200 au total ; au-delà, contactez-nous. Les guides détaillent chaque étape : [espaces de travail, rôles et invitations](/docs/teams/workspaces), [partage, droits et transferts](/docs/teams/sharing) et [journaux d’audit et d’activité](/docs/teams/activity-log).

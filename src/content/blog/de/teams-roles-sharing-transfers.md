@@ -76,4 +76,4 @@ Deshalb: Geben Sie Profile nur für Menschen frei, denen Sie vertrauen, geben Si
 
 ## Erste Schritte
 
-Teams mit mehr als einer Person brauchen einen Tarif mit Plätzen für alle: Pro (3 Plätze), Team (10) oder Scale (30). In Team und Scale kosten weitere Plätze je 2 $ im Monat, bis 100 insgesamt; für mehr sprechen Sie uns an. Die Anleitungen führen Schritt für Schritt: [Workspaces, Rollen und Einladungen](/docs/teams/workspaces), [Freigabe, Rechte und Übertragungen](/docs/teams/sharing) sowie [Audit- und Aktivitätsprotokolle](/docs/teams/activity-log).
+Teams mit mehr als einer Person brauchen einen Tarif mit Plätzen für alle: Pro (3 Plätze), Team (10) oder Scale (30). Weitere Plätze kosten in Team je 2 $ im Monat, bis 100 insgesamt, in Scale je 2,50 $ im Monat, bis 200 insgesamt; für mehr sprechen Sie uns an. Die Anleitungen führen Schritt für Schritt: [Workspaces, Rollen und Einladungen](/docs/teams/workspaces), [Freigabe, Rechte und Übertragungen](/docs/teams/sharing) sowie [Audit- und Aktivitätsprotokolle](/docs/teams/activity-log).

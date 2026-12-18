@@ -17,8 +17,8 @@ GoLogin ist ein verbreiteter Multi-Profil-Browser mit Cloud- und Mobil-Optionen.
 | Einstiegstarif | **Solo**: 50 Profile, 7 $ im Monat | **Professional**: 10 Profile, 9 $ im Monat (größere Professional-Stufen bis 100 Profile) |
 | Etwa 200–300 Profile | **Pro**: 200 Profile und 3 Plätze, 19 $ im Monat | **Business**: 300 Profile, 99 $ im Monat |
 | Etwa 1.000 Profile | **Team**: 1.000 Profile und 10 Plätze, 49 $ im Monat (weitere Plätze je 2 $) | **Enterprise**: 1.000 Profile, 179 $ im Monat |
-| Bis 5.000 Profile | **Scale**: 5.000 Profile und 30 Plätze, 129 $ im Monat (weitere Plätze je 2 $, bis 100 insgesamt) | Individuelle Tarife ab 2.000 Profilen (279 $ im Monat) aufwärts |
-| Teammitglieder | Im Tarif enthalten (1, 1, 3, 10, 30); in Team und Scale weitere je 2 $ im Monat | Weitere Mitglieder sind kostenpflichtige Zusatzoptionen (10 $ pro Mitglied und Monat bei monatlicher Abrechnung) |
+| Bis 5.000 Profile | **Scale**: 5.000 Profile und 30 Plätze, 129 $ im Monat (weitere Plätze je 2,50 $, bis 200 insgesamt) | Individuelle Tarife ab 2.000 Profilen (279 $ im Monat) aufwärts |
+| Teammitglieder | Im Tarif enthalten (1, 1, 3, 10, 30); weitere in Team je 2 $ und in Scale je 2,50 $ im Monat | Weitere Mitglieder sind kostenpflichtige Zusatzoptionen (10 $ pro Mitglied und Monat bei monatlicher Abrechnung) |
 | Jährliche Abrechnung | Etwa 30 % günstiger als monatlich (z. B. Solo 58,80 $ im Jahr) | 50 % Rabatt auf den Monatspreis (z. B. Professional 10 für 4,50 $ im Monat) |
 | Funktionen nach Tarif | Synchronisierung und lokale API ab Solo; Rekorder, Zeitpläne und Outreach ab Pro | Profilfreigaben, Cloud-Starts und API-Limits wachsen mit dem Tarif |
 

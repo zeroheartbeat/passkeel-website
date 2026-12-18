@@ -91,7 +91,7 @@ export type PlanText = {
   seatMany: string;
   seatOneIncluded: string;
   seatManyIncluded: string;
-  /** Card highlight: "Extra members $2 a month each, up to 100 in all". */
+  /** Card highlight: "Extra members $2.50 a month each, up to 200 in all" (each plan its own price and cap). */
   extraSeats: string;
   hProfiles: string;
   hStorage: string;
@@ -112,7 +112,7 @@ export type PlanText = {
   monthlyNote: string;
   annualNote: string;
   monthlyOnly: string;
-  /** Comparison cell: "$2 / month each, up to 100 in all". */
+  /** Comparison cell: "$2.50 / month each, up to 200 in all" (each plan its own). */
   extraSeatCell: string;
   /** Comparison cell: the yearly total, "$58.80 a year". */
   annualTotalCell: string;

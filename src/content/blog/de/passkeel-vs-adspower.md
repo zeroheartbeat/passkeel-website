@@ -16,8 +16,8 @@ AdsPower ist einer der bekanntesten Multi-Profil-Browser, und viele PassKeel-Nut
 | Kostenloser Tarif | 5 Profile mit Proxys, Erweiterungen und Mails, keine Karte; ohne Synchronisierung und lokale API | 2 Profile, keine Teammitglieder; Cloud-Sync, Freigabe, Stapelwerkzeuge und die Local API sind im kostenlosen Tarif nicht enthalten |
 | Etwa 50 Profile | **Solo**: 50 Profile, 7 $ im Monat | Tarif **Professional**, Preis laut Anbieterseite nach Profilanzahl (10 bis 100 Profile) |
 | Etwa 200 Profile | **Pro**: 200 Profile und 3 Plätze, 19 $ im Monat | **Business**: 61 $ im Monat für 200 Profile, laut AdsPowers eigenem Rechenbeispiel (0,90 $ je Profil für die ersten 10, 0,30 $ für die nächsten 90, 0,25 $ für die nächsten 100) |
-| Größere Teams | **Team**: 1.000 Profile und 10 Plätze, 49 $ im Monat; **Scale**: 5.000 Profile und 30 Plätze, 129 $ im Monat (in beiden weitere Plätze je 2 $, bis 100 insgesamt) | Business bis 5.000 Profile, darüber Enterprise, Preis auf Anfrage |
-| Teammitglieder | Im Tarif enthalten (1, 1, 3, 10, 30); in Team und Scale weitere je 2 $ im Monat | Ein Super-Administrator in jedem Tarif kostenlos; Mitglieder je 5 $ im Monat |
+| Größere Teams | **Team**: 1.000 Profile und 10 Plätze, 49 $ im Monat; **Scale**: 5.000 Profile und 30 Plätze, 129 $ im Monat (weitere Plätze in Team je 2 $, bis 100 insgesamt, in Scale je 2,50 $, bis 200 insgesamt) | Business bis 5.000 Profile, darüber Enterprise, Preis auf Anfrage |
+| Teammitglieder | Im Tarif enthalten (1, 1, 3, 10, 30); weitere in Team je 2 $ und in Scale je 2,50 $ im Monat | Ein Super-Administrator in jedem Tarif kostenlos; Mitglieder je 5 $ im Monat |
 | Längere Laufzeit | Jährlich etwa 30 % günstiger (z. B. Solo 58,80 $ im Jahr) | Laufzeiten von 90, 360 und 540 Tagen mit 15 %, 50 % und 60 % Rabatt |
 | Funktionen nach Tarif | Jeder Tarif hat Browser, Proxys, Erweiterungen und Mails; Synchronisierung und lokale API ab Solo, Rekorder, Zeitpläne und Outreach ab Pro | Mehrere Funktionen hängen vom Tarif ab (siehe AdsPowers Vergleichstabelle) |
 

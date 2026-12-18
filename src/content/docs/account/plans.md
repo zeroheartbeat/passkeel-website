@@ -15,7 +15,7 @@ Every plan has the anti-detect browser, proxies, extensions and Mails. Plans dif
 | **Price, billed yearly** | $0 | $58.80 / year ($4.90 / month) | $156 / year ($13 / month) | $408 / year ($34 / month) | $1,068 / year ($89 / month) |
 | **Profiles** (per account, synced and local together) | 5 | 50 | 200 | 1,000 | 5,000 |
 | **Team members included** (people in your team workspaces) | 1 | 1 | 3 | 10 | 30 |
-| **Extra members** | — | — | — | $2 / month each, up to 100 in all | $2 / month each, up to 100 in all |
+| **Extra members** | — | — | — | $2 / month each, up to 100 in all | $2.50 / month each, up to 200 in all |
 | **Mail accounts** in Mails | 2 | 10 | 50 | 200 | 1,000 |
 | **Encrypted sync storage** (account total) | None (no sync) | 2 GB | 10 GB | 50 GB | 200 GB |
 | **Size limit per synced profile** | — | 200 MB | 500 MB | 500 MB | 500 MB |
@@ -27,7 +27,7 @@ Every plan has the anti-detect browser, proxies, extensions and Mails. Plans dif
 | **"Sent with PassKeel" line** on Outreach mail | — | — | Shown | Removable | Removable |
 | **Daily launch limits** | None | None | None | None | None |
 
-More than 100 members? Write to [sales@passkeel.com](mailto:sales@passkeel.com) for a custom plan.
+Need more members than that (100 on Team, 200 on Scale)? Write to [sales@passkeel.com](mailto:sales@passkeel.com) for a custom plan.
 
 Included on every plan, Free too:
 
@@ -60,7 +60,7 @@ When checkout is open, paid plans are bought on the [pricing page](/pricing), no
 
 ### Buy a plan
 
-1. On [Pricing](/pricing), pick monthly or yearly billing and choose a plan. For Team and Scale, set the number of members first (at least the members included, 10 or 30, and up to 100; each member over that is billed as an extra member at $2 a month; Polar's checkout can change it too).
+1. On [Pricing](/pricing), pick monthly or yearly billing and choose a plan. For Team and Scale, set the number of members first (at least the members included, 10 or 30, and up to 100 on Team or 200 on Scale; each member over the included ones is billed as an extra member at $2 a month on Team or $2.50 on Scale; Polar's checkout can change it too).
 2. Polar's secure checkout opens. **Polar** is our payment provider and merchant of record: it takes the payment, works out any sales tax or VAT, and e-mails your receipt and invoices.
 3. At checkout, enter the **e-mail address of your PassKeel account** (or the one you will create it with).
 4. After payment you see **Payment received** and we e-mail you what happens next:

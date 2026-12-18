@@ -1,6 +1,6 @@
 // Pricing page strings, English (the original). Markup: src/views/Pricing.astro. de.ts / fr.ts have the same
 // shape (type PricingStrings). Plan numbers and their texts come from src/lib/plans.ts with the words in
-// client-<locale>.ts; {save}, {seat}, {max}, {sales}, {date}, {version} and {contact} are filled in by the view.
+// client-<locale>.ts; {save}, {teamSeat}, {teamMax}, {scaleSeat}, {scaleMax}, {max}, {sales}, {date}, {version} and {contact} are filled in by the view.
 
 const pricing = {
   meta: {
@@ -45,7 +45,7 @@ const pricing = {
     paidNote: 'Checkout opens soon. Launch prices are locked for early customers.',
     buyNote: 'You’ll enter your e-mail at checkout. Use the e-mail you use (or will use) for PassKeel.',
     everyPlan: 'Every plan includes the anti-detect browser, proxies, extensions and Mails. Outreach sending limits are the same on every plan.',
-    moreMembers: 'More than {max} members? Contact us at {sales} for a custom plan.',
+    moreMembers: 'Need more members than your plan allows ({teamMax} on Team, {scaleMax} on Scale)? Contact us at {sales} for a custom plan.',
     foot: 'Prices in US dollars, before any taxes. Checkout isn’t open yet: start on Free today, then upgrade in the app when paid plans go on sale. Early customers keep these launch prices for life.',
   },
   compare: {
@@ -136,7 +136,7 @@ const pricing = {
       { q: 'Does the Free plan limit how often I can open profiles?', a: 'No. Free has no daily launch limits. Open your 5 profiles as often as you like.' },
       { q: 'Do I need an account for the Free plan?', a: 'Yes. Every user, Free included, has an account: create it inside the PassKeel app. It is what makes sync, sharing and plan limits work. No card is needed.' },
       { q: 'What counts as a profile?', a: 'Every profile you keep, synced or kept only on one computer, counts toward your plan. Profiles in the trash are restorable for 30 days and still count.' },
-      { q: 'What is a team member?', a: 'A person in your team workspaces, the owner included. Free and Solo are for one person, Pro includes 3 members, Team includes 10 and Scale 30. On Team and Scale you can add members at ${seat} a month each, up to {max} in all; for more, <a class="link" href="{contact}">contact us</a> about a custom plan. Computers aren’t counted.' },
+      { q: 'What is a team member?', a: 'A person in your team workspaces, the owner included. Free and Solo are for one person, Pro includes 3 members, Team includes 10 and Scale 30. You can add members on Team at {teamSeat} a month each, up to {teamMax} in all, and on Scale at {scaleSeat} a month each, up to {scaleMax} in all; for more, <a class="link" href="{contact}">contact us</a> about a custom plan. Computers aren’t counted.' },
       { q: 'What happens if I go over a limit?', a: 'Limits are checked by our server. Creating more profiles than your plan allows is refused, and PassKeel tells you which limit you reached and what you are using. Nothing is deleted.' },
       { q: 'Is the Keel browser free?', a: 'Yes. The standalone Keel browser is free for Windows. It needs no account and has no plan. PassKeel includes its own copy of Keel, so you don’t need to install it separately.' },
     ],

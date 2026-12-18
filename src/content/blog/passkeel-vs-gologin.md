@@ -17,8 +17,8 @@ GoLogin is a popular multi-profile browser with cloud and mobile options. This p
 | Entry paid plan | **Solo**: 50 profiles, $7 a month | **Professional**: 10 profiles, $9 a month (larger Professional tiers up to 100 profiles) |
 | Around 200–300 profiles | **Pro**: 200 profiles and 3 seats, $19 a month | **Business**: 300 profiles, $99 a month |
 | Around 1,000 profiles | **Team**: 1,000 profiles and 10 seats, $49 a month (extra seats $2 each) | **Enterprise**: 1,000 profiles, $179 a month |
-| Up to 5,000 profiles | **Scale**: 5,000 profiles and 30 seats, $129 a month (extra seats $2 each, up to 100 in all) | Custom plans from 2,000 profiles ($279 a month) upward |
-| Team members | Included in the plan (1, 1, 3, 10, 30); more on Team and Scale at $2 each a month | Extra members are paid add-ons ($10 a member a month on monthly billing) |
+| Up to 5,000 profiles | **Scale**: 5,000 profiles and 30 seats, $129 a month (extra seats $2.50 each, up to 200 in all) | Custom plans from 2,000 profiles ($279 a month) upward |
+| Team members | Included in the plan (1, 1, 3, 10, 30); more at $2 each a month on Team and $2.50 each on Scale | Extra members are paid add-ons ($10 a member a month on monthly billing) |
 | Yearly billing | About 30% cheaper than monthly (for example Solo $58.80 a year) | 50% off monthly (for example Professional 10 at $4.50 a month) |
 | Feature gating | Sync and the local API start with Solo; the recorder, schedules and Outreach with Pro | Profile shares, cloud launches and API rate limits grow with the plan |
 

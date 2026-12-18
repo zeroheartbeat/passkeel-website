@@ -43,7 +43,7 @@ const pricing: PricingStrings = {
     paidNote: 'El pago se abre pronto. Los precios de lanzamiento quedan garantizados para los primeros clientes.',
     buyNote: 'Introducirá su correo electrónico al pagar. Use el que usa (o usará) para PassKeel.',
     everyPlan: 'Todos los planes incluyen el navegador antidetección, los proxies, las extensiones y Mails. Los límites de envío de Outreach son los mismos en todos los planes.',
-    moreMembers: '¿Más de {max} miembros? Escríbanos a {sales} y le preparamos un plan a medida.',
+    moreMembers: '¿Necesita más miembros de los que permite su plan ({teamMax} en Team, {scaleMax} en Scale)? Escríbanos a {sales} y le preparamos un plan a medida.',
     foot: 'Precios en dólares estadounidenses, sin impuestos. El pago todavía no está abierto: empiece hoy con Free y cambie de plan en la aplicación cuando los planes de pago salgan a la venta. Los primeros clientes conservan estos precios de lanzamiento de por vida.',
   },
   compare: {
@@ -129,7 +129,7 @@ const pricing: PricingStrings = {
       { q: '¿El plan Free limita cuántas veces puedo abrir perfiles?', a: 'No. Free no tiene límites diarios de inicios. Abra sus 5 perfiles tantas veces como quiera.' },
       { q: '¿Necesito una cuenta para el plan Free?', a: 'Sí. Todos los usuarios, también los de Free, tienen una cuenta: créela en la aplicación PassKeel. Es lo que hace funcionar la sincronización, el uso compartido y los límites del plan. No se necesita tarjeta.' },
       { q: '¿Qué cuenta como perfil?', a: 'Cada perfil que conserve, sincronizado o guardado solo en una computadora, cuenta para su plan. Los perfiles de la papelera se pueden restaurar durante 30 días y siguen contando.' },
-      { q: '¿Qué es un miembro del equipo?', a: 'Una persona de sus espacios de trabajo de equipo, incluido el propietario. Free y Solo son para una persona, Pro incluye 3 miembros, Team 10 y Scale 30. En Team y Scale puede añadir miembros a {seat} US$ al mes cada uno, hasta {max} en total; para más, <a class="link" href="{contact}">contáctenos</a> y le preparamos un plan a medida. Las computadoras no cuentan.' },
+      { q: '¿Qué es un miembro del equipo?', a: 'Una persona de sus espacios de trabajo de equipo, incluido el propietario. Free y Solo son para una persona, Pro incluye 3 miembros, Team 10 y Scale 30. En Team puede añadir miembros a {teamSeat} al mes cada uno, hasta {teamMax} en total, y en Scale a {scaleSeat} al mes cada uno, hasta {scaleMax} en total; para más, <a class="link" href="{contact}">contáctenos</a> y le preparamos un plan a medida. Las computadoras no cuentan.' },
       { q: '¿Qué pasa si supero un límite?', a: 'Nuestro servidor comprueba los límites. Si intenta crear más perfiles de los que permite su plan, la operación se rechaza y PassKeel le indica qué límite ha alcanzado y cuánto está usando. No se elimina nada.' },
       { q: '¿El navegador Keel es gratis?', a: 'Sí. El navegador Keel independiente es gratis para Windows. No necesita cuenta ni plan. PassKeel incluye su propia copia de Keel, así que no tiene que instalarlo por separado.' },
     ],

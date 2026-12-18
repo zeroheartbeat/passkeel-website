@@ -13,7 +13,7 @@ PassKeel organises profiles in **workspaces**:
 
 The workspace switcher also offers **All profiles**, which shows everything you can see in one list.
 
-Team workspaces go through sync, so they are on Solo and up. How many people you can invite depends on your plan's members: Solo has one (you), so you can create a team but not invite anyone yet; Pro has 3, Team 10 and Scale 30, and Team and Scale can add members up to 100 in all.
+Team workspaces go through sync, so they are on Solo and up. How many people you can invite depends on your plan's members: Solo has one (you), so you can create a team but not invite anyone yet; Pro has 3, Team 10 and Scale 30, and you can add members on Team up to 100 in all and on Scale up to 200 in all.
 
 ## Create a team
 
@@ -79,9 +79,9 @@ A **member** (the app calls it a seat) is a person. The members of a plan cover 
 | Solo | 1 |
 | Pro | 3 |
 | Team | 10 included; extra members $2 a month each, up to 100 in all |
-| Scale | 30 included; extra members $2 a month each, up to 100 in all |
+| Scale | 30 included; extra members $2.50 a month each, up to 200 in all |
 
-More than 100 members? Write to [sales@passkeel.com](mailto:sales@passkeel.com) for a custom plan.
+Need more members than that (100 on Team, 200 on Scale)? Write to [sales@passkeel.com](mailto:sales@passkeel.com) for a custom plan.
 
 If an invitation would go over the limit: "The Team plan has 10 seats and 10 are in use (members and pending invitations); upgrade for more". Cancel pending invitations you no longer need to free seats.
 

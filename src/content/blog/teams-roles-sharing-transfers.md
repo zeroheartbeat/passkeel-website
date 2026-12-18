@@ -76,4 +76,4 @@ So: share with people you trust, give each person the smallest role and permissi
 
 ## Getting started
 
-Teams with more than one person need a plan with seats for them: Pro (3 seats), Team (10) or Scale (30). On Team and Scale extra seats are $2 a month each, up to 100 in all; for more, contact us. The guides go step by step: [workspaces, roles and invitations](/docs/teams/workspaces), [sharing, permissions and transfers](/docs/teams/sharing), and [the audit and activity logs](/docs/teams/activity-log).
+Teams with more than one person need a plan with seats for them: Pro (3 seats), Team (10) or Scale (30). Extra seats are $2 a month each on Team, up to 100 in all, and $2.50 a month each on Scale, up to 200 in all; for more, contact us. The guides go step by step: [workspaces, roles and invitations](/docs/teams/workspaces), [sharing, permissions and transfers](/docs/teams/sharing), and [the audit and activity logs](/docs/teams/activity-log).
