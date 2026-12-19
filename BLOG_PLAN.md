@@ -41,10 +41,15 @@ it here with the date and slug. Add new topics at the end of the right list when
 - [x] QA and web testing: locales, time zones and screen sizes in separate profiles, driven by the Local API (2026-12-13, qa-testing-locales-time-zones-screens)
 - [x] PPC and ad operations: checking how ads look from a client's country with a matching proxy (within ad-network rules) (2026-12-15, ppc-checking-ads-from-a-clients-country)
 - [x] E-commerce brands running separate stores per region or brand, and following each marketplace's account rules (2026-12-17, ecommerce-separate-stores-per-brand-or-region)
-- [ ] A security checklist for IT: where profile data lives, what is encrypted, PIN, sign-out, telemetry
+- [x] A security checklist for IT: where profile data lives, what is encrypted, PIN, sign-out, telemetry (2026-12-19, it-security-checklist-for-passkeel)
 - [ ] Customer support teams that sign in to many client consoles
 - [ ] Market and price research across regions without mixing cookies
 - [ ] Choosing a plan for a team: what every plan includes and when to move up
+- [ ] Onboarding a new team member in one morning: their own account, two-step sign-in, the right role, shared profiles
+- [ ] Shared client mailboxes in Mails: a team reads and answers without anyone sharing the mailbox password
+- [ ] Responsible cold outreach with Outreach: your own verified domain, sending limits, replies and unsubscribes
+- [ ] Operations teams: taking repetitive browser chores off people with the recorder and schedules
+- [ ] Remote teams across time zones: hand-over, "Open elsewhere" and who has which profile open
 
 ## Individual topics
 
@@ -68,6 +73,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 
 (newest first: date, audience, slug)
 
+- 2026-12-19, business, it-security-checklist-for-passkeel
 - 2026-12-18, individual, creators-several-brand-channels
 - 2026-12-17, business, ecommerce-separate-stores-per-brand-or-region
 - 2026-12-16, individual, one-family-pc-separate-profiles
