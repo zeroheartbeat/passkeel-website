@@ -60,7 +60,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 - [x] What a browser fingerprint is, in plain words, and what isolation can and can't do for privacy (2026-12-14, browser-fingerprint-in-plain-words)
 - [x] One family PC: lock and hide profiles so each person's accounts stay theirs (2026-12-16, one-family-pc-separate-profiles)
 - [x] Creators managing several brand channels without signing in and out (2026-12-18, creators-several-brand-channels)
-- [ ] Lost or replaced laptop: getting every profile back on a new computer
+- [x] Lost or replaced laptop: getting every profile back on a new computer (2026-12-20, lost-or-replaced-laptop)
 - [ ] Travelling: keeping your usual logins working without new-device alerts every day
 - [ ] Your first 10 minutes with PassKeel: install from the Store, first profile, first proxy
 - [ ] Helping a parent with their online accounts, with their permission: a shared profile instead of their password
@@ -73,6 +73,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 
 (newest first: date, audience, slug)
 
+- 2026-12-20, individual, lost-or-replaced-laptop
 - 2026-12-19, business, it-security-checklist-for-passkeel
 - 2026-12-18, individual, creators-several-brand-channels
 - 2026-12-17, business, ecommerce-separate-stores-per-brand-or-region
