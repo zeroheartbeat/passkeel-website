@@ -42,7 +42,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 - [x] PPC and ad operations: checking how ads look from a client's country with a matching proxy (within ad-network rules) (2026-12-15, ppc-checking-ads-from-a-clients-country)
 - [x] E-commerce brands running separate stores per region or brand, and following each marketplace's account rules (2026-12-17, ecommerce-separate-stores-per-brand-or-region)
 - [x] A security checklist for IT: where profile data lives, what is encrypted, PIN, sign-out, telemetry (2026-12-19, it-security-checklist-for-passkeel)
-- [ ] Customer support teams that sign in to many client consoles
+- [x] Customer support teams that sign in to many client consoles (2026-12-21, support-teams-many-client-consoles)
 - [ ] Market and price research across regions without mixing cookies
 - [ ] Choosing a plan for a team: what every plan includes and when to move up
 - [ ] Onboarding a new team member in one morning: their own account, two-step sign-in, the right role, shared profiles
@@ -73,6 +73,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 
 (newest first: date, audience, slug)
 
+- 2026-12-21, business, support-teams-many-client-consoles
 - 2026-12-20, individual, lost-or-replaced-laptop
 - 2026-12-19, business, it-security-checklist-for-passkeel
 - 2026-12-18, individual, creators-several-brand-channels
