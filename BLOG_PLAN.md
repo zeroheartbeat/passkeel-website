@@ -61,7 +61,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 - [x] One family PC: lock and hide profiles so each person's accounts stay theirs (2026-12-16, one-family-pc-separate-profiles)
 - [x] Creators managing several brand channels without signing in and out (2026-12-18, creators-several-brand-channels)
 - [x] Lost or replaced laptop: getting every profile back on a new computer (2026-12-20, lost-or-replaced-laptop)
-- [ ] Travelling: keeping your usual logins working without new-device alerts every day
+- [x] Travelling: keeping your usual logins working without new-device alerts every day (2026-12-22, travelling-keep-your-usual-logins)
 - [ ] Your first 10 minutes with PassKeel: install from the Store, first profile, first proxy
 - [ ] Helping a parent with their online accounts, with their permission: a shared profile instead of their password
 - [ ] Job hunting: one profile for job sites and applications, kept apart from your current work accounts
@@ -73,6 +73,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 
 (newest first: date, audience, slug)
 
+- 2026-12-22, individual, travelling-keep-your-usual-logins
 - 2026-12-21, business, support-teams-many-client-consoles
 - 2026-12-20, individual, lost-or-replaced-laptop
 - 2026-12-19, business, it-security-checklist-for-passkeel
