@@ -43,7 +43,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 - [x] E-commerce brands running separate stores per region or brand, and following each marketplace's account rules (2026-12-17, ecommerce-separate-stores-per-brand-or-region)
 - [x] A security checklist for IT: where profile data lives, what is encrypted, PIN, sign-out, telemetry (2026-12-19, it-security-checklist-for-passkeel)
 - [x] Customer support teams that sign in to many client consoles (2026-12-21, support-teams-many-client-consoles)
-- [ ] Market and price research across regions without mixing cookies
+- [x] Market and price research across regions without mixing cookies (2026-12-23, market-price-research-across-regions)
 - [ ] Choosing a plan for a team: what every plan includes and when to move up
 - [ ] Onboarding a new team member in one morning: their own account, two-step sign-in, the right role, shared profiles
 - [ ] Shared client mailboxes in Mails: a team reads and answers without anyone sharing the mailbox password
@@ -73,6 +73,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 
 (newest first: date, audience, slug)
 
+- 2026-12-23, business, market-price-research-across-regions
 - 2026-12-22, individual, travelling-keep-your-usual-logins
 - 2026-12-21, business, support-teams-many-client-consoles
 - 2026-12-20, individual, lost-or-replaced-laptop
