@@ -62,7 +62,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 - [x] Creators managing several brand channels without signing in and out (2026-12-18, creators-several-brand-channels)
 - [x] Lost or replaced laptop: getting every profile back on a new computer (2026-12-20, lost-or-replaced-laptop)
 - [x] Travelling: keeping your usual logins working without new-device alerts every day (2026-12-22, travelling-keep-your-usual-logins)
-- [ ] Your first 10 minutes with PassKeel: install from the Store, first profile, first proxy
+- [x] Your first 10 minutes with PassKeel: install from the Store, first profile, first proxy (2026-12-24, first-10-minutes-with-passkeel)
 - [ ] Helping a parent with their online accounts, with their permission: a shared profile instead of their password
 - [ ] Job hunting: one profile for job sites and applications, kept apart from your current work accounts
 - [ ] Students: university, part-time job and personal accounts in separate profiles
@@ -73,6 +73,7 @@ it here with the date and slug. Add new topics at the end of the right list when
 
 (newest first: date, audience, slug)
 
+- 2026-12-24, individual, first-10-minutes-with-passkeel
 - 2026-12-23, business, market-price-research-across-regions
 - 2026-12-22, individual, travelling-keep-your-usual-logins
 - 2026-12-21, business, support-teams-many-client-consoles
